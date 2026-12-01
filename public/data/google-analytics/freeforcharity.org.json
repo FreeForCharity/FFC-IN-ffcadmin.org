@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-30T07:29:01Z",
+  "updatedAt": "2026-12-01T07:35:17Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,18 +10,18 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2189",
-    "newUsers": "2334",
-    "sessions": "2573",
-    "screenPageViews": "3183",
-    "engagementRate": "0.37582588418188884",
-    "eventCount": "9945",
-    "keyEvents": "194"
+    "activeUsers": "2212",
+    "newUsers": "2356",
+    "sessions": "2596",
+    "screenPageViews": "3216",
+    "engagementRate": "0.37326656394453006",
+    "eventCount": "10057",
+    "keyEvents": "196"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "1136"
+      "views": "1139"
     },
     {
       "path": "/domains/",
@@ -33,37 +33,37 @@
     },
     {
       "path": "/501c3/",
-      "views": "142"
+      "views": "145"
     },
     {
       "path": "/pre501c3/",
-      "views": "61"
+      "views": "60"
     },
     {
       "path": "/volunteer/",
-      "views": "40"
+      "views": "43"
     },
     {
       "path": "/help-for-charities/",
-      "views": "34"
+      "views": "40"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "27"
+      "views": "29"
     },
     {
       "path": "/charity-prerequisites/",
       "views": "23"
     },
     {
-      "path": "/site-owner/",
-      "views": "21"
+      "path": "/free-training-programs/",
+      "views": "22"
     }
   ],
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1151"
+      "sessions": "1172"
     },
     {
       "channel": "Organic Search",
@@ -71,15 +71,15 @@
     },
     {
       "channel": "Referral",
-      "sessions": "172"
+      "sessions": "169"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "149"
+      "sessions": "154"
     },
     {
       "channel": "Unassigned",
-      "sessions": "7"
+      "sessions": "10"
     },
     {
       "channel": "Organic Social",
@@ -88,12 +88,12 @@
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1524",
-    "newUsers": "1505",
-    "sessions": "1856",
-    "screenPageViews": "2053",
-    "engagementRate": "0.39170258620689657",
-    "eventCount": "6920",
-    "keyEvents": "194"
+    "activeUsers": "1536",
+    "newUsers": "1516",
+    "sessions": "1868",
+    "screenPageViews": "2071",
+    "engagementRate": "0.389186295503212",
+    "eventCount": "6987",
+    "keyEvents": "196"
   }
 }
