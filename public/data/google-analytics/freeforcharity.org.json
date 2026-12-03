@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-02T07:35:20Z",
+  "updatedAt": "2026-12-03T07:35:09Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,30 +10,30 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2238",
-    "newUsers": "2378",
-    "sessions": "2637",
-    "screenPageViews": "3267",
-    "engagementRate": "0.37049677664012137",
-    "eventCount": "10207",
-    "keyEvents": "205"
+    "activeUsers": "2281",
+    "newUsers": "2417",
+    "sessions": "2688",
+    "screenPageViews": "3318",
+    "engagementRate": "0.36830357142857145",
+    "eventCount": "10384",
+    "keyEvents": "211"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "1165"
+      "views": "1176"
     },
     {
       "path": "/domains/",
-      "views": "651"
+      "views": "654"
     },
     {
       "path": "/free-charity-web-hosting/",
-      "views": "407"
+      "views": "415"
     },
     {
       "path": "/501c3/",
-      "views": "149"
+      "views": "152"
     },
     {
       "path": "/pre501c3/",
@@ -45,11 +45,11 @@
     },
     {
       "path": "/volunteer/",
-      "views": "43"
+      "views": "45"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "30"
+      "views": "29"
     },
     {
       "path": "/free-training-programs/",
@@ -63,11 +63,11 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1192"
+      "sessions": "1228"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1100"
+      "sessions": "1119"
     },
     {
       "channel": "Referral",
@@ -75,7 +75,7 @@
     },
     {
       "channel": "AI Assistant",
-      "sessions": "161"
+      "sessions": "155"
     },
     {
       "channel": "Unassigned",
@@ -88,12 +88,12 @@
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1557",
-    "newUsers": "1533",
-    "sessions": "1904",
-    "screenPageViews": "2114",
-    "engagementRate": "0.38550420168067229",
-    "eventCount": "7109",
-    "keyEvents": "205"
+    "activeUsers": "1583",
+    "newUsers": "1556",
+    "sessions": "1938",
+    "screenPageViews": "2149",
+    "engagementRate": "0.38493292053663569",
+    "eventCount": "7231",
+    "keyEvents": "211"
   }
 }
