@@ -13,7 +13,7 @@ All paths below are relative to the repo root.
 
 ## Prerequisites
 
-This repo is pinned to **pnpm** (`packageManager: pnpm@9`, `pnpm-lock.yaml`) —
+This repo is pinned to **pnpm** (`packageManager` in `package.json`, `pnpm-lock.yaml`) —
 use `pnpm`, not `npm`, so installs honor the lockfile and stay reproducible.
 
 No `apt-get` needed in the Claude Code web container: Node, pnpm, and a Chromium
