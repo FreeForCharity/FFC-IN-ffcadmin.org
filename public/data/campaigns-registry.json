@@ -1,0 +1,517 @@
+{
+  "generatedAt": "2026-12-03T07:29:28.547Z",
+  "org": "FreeForCharity",
+  "campaignCount": 29,
+  "summary": {
+    "ffc-owned": 1,
+    "charity-specific": 28,
+    "unknown": 0
+  },
+  "campaigns": [
+    {
+      "url": "https://zeffy.com/donation-form/1147c71d-852d-4639-a9ac-48dc0c89d039",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/1bbf7eac-7a56-419e-8aab-7d39111709a7",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/48e1112a-8e9f-4c73-8b19-0caa89669ff5",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "FFC-EX-newheightseducation.org",
+        "newheightseducation.org"
+      ],
+      "firstSeen": "2026-09-26T07:24:26.157Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/8e423183-d093-41c4-91a0-947ff24c3bee",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "hclwellness.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/aariasblueelephant",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "aariasblueelephant.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/backpacks-new-gymnasts",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/cancer-took-a-lot-lets-help-survivors-reclaim-their-skin-and-their-confidence",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "restoredradiancefoundation.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/compassionate-care-for-community-cats",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "catnipandcattitude.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/donate-for-our-ministry",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "thewayofyeshuaministries.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/donate-to-change-lives-10174",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "clarasbridge.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/donate-to-the-crooked-house",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "thecrookedhouse.net"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/donate-to-the-shaw-spouses-club",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "shawspousesclub.org"
+      ],
+      "firstSeen": "2026-11-05T07:17:58.498Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/donate-to-therapeutic-arts-and-change-lives",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "FFC-EX-yourexpressivearts.org"
+      ],
+      "firstSeen": "2026-11-30T07:23:08.257Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/ffc-test-riverbend-pantry",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "FFC-EX-ffc-test-riverbend-pantry.org"
+      ],
+      "firstSeen": "2026-09-28T07:42:13.983Z",
+      "lastSeen": "2026-09-28T07:42:13.983Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/free-for-charity-endowment-fund",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed",
+        "link"
+      ],
+      "class": "ffc-owned",
+      "sites": [
+        "FFC-EX-3dmc2.org",
+        "FFC-EX-canary",
+        "FFC-EX-ffc-test-st-marys-shelter.org",
+        "FFC-EX-foxtrotenterprises.com",
+        "FFC-EX-genesisbridgecharities.org",
+        "FFC-EX-mindfulmovesproject.org",
+        "FFC-EX-minoritywealthgap.org",
+        "FFC-EX-newheightseducation.org",
+        "FFC-EX-sporting2Impact.org",
+        "FFC-EX-thecoreyvmoorejrinitiative.org",
+        "FFC-EX-vcof.org",
+        "FFC-EX-vpmin.org",
+        "FFC-IN-FFC_Single_Page_Template",
+        "ffcworkingsite1.org",
+        "technologymonastery.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/fundraising-opt-out",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/general-american-legion-post-245-fund",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "nittanypost245.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/learn-tamil",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "FFC-EX-btsscv.org"
+      ],
+      "firstSeen": "2026-11-13T07:17:08.549Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/project-rebirth-uniting-communities-to-eradicate-homelessness",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "rebirthsdc.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/state-college-independence-day-parade",
+      "kind": "donation-form",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "freedomrisingusa.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/support-iwilfs-mission",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "FFC-EX-iwilf.org"
+      ],
+      "firstSeen": "2026-10-28T07:20:19.032Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/donation-form/support-this-ministry-3",
+      "kind": "donation-form",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "bearupinternationalministries.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/fly-away-meet-registration",
+      "kind": "ticketing",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/pag-parents-inc-usag-team-memberships-2025-annual",
+      "kind": "ticketing",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/reeeal-good-bbq",
+      "kind": "ticketing",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "nittanypost245.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/region-7-competition-fees",
+      "kind": "ticketing",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/shaw-spouses-clubs-26-27-memberships",
+      "kind": "ticketing",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "shawspousesclub.org"
+      ],
+      "firstSeen": "2026-11-04T07:17:47.774Z",
+      "lastSeen": "2026-11-04T07:17:47.774Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/ssc-auction-donations",
+      "kind": "ticketing",
+      "surfaces": [
+        "link"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "shawspousesclub.org"
+      ],
+      "firstSeen": "2026-11-04T07:17:47.774Z",
+      "lastSeen": "2026-11-04T07:17:47.774Z"
+    },
+    {
+      "url": "https://zeffy.com/ticketing/wise-crackers-comedy-charity-night",
+      "kind": "ticketing",
+      "surfaces": [
+        "embed"
+      ],
+      "class": "charity-specific",
+      "sites": [
+        "pagbooster.org"
+      ],
+      "firstSeen": "2026-07-21T06:26:15.625Z",
+      "lastSeen": "2026-12-03T07:29:28.547Z"
+    }
+  ],
+  "sites": {
+    "FFC-EX-3dmc2.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-btsscv.org": [
+      "https://zeffy.com/donation-form/learn-tamil"
+    ],
+    "FFC-EX-canary": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-ffc-test-riverbend-pantry.org": [
+      "https://zeffy.com/donation-form/ffc-test-riverbend-pantry"
+    ],
+    "FFC-EX-ffc-test-st-marys-shelter.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-foxtrotenterprises.com": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-genesisbridgecharities.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-iwilf.org": [
+      "https://zeffy.com/donation-form/support-iwilfs-mission"
+    ],
+    "FFC-EX-mindfulmovesproject.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-minoritywealthgap.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-newheightseducation.org": [
+      "https://zeffy.com/donation-form/48e1112a-8e9f-4c73-8b19-0caa89669ff5",
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-sporting2Impact.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-thecoreyvmoorejrinitiative.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-vcof.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-vpmin.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "FFC-EX-yourexpressivearts.org": [
+      "https://zeffy.com/donation-form/donate-to-therapeutic-arts-and-change-lives"
+    ],
+    "FFC-IN-FFC_Single_Page_Template": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "aariasblueelephant.org": [
+      "https://zeffy.com/donation-form/aariasblueelephant"
+    ],
+    "bearupinternationalministries.org": [
+      "https://zeffy.com/donation-form/support-this-ministry-3"
+    ],
+    "catnipandcattitude.org": [
+      "https://zeffy.com/donation-form/compassionate-care-for-community-cats"
+    ],
+    "clarasbridge.org": [
+      "https://zeffy.com/donation-form/donate-to-change-lives-10174"
+    ],
+    "ffcworkingsite1.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "freedomrisingusa.org": [
+      "https://zeffy.com/donation-form/state-college-independence-day-parade"
+    ],
+    "hclwellness.org": [
+      "https://zeffy.com/donation-form/8e423183-d093-41c4-91a0-947ff24c3bee"
+    ],
+    "newheightseducation.org": [
+      "https://zeffy.com/donation-form/48e1112a-8e9f-4c73-8b19-0caa89669ff5"
+    ],
+    "nittanypost245.org": [
+      "https://zeffy.com/donation-form/general-american-legion-post-245-fund",
+      "https://zeffy.com/ticketing/reeeal-good-bbq"
+    ],
+    "pagbooster.org": [
+      "https://zeffy.com/donation-form/1147c71d-852d-4639-a9ac-48dc0c89d039",
+      "https://zeffy.com/donation-form/1bbf7eac-7a56-419e-8aab-7d39111709a7",
+      "https://zeffy.com/donation-form/backpacks-new-gymnasts",
+      "https://zeffy.com/donation-form/fundraising-opt-out",
+      "https://zeffy.com/ticketing/fly-away-meet-registration",
+      "https://zeffy.com/ticketing/pag-parents-inc-usag-team-memberships-2025-annual",
+      "https://zeffy.com/ticketing/region-7-competition-fees",
+      "https://zeffy.com/ticketing/wise-crackers-comedy-charity-night"
+    ],
+    "rebirthsdc.org": [
+      "https://zeffy.com/donation-form/project-rebirth-uniting-communities-to-eradicate-homelessness"
+    ],
+    "restoredradiancefoundation.org": [
+      "https://zeffy.com/donation-form/cancer-took-a-lot-lets-help-survivors-reclaim-their-skin-and-their-confidence"
+    ],
+    "shawspousesclub.org": [
+      "https://zeffy.com/donation-form/donate-to-the-shaw-spouses-club",
+      "https://zeffy.com/ticketing/shaw-spouses-clubs-26-27-memberships",
+      "https://zeffy.com/ticketing/ssc-auction-donations"
+    ],
+    "technologymonastery.org": [
+      "https://zeffy.com/donation-form/free-for-charity-endowment-fund"
+    ],
+    "thecrookedhouse.net": [
+      "https://zeffy.com/donation-form/donate-to-the-crooked-house"
+    ],
+    "thewayofyeshuaministries.org": [
+      "https://zeffy.com/donation-form/donate-for-our-ministry"
+    ]
+  }
+}

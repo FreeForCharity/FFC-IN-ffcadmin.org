@@ -121,13 +121,11 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: 9.0.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -154,10 +152,31 @@ jobs:
           fi
           echo "✓ .nojekyll file found in ./out directory"
 
+      - name: Verify security.txt exists at both paths
+        run: |
+          for f in ./out/.well-known/security.txt ./out/security.txt; do
+            if [ ! -f "$f" ]; then
+              echo "Error: $f not found in build output"
+              exit 1
+            fi
+            echo "✓ $f found"
+          done
+          # The two copies must not drift apart (payload below the comments).
+          if ! diff <(grep -v '^#' ./out/.well-known/security.txt) \
+                    <(grep -v '^#' ./out/security.txt) > /dev/null; then
+            echo "Error: security.txt payloads differ between /.well-known/ and root"
+            exit 1
+          fi
+          echo "✓ security.txt payloads match"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
+          # Without this, upload-pages-artifact drops dot-entries such as
+          # .well-known/ and .nojekyll, so /.well-known/security.txt would
+          # silently never reach the deployed site. Refs #788.
+          include-hidden-files: true
 
   deploy:
     environment:

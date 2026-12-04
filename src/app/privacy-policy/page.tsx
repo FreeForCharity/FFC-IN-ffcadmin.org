@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 // Update this date when the policy changes
-const LAST_UPDATED = 'June 20, 2026'
+const LAST_UPDATED = 'August 30, 2026'
 
 // Table of contents — keep in sync with the section ids below.
 const TOC = [
@@ -105,8 +105,16 @@ export default function PrivacyPolicy() {
                 <li>Date and time of visit</li>
               </ul>
               <p>
-                This information is collected only if you have provided consent through our cookie
-                consent banner.
+                How much of this is collected depends on where you are visiting from. In the
+                European Economic Area, the United Kingdom, and Switzerland, our analytics runs
+                cookie-free — counting visits only in aggregate — until you accept analytics cookies
+                through the consent banner. Everywhere else, analytics cookies are set from your
+                first pageview, and you can turn them off at any time via the Manage Cookie
+                Preferences link in the footer. See Section 7.1 and our{' '}
+                <Link href="/cookie-policy" className="text-blue-600 hover:underline">
+                  Cookie Policy
+                </Link>{' '}
+                for details.
               </p>
             </section>
 
@@ -118,7 +126,7 @@ export default function PrivacyPolicy() {
               <ul className="list-disc pl-6 mb-4 space-y-2">
                 <li>Operate, maintain, and improve our website</li>
                 <li>Understand how visitors use our site</li>
-                <li>Analyze site traffic and user behavior (with consent)</li>
+                <li>Analyze site traffic and user behavior (subject to your cookie choices)</li>
                 <li>Respond to support requests and communications</li>
                 <li>Detect, prevent, and address technical issues</li>
                 <li>Comply with legal obligations</li>
@@ -142,7 +150,8 @@ export default function PrivacyPolicy() {
                 </li>
                 <li>
                   <strong>Analytics Cookies:</strong> Help us understand how visitors interact with
-                  our website (Google Analytics, Microsoft Clarity). Requires consent.
+                  our website (Google Analytics, Microsoft Clarity). Whether these are set by
+                  default depends on your region — see below.
                 </li>
                 <li>
                   <strong>Marketing Cookies:</strong> Would be used to track visitors across
@@ -150,6 +159,17 @@ export default function PrivacyPolicy() {
                   would require consent.
                 </li>
               </ul>
+              <p className="mb-4">
+                We use Google Consent Mode. Whether the permissive or the opt-in default applies is
+                determined by Google from your IP address at the time of your visit (IP geolocation
+                is approximate). In the European Economic Area, the United Kingdom, and Switzerland,
+                analytics runs cookie-free until you accept. (Switzerland is included because
+                Google&apos;s consent defaults cover it; the data of visitors in Switzerland is
+                protected by Switzerland&apos;s Federal Act on Data Protection (FADP) rather than
+                the GDPR.) Everywhere else, including the United States, analytics cookies are set
+                from your first pageview — and you can turn them off at any time via the Manage
+                Cookie Preferences link in the footer, which also deletes the cookies already set.
+              </p>
               <p>
                 For more detailed information about cookies, please see our{' '}
                 <Link href="/cookie-policy" className="text-blue-600 hover:underline">
@@ -166,10 +186,14 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc pl-6 mb-4 space-y-2">
                 <li>
-                  <strong>Google Analytics:</strong> Web analytics service (only with consent)
+                  <strong>Google Analytics:</strong> Web analytics service. Cookie use is governed
+                  by your region and your consent choices (see Section 4 and our Cookie Policy).
                 </li>
                 <li>
-                  <strong>Microsoft Clarity:</strong> User behavior analytics (only with consent)
+                  <strong>Microsoft Clarity:</strong> User behavior analytics, delivered through our
+                  Google Tag Manager container, which receives the analytics consent state you
+                  choose. Declining or withdrawing analytics consent deletes the cookies it set on
+                  this site.
                 </li>
               </ul>
               <p>
@@ -191,41 +215,105 @@ export default function PrivacyPolicy() {
               <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Your Privacy Rights</h2>
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                7.1 GDPR Rights (EU Residents)
+                7.1 Your Rights in the European Union, United Kingdom, and EEA (GDPR)
               </h3>
               <p className="mb-4">
-                If you are in the European Union, you have the following rights:
+                If you visit from the European Union, the United Kingdom, or the wider European
+                Economic Area, the EU General Data Protection Regulation (GDPR) or the UK GDPR
+                applies to our handling of your personal data, and this section supplements the rest
+                of this policy.
+              </p>
+              <p className="mb-4">
+                <strong>Legal bases.</strong> We process personal data only on these bases:
               </p>
               <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>Right to access your personal data</li>
-                <li>Right to rectification of inaccurate data</li>
-                <li>Right to erasure ("right to be forgotten")</li>
-                <li>Right to restrict processing</li>
-                <li>Right to data portability</li>
-                <li>Right to object to processing</li>
-                <li>Right to withdraw consent at any time</li>
+                <li>
+                  <strong>Consent</strong> — when you visit from the EEA, the United Kingdom, or
+                  Switzerland, Google's tags set no cookies and read no cookie-based identifiers
+                  until you opt in through the cookie consent banner; until then your visit is
+                  counted only in an aggregate, cookie-free way that cannot be tied back to you. You
+                  can withdraw consent at any time via the Manage Cookie Preferences link in the
+                  footer; this site then deletes the tracking cookies it set and Google's tags
+                  return to that cookie-free state. Session analytics (Microsoft Clarity) is
+                  delivered through our Google Tag Manager container, which receives the same
+                  analytics consent choice, and its cookies are deleted on withdrawal.
+                </li>
+                <li>
+                  <strong>Legitimate interests</strong> — operating, securing, and improving this
+                  website (for example, essential cookies and server logs), balanced against your
+                  rights.
+                </li>
+                <li>
+                  <strong>Legal obligation</strong> — where processing is required to comply with
+                  applicable law.
+                </li>
               </ul>
+              <p className="mb-4">
+                <strong>Your rights.</strong> You have the right to: access the personal data we
+                hold about you; have inaccurate data rectified; have your data erased; restrict or
+                object to processing; receive your data in a portable format; and withdraw any
+                consent you have given, at any time, without affecting the lawfulness of processing
+                before withdrawal.
+              </p>
+              <p className="mb-4">
+                <strong>Exercising your rights and complaints.</strong> Contact us at{' '}
+                <a
+                  href="mailto:privacy@freeforcharity.org"
+                  className="text-blue-600 hover:underline"
+                >
+                  privacy@freeforcharity.org
+                </a>{' '}
+                to exercise any of these rights; we will respond within the time limits the GDPR
+                sets. You also have the right to lodge a complaint with your national data
+                protection supervisory authority (in the UK, the Information Commissioner's Office).
+              </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                7.2 CCPA/CPRA Rights (California Residents)
+                7.2 Your California Privacy Rights (CCPA/CPRA)
               </h3>
               <p className="mb-4">
-                If you are a California resident, you have the following rights:
+                If you are a California resident, the California Consumer Privacy Act, as amended by
+                the California Privacy Rights Act (CCPA/CPRA), gives you specific rights, and this
+                section supplements the rest of this policy.
               </p>
-              <ul className="list-disc pl-6 mb-4 space-y-2">
-                <li>Right to know what personal information is collected</li>
-                <li>Right to know if personal information is sold or shared and to whom</li>
-                <li>Right to opt-out of the sale or sharing of personal information</li>
-                <li>Right to delete personal information</li>
-                <li>Right to correct inaccurate personal information</li>
-                <li>Right to limit use of sensitive personal information</li>
-                <li>Right to non-discrimination for exercising your rights</li>
-              </ul>
-
               <p className="mb-4">
-                <strong>Do Not Sell or Share My Personal Information:</strong> We do not sell
-                personal information. When you decline analytics and marketing cookies, we do not
-                share your information with third-party analytics or advertising services.
+                <strong>We do not sell or share your personal information.</strong> Free For Charity
+                does not sell personal information, and does not share it for cross-context
+                behavioral advertising, as those terms are defined by California law — and has not
+                done so in the preceding 12 months. We do not knowingly collect or sell the personal
+                information of anyone under 16. We do not collect sensitive personal information
+                beyond what is necessary to provide this website and our services, and we do not use
+                it to infer characteristics about you.
+              </p>
+              <p className="mb-4">
+                <strong>Your rights.</strong> You have the right to: know what personal information
+                we collect, use, and disclose, and to access it; delete personal information we
+                collected from you; correct inaccurate personal information; opt out of any sale or
+                sharing of personal information (not applicable, since we do neither); limit the use
+                of sensitive personal information; and not be discriminated against for exercising
+                any of these rights.
+              </p>
+              <p className="mb-4">
+                <strong>Opt-out preference signals (Global Privacy Control / Do Not Track).</strong>{' '}
+                We do not sell or share personal information as those terms are defined by
+                California law, so there is nothing for a Global Privacy Control or Do Not Track
+                signal to opt out of under the CCPA/CPRA, and this site does not read those browser
+                signals. Analytics cookies are set automatically for visitors outside the EEA, the
+                United Kingdom, and Switzerland (see Section 4); any visitor, anywhere, can turn
+                them off at any time via the Manage Cookie Preferences link in the footer, and we
+                delete the analytics cookies when you do.
+              </p>
+              <p className="mb-4">
+                <strong>Exercising your rights.</strong> Submit a request to{' '}
+                <a
+                  href="mailto:privacy@freeforcharity.org"
+                  className="text-blue-600 hover:underline"
+                >
+                  privacy@freeforcharity.org
+                </a>
+                . We will verify your request using information associated with your interactions
+                with us, and you may use an authorized agent to submit a request on your behalf. We
+                will respond within the timeframes California law requires.
               </p>
             </section>
 

@@ -1,0 +1,22 @@
+# pnpm settings. Since v10 pnpm reads workspace-local settings from this
+# file; no `packages` list is defined, so the repo stays a single-package
+# project (the repo root is the workspace root and its only package).
+#
+# Supply-chain hardening (FFC fleet standard):
+# - minimumReleaseAge: refuse to resolve package versions published less than
+#   7 days ago (value is in minutes). Compromised releases are typically
+#   caught and unpublished within days; the cooldown means freshly poisoned
+#   versions never reach our lockfile. Frozen-lockfile installs in CI are
+#   unaffected — this only gates NEW resolutions (adds/updates).
+# - Dependency lifecycle scripts (postinstall etc.) are blocked by default in
+#   pnpm 10+. If a dependency legitimately needs its build script, allowlist
+#   it explicitly under onlyBuiltDependencies rather than re-enabling all.
+minimumReleaseAge: 10080
+# The @next/swc-* platform binaries are exact-version-locked to the `next`
+# release that pulls them in — they are the same artifact set, published
+# together. `next` itself stays fully cooldown-gated, so excluding the
+# binaries adds no exposure; without this, any repo whose lockfile carries
+# a next release younger than 7 days cannot run ANY pnpm add/update
+# (ERR_PNPM_NO_MATURE_MATCHING_VERSION on the binary, seen 2026-08-30).
+minimumReleaseAgeExclude:
+  - '@next/swc-*'

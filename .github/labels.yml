@@ -60,13 +60,21 @@
 # Verification
 - name: 'verified-assignment'
   color: '0e8a16'
-  description: Assignee confirmed as a sponsoring-admins team member
+  description: Assignee confirmed as a next-gen-website-team member
 - name: 'verified-admin-action-needed'
   color: 'd93f0b'
-  description: Assignment requires sponsoring-admins verification
+  description: Assignment requires next-gen-website-team verification
 - name: 'needs-info'
   color: 'fbca04'
   description: More information needed from the charity
+
+# Agentic OS (docs/agentic-os/)
+- name: 'agentic-os'
+  color: '5319e7'
+  description: FFC Agentic OS program work (blueprint, inventory, autonomy)
+- name: 'ops-concierge'
+  color: '1d76db'
+  description: Filed or updated by an Ops Concierge sweep (manual skill run)
 
 # Severity (escalations)
 - name: 'severity:critical'

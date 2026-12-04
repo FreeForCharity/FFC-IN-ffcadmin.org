@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-03T07:35:13Z",
+  "site": "ffcadmin.org",
+  "propertyId": "513417483",
+  "dryRun": false,
+  "range": {
+    "days": 28,
+    "startDate": "28daysAgo",
+    "endDate": "today"
+  },
+  "metrics": {
+    "activeUsers": 0,
+    "newUsers": 0,
+    "sessions": 0,
+    "screenPageViews": 0,
+    "engagementRate": 0,
+    "eventCount": 0,
+    "keyEvents": 0
+  },
+  "topPages": [],
+  "channels": [],
+  "productionHostname": "ffcadmin.org",
+  "metricsProduction": {
+    "activeUsers": 0,
+    "newUsers": 0,
+    "sessions": 0,
+    "screenPageViews": 0,
+    "engagementRate": 0,
+    "eventCount": 0,
+    "keyEvents": 0
+  }
+}

@@ -909,7 +909,13 @@ A charity's website is **validated** on its GitHub Pages default URL when
 - [ ] **Site loads at its GitHub Pages URL** (HTTP 200, no redirect loops)
 - [ ] **FFC-standard footer present and populated from the approved
       application data** — org legal name, EIN, policy links, social links
-      (the Gate 1 application auto-generates this data; see Section 4a)
+      (the Gate 1 application auto-generates this data; see Section 4a).
+      _This check is level-aware:_ a **pre-501(c)(3)** charity's footer is
+      validated at **Level 1** — no 501(c)(3) status line (asserting the
+      status before recognition is a false claim) and no Candid/GuideStar
+      link; a **501(c)(3)** charity's footer is validated at **Level 2**,
+      which requires both (see
+      [footer-standard-adoption-checklist.md](./footer-standard-adoption-checklist.md))
 - [ ] **All required sections/pages present** per the chosen template
 - [ ] **Mobile responsive** — spot-check at 375px: no horizontal scroll,
       navigation usable
@@ -921,6 +927,26 @@ A charity's website is **validated** on its GitHub Pages default URL when
 **All boxes ticked = validated → the charity may order its domain** (Gate 4,
 Section 4a). Partial completion is not validated: the domain order form's
 attestation that "the website is validated" refers to this checklist.
+
+### Auto-validation (semi-automated)
+
+The machine-checkable subset of this checklist can be run automatically:
+dispatch the **Gate 3 Auto-Validation** workflow
+(`.github/workflows/gate3-validate.yml`, Actions tab → "Run workflow") with
+the work-order issue number. It reads the issue's `Live site:` URL, runs
+`scripts/gate3-validate.mjs` against the live page, and posts a
+PASS/FAIL/MANUAL verdict table as a comment on the work order.
+
+**What it covers:** HTTP 200 (redirect loops = FAIL), github.io staging-host
+sanity (custom domains are noted), the FFC footer markers (brand text,
+freeforcharity.org link, EIN), a viewport meta tag (mobile baseline only), and
+a broken-basePath scan (up to 10 root-relative asset refs checked for 404s).
+
+**What it does not cover:** CI status, required template sections, the full
+375px responsive spot-check, console errors, accessibility, and charity
+content approval — those rows are reported as MANUAL. The tool never ticks
+checklist boxes: the sponsoring admin (and, for content review, the charity)
+still ticks each box on the work order after verifying it.
 
 ---
 
@@ -1017,6 +1043,11 @@ flow), on both tracks. These (plus the personal LinkedIn profiles) are also
   applicant already holds a **personal** Candid account from Phase 0; this is the
   **organization** profile and seal)
 - **TechSoup** validated account — _validation check 2_ (501(c)(3)-emphasized)
+- **Goodstack** (formerly Percent) verification — _recommended prerequisite, not a
+  numbered validation check_ (501(c)(3)-emphasized). Google for Nonprofits relies
+  on Goodstack as its nonprofit validator (as do Canva and many SaaS vendors), so
+  FFC recommends registering up front alongside Candid and TechSoup
+  (guide: <https://ffcadmin.org/guides/goodstack/>)
 - **VolunteerMatch** profile, even if dormant — _validation check 3_
   (501(c)(3)-emphasized)
 - **PayPal Nonprofits** account — _validation check 6_ (501(c)(3)-emphasized; the
@@ -1095,6 +1126,8 @@ non-technical).
   (The legacy WordPress-era product **checkout** intake was retired; the current
   application products replaced it.)
 - **TechSoup** — nonprofit tech-discount and validation service.
+- **Goodstack** (formerly Percent) — nonprofit-status validator used by Google for
+  Nonprofits, Canva, and many SaaS vendors.
 - **VolunteerMatch / Idealist / Taproot** — platforms for finding volunteers and
   (Taproot) skills-based/pro-bono help.
 

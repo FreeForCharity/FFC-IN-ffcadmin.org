@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-03T07:35:09Z",
+  "site": "freeforcharity.org",
+  "propertyId": "386764754",
+  "dryRun": false,
+  "range": {
+    "days": 28,
+    "startDate": "28daysAgo",
+    "endDate": "today"
+  },
+  "metrics": {
+    "activeUsers": "2281",
+    "newUsers": "2417",
+    "sessions": "2688",
+    "screenPageViews": "3318",
+    "engagementRate": "0.36830357142857145",
+    "eventCount": "10384",
+    "keyEvents": "211"
+  },
+  "topPages": [
+    {
+      "path": "/",
+      "views": "1176"
+    },
+    {
+      "path": "/domains/",
+      "views": "654"
+    },
+    {
+      "path": "/free-charity-web-hosting/",
+      "views": "415"
+    },
+    {
+      "path": "/501c3/",
+      "views": "152"
+    },
+    {
+      "path": "/pre501c3/",
+      "views": "62"
+    },
+    {
+      "path": "/help-for-charities/",
+      "views": "45"
+    },
+    {
+      "path": "/volunteer/",
+      "views": "45"
+    },
+    {
+      "path": "/site-owner/accept-invitation/",
+      "views": "29"
+    },
+    {
+      "path": "/free-training-programs/",
+      "views": "25"
+    },
+    {
+      "path": "/charity-prerequisites/",
+      "views": "23"
+    }
+  ],
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": "1228"
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": "1119"
+    },
+    {
+      "channel": "Referral",
+      "sessions": "168"
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": "155"
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": "7"
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": "4"
+    }
+  ],
+  "productionHostname": "freeforcharity.org",
+  "metricsProduction": {
+    "activeUsers": "1583",
+    "newUsers": "1556",
+    "sessions": "1938",
+    "screenPageViews": "2149",
+    "engagementRate": "0.38493292053663569",
+    "eventCount": "7231",
+    "keyEvents": "211"
+  }
+}

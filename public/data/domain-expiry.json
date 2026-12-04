@@ -1,156 +1,170 @@
 {
-  "generatedAt": "2026-07-06T08:32:17.950Z",
+  "generatedAt": "2026-11-30T07:08:15.791Z",
   "seed": false,
   "source": "RDAP",
   "summary": {
-    "total": 187,
+    "total": 204,
     "expired": 0,
     "expiring30": 0,
-    "expiring60": 1,
-    "expiring90": 1,
-    "ok": 18,
-    "unknown": 167
+    "expiring60": 0,
+    "expiring90": 0,
+    "ok": 0,
+    "unknown": 204
   },
   "domains": [
     {
-      "domain": "americanlegionpost64.org",
-      "expiresAt": "2026-08-29",
-      "daysRemaining": 54,
-      "registrar": "eNom, LLC",
-      "bucket": "expiring60"
-    },
-    {
-      "domain": "bhakthinivedana.com",
-      "expiresAt": "2026-09-21",
-      "daysRemaining": 77,
-      "registrar": "GoDaddy.com, LLC",
-      "bucket": "expiring90"
-    },
-    {
-      "domain": "bowiesblessings.org",
-      "expiresAt": "2026-10-16",
-      "daysRemaining": 102,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "americanlegionpost64.com",
-      "expiresAt": "2026-10-25",
-      "daysRemaining": 111,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "ambofoundation.org",
-      "expiresAt": "2026-11-07",
-      "daysRemaining": 125,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "bintobetter.org",
-      "expiresAt": "2026-11-30",
-      "daysRemaining": 147,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "apollonianfp.org",
-      "expiresAt": "2026-12-13",
-      "daysRemaining": 160,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "acharyaapp.org",
-      "expiresAt": "2026-12-15",
-      "daysRemaining": 163,
-      "registrar": "GoDaddy.com, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "aprilunlimited.com",
-      "expiresAt": "2026-12-24",
-      "daysRemaining": 171,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "amargraves.org",
-      "expiresAt": "2027-01-15",
-      "daysRemaining": 193,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "aariasblueelephant.org",
-      "expiresAt": "2027-02-08",
-      "daysRemaining": 217,
-      "registrar": "Cloudflare, Inc.",
-      "bucket": "ok"
-    },
-    {
-      "domain": "amplifiedaid.org",
-      "expiresAt": "2027-03-01",
-      "daysRemaining": 238,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "bringingpeople2people.org",
-      "expiresAt": "2027-03-25",
-      "daysRemaining": 262,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "alltypetowing.com",
-      "expiresAt": "2027-04-15",
-      "daysRemaining": 283,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "bearupinternationalministries.org",
-      "expiresAt": "2027-05-29",
-      "daysRemaining": 327,
-      "registrar": "Cloudflare, Inc.",
-      "bucket": "ok"
-    },
-    {
-      "domain": "aprilmoyer.com",
-      "expiresAt": "2027-07-13",
-      "daysRemaining": 372,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "birthfree.org",
-      "expiresAt": "2027-07-16",
-      "daysRemaining": 375,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
-    },
-    {
-      "domain": "avengedfastpitch.org",
-      "expiresAt": "2027-07-25",
-      "daysRemaining": 385,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
+      "domain": "3dmc2.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
     },
     {
       "domain": "3dmc2.org",
-      "expiresAt": "2030-06-28",
-      "daysRemaining": 1453,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
     },
     {
-      "domain": "3dmc2.com",
-      "expiresAt": "2035-06-28",
-      "daysRemaining": 3279,
-      "registrar": "eNom, LLC",
-      "bucket": "ok"
+      "domain": "aariasblueelephant.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "acharyaapp.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "allphonespro.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "alltypetowing.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "amargraves.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "ambofoundation.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "americanlegionpost64.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "americanlegionpost64.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "amplifiedaid.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "apollonianfp.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "aprilmoyer.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "aprilunlimited.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "armstrongacesbaseball.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "avengedfastpitch.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "bearupinternationalministries.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "bhakthinivedana.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "bintobetter.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "birthfree.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "bowiesblessings.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "bringingpeople2people.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
     },
     {
       "domain": "browncanyonranch.org",
@@ -202,6 +216,13 @@
       "bucket": "unknown"
     },
     {
+      "domain": "catnipandcattitude.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
       "domain": "causevay.com",
       "expiresAt": null,
       "daysRemaining": null,
@@ -245,6 +266,13 @@
     },
     {
       "domain": "communitychristianpentecostal.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "compassionstl.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -308,6 +336,13 @@
     },
     {
       "domain": "darkclouds.us",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "dav-nova.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -496,13 +531,6 @@
       "bucket": "unknown"
     },
     {
-      "domain": "freedomrisingusa.org",
-      "expiresAt": null,
-      "daysRemaining": null,
-      "registrar": "",
-      "bucket": "unknown"
-    },
-    {
       "domain": "freeforcharity.ngo",
       "expiresAt": null,
       "daysRemaining": null,
@@ -525,6 +553,13 @@
     },
     {
       "domain": "ftnfcog.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "garrisonareacaregivers.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -685,13 +720,6 @@
       "bucket": "unknown"
     },
     {
-      "domain": "legioninthewoods.org",
-      "expiresAt": null,
-      "daysRemaining": null,
-      "registrar": "",
-      "bucket": "unknown"
-    },
-    {
       "domain": "letsdanceactivities.com",
       "expiresAt": null,
       "daysRemaining": null,
@@ -714,6 +742,13 @@
     },
     {
       "domain": "letspiritlead.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "lovemustwin.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -811,7 +846,28 @@
       "bucket": "unknown"
     },
     {
+      "domain": "neurospike.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
       "domain": "newenglandbattalion.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "newheightseducation.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "nittanypost245.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -923,6 +979,20 @@
       "bucket": "unknown"
     },
     {
+      "domain": "pay-grade.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "paylevel.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
       "domain": "pfplus.org",
       "expiresAt": null,
       "daysRemaining": null,
@@ -951,13 +1021,6 @@
       "bucket": "unknown"
     },
     {
-      "domain": "qtbb.org",
-      "expiresAt": null,
-      "daysRemaining": null,
-      "registrar": "",
-      "bucket": "unknown"
-    },
-    {
       "domain": "rebirthsdc.org",
       "expiresAt": null,
       "daysRemaining": null,
@@ -966,6 +1029,20 @@
     },
     {
       "domain": "redlionchimneysweep.com",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "rentels.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "restoredradiancefoundation.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -1001,6 +1078,13 @@
     },
     {
       "domain": "sfcityarts.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "shawspousesclub.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -1057,6 +1141,13 @@
     },
     {
       "domain": "ssrn.net",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "staywinners.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -1127,6 +1218,13 @@
     },
     {
       "domain": "thebirf.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "thecoreyvmoorejrinitiative.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",
@@ -1266,6 +1364,13 @@
       "bucket": "unknown"
     },
     {
+      "domain": "upliftwithlove.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
       "domain": "vetmast.org",
       "expiresAt": null,
       "daysRemaining": null,
@@ -1273,7 +1378,21 @@
       "bucket": "unknown"
     },
     {
+      "domain": "viewpointministriesinternational.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
       "domain": "viewpointnorth.org",
+      "expiresAt": null,
+      "daysRemaining": null,
+      "registrar": "",
+      "bucket": "unknown"
+    },
+    {
+      "domain": "vpmin.org",
       "expiresAt": null,
       "daysRemaining": null,
       "registrar": "",

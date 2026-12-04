@@ -38,7 +38,7 @@ const benefits = [
   {
     title: 'Free Certifications',
     description:
-      'FFC covers the cost of industry certifications like MS-900 (Microsoft 365 Fundamentals) and GitHub Foundations for active volunteers.',
+      'FFC covers the cost of industry certifications like AB-900 (Microsoft 365 Copilot and Agent Administration Fundamentals) and GitHub Foundations for active volunteers.',
     icon: (
       <path
         strokeLinecap="round"
@@ -361,7 +361,7 @@ export default function VolunteerPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  MS-900 and GitHub Foundations certifications
+                  AB-900 and GitHub Foundations certifications
                 </li>
               </ul>
               <Link
@@ -612,23 +612,15 @@ export default function VolunteerPage() {
                 <span className="text-teal-600 mr-2 mt-0.5">&bull;</span>
                 <span>
                   <a
-                    href="https://www.volunteermatch.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 underline hover:text-blue-800"
-                  >
-                    VolunteerMatch
-                  </a>{' '}
-                  (and{' '}
-                  <a
                     href="https://www.idealist.org/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 underline hover:text-blue-800"
                   >
                     Idealist
-                  </a>
-                  ) — nonprofit volunteer and role listings.
+                  </a>{' '}
+                  (now home to VolunteerMatch, which merged with Idealist in 2025) — nonprofit
+                  volunteer and role listings.
                 </span>
               </li>
             </ul>

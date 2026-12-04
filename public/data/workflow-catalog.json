@@ -10,7 +10,7 @@
       "5": "Google",
       "6": "WPMUDEV",
       "7": "GitHub (Website + Repo)",
-      "8": "Reserved",
+      "8": "Candid (GuideStar)",
       "9": "Reserved"
     },
     "tagRule": "the [TAG] lists ALL APIs the workflow CALLS (not services configured-for, not plumbing like KV auth or issue comments)"
@@ -19,25 +19,42 @@
     {
       "number": 101,
       "title": "Domain - Status (All Sources)",
-      "apis": ["CF", "M365"],
+      "apis": [
+        "CF",
+        "M365"
+      ],
       "file": "101-domain-status.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "m365-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "m365-prod"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read / \u2705 m365-prod",
-      "guard": "M365 job waits on m365-prod approval",
+      "guard": "M365 job reads FFC-tenant status; waits on m365-prod approval",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 102,
       "title": "Domain - Add to FFC Cloudflare + WHMCS Nameservers (Admin)",
-      "apis": ["CF", "WHMCS"],
+      "apis": [
+        "CF",
+        "WHMCS"
+      ],
       "file": "102-domain-add-ffc-cloudflare-and-whmcs.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "cloudflare-prod-write", "whmcs-prod"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write",
+        "whmcs-prod"
+      ],
+      "description": "Serialize runs: a second dispatch queues behind the first instead of racing it.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write / \u2705 whmcs-prod",
       "guard": "\u2014",
@@ -47,39 +64,67 @@
     {
       "number": 103,
       "title": "Domain - Enforce Standard (GitHub Apex + M365)",
-      "apis": ["CF", "M365"],
+      "apis": [
+        "CF",
+        "M365"
+      ],
       "file": "103-enforce-domain-standard.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write", "m365-prod"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write",
+        "m365-prod"
+      ],
+      "description": "HYBRID - Cloudflare DNS + optional FFC-tenant M365. The cloudflare_enforce job writes tenant-agnostic DNS (apex/www, MX/SPF/DMARC) and is safe for any domain. The exo_check/exo_enable jobs act on the FFC Microsoft tenant's Exchange Online (DKIM create/enable), so they are OFF by default and run only for an internal FFC-tenant domain dispatched with manage_m365=true (never together with github_pages_only=true). An external/charity domain needs no flag and never waits on the m365-prod gate. See docs/m365-domain-and-dkim.md (internal vs external).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write / \u2705 m365-prod",
-      "guard": "`dry_run` (default true)",
+      "guard": "`dry_run` (default true); exo jobs act on FFC tenant \u2014 opt-in via `manage_m365=true`, internal domains only",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 104,
       "title": "Domain - Export Inventory (All Sources)",
-      "apis": ["CF", "M365", "WHMCS", "WPMUDEV"],
+      "apis": [
+        "CF",
+        "M365",
+        "WHMCS",
+        "WPMUDEV"
+      ],
       "file": "104-domain-export-inventory.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "m365-prod", "whmcs-prod", "wpmudev-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "m365-prod",
+        "whmcs-prod-read",
+        "wpmudev-prod"
+      ],
       "description": "",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod / \u2705 m365-prod / \u2705 wpmudev-prod (+ cf-read)",
-      "guard": "waits on whmcs-prod, m365-prod, and wpmudev-prod approvals",
+      "approvalEnv": "whmcs-prod-read / \u2705 m365-prod / \u2705 wpmudev-prod (+ cf-read)",
+      "guard": "waits on m365-prod and wpmudev-prod approvals (WHMCS job ungated)",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 105,
       "title": "DNS - Manage Record (Manual / Issue Label)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "105-manage-record.yml",
-      "triggers": ["issues", "workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "cloudflare-prod-write"],
-      "description": "",
+      "triggers": [
+        "issues",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write"
+      ],
+      "description": "Serialize runs per record, not per workflow. GitHub keeps at most ONE pending run per concurrency group and cancels any older pending one, so a single workflow-wide group turned a batch of dispatches (NHEG, 2026-11-21) into one run plus cancellations. Keying on zone + type + name still serializes the read-modify-write on any one record set, while dispatches for different records, or different zones, run instead of cancelling each other. A labeled issue gets its own group by number, so a label on an unrelated issue no longer displaces a queued dispatch either.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
       "guard": "`dry_run` (default true); issue-label trig",
@@ -89,24 +134,36 @@
     {
       "number": 106,
       "title": "DNS - Enforce Standard (DNS-only)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "106-enforce-standard.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
+      "description": "Serialize runs: a second dispatch queues behind the first instead of racing it.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
-      "guard": "`dry_run` (default true)",
+      "guard": "`dry_run` (default true); `mail_provider` default `from-registry`; UNLISTED domains have mail untouched; a listed domain is on EXACTLY ONE provider (enforcing REMOVES the other's MX/CNAME/SRV); MOVING providers needs `confirm_mail_change` = the domain name; `ai_crawlers` default `allow` (Block AI Bots + AI Labyrinth OFF after the audit, under `dry_run` only previewed); `block` opts a charity out, `skip` leaves it untouched",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 107,
       "title": "DNS - Audit Compliance (Report)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "107-audit-compliance.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read",
@@ -117,10 +174,16 @@
     {
       "number": 108,
       "title": "DNS - Export Cloudflare Zones (Report)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "108-export-summary.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read",
@@ -131,10 +194,16 @@
     {
       "number": 109,
       "title": "DNS - Export All Records (Full, per-record)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "109-dns-export-all-records.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
       "description": "Read-only full per-record export for a single zone. Unlike \"08. DNS - Export Cloudflare Zones\" (a per-zone apex/www SUMMARY), this dumps EVERY record (id, type, name, content, proxied, ttl, priority) to a CSV artifact via Update-CloudflareDns.ps1 -ExportAll. Uses the same read-only KV-OIDC token path as the audit workflow.",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read",
@@ -145,25 +214,38 @@
     {
       "number": 110,
       "title": "DNS - Create Zone (Admin)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "110-cloudflare-zone-create.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
+      "description": "Serialize runs: a second dispatch queues behind the first instead of racing it.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
-      "guard": "\u2014",
+      "guard": "`custom_nameservers` default `enable` (the zone is delegated to the account pair ns1/ns2.freeforcharity.org that 102 and the docs hand out; `skip` leaves Cloudflare's assigned pair; FFC-account zones only, a CM zone keeps its assigned pair); `ai_crawlers` default `allow`: right after the create, the new zone's Block AI Bots + AI Labyrinth are turned OFF (Cloudflare's own default blocks them); `block` keeps Cloudflare's default, `skip` leaves it untouched",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 111,
       "title": "DNS - Create Redirect Rule (Admin)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "111-dns-create-redirect-rule.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "cloudflare-prod-write"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write"
+      ],
+      "description": "Serialize runs: a second dispatch queues behind the first instead of racing it.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
       "guard": "`dry_run` (default true)",
@@ -173,24 +255,37 @@
     {
       "number": 112,
       "title": "DNS - Bulk Replace A-record IP (All Zones)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "112-dns-bulk-replace-a-ip.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
       "description": "Serialize: this rewrites A records across many zones; parallel dispatches must not race.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
-      "guard": "high blast radius; serialized",
+      "guard": "high blast radius; serialized; **ungated `preflight` prints the IP pair + whole-estate zone scope into the run summary before the gate (#1509)**",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 113,
       "title": "Domain - Registrar Search / Check / Register (Admin, DRAFT)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "113-cloudflare-domain-register.yml",
-      "triggers": ["issues", "workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
+      "triggers": [
+        "issues",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
       "description": "DRAFT: Wraps the Cloudflare Registrar API (beta) via scripts/cloudflare-domain-search.ps1     (suggest available names; read-only) scripts/cloudflare-domain-register.ps1   (availability check + register)  Entry points: * workflow_dispatch  -> pick a mode: search | check | dry-run-register | execute-register * issues: labeled    -> applying 'domain-purchase-approved' to a purchase issue runs a CHECK ONLY (availability + price) and comments the result back. A label NEVER purchases; buying requires an explicit workflow_dispatch with mode=execute-register + confirm_domain.  Money safety: only mode=execute-register (dispatch) spends money, and it requires confirm_domain to exactly match domain. See docs/cloudflare-domain-registration.md.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
@@ -201,27 +296,39 @@
     {
       "number": 114,
       "title": "Domain - Validate Cloudflare Registrar API Access (Read-only)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "114-cloudflare-registrar-access-check.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
       "description": "READ-ONLY: probes whether the selected Cloudflare token has Registrar API rights (read + write). Never registers or changes anything. Wraps scripts/cloudflare-registrar-access-check.ps1.",
       "safetyLevel": "Reads",
       "approvalEnv": "\u2705 cloudflare-prod-write",
-      "guard": "never charges",
+      "guard": "never charges; but `cloudflare-tokens-from-kv` runs with **`scope: write`** \u2192 loads `wr-all-*` CF tokens, so **not auto-approvable** (#915)",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 115,
       "title": "Domain - Transfer Readiness Preflight (Report)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "115-domain-transfer-preflight.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "READ-ONLY: exports WHMCS domains, then runs scripts/domain-transfer-preflight.ps1 offline to classify each domain's readiness to transfer to Cloudflare Registrar (eNOM -> Cloudflare; project #157). Initiates no transfer and spends no money.",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
+      "approvalEnv": "whmcs-prod-read",
       "guard": "\u2014",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
@@ -229,10 +336,16 @@
     {
       "number": 116,
       "title": "Domain - Transfer EPP/Auth Code Probe (Admin)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "116-domain-transfer-epp-probe.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Probes whether a domain's EPP/auth (transfer) code is returned INLINE by the WHMCS API (copy-pasteable) or only EMAILED to the registrant. Wraps scripts/domain-transfer-epp-probe.ps1.  Safety: mode=dry-run performs read-only WHMCS calls (to locate the domain) and has no side effects. mode=execute calls DomainRequestEPP, which may trigger the registrar to email the registrant. The literal code is NOT printed unless show_code is true.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -243,10 +356,16 @@
     {
       "number": 117,
       "title": "Domain - Post-Transfer Verification (Report)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "117-domain-transfer-verify.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
       "description": "READ-ONLY: confirms a domain transferred to Cloudflare Registrar landed cleanly (registrar = Cloudflare, nameservers on Cloudflare, site still reachable). Wraps scripts/domain-transfer-verify.ps1. Changes nothing.",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read",
@@ -257,10 +376,16 @@
     {
       "number": 118,
       "title": "Domain - Registrar Lock / Unlock",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "118-whmcs-domain-lock.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Reads or changes a domain's registrar lock (clientTransferProhibited) in WHMCS, ahead of an eNOM -> Cloudflare transfer (project #157). dry_run only reads the current state and changes nothing.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -271,24 +396,38 @@
     {
       "number": 119,
       "title": "DNS - Bulk Staging CNAME -> GitHub Pages (FFC-EX)",
-      "apis": ["CF"],
+      "apis": [
+        "CF"
+      ],
       "file": "119-bulk-staging-cname-github-pages.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write"
+      ],
       "description": "Serialize: this writes CNAMEs across many FFC-EX zones; parallel dispatches must not race.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write",
-      "guard": "`dry_run` (default true); serialized",
+      "guard": "`dry_run` (default true); serialized; **ungated `preflight` names every `staging.<domain>` zone and the delete-then-create edge in the run summary before the gate (#1509)**",
       "category": "Cloudflare / DNS / Domain",
       "categoryCode": "CF"
     },
     {
       "number": 120,
       "title": "DNS + GH Pages - Bulk Cutover staging -> Apex (FFC-EX)",
-      "apis": ["CF", "GH"],
+      "apis": [
+        "CF",
+        "GH"
+      ],
       "file": "120-bulk-cutover-to-github-pages.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write", "github-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write",
+        "github-prod"
+      ],
       "description": "Serialize cutover runs: parallel dispatches would race on the same FFC-EX CNAMEs / Cloudflare DNS.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 cloudflare-prod-write / \u2705 github-prod",
@@ -297,54 +436,192 @@
       "categoryCode": "CF"
     },
     {
+      "number": 121,
+      "title": "DNS + GH Pages - Fleet Cutover Preflight (FFC-EX)",
+      "apis": [],
+      "file": "121-fleet-cutover-preflight.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Read-only go/no-go preflight for the FFC-EX DNS cutover \u2014 the checked companion to workflow 120 (bulk cutover staging -> apex). For each domain it confirms the GitHub Pages origin is healthy, reads live apex/www DNS over DoH, verifies CAA won't block Let's Encrypt issuance, and probes HTTPS on the target domain, then prints one verdict table (also written to the job summary). It changes nothing and loads no credentials, so it needs no environment approval gate. Run it before 120 to confirm readiness and after 120 to confirm the cutover landed.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "none (no credentials)",
+      "guard": "read-only DoH/HTTPS probes; go/no-go for 120",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
+      "number": 122,
+      "title": "Cloudflare - Zone Member Add (Domain Admin)",
+      "apis": [
+        "CF"
+      ],
+      "file": "122-cloudflare-zone-member-add.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write"
+      ],
+      "description": "Invite an email address as a Cloudflare account member whose access is scoped to a single zone (IAM member policies: permission group + zone resource group). Used to hand a charity's contact domain-admin rights over just their own domain, e.g. so they can run their Microsoft 365 DNS setup themselves. Dry-run by default; idempotent (an existing member is reported, never changed).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "cloudflare-prod-read / \u2705 cloudflare-prod-write",
+      "guard": "`dry_run` (default true); preview job always runs read-only; idempotent (existing member = no change)",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
+      "number": 123,
+      "title": "Domain - Inbound Transfer Preflight (Report)",
+      "apis": [],
+      "file": "123-domain-inbound-transfer-preflight.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "READ-ONLY: probes the registry (RDAP) for the given domains, then runs scripts/domain-inbound-transfer-preflight.ps1 offline to classify how each domain held at a FOREIGN registrar (Wix / Squarespace / GoDaddy / ...) comes under FFC management -- via eNom/WHMCS, then Cloudflare nameservers.  Counterpart to workflow 115, which handles the outbound leg (eNom -> Cloudflare Registrar) and assumes the losing registrar is already eNom.  No secrets and no WHMCS credentials: RDAP is public and the preflight itself is pure offline analysis. Initiates no transfer and spends no money.  SCOPE: `domains` is required and there is no fleet-wide default. This workflow only ever looks at domains someone names explicitly -- it does not sweep the estate, and it is not a source of truth about it.  WHMCS is FFC's live record of what we hold. docs/domain-registry-truth.csv is a committed point-in-time RDAP snapshot for reference only; do not treat it as current, and do not drive work from it.  run-name echoes the requested domains so a run is identifiable in the Actions list without opening it.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "none (no credentials)",
+      "guard": "read-only RDAP + offline analysis; classifies foreign-registrar domains for the eNom/WHMCS inbound path",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
+      "number": 124,
+      "title": "Cloudflare - Cache Purge (Admin)",
+      "apis": [
+        "CF"
+      ],
+      "file": "124-cloudflare-cache-purge.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write"
+      ],
+      "description": "Purges Cloudflare's edge cache for a zone, by URL or wholesale. Wraps scripts/cloudflare-cache-purge.ps1.  Exists because of the 2026-08-07 freeforcharity.org incident: a transient LiteSpeed 429 at the cPanel origin arrived carrying the origin's one-year static-asset Cache-Control, Cloudflare cached the error, and four homepage SVGs plus a Next.js JS chunk served as empty 429s from the edge for ~16 hours while the origin was healthy. Purging was the only remedy and had no automation and no audit trail. See docs/cloudflare-cache.md.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "cloudflare-prod-read / \u2705 cloudflare-prod-write",
+      "guard": "`dry_run` (default true); preview job always runs read-only; serialized per zone; `purge_everything` refetches the whole zone from origin \u2014 prefer explicit `urls`",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
+      "number": 125,
+      "title": "Cloudflare - Cache Rules Audit (Read-only)",
+      "apis": [
+        "CF"
+      ],
+      "file": "125-cloudflare-cache-rules-audit.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
+      "description": "READ-ONLY: reads a zone's Cache Rules (the http_request_cache_settings phase entrypoint) plus the zone-level cache settings, and reports whether error responses can be edge-cached. Changes nothing. Wraps scripts/cloudflare-cache-rules-get.ps1.  The finding it exists to surface: with no status-code TTL cap, an origin that sends Cache-Control on a 4xx/5xx has that error cached at the edge for the full max-age \u2014 which is how a transient 429 became a 16-hour outage on freeforcharity.org on 2026-08-07. See docs/cloudflare-cache.md.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "cloudflare-prod-read",
+      "guard": "read-only; reports whether 4xx/5xx can be edge-cached; `fail_on_finding` (default false) turns warn-level findings into a non-zero exit",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
+      "number": 126,
+      "title": "Domain - Redirect Forensics (Read-only)",
+      "apis": [
+        "CF"
+      ],
+      "file": "126-domain-redirect-forensics.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read"
+      ],
+      "description": "READ-ONLY: answers \"why is this domain redirecting, and who configured it?\" It walks every HTTP hop manually (never `-L`), then reads the zone's DNS records, dynamic-redirect rulesets and legacy Page Rules from Cloudflare. Wraps scripts/domain-redirect-forensics.mjs. Changes nothing.  WHY IT EXISTS. On 2026-09-04 a live charity site was found forwarding to a replacement domain that did not serve a site yet, and neither existing tool could locate the redirect:  - 121 follows redirects and reports only the FINAL status, so `301 -> elsewhere -> 200` reads as a healthy `200`. It reported HTTP 200 for a domain that was not serving its own content. - 101 writes its Cloudflare audit to an ARTIFACT, and an agent session restricted to api.github.com cannot download one (artifact blob storage is a different host). The only report naming the zone's rules was unreadable by the party trying to read it.  So this workflow prints EVERYTHING to the job log and uploads no artifact. That is the point, not an oversight: a job log is readable through the REST API without general network egress. Do not \"improve\" this by moving the output into an artifact or a step summary only.  SAFETY. Every call is a GET \u2014 against the live domain and the Cloudflare API. It runs on the ungated `cloudflare-prod-read` lane, so diagnosing an outage never waits on a deployment approval. The Cloudflare half self-skips with a printed notice when no token is present, so the HTTP half still runs.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "cloudflare-prod-read",
+      "guard": "read-only; walks every HTTP hop manually (never follows redirects) and reads DNS, dynamic-redirect rulesets and legacy Page Rules; prints to the job log, never an artifact, so an egress-restricted caller can read it",
+      "category": "Cloudflare / DNS / Domain",
+      "categoryCode": "CF"
+    },
+    {
       "number": 201,
       "title": "WHMCS - Export Domains (Report)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "201-whmcs-export-domains.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
-      "guard": "gated only by the env approval",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "ungated read lane; artifacts are export catalogs",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
     },
     {
       "number": 202,
       "title": "WHMCS - Export Products (Report)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "202-whmcs-export-products.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
-      "guard": "gated only by the env approval",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "ungated read lane; artifacts are export catalogs",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
     },
     {
       "number": 203,
       "title": "WHMCS - Export Payment Methods (Research)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "203-whmcs-export-payment-methods.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
-      "guard": "gated only by the env approval",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "ungated read lane; artifacts are export catalogs",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
     },
     {
       "number": 204,
       "title": "WHMCS - Charity Onboard (client + contacts + order)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "204-whmcs-charity-onboard.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Creates a WHMCS client, attaches Contacts, and places the onboarding order (pre-501c3 / 501c3) from an intake JSON. Defaults to dry-run (no writes).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -355,24 +632,36 @@
     {
       "number": 205,
       "title": "WHMCS - Open Ticket (manual)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "205-whmcs-ticket-open.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
-      "description": "Manually open a WHMCS support ticket (new request or break/fix logging). Defaults to dry-run (no ticket created).",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Manually open a WHMCS support ticket (new request or break/fix logging). Defaults to dry-run (no ticket created).  Optional `template` (charity-lane #1618, G3.5): open a client ticket whose subject and body come from config/whmcs-ticket-templates.json instead of the `subject` / `message` inputs, which must then be left blank. Only a client-visible template that carries a `subject` can open a ticket (today: `preview_ready`); `extra_message` is appended to the body (the preview URL). With `template` blank the `Resolve ticket template` step is skipped and the `Open ticket` step receives the dispatched subject and message exactly as before.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 whmcs-prod",
-      "guard": "one-way GitHub\u2192WHMCS",
+      "guard": "one-way GitHub\u2192WHMCS; optional `template` opens a client ticket from a client-visible template that carries a `subject` in config/whmcs-ticket-templates.json (e.g. `preview_ready`), resolved before the credential is minted; `subject`/`message` must be blank with a template",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
     },
     {
       "number": 206,
       "title": "WHMCS - Issue to Ticket (one-way)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "206-whmcs-issue-to-ticket.yml",
-      "triggers": ["issues"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "issues"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "When a charity issue is labeled whmcs:new-request or whmcs:break-fix, open a WHMCS support ticket from the issue form fields and comment the ticket number back to the issue. One-way (GitHub issue -> WHMCS ticket).",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -383,10 +672,16 @@
     {
       "number": 207,
       "title": "WHMCS - Ticket Respond (templated)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "207-whmcs-ticket-respond.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Post a templated reply or internal note to one WHMCS ticket. Dry-run by default: a live (dry_run=false) client-visible reply requires a real WHMCS admin username and is intentionally human-gated.",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -397,13 +692,19 @@
     {
       "number": 208,
       "title": "WHMCS - Export Tickets (Report)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "208-whmcs-tickets-export.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
+      "approvalEnv": "whmcs-prod-read",
       "guard": "\u2014",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
@@ -411,13 +712,20 @@
     {
       "number": 209,
       "title": "WHMCS - Tickets Triage (Open/Customer-Reply)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "209-whmcs-tickets-triage.yml",
-      "triggers": ["schedule", "workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "Read-only. Surfaces WHMCS tickets that need attention (default Open + Customer-Reply) into the job summary + a CSV artifact, and can optionally upsert ONE rolling tracking issue. No ticket writes are performed.",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
+      "approvalEnv": "whmcs-prod-read",
       "guard": "summary masks PII",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
@@ -425,13 +733,20 @@
     {
       "number": 210,
       "title": "WHMCS - Orders Triage (Pending/Fraud/Active)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "210-whmcs-orders-triage.yml",
-      "triggers": ["schedule", "workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "Read-only. Summarizes WHMCS orders by status into the job summary + CSV artifacts, lists actionable Pending orders, and can optionally upsert ONE rolling tracking issue. No order writes are performed.",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2705 whmcs-prod",
+      "approvalEnv": "whmcs-prod-read",
       "guard": "summary masks PII",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
@@ -439,10 +754,16 @@
     {
       "number": 211,
       "title": "WHMCS - Order Update (accept/cancel/fraud)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "211-whmcs-order-update.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Change one WHMCS order's state. Dry-run by default. There is intentionally NO bulk / automatic accept-or-cancel: each live state change is a single explicit human dispatch (dry_run=false).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -453,10 +774,16 @@
     {
       "number": 212,
       "title": "WHMCS - Product Add (catalog)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "212-whmcs-product-add.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
       "description": "Create a catalog (status-marker) product. Dry-run by default. A live (dry_run=false) create requires the target product group id (gid) and the API credential's AddProduct permission (see whmcs-product-capability-check.ps1).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 whmcs-prod",
@@ -467,25 +794,547 @@
     {
       "number": 213,
       "title": "WHMCS -> Zeffy Payments Import (Draft)",
-      "apis": ["WHMCS"],
+      "apis": [
+        "WHMCS"
+      ],
       "file": "213-whmcs-zeffy-payments-import-draft.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["whmcs-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
       "description": "Serialize runs so two dispatches can't race on the artifacts/zeffy/* outputs.",
       "safetyLevel": "Reads (builds a file)",
-      "approvalEnv": "\u2705 whmcs-prod",
+      "approvalEnv": "whmcs-prod-read",
       "guard": "output is a draft; serialized",
       "category": "WHMCS",
       "categoryCode": "WHMCS"
     },
     {
+      "number": 214,
+      "title": "WHMCS - Clients Metrics (aggregate, no PII)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "214-whmcs-clients-metrics.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Per-year WHMCS client-membership aggregates (new signups, cumulative members, currently-active cumulative) for the Candid Platinum \"active members\" metric series and the freeforcharity.org impact metrics. Reads GetClients but tallies only {datecreated, status} \u2014 the artifact and step summary contain aggregate integer counts only (no names, emails, or client ids). Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "aggregate counts only \u2014 no PII in artifact or summary",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 215,
+      "title": "WHMCS - Nonprofit Clients Metrics (service evidence, no PII)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "215-whmcs-nonprofit-clients-metrics.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Revalidation of the client-count metrics: classifies clients by the products/services they hold (each service has its own registration date and status), instead of the historyless client status flag \u2014 and surfaces the product catalog so \"which clients are nonprofits\" is decided from data, not assumption. Output is aggregate counts + product/group names only (no client names, emails, ids, or domains). Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "aggregate counts + product names only (no PII)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 216,
+      "title": "WHMCS - Activity Metrics (full history, no PII)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "216-whmcs-activity-metrics.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Phase 1 of docs/whmcs-data-quality-and-metrics-plan.md: per-year ACTIVE nonprofit members from dated evidence (invoices, orders, service registrations) spanning the full 10+ years \u2014 the series status flags cannot provide. Aggregate integer counts only. Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "aggregate counts only (no PII)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 217,
+      "title": "WHMCS - Client Fields Survey (aggregate, no PII)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "217-whmcs-client-fields-survey.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Phase 1 of docs/whmcs-data-quality-and-metrics-plan.md: throttled per-client GetClientsDetails loop measuring how the three classification signals line up \u2014 the Legal Organization Status custom field, the native client group, and charity-product evidence. Only exact legal-status vocabulary matches are counted; free-text values are never printed. Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "throttled per-client loop; vocabulary-matched values only (no PII)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 218,
+      "title": "WHMCS - Sites-List Reconciliation + Product Alignment",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "218-whmcs-siteslist-reconciliation.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Phase 1 of docs/whmcs-data-quality-and-metrics-plan.md: joins the sites-list (WHMCS + Cloudflare + WPMUDEV + health) with live WHMCS domains/services to measure (a) the coverage gap (legacy-WP orgs with no WHMCS record) and (b) the product-alignment gap \u2014 Cloudflare domains whose client lacks the 'Domain Registered in Cloudflare' product (pid 39) and GitHub Pages sites whose client lacks 'Hosted by GitHub Pages' (pid 40). Summary is aggregate counts; the artifact carries the gap domain lists (org domains, public project data) as the Phase 2 backfill work-list. Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "aggregate summary; artifact carries org-domain gap lists only",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 219,
+      "title": "WHMCS - Application Detail (Client + Orders, PII-masked)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "219-whmcs-application-detail.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Fetches ONE client's charity-application detail (GetClientsDetails + GetOrders) and posts the website-publishable projection (organization name, custom fields, orders/products; personal contact data masked) to the job summary and optionally back to a GitHub issue. Built so an agent/operator can read a specific application without downloading artifacts. No writes.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "single-client projection; personal contact fields always masked",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 220,
+      "title": "WHMCS - Served-Per-Year Metrics (span evidence, no PII)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "220-whmcs-served-metrics.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "\"216 v2\": FFC's services are free, so billing events undercount service delivery. This counts a member as SERVED in year Y when a charity service or registered domain was IN FORCE during Y (span from regdate to next-due/expiry; Active runs through today), emits org-level (domain-keyed) counts with current sites-list-only orgs merged in, keeps the old billing-active series for comparison, and shows invoice $0-vs-paid composition per year. Aggregate counts only. Dispatch-only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "aggregate counts only (no PII)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 221,
+      "title": "WHMCS - Application Search (find by domain/org)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "221-whmcs-application-search.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Sweeps GetClientsProducts (all clients) and returns the onboarding application(s) whose product custom fields contain the query substring (a domain or organization name), with personal contact fields masked. This is the domain/org -> client-id lookup that 219 (which needs a client id) and the masked triage tables cannot do. Posts the matches to the job summary and optionally back to a GitHub issue. No writes.  Runs on the ungated `whmcs-prod-read` lane with the READ-scoped credential (`read-all-ffc-whmcs-*`, via the ffc-admin-kv-reader identity) \u2014 matching what the job actually does. 104 is the precedent for this lane. WHMCS is a single credential, so read/write scope selects the identity, not the access.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "GetClientsProducts sweep; personal contact fields masked; **ungated** \u2014 `whmcs-secrets-from-kv` with `scope: read` on the `READ_ALL_FFC_AZURE_*` (ffc-admin-kv-reader) identity \u2192 `read-all-ffc-whmcs-*` (#920; was \u2705 `whmcs-prod` on the writer identity, held under #915)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 222,
+      "title": "WHMCS - Cloudflare Registrar Product Alignment",
+      "apis": [
+        "WHMCS",
+        "CF"
+      ],
+      "file": "222-whmcs-product-alignment.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "whmcs-prod"
+      ],
+      "description": "Aligns a WHMCS status-marker product (default pid 39 \"Domain Registered in Cloudflare\") onto the clients who own each domain in the FFC Cloudflare Registrar account. Read-only preview by default; a live run gates on whmcs-prod.  Two jobs so each uses the identity/scope it is entitled to: 1. resolve-domains  - cloudflare-prod-read (kv-reader) pulls the authoritative registrar-domain list from the Cloudflare API. 2. align            - whmcs-prod (kv-writer) resolves each domain to its WHMCS client and, unless dry_run, places a $0 AddOrder for any client that does not already hold the product. Idempotent.  WHMCS API calls route through the APIM gateway (its IP is allow-listed at WHMCS).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "dry_run default true; $0 AddOrder of pid 39 onto registrar-domain clients; idempotent",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 223,
+      "title": "WHMCS - Import Cloudflare Registrar Domains as Domain Records",
+      "apis": [
+        "WHMCS",
+        "CF"
+      ],
+      "file": "223-whmcs-import-cloudflare-domains.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Creates a real WHMCS domain record for each Cloudflare-registered domain in the supplied domain->client map, populated with live registrar facts (expiry, nameservers, status) from the Cloudflare Registrar API. Cloudflare has no WHMCS registrar module, so the record's registrar is left None; every other field is accurate and the domain shows in the client's Domains list. Idempotent: already-populated domains are skipped; partial records are completed. Optionally accepts the client's pending onboarding order.  The domain->client map is a dispatch input (not committed) so client ids are not stored in this public repo. WHMCS calls route through the APIM gateway.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "dry_run default true; creates/populates domain records (registrar None) from CF facts",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 224,
+      "title": "WHMCS - GitHub Pages Product Alignment",
+      "apis": [
+        "WHMCS",
+        "GH"
+      ],
+      "file": "224-whmcs-github-pages-product-alignment.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Aligns the pid-40 \"Hosted by GitHub Pages\" marker onto the WHMCS clients whose sites are hosted on GitHub Pages (one per FreeForCharity/FFC-EX-<domain> repo). Sibling of 222 (Cloudflare registrar -> pid 39): same alignment engine, different source list. dry-run is a drift report (#580); a live run assigns the product (#579). Read-only preview by default; a live run gates on whmcs-prod.  1. list-domains - GitHub API (ambient token) lists the FFC-EX domains. 2. align        - whmcs-prod resolves each domain to its client and, unless dry_run, places a $0 AddOrder for any client lacking pid 40. Idempotent per (client, domain). Domains with no WHMCS record are reported, never guessed. Routes via the APIM gateway.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "dry_run default true; $0 AddOrder of pid 40 onto FFC-EX GitHub-Pages-site clients; idempotent",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 225,
+      "title": "WHMCS - Domain Order URL Verify",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "225-whmcs-domain-order-url-verify.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only liveness check for pending domain orders (pids 39 register / 41 transfer). Pulls the \"Live GitHub Pages URL of your validated website\" custom field (ids 171/173) from each pending order's service and verifies the URL is live: host must be *.github.io and HTTP GET must return 200 (PASS/FAIL). A footer-marker regex is also matched against the body as a WARN-only heuristic (cut-over sites don't carry the literal footer text). The Gate-3 checklist and the WHMCS attestation field (id 172) are not machine-read yet (future work). Emits a per-order table to the job summary + a CSV artifact. No order writes are performed (never accepts/cancels; see issue #681).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "report-only; GETs charity-supplied URLs; never accepts/cancels an order",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 226,
+      "title": "WHMCS - Application Triage (rank + accept onboarding orders)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "226-whmcs-application-triage.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Ranks PENDING charity onboarding applications by the mission-weighted FFC READINESS score (the operator's definition of \"best\"), separately for pre-501(c)(3) (pid 16) and full 501(c)(3) (pid 33). It can ACCEPT specific $0 onboarding orders (approve) so the charity gets the acceptance email, and can RECONCILE duplicate / miscategorized orders (reconcile) by cancelling only the explicitly-listed orders and emailing those applicants a paste-ready re-file email. Modes 'report' and 'reconcile-report' are READ-ONLY. The mutating modes 'approve' and 'reconcile' each require an explicit comma-separated orderids list and act ONLY on those ids (no accept-all / cancel-all). Bound to the whmcs-prod environment, so every run pauses at the approval gate (the safety checkpoint); a read-only run pausing there is expected and fine.",
+      "safetyLevel": "Writes (report default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "report + reconcile-report read-only; approve accepts ONLY listed $0 orderids; reconcile cancels ONLY listed orderids + emails those clients a re-file email (email-first, no cancel-all)",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 227,
+      "title": "cPanel - Deploy WHMCS Hooks (FTPS/lftp)",
+      "apis": [
+        "cPanel"
+      ],
+      "file": "227-whmcs-hooks-deploy.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Deploys the version-controlled WHMCS hooks in whmcs/hooks/*.php to the production cPanel host, replacing the manual-FTPS runbook. It uses the SAME proven transport as the freeforcharity.org website deploy (deploy-cpanel.yml): GH OIDC -> Azure -> Key Vault (kv-ffc-admin-prod-cbm) -> MAIN cPanel FTP creds -> lftp over FTPS (AUTH TLS). The MAIN account is homed at the account root, so it can write into ~/public_html/hub/includes/hooks/. Creds are piped to lftp via stdin (never argv).  Target:   public_html/hub/includes/hooks/<file>.php  (relative to the cPanel home) KV creds: wr-all-cbm-cpanel-ffc-interserver-ftp-{host,port,user,password}  mode=verify (default) is READ-ONLY: it connects (proving auth+connectivity), downloads the deployed hooks, and reports whether each matches the repo (or is not deployed yet). mode=deploy uploads each hook first, then downloads + compares and fails on any mismatch.",
+      "safetyLevel": "Writes (verify default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "mode=verify (read-only) vs deploy; hooks input is basename-validated",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 228,
+      "title": "WHMCS - Fraud Review (FraudLabs Pro)",
+      "apis": [
+        "FRAUDLABS",
+        "WHMCS"
+      ],
+      "file": "228-whmcs-fraud-review.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "fraudlabspro-prod-read",
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only against external systems: for each WHMCS Fraud-status order, reads its stored FraudLabs Pro verdict and emits a triage row with a RECOMMENDED action (clear-recommended / hold-for-human / review-manually). It performs NO WHMCS/order writes \u2014 clearing a false positive is a separate, gated action via workflow 211. The scheduled run additionally writes a rolling GitHub tracking issue (issues:write, ambient token) listing the current Fraud queue, self-closing when it clears (the tracking_issue job below). See issue #813.  Scaffolding is inert until provisioned (docs/fraudlabspro-api.md): the FraudLabs Pro key must be loaded into Key Vault as 'read-all-ffc-fraudlabspro-api-key' and the 'fraudlabspro-prod-read' environment + federated credential created. Until then the review job fails fast with a clear message, exactly like the Candid scaffolding (801/802).",
+      "safetyLevel": "Writes (issues only)",
+      "approvalEnv": "whmcs-prod-read + fraudlabspro-prod-read",
+      "guard": "read-only external APIs; masks PII; recommends only (never clears \u2014 clearing is via gated 211); scaffold inert until the FraudLabs Pro key + fraudlabspro-prod-read env are provisioned; daily weekday schedule upserts one rolling GitHub tracking issue (issues:write, ambient token) that self-closes when the Fraud queue clears",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 229,
+      "title": "WHMCS - Populate Client Fields from Product Answers",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "229-whmcs-client-field-populate.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Copies a client's product custom-field answers (mission, brand color, socials, site content, ...) into their Custom Client Fields, so the data shows on the admin client profile. Read-only preview by default; a live UpdateClient write gates on whmcs-prod. Idempotent + non-destructive (existing client values are preserved unless overwrite=true). WHMCS API routes through the APIM gateway.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "`dry_run` (default true); copies one client's product custom-field answers into their Custom Client Fields via UpdateClient; idempotent + non-destructive (existing values preserved unless `overwrite=true`); name map in `config/whmcs-client-field-populate-map.json` \u2014 verify the unmapped list on dry-run before live",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 230,
+      "title": "WHMCS - Record Field Set (client/contact/service/domain)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "230-whmcs-record-field-set.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Set ONE field on ONE existing WHMCS record. Supersedes 229 (service domain set), which was the same operation for a single field on a single target.  This is one dispatch surface that can write to four record types, so the per-target ALLOWLIST in scripts/whmcs-record-field-set.ps1 is the safety mechanism: a field not on the list cannot be written, and adding one is a reviewed code change rather than a dispatch input. Dry-run by default; no bulk loop.",
+      "safetyLevel": "Writes (record field)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "`dry_run` (default true); one record + one field per dispatch; strict per-target allowlist of writable fields; refuses to replace a different existing value without `force`; reports `previousValue`",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 231,
+      "title": "WHMCS - Domain Order Add (Register/Transfer) (Admin)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "231-whmcs-domain-order-add.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Places a WHMCS domain order for an existing client by wrapping scripts/whmcs-order-add.ps1 (WHMCS AddOrder). This is the entry point the inbound migration path (workflow 123 / docs/wix-domain-migration.md) needs: a charity whose domain sits at a foreign registrar has no domain product in WHMCS, so there is nothing to drive the transfer from until one is placed.  Products (group 6): transfer -> pid 41  \"Transfer your Existing Domain Name to the FFC CloudFlare\" register -> pid 39  \"Free new .org Domain Name in the FFC CloudFlare\"  SAFETY: this is the first WRITE against production billing in this area. * mode=dry-run (default) previews the AddOrder request and writes nothing. * mode=execute places a real order. Gated behind the whmcs-prod environment approval on top of that. * The underlying script skips when the client already has a non-terminated service for the product, unless allow_duplicate is set. * no_email defaults to true so a first live run cannot surprise a charity with an unexpected order confirmation. Turn it off deliberately.  Find client_id with 221 (Application Search) or 219 (Application Detail). Confirm the registrar situation first with 123 (Inbound Transfer Preflight).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "`mode` (default `dry-run`) previews AddOrder and writes nothing; `execute` places a real order; pid fixed by `order_type` (41 transfer / 39 register); underlying script skips when the client already has a non-terminated service for the product unless `allow_duplicate`; `no_email` defaults true so a first live run cannot surprise a charity; price forced to 0",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 232,
+      "title": "WHMCS - Charity-Lane Verdicts (Gate 1/2, read-only)",
+      "apis": [
+        "FRAUDLABS",
+        "WHMCS"
+      ],
+      "file": "232-whmcs-charity-lane-verdicts.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "fraudlabspro-prod-read",
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Step G1.3 of the charity-lane pipeline (docs/charity-lane-pipeline.md, epic #1618). Lists every Pending onboarding (pid 16 pre-501(c)(3), pid 33 501(c)(3)) and website (pid 40) order and gives each a verdict, ACCEPT / NEED_INFO / ESCALATE, with machine-readable reason codes, from the machine-checkable subset of the ffcadmin inventory section 5 checks: org Facebook + LinkedIn Page URLs present and answering HTTP 2xx/3xx, ToS + US attestations ticked, track vs legal status, EIN present (pid 33: in IRS Publication 78 and not on the IRS revocation list, with ProPublica as a second opinion), no duplicate client / org / domain, and for pid 40 an Active Gate 1 service. Anything it cannot classify is ESCALATE. Every order is then screened with FraudLabs Pro exactly as 228 does it (G1.3b), on 228's own fraudlabspro-prod-read environment and key, deciding on the FraudLabs status alone: only an APPROVE can leave an ACCEPT standing; REJECT -> ESCALATE FRAUD_FLAGGED, REVIEW -> ESCALATE FRAUD_REVIEW, a failed, missing or skipped lookup -> ESCALATE FRAUD_CHECK_FAILED (fail closed). The score is reported, never decisive (a high score on a $0 onboarding order is the known false positive, #813). It accepts nothing and writes nothing to WHMCS.  Three jobs, because no one environment holds both credentials: charity_lane_verdicts (whmcs-prod-read) - the checks; every row leaves it UNSCREENED (FRAUD_CHECK_NOT_RUN, ESCALATE). Also writes the FraudLabs lookup keys (order id -> the order field 228 sends; no applicant data), kept 1 day. fraud_screen (fraudlabspro-prod-read) - one stored-verdict lookup per order; no WHMCS credential; writes only order id, status, score, error code. finalize (no environment, no credential) - applies the results; runs even when fraud_screen failed, and then marks every row FRAUD_CHECK_FAILED.  Output is PII-free (this repo is public): order id, client id, pid, gate, org name, desired domain, verdict, reason codes, readiness score, fraud check + score. The finalize job summary table + the charity-lane-verdicts.json artifact; optionally the same table as a comment on `issue_number` (the 219 pattern).  Both reads use the READ-scoped credential: `scope: read` on the READ_ALL_FFC_AZURE_* (ffc-admin-kv-reader) identity, exactly as 219/221 (WHMCS) and 228 (FraudLabs).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read + fraudlabspro-prod-read",
+      "guard": "read-only verdicts (`ACCEPT` / `NEED_INFO` / `ESCALATE` + reason codes) for Pending pid 16/33/40 orders; accepts nothing; every order screened with FraudLabs Pro exactly as 228 (its environment, key action and lookup), fail closed: only a FraudLabs `APPROVE` status leaves an `ACCEPT` standing (score never decisive), and a failed, missing or skipped lookup is `ESCALATE` `FRAUD_CHECK_FAILED`; no job holds both credentials and the merge/post job holds none; PII-free output (ids, org name, desired domain, verdict, codes, readiness, fraud check + score); public GETs to the IRS Pub 78 and revocation-list downloads (apps.irs.gov), ProPublica and the org Facebook/LinkedIn pages; optional issue comment (issues:write, ambient token, `finalize` job only); `scope: read` on the `READ_ALL_FFC_AZURE_*` identity for both reads",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 233,
+      "title": "WHMCS - Charity-Lane Ticket Reply (classify, read-only)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "233-whmcs-charity-lane-ticket-reply.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Step G3.6 of the charity-lane pipeline (docs/charity-lane-pipeline.md, epic #1618). After 205 sends a charity the `preview_ready` ticket (\"[Website Preview] Your new website is ready to review\"), this finds that client's most recent ticket with the chosen subject prefix (GetTickets by clientid, then GetTicket), takes the client's latest reply after FFC's opening message (client vs admin by the API's `admin` field), and classifies it: APPROVED / CHANGES / UNCLEAR / NO_REPLY / TICKET_NOT_FOUND. It fails closed: anything unsure is UNCLEAR.  This repo is PUBLIC. The reply text is never written anywhere: the job summary and the optional issue comment (marker `<!-- charity-lane:ticket-reply -->`) carry only client id, ticket id, ticket status, reply date (UTC), classification and the matched signal LABELS from fixed word lists. No artifact is uploaded.  Ungated `whmcs-prod-read` lane with the READ-scoped credential, exactly as 219/221/232: `scope: read` on the READ_ALL_FFC_AZURE_* (ffc-admin-kv-reader) identity. Every input reaches the script through env:, never the script text.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "read-only classification of a charity's latest reply on its most recent `[Website Preview]` / `[Application]` ticket (GetTickets by clientid + GetTicket): `APPROVED` / `CHANGES` / `UNCLEAR` / `NO_REPLY` / `TICKET_NOT_FOUND`, fail-closed toward `UNCLEAR`; the reply text is never written (output is client id, ticket id, status, reply date, classification and fixed-list signal labels only); no artifact; optional issue comment (issues:write, ambient token); `scope: read` on the `READ_ALL_FFC_AZURE_*` identity",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 234,
+      "title": "WHMCS - Charity-Lane Site Content Fields (public, read-only)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "234-whmcs-charity-lane-site-fields.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Step G3.3c of the charity-lane pipeline (docs/charity-lane-pipeline.md, epic #1618). Emits ONE charity's public website fields for the Cloud Worker that builds its site (.claude/routines/site-builder.md): the footer email / phone / city & state, mission, tagline, descriptions, programs, brand color, logo, social, donation and volunteer URLs, founding year, alternate names, EIN, Candid URL and template choice. The applicant gave these FOR PUBLICATION on the website, so they are printed in full; 219 masks contact data and is the wrong source for them.  The allowlist is config/charity-lane-site-fields.json: only its fields can appear, each cleaned (HTML, control characters) and validated by type. Never emitted: the mailing address, the client record's own name / email / phone, board / officer / team / contact fields, or anything else not listed. A value that fails validation is reported by reason code only, never printed. Source per field: the Custom Client Field, then the matching product answer on the client's pid 16/33/40 services.  Output: charity-lane-site-fields.json artifact, the same JSON in the job log and job summary, and the list of missing fields (the worker marks them `pending`); optionally a comment on `issue_number` carrying `<!-- charity-lane:site-fields -->`.  Ungated `whmcs-prod-read` lane with the READ-scoped credential, exactly as 219/232: `scope: read` on the READ_ALL_FFC_AZURE_* (ffc-admin-kv-reader) identity. WHMCS actions: GetClientsDetails and GetClientsProducts only.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "one client's PUBLIC website fields for the site builder (G3.3c); prints values in full by design, but only the allowlist in `config/charity-lane-site-fields.json` (footer email/phone/city & state, mission, tagline, descriptions, programs, brand color, logo/social/donation/volunteer URLs, founding year, alternate names, EIN, Candid URL, template choice), each HTML/control-stripped, length-capped and type-validated; the loader refuses any address/contact/board/team field; never the mailing address or the client record's own name/email/phone; a rejected value is reported by reason code only; WHMCS actions GetClientsDetails + GetClientsProducts only; `client_id` / `issue_number` digits-only, validated before the credential step; optional issue comment (issues:write, ambient token); `scope: read` on the `READ_ALL_FFC_AZURE_*` identity",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 235,
+      "title": "WHMCS - Ticket Thread Read (full text, encrypted)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "235-whmcs-ticket-thread-read.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Read-only. Reads the FULL thread of one or more WHMCS tickets -- every message (GetTicket) plus FFC's internal notes (GetTicketNotes) -- so a reply can be written from the actual conversation. 208 exports subjects only and 233 never emits thread text, because this repo is PUBLIC.  So the threads leave this job only as ciphertext: AES-256-GCM, with the content key wrapped (RSA-OAEP-SHA256) to `recipient_public_key`, a key whose private half only the requester holds. Make one with python3 scripts/whmcs-ticket-thread-decrypt.py keygen --out <private.pem> and decrypt the artifact with the same script's `decrypt`. The log also carries the SAME ciphertext between BEGIN/END-FFC-TICKET-ENVELOPE markers, for cloud sessions that cannot download artifacts (`decrypt-log`; Clarke, 2026-11-20, 1781). Beyond that, the log and job summary carry ticket/message COUNTS and the key fingerprint only.  GATED `whmcs-prod` lane with the READ-scoped credential. Full ticket TEXT is a different category from the subjects/counts the ungated reads emit, so this one waits for a human approval (Clarke, 2026-11-12). It keeps `scope: read` on the READ_ALL_FFC_AZURE_* (ffc-admin-kv-reader) identity, as 219/221/232/233 do. NO other workflow pairs `whmcs-prod` with the reader: every other whmcs-prod job logs in as the writer. So this needs a federated credential `repo:FreeForCharity/FFC-Cloudflare-Automation:environment:whmcs-prod` on ffc-admin-kv-reader -- an Azure AD change, see docs/azure-oidc-federated-credentials.md. Until it exists, azure/login fails AADSTS700213 AFTER the gate is approved. Every input reaches the script through env:, never the script text.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod",
+      "guard": "read-only full thread of chosen tickets (GetTicket + GetTicketNotes, by ticket id and/or every ticket of a client id); the threads leave the job ONLY as an AES-256-GCM envelope whose key is RSA-OAEP-wrapped to the dispatcher's `recipient_public_key` (private keys refused, unechoed); log/summary carry counts + key fingerprint only; 1-day encrypted artifact; decrypt with `scripts/whmcs-ticket-thread-decrypt.py`; `scope: read` on the `READ_ALL_FFC_AZURE_*` identity",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 236,
+      "title": "WHMCS - Open Charity Tickets (batch, one approval)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "236-whmcs-ticket-batch.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Opens one templated WHMCS ticket per listed order, in ONE run behind ONE whmcs-prod approval (Clarke, 2026-11-15: \"approve multiple tickets in one time versus chaining them one after another\").  Why not many 205 runs: 205 serializes on one concurrency group, so each run reaches the gate only after the previous one finishes (one approval each), and GitHub cancels every pending run in a group but the newest, so a burst of 205 dispatches silently loses tickets.  `plan` (no environment, no WHMCS credential) renders every ticket from the fraud-screened `charity-lane-verdicts` artifact of 232 run `verdicts_run`, with scripts/charity_lane_ticket_batch.py (the same wording and gap rules as the 205 batch sender), and writes all of them to the run summary, so the approver reads the exact text before approving. `send` (whmcs-prod) opens them one by one from that plan and records each ticket number. One failure does not stop the rest; the job fails if any ticket failed. Defaults to dry run.",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "`dry_run` (default true); one run opens one allowlisted-template ticket per listed order (at most 50), rendered from a fraud-screened 232 `charity-lane-verdicts` artifact by `scripts/charity_lane_ticket_batch.py`; the ungated `plan` job writes every ticket to the run summary before the single approval, `send` opens them and records each ticket number",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 237,
+      "title": "WHMCS - Application EIN Check (IRS lists, read-only)",
+      "apis": [],
+      "file": "237-whmcs-application-ein-check.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod-read"
+      ],
+      "description": "Read-only. Checks the EIN on every charity onboarding application in WHMCS (pid 16 pre-501(c)(3), pid 33 501(c)(3), any status) against IRS Publication 78 and the IRS automatic revocation list, with ProPublica as a second opinion (Clarke 2026-11-21), and against the EIN each FFC-EX charity website shows, so a typo can be told from a real problem.  Two jobs: site_eins (no environment, no credential) - shallow-clones the public FFC-EX repos and lists the EIN each site shows (scripts/collect_site_eins.py). application_eins (whmcs-prod-read) - reads the applications and writes the report (scripts/whmcs-application-ein-check.ps1).  Output is PII-free (this repo is public): order id, client id, pid, status, domain, org name, IRS and ProPublica results, the IRS name for the EIN, and how the site's EIN compares (same / differs by N digits). Never an EIN, a person's name or contact data. Job summary + the application-ein-check artifact. It writes nothing to WHMCS.  The WHMCS read uses the READ-scoped credential: `scope: read` on the READ_ALL_FFC_AZURE_* (ffc-admin-kv-reader) identity, exactly as 232.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "whmcs-prod-read",
+      "guard": "read-only; every pid 16/33 application in any status: its EIN against IRS Pub 78 and the revocation list (apps.irs.gov), ProPublica, and the EIN the FFC-EX site shows (public repo clones, no credential, in a separate job); PII-free output (ids, status, domain, org name, IRS/ProPublica results, IRS name, site comparison; never an EIN); `scope: read` on the `READ_ALL_FFC_AZURE_*` identity",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
+      "number": 238,
+      "title": "WHMCS - Open Custom Tickets (batch, one approval)",
+      "apis": [
+        "WHMCS"
+      ],
+      "file": "238-whmcs-ticket-custom-batch.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "whmcs-prod"
+      ],
+      "description": "Opens one NEW WHMCS ticket per entry, each with its own subject and message, in ONE run behind ONE whmcs-prod approval (Clarke, 2026-11-15: \"approve multiple tickets in one time versus chaining them one after another\").  205 takes the same free text but serializes on one concurrency group: one run waits at the gate, one more queues, and GitHub cancels every other pending run in the group, so a burst of 205 dispatches silently loses tickets. 236 batches, but only from allowlisted templates and 232 gap codes, so it cannot carry a hand-written, record-checked reply.  `plan` (no environment, no WHMCS credential) validates `tickets_json` with scripts/whmcs_custom_ticket_batch.py and writes every ticket verbatim to the run summary, so the approver reads the exact text before approving. `send` (whmcs-prod) opens them one by one from that plan and records each ticket number. One failure does not stop the rest; the job fails if any failed.  Deliberately NOT in config/charity-lane-gate-policy.json: free text is never approved by the broker (753) or the Onboarding Conductor, only by a human.",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 whmcs-prod",
+      "guard": "`dry_run` (default true); one run opens one custom-subject, custom-message ticket per `tickets_json` entry (at most 25) for record-checked hand-written replies; the ungated `plan` job validates with `scripts/whmcs_custom_ticket_batch.py` (refuses emails and any phone number but 520-222-8104, since the log is public) and writes every ticket verbatim to the run summary before the single approval; never in the gate-broker policy",
+      "category": "WHMCS",
+      "categoryCode": "WHMCS"
+    },
+    {
       "number": 301,
-      "title": "M365 - Domain Preflight (Read-only)",
-      "apis": ["M365", "CF"],
+      "title": "M365 (FFC Tenant) - Domain Preflight (Read-only)",
+      "apis": [
+        "M365",
+        "CF"
+      ],
       "file": "301-m365-domain-preflight.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-read", "m365-prod"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "m365-prod"
+      ],
+      "description": "INTERNAL (FFC Microsoft tenant): reads domain status from the FFC M365 tenant via Graph. For charities running their OWN Microsoft tenant this preflight does not apply - their tenant, their admin center. See docs/m365-domain-and-dkim.md (internal vs external).",
       "safetyLevel": "Reads",
       "approvalEnv": "cloudflare-prod-read / \u2705 m365-prod",
       "guard": "M365 job waits on m365-prod approval",
@@ -494,11 +1343,17 @@
     },
     {
       "number": 302,
-      "title": "M365 - List Tenant Domains",
-      "apis": ["M365"],
+      "title": "M365 (FFC Tenant) - List Tenant Domains",
+      "apis": [
+        "M365"
+      ],
       "file": "302-m365-list-domains.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["m365-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "m365-prod"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "\u2705 m365-prod",
@@ -508,11 +1363,17 @@
     },
     {
       "number": 303,
-      "title": "M365 - Domain Status + DKIM (Toolbox)",
-      "apis": ["M365"],
+      "title": "M365 (FFC Tenant) - Domain Status + DKIM (Toolbox)",
+      "apis": [
+        "M365"
+      ],
       "file": "303-m365-domain-and-dkim.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["m365-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "m365-prod"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "\u2705 m365-prod",
@@ -522,12 +1383,20 @@
     },
     {
       "number": 304,
-      "title": "M365 - Enable DKIM (Exchange Online)",
-      "apis": ["M365", "CF"],
+      "title": "M365 (FFC Tenant) - Enable DKIM (Exchange Online)",
+      "apis": [
+        "M365",
+        "CF"
+      ],
       "file": "304-m365-dkim-enable.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["cloudflare-prod-write", "m365-prod"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-write",
+        "m365-prod"
+      ],
+      "description": "INTERNAL (FFC Microsoft tenant): enables DKIM in FFC's Exchange Online and writes the selector CNAMEs to Cloudflare. Only valid for domains that live in the FFC tenant. A charity with their own Microsoft tenant enables DKIM in their own admin center; FFC only carries the DNS records (or the charity manages DNS themselves after a workflow-122 domain-admin invite).",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write / \u2705 m365-prod",
       "guard": "\u2014",
@@ -536,12 +1405,18 @@
     },
     {
       "number": 305,
-      "title": "M365 - Add Tenant Domain (Admin)",
-      "apis": ["M365"],
+      "title": "M365 (FFC Tenant) - Add Tenant Domain (INTERNAL ONLY)",
+      "apis": [
+        "M365"
+      ],
       "file": "305-m365-add-tenant-domain.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["m365-prod"],
-      "description": "",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "m365-prod"
+      ],
+      "description": "INTERNAL ONLY: adds the domain to the FFC Microsoft 365 tenant. NEVER run this for a charity that has (or will have) their own Microsoft tenant - a domain can only be verified in ONE tenant at a time, so adding it here blocks the charity from adding it to theirs. External charities add the domain in their own admin.microsoft.com first; FFC's role is DNS records only (workflow 105/103) or a Cloudflare domain-admin invite (workflow 122) so they can self-serve. See docs/m365-domain-and-dkim.md (internal vs external).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 m365-prod",
       "guard": "`dry_run` (default true); also gated by m365-prod approval",
@@ -550,11 +1425,17 @@
     },
     {
       "number": 306,
-      "title": "Discover - Uncaptured Comms (M365, PII masked)",
-      "apis": ["M365"],
+      "title": "Discover - Uncaptured Comms (FFC Tenant M365, PII masked)",
+      "apis": [
+        "M365"
+      ],
       "file": "306-discover-uncaptured-comms.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["m365-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "m365-prod"
+      ],
       "description": "Automated track of Gap B (#492): scan the ORG-OWNED Microsoft 365 shared mailboxes for charity inquiries, reconcile candidate domains against the sites-list (WHMCS reconciliation planned), and emit a PII-masked pipeline of leads not yet captured. The personal Google Voice source is excluded here \u2014 it is human-in-the-loop only (see docs/runbooks/google-voice-metrics.md). Dispatch-only.  Requires a Graph app registration with Mail.Read scoped to the listed mailboxes via an Exchange Online application access policy (so the tenant-wide Mail.Read grant only reads those mailboxes).",
       "safetyLevel": "Reads",
       "approvalEnv": "\u2705 m365-prod",
@@ -563,26 +1444,83 @@
       "categoryCode": "MS"
     },
     {
+      "number": 320,
+      "title": "Azure - Key Vault Secret Inventory (audit)",
+      "apis": [
+        "MS"
+      ],
+      "file": "320-azure-kv-secret-inventory.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-read"
+      ],
+      "description": "Read-only audit of kv-ffc-admin-prod-cbm: lists every secret's name, updated date, and whether it still holds the scaffolding placeholder. Secret VALUES are never printed \u2014 only booleans/lengths derived in-process. Flags stale (>12 months) and placeholder secrets so scaffolding gaps (like the 6-week placeholder Google set) surface quickly. Runs on the google-prod-read environment because it federates the same ffc-admin-kv-reader identity; a dedicated azure-prod-read environment would need a new federated credential.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "google-prod-read (reader identity)",
+      "guard": "values never printed; placeholder/stale flags only",
+      "category": "Microsoft (M365 / Azure / Graph)",
+      "categoryCode": "MS"
+    },
+    {
+      "number": 321,
+      "title": "Azure - KV Credential Liveness + Expiry Monitor",
+      "apis": [
+        "MS",
+        "GH",
+        "CF"
+      ],
+      "file": "321-azure-kv-credential-liveness.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-read"
+      ],
+      "description": "Daily health check of the credentials in kv-ffc-admin-prod-cbm that back the automation lanes, on two independent signals:  1. EXPIRY/ENABLED for every secret, read from `az keyvault secret list`, which returns attributes WITHOUT values. So write-scope credentials are monitored without this workflow ever reading their material. 2. LIVENESS for the credentials that can verify themselves read-only \u2014 the GitHub PAT (GET /user), the two Cloudflare tokens (GET /zones), the Zeffy key (GET /api/v1/campaigns) and the WPMUDEV key (GET /hub/v1/sites). Probes cover `read-all-*` secrets ONLY; the library refuses a `wr-all-*` target before anything is read.  The Cloudflare probe deliberately does NOT use /user/tokens/verify: that endpoint does not apply to account-scoped tokens and rejects a working one, which made 321's first run (#877) report both live Cloudflare tokens as dead. Probe the call the lane actually makes.  Why (#848): both `read-all-*` GitHub PATs in the vault were dead with 401 Bad credentials, for an unknown period, and nothing noticed because nothing consumed them yet. Expiry alone would not have caught it \u2014 a REVOKED token still carries a future expiry date \u2014 which is why liveness is a separate signal here and why a probe that cannot be evaluated is reported as unverifiable rather than passing (the #726/#855 lesson: never render an unreadable response as a green check).  Secret values are never printed, never written to the artifact, and never sent anywhere except the probe host, which is re-validated against an allowlist in this file immediately before the request. Findings are upserted into one rolling issue that auto-closes when the vault is clean.  Runs on google-prod-read because it federates the ffc-admin-kv-reader identity and has no approval gate (a monitor must not wait on a human, and a dedicated azure-prod-read environment would need a new federated credential). Under the per-secret RBAC migration (#848 part A) that identity needs `getSecret` on each probed `read-all-*` secret, plus list on the vault; without those grants the run reports UNVERIFIABLE, not green.  Classification + report logic lives in scripts/kv-credential-liveness-lib.js (unit-tested under tests/workflow-logic/).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "google-prod-read (reader identity)",
+      "guard": "daily two-signal credential health check: expiry/enabled for every vault secret from the attribute listing (values never read), plus a read-only liveness probe (`GET /user`, Cloudflare `GET /zones`, Zeffy `GET /api/v1/campaigns`, WPMUDEV `GET /hub/v1/sites`) for the five `read-all-*` credentials that can verify themselves \u2014 the library refuses a `wr-all-*` probe target before anything is read, so write-scope material is expiry-monitored without ever being fetched; a probe that cannot be evaluated is reported as unverifiable, never as passing; values never printed or persisted; rolling issue upsert/close; ungated by design (a credential monitor must not wait on a human)",
+      "category": "Microsoft (M365 / Azure / Graph)",
+      "categoryCode": "MS"
+    },
+    {
       "number": 401,
       "title": "Zeffy - Campaigns Export",
-      "apis": ["ZEFFY"],
+      "apis": [
+        "ZEFFY"
+      ],
       "file": "401-zeffy-campaigns-export.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["zeffy-prod"],
-      "description": "Read-only export of Zeffy campaigns/events (GET /api/v1/campaigns) via OIDC -> Key Vault. This endpoint returns NO personal data (forms/events only: title, target, volume, dates, URLs), so the uploaded artifact is inherently safe to keep on this public repo. Dispatch-only (no schedule) while we are testing the API. One workflow per endpoint.",
-      "safetyLevel": "Reads",
-      "approvalEnv": "zeffy-prod",
-      "guard": "PII masked; never `-IncludePii`",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod",
+        "zeffy-prod"
+      ],
+      "description": "Read-only export of Zeffy campaigns/events (GET /api/v1/campaigns) via OIDC -> Key Vault. This endpoint returns NO personal data (forms/events only: title, target, volume, dates, URLs), so the uploaded artifact is inherently safe to keep on this public repo. Dispatch-only (no schedule) while we are testing the API. One workflow per endpoint.  The `deliver` job additionally publishes a public, PII-free campaign list (docs/data/ffc-zeffy-campaigns.json \u2014 title/url/status only) as a reviewable data-update PR, so the fleet smoke engine can classify a detected donation surface as ffc-interim (FFC-owned campaign) vs charity-specific (#744). Mirrors the 502 export->deliver split (github-prod gate, CBM_TOKEN) and the 703 same-repo peter-evans data-PR pattern.",
+      "safetyLevel": "Reads (+ PR delivery)",
+      "approvalEnv": "zeffy-prod \u2192 \u2705 github-prod (deliver)",
+      "guard": "PII masked; the published `docs/data/ffc-zeffy-campaigns.json` is title/url/status only (no financials); `deliver` opens a reviewable data PR via CBM_TOKEN; loads `wr-all-ffc-zeffy-api-key` (default `write`) **and** `wr-all-cbm-github-pat` \u2192 **not auto-approvable** (#915; on the \u2705 list 2026-07-23 \u2192 2026-07-29)",
       "category": "Zeffy",
       "categoryCode": "ZEFFY"
     },
     {
       "number": 402,
       "title": "Zeffy - Payments Export (PII masked)",
-      "apis": ["ZEFFY"],
+      "apis": [
+        "ZEFFY"
+      ],
       "file": "402-zeffy-payments-export.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["zeffy-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "zeffy-prod"
+      ],
       "description": "Read-only export of Zeffy payments (GET /api/v1/payments) via OIDC -> Key Vault. The payments payload carries donor PII (buyer email / name / company, receipt URL); this workflow runs the export WITHOUT -IncludePii, so those columns are written blank. The PII passes through the ephemeral runner only and is never persisted, so the uploaded artifact is safe to keep on this public repo. Dispatch-only (no schedule) while we are testing the API. One workflow per endpoint.",
       "safetyLevel": "Reads",
       "approvalEnv": "zeffy-prod",
@@ -593,10 +1531,16 @@
     {
       "number": 403,
       "title": "Zeffy - Contacts Export (PII masked)",
-      "apis": ["ZEFFY"],
+      "apis": [
+        "ZEFFY"
+      ],
       "file": "403-zeffy-contacts-export.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["zeffy-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "zeffy-prod"
+      ],
       "description": "Read-only export of Zeffy contacts/donors (GET /api/v1/contacts) via OIDC -> Key Vault. The contacts endpoint is the donor directory and is PII end-to-end (email / name / phone / address); this workflow runs the export WITHOUT -IncludePii, so those columns are written blank and only the pseudonymous contact id (UUID), donor type, giving totals/counts/dates, currency, and country are kept. The PII passes through the ephemeral runner only and is never persisted, so the uploaded artifact is safe to keep on this public repo. Dispatch-only (no schedule). One workflow per endpoint.",
       "safetyLevel": "Reads",
       "approvalEnv": "zeffy-prod",
@@ -607,10 +1551,17 @@
     {
       "number": 501,
       "title": "Google - API Smoke (GA4 connectivity)",
-      "apis": ["GOOGLE"],
+      "apis": [
+        "GOOGLE"
+      ],
       "file": "501-google-api-smoke.yml",
-      "triggers": ["workflow_call", "workflow_dispatch"],
-      "environments": ["google-prod-read"],
+      "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-read"
+      ],
       "description": "Proves the full OIDC -> Azure Key Vault -> Google chain end to end before any real reporting runs. Read-only: a 1-day activeUsers report. Fails closed if credentials are missing or the API errors. Reusable via workflow_call so reporting workflows can require it as a gate.",
       "safetyLevel": "Reads",
       "approvalEnv": "google-prod-read",
@@ -621,24 +1572,38 @@
     {
       "number": 502,
       "title": "Google - Analytics Report (GA4 -> JSON)",
-      "apis": ["GOOGLE"],
+      "apis": [
+        "GOOGLE"
+      ],
       "file": "502-google-analytics-report.yml",
-      "triggers": ["schedule", "workflow_dispatch"],
-      "environments": ["google-prod-read"],
-      "description": "Read-only GA4 reporting for the FFC primary sites. Generates aggregate JSON per site and delivers it to FreeForCharity/FFC-IN-ffcadmin.org as a reviewable PR (never a direct push). PII-safe: aggregate metrics only. Requires the google-prod-read environment + the Wave 0 foundation.",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod-read",
+        "google-prod-read"
+      ],
+      "description": "Read-only GA4 reporting for the FFC primary sites. Generates aggregate JSON per site and delivers it to FreeForCharity/FFC-IN-ffcadmin.org as a reviewable PR (never a direct push). PII-safe: aggregate metrics only. Requires the google-prod-read environment (report) and the ungated github-prod-read environment (delivery, #834) + the Wave 0 foundation. Opening the PR is reporting plumbing, not a Write \u2014 the data this workflow consumes is a Read. Two PATs come from Key Vault over OIDC on the READER identity, never GitHub secrets (#844), split by what they do (#848): - `read-all-cbm-ffc-copilot-mcp-github-pat` \u2014 org-wide READS (the status-feed generator). - `wr-all-cbm-datasync-github-pat` \u2014 the WRITE: push + PR into FFC-IN-ffcadmin.org. Fine-grained, scoped to FFC-IN-ffcadmin.org + FFC-Cloudflare-Automation only (Contents + Pull requests RW). A writer PAT on the ungated lane is a Clarke ruling (2026-09-28, #848): the token cannot reach main (merge-queue rulesets) and can only open PRs in those two repos, which still pass CI.",
       "safetyLevel": "Reads",
-      "approvalEnv": "google-prod-read",
-      "guard": "delivers JSON to ffcadmin via PR (CBM_TOKEN); PII-safe aggregates",
+      "approvalEnv": "google-prod-read / github-prod-read",
+      "guard": "delivers JSON to ffcadmin via PR (reads on `read-all-cbm-ffc-copilot-mcp-github-pat`, push + PR on the 2-repo `wr-all-cbm-datasync-github-pat`, both from KV; ungated lane #834, writer ruling #848); PII-safe aggregates. Same PR also syncs the workflow catalog and the Agentic OS status feed (`agentic-os-status.json`, generated by `scripts/generate-agentic-os-status.py`, REST-only)",
       "category": "Google",
       "categoryCode": "GOOGLE"
     },
     {
       "number": 503,
       "title": "Google - GTM Provision (per-charity container)",
-      "apis": ["GOOGLE"],
+      "apis": [
+        "GOOGLE"
+      ],
       "file": "503-google-gtm-provision.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["google-prod-write"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-write"
+      ],
       "description": "Provision a per-charity GTM container: create it, seed GA4 + optional Clarity/Meta tags on All Pages, publish, and delegate Edit/Publish to the charity POC. Gated write: google-prod-write + dry_run defaults to true. See docs/google-api.md (GTM: one container per charity).  SETUP REQUIRED before first run: create the `google-prod-write` environment + a federated credential (repo:...:environment:google-prod-write) on ffc-admin-kv-writer, and set env secrets WR_ALL_FFC_AZURE_KV_CLIENT_ID / WR_ALL_FFC_AZURE_TENANT_ID (mirrors the google-prod-read setup).",
       "safetyLevel": "Writes (dry-run default)",
       "approvalEnv": "\u2705 google-prod-write",
@@ -647,12 +1612,80 @@
       "categoryCode": "GOOGLE"
     },
     {
+      "number": 504,
+      "title": "Google - GTM Container Backups (weekly export)",
+      "apis": [
+        "GOOGLE"
+      ],
+      "file": "504-google-gtm-backup.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-read"
+      ],
+      "description": "Weekly disaster-recovery export: the LIVE version of every FFC GTM container as JSON artifacts (90d retention). Read-only Tag Manager calls via DWD; charity self-service editing (container-per-charity model) makes restore points essential.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "google-prod-read",
+      "guard": "read-only exports; live-version JSON artifacts (90d)",
+      "category": "Google",
+      "categoryCode": "GOOGLE"
+    },
+    {
+      "number": 505,
+      "title": "Google - GA4 Property Provision (per-charity)",
+      "apis": [
+        "GOOGLE"
+      ],
+      "file": "505-google-ga-property-provision.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-write"
+      ],
+      "description": "Provision a per-charity GA4 property: one property under the FFC Supported Sites GA account + one web data stream for the charity's domain, reporting the measurement id (G-XXXX) that workflow 503 seeds into the charity's GTM container. Gated write: google-prod-write + dry_run defaults to true. Idempotent \u2014 an existing stream for the domain is reported instead of duplicated. See docs/google-api.md (one property per charity).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 google-prod-write",
+      "guard": "dry_run default true; one property per charity; idempotent by stream defaultUri",
+      "category": "Google",
+      "categoryCode": "GOOGLE"
+    },
+    {
+      "number": 506,
+      "title": "Google - Fleet Telemetry Reachability",
+      "apis": [
+        "GOOGLE"
+      ],
+      "file": "506-google-fleet-telemetry-reachability.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "google-prod-read"
+      ],
+      "description": "Answers four questions the fleet could not previously answer, in one read-only pass: 1. which domains have a GTM container (and is any container SHARED between sites) 2. which domains have a GA4 property + web stream 3. which domains are verified in Search Console 4. how much traffic each gets \u2014 ranked, so rollout order is measured rather than alphabetical  Two properties of the report matter more than the raw numbers:  * It compares the SERVED HTML against what the APIs say is provisioned. A site can have a container provisioned and never load it, or load a hardcoded template container the API does not associate with it. Both are live today among the convergence set, and neither is visible from provisioning records alone.  * It never conflates \"no data\" with \"no traffic\". A site with no GA4 property is UNMEASURED; a site with a property and zero sessions has NO TRAFFIC. Collapsing the two sorts unmeasured sites to the bottom of a traffic-ordered rollout \u2014 which is how a site that matters ends up treated as if it does not.  Read-only end to end: analytics.readonly, tagmanager.readonly and webmasters are all already in the delegated scope grant (docs/google-api.md), so this needs no new credential or scope. Ref #865, epic #861.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "google-prod-read",
+      "guard": "read-only; enumerates GTM containers, GA4 properties/streams and Search Console sites, cross-checks them against each site's SERVED HTML, and ranks traffic. Reports \"no data\" distinctly from \"no traffic\" so an unmeasured site never sorts as unpopular. Weekly Mon 07:23 + dispatch",
+      "category": "Google",
+      "categoryCode": "GOOGLE"
+    },
+    {
       "number": 601,
       "title": "WPMUDEV - Export Sites/Domains (Read-only)",
-      "apis": ["WPMUDEV"],
+      "apis": [
+        "WPMUDEV"
+      ],
       "file": "601-wpmudev-export-sites.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["wpmudev-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "wpmudev-prod"
+      ],
       "description": "",
       "safetyLevel": "Reads",
       "approvalEnv": "\u2705 wpmudev-prod",
@@ -663,14 +1696,25 @@
     {
       "number": 701,
       "title": "Website - Provision (Issue Assigned)",
-      "apis": ["CF", "Repo"],
+      "apis": [
+        "CF",
+        "Repo"
+      ],
       "file": "701-website-provision.yml",
-      "triggers": ["issues"],
-      "environments": ["cloudflare-prod-read", "cloudflare-prod-write", "github-prod"],
-      "description": "",
+      "triggers": [
+        "issues",
+        "repository_dispatch",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "cloudflare-prod-read",
+        "cloudflare-prod-write",
+        "github-prod"
+      ],
+      "description": "Serialize runs PER DOMAIN: a second dispatch for the same domain queues behind the first instead of racing it. The group used to be global, so one charity's run waiting hours at a gate held every other charity, and GitHub keeps only one pending run per group, so a third dispatch cancelled the queued second. Issue-triggered runs key on the issue number (the domain is parsed later).",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 cloudflare-prod-write / \u2705 github-prod",
-      "guard": "`repo` chained behind `dns` approval",
+      "guard": "`repo` chained behind `dns` approval; dispatch input `skip_dns` (default false) reports the zone as not controlled for the run, so `dns`/`dns_preview`/`verify` skip and the repo is built on the default Pages URL with no CNAME (for a domain already serving a live site)",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
     },
@@ -679,50 +1723,151 @@
       "title": "Domain - Deploy Static Clone to FFC-EX Repo",
       "apis": [],
       "file": "702-ffc-ex-clone-deploy.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["github-prod"],
-      "description": "Regenerates an FFC-EX site as a faithful static clone of the live WordPress site and opens a PR on the target FFC-EX repo. Pipeline (all proven locally): clone-site-static.mjs (httrack) -> integrate-clone-into-nextjs.mjs -> next build (output: 'export') so the Next.js app serves the exact clone. See docs/ffc-ex-static-clone-runbook.md.  Auth: uses CBM_TOKEN (cross-repo PAT, same secret create-repo.yml uses) to check out the FFC-EX repo and push a branch + open a PR there. Non-destructive: it never pushes to the FFC-EX default branch, only opens a PR for review.",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Regenerates an FFC-EX site as a faithful static clone of the live WordPress site and opens a PR on the target FFC-EX repo. Pipeline (all proven locally): clone-site-static.mjs (httrack) -> integrate-clone-into-nextjs.mjs -> next build (output: 'export') so the Next.js app serves the exact clone. See docs/ffc-ex-static-clone-runbook.md.  Auth: uses CBM_TOKEN (cross-repo PAT, same secret create-repo.yml uses) to check out the FFC-EX repo and push a branch + open a PR there. Non-destructive: it never pushes to the FFC-EX default branch, only opens a PR for review.  The github-prod approval is the only human stop, and the approver sees nothing but the run name and the run summary before clicking \"Approve\". So the ungated preflight writes the whole plan into that summary once every check has passed: the resolved target repo, the credential the gate releases, every input, the steps in order, and -- in one unmissable line -- whether this run writes (dry_run=false: push a NEW branch + open a DRAFT PR) or writes nothing.",
       "safetyLevel": "Writes (gated)",
       "approvalEnv": "\u2705 github-prod",
-      "guard": "opens a draft PR (never pushes); serialized",
+      "guard": "ungated preflight (repo must exist; refuses live sites unless `force=true`, and sibling-domain repos unless `force_sibling=true`) that prints the approver's plan into the run summary (target repo, branch, draft PR, credential, every input, and whether the run writes); opens a draft PR (never pushes to `main`); serialized",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
     },
     {
       "number": 703,
       "title": "Sites List - Generate (CSV + JSON)",
-      "apis": ["GH"],
+      "apis": [
+        "GH"
+      ],
       "file": "703-sites-list-generate.yml",
-      "triggers": ["schedule", "workflow_dispatch"],
-      "environments": ["github-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
       "description": "Generates the merged FFC sites list from the WHMCS / Cloudflare / WPMUDEV exports plus the curated base list, runs per-domain health checks, and commits both sites-list/sites_list.csv and sites-list/sites_list.json.  This repo owns the export environments (whmcs-prod, cloudflare-prod-read, wpmudev-prod) and the GitHub PAT (CBM_TOKEN in github-prod) needed to dispatch the sibling export workflows, so generation lives here. Downstream consumers (e.g. ffcadmin.org) pull the published files from this repo.",
-      "safetyLevel": "",
-      "approvalEnv": "",
-      "guard": "",
+      "safetyLevel": "Writes (data PR only)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "dispatches read-only exports 201/108/601 (601 waits on its own wpmudev-prod gate); regenerates `sites-list/` CSV+JSON; opens a data PR (never pushes to `main`); weekly Mon via 753 (`weekly-sites-list`: 601 first, then 703 with `prime_wpmudev=false`) + dispatch; serialized concurrency group; loads `wr-all-cbm-ffc-copilot-mcp-github-pat` \u2192 **held on credential scope**, not on a taxonomy gap (#915)",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 704,
+      "title": "Website - Analytics Wire",
+      "apis": [
+        "GH"
+      ],
+      "file": "704-website-analytics-wire.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Wire provisioned GA4 / GTM ids into one FFC-EX-<domain> website repo by opening a PR (never pushing the default branch). Detects the site type and delegates the file edits to scripts/analytics-wire.ps1: template sites get src/lib/analytics.config.ts + a rewired GTM component; static WordPress exports get the GTM snippet injected across every *.html. Idempotent: an already-wired repo yields no PR. Gated write: github-prod (uses CBM_TOKEN). See docs (analytics-provisioning skill) and issue #629 (fleet rollout).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "opens a draft PR (never pushes); `dry_run` (default true); idempotent",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 705,
+      "title": "Website - Capture WordPress Site (REST API + Scrape)",
+      "apis": [
+        "WP"
+      ],
+      "file": "705-website-wordpress-capture.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Captures a live WordPress site from its own REST API plus a rendered-HTML scrape, and uploads the result as an artifact for the FFC-EX migration PR.  Why this sits beside 702 rather than replacing it: 702 mirrors with httrack, which discovers pages by following links, so its page count is a property of the theme's navigation. 705 takes the inventory from /wp-json/wp/v2/pages \u2014 the CMS's own list, with an X-WP-Total to check it against \u2014 and then fetches the rendered markup for each of those URLs. That makes \"did we get the whole site?\" a question the run can answer and fail on, instead of one nobody can ask. See the header of scripts/capture-wordpress-api.mjs.  A cPanel/FTP backup is deliberately not an input. It yields PHP, a database dump and a plugin tree \u2014 the inputs to a renderer that will not exist after the migration \u2014 rather than the rendered artifact being migrated.  Read-only and ungated: it loads no credentials and writes nothing outside the run's own artifact. `mode=inspect` (the default) additionally makes no request beyond a handful of probes, so it is the safe first dispatch for any domain.  Two jobs, for one reason: the concurrency group that protects a small charity origin from two simultaneous crawls has to key on the NORMALISED domain, and a workflow-level `concurrency:` can only see the raw dispatch input. Keying on `inputs.domain` would let `VPMin.org` and `vpmin.org` \u2014 or `www.` and the apex \u2014 run at the same time against the same server, which is precisely what the group exists to prevent. `resolve` normalises and makes no network request; `capture` does every live request and carries the group.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "none (no credentials)",
+      "guard": "read-only capture of a public site; `mode=inspect` default (probe only), `capture` writes only the run artifact; politeness delay default 250ms; serialized per domain; offline `--self-test` gates the logic before any live request",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 706,
+      "title": "Website - WordPress to Pages Conversion (end to end)",
+      "apis": [
+        "WP"
+      ],
+      "file": "706-website-wordpress-to-pages.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "The `deliver` job waits at a reviewer gate, and a waiting job has produced no logs \u2014 that is what a gate is. The REST run object exposes no dispatch inputs either, so without this the approver cannot tell WHICH site is being written WHERE. Same reasoning as the dry_run convention (#1107), applied to the inputs that decide this workflow's blast radius.",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 github-prod on the `deliver` job ONLY",
+      "guard": "`resolve` and `convert` are ungated and read-only; `mode=convert` default performs the whole conversion \u2014 capture, integrate, Next.js build, self-containment gate \u2014 and writes nothing, so it needs no approval; only `deliver` is gated and only `deliver` writes. `target_repo` is a required, separately-validated bare repo name (never derived from `domain`), so a capture of one site cannot be delivered to a repo nobody named. Forms are replaced with a `mailto:` block before the artifact is made, and `deliver` re-checks for a surviving `<form>` before committing \u2014 a static export has no form backend, so a surviving form would accept a visitor's message and drop it. `deliver` consumes the artifact the gate passed rather than re-capturing, so the charity's server is read once. Offline `--self-test` of every script the workflow runs gates every live request.",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 707,
+      "title": "Website - Content Apply (FFC-EX PR)",
+      "apis": [
+        "GH"
+      ],
+      "file": "707-website-content-apply.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Delivers a charity's site content, written by a cloud worker agent, into its FFC-EX-<domain> repo as a pull request (charity-lane epic #1618, step G3.3).  WHY A HUB WORKFLOW. A cloud session can only reach the repos attached when it started, and a charity's FFC-EX repo is usually created (by 701) after the worker's session began. So the worker cannot push there; it hands the content to this workflow as data, and the hub is the only writer.  WHAT BOUNDS THE WRITE. scripts/website-content-apply-guard.ps1 with the path allowlist in config/website-content-apply-paths.json: lowercase FFC-EX-* repos only, site.config.ts and the templates' src/data/ files only, never .github/, workflows, CNAME, package manifests, lockfiles, binaries, `..` or absolute paths, and at most 60 KB. Both jobs run the same validation function, so the files `apply` writes are the files `validate` printed.  SAFETY. `validate` holds no credential and no environment: it parses and checks everything, then rehearses the write against an anonymous clone of the (public) target and prints the plan. `apply` is the only job that writes, the only one behind the github-prod gate, and it is skipped on a dry run. It opens a PR and never pushes the default branch. Auto-merge is enabled only when the target repo allows it AND its default branch requires a status check, because on a branch with no required check auto-merge means \"merge now\", before the site's CI has reported (Get-ContentApplyAutoMergePlan).",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod on the `apply` job ONLY",
+      "guard": "`dry_run` (default true); `validate` is ungated and credential-free: it runs scripts/website-content-apply-guard.ps1 (lowercase `FFC-EX-*` repo that exists and is not archived; only paths on the allowlist in config/website-content-apply-paths.json, i.e. `src/lib/site.config.ts` and the templates' `src/data/` files; never `.github/`, workflows, CNAME, package manifests, lockfiles, binaries, dotfiles, `..` or absolute paths; 60 KB payload cap; duplicate keys, invalid JSON and code-execution constructs in `.ts` refused) and rehearses the write against an anonymous sparse clone, printing the plan; `apply` re-runs the same validation, opens a PR from `content/<run_id>` (never pushes the default branch) and enables auto-merge only when the repo allows it AND the default branch requires a status check; otherwise (`land_when_green`, default true) it waits up to `land_wait_minutes` for the site CI on the exact pushed commit and merges via REST pinned to that sha only if at least one check ran and every check passed, else leaves the PR open with the reason (never `--admin`, never retried another way, rulesets honored); skipped when nothing would change; serialized per target repo",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
     },
     {
       "number": 720,
       "title": "Repo - Create GitHub Repo",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "720-create-repo.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["github-prod"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
       "description": "",
-      "safetyLevel": "",
-      "approvalEnv": "",
-      "guard": "",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "dispatch-only; creates an FFC-EX repo from a template (no dry_run \u2014 gate is the only stop); duplicate-repo warning text in inputs; visibility/Pages options set at creation",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
     },
     {
       "number": 721,
       "title": "Repo - Deploy GitHub Pages",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "721-deploy-pages.yml",
-      "triggers": ["push", "workflow_dispatch"],
-      "environments": [],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-pages"
+      ],
       "description": "",
       "safetyLevel": "",
       "approvalEnv": "",
@@ -733,9 +1878,15 @@
     {
       "number": 722,
       "title": "Repo - CI Validate and Test",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "722-ci.yml",
-      "triggers": ["merge_group", "pull_request", "push"],
+      "triggers": [
+        "merge_group",
+        "pull_request",
+        "push"
+      ],
       "environments": [],
       "description": "",
       "safetyLevel": "",
@@ -747,9 +1898,17 @@
     {
       "number": 723,
       "title": "Repo - CodeQL Security Analysis",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "723-codeql-analysis.yml",
-      "triggers": ["merge_group", "pull_request", "push", "schedule", "workflow_dispatch"],
+      "triggers": [
+        "merge_group",
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
       "environments": [],
       "description": "",
       "safetyLevel": "",
@@ -761,9 +1920,13 @@
     {
       "number": 724,
       "title": "Repo - Initialize Labels",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "724-initialize-labels.yml",
-      "triggers": ["workflow_dispatch"],
+      "triggers": [
+        "workflow_dispatch"
+      ],
       "environments": [],
       "description": "",
       "safetyLevel": "",
@@ -775,9 +1938,14 @@
     {
       "number": 725,
       "title": "Repo - Sync Labels",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "725-sync-labels.yml",
-      "triggers": ["push", "workflow_dispatch"],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
       "environments": [],
       "description": "",
       "safetyLevel": "",
@@ -789,23 +1957,36 @@
     {
       "number": 726,
       "title": "Repo - Rulesets + Settings Drift Audit",
-      "apis": ["Org"],
+      "apis": [
+        "Org"
+      ],
       "file": "726-repo-rulesets-drift-audit.yml",
-      "triggers": ["schedule", "workflow_dispatch"],
-      "environments": [],
-      "description": "",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod-read"
+      ],
+      "description": "Daily read-only audit of FreeForCharity org repository rulesets and settings drift (branch protections, merge queues, Actions policies) against the documented standard, reported as issues.  Runs on the UNGATED github-prod-read lane (#834). A scheduled Reads workflow behind a required-reviewers gate fires at 13:00 UTC with nobody watching and waits \u2014 then either its next scheduled run cancels it (when cancel-in-progress is true, as this workflow had) or it sits until janitor 734 reaps it at 7 days. Both happened here: 3 `failure` + 2 `cancelled` across 8 scheduled runs. Either way the audit did not run on its schedule. The PAT comes from Key Vault (`read-all-cbm-ffc-copilot-mcp-github-pat`) over OIDC on the READER identity, never a GitHub secret \u2014 see #844. That token (not `read-all-cbm-github-pat`) is the one with Organization Administration read, which GitHub requires even to READ org rulesets via a fine-grained PAT.  cancel-in-progress: false (#834). Its entire justification (#722) was that gated runs piled up ~12-deep waiting for approval until janitor 734 reaped them at 7 days. Ungated, nothing ever waits, so the only run it could still cancel is an EXECUTING one \u2014 the trade-off #722 accepted as the lesser evil becomes pure downside. Ref-scoped so a dispatch from a PR branch cannot collide with main's.",
       "safetyLevel": "Reads",
-      "approvalEnv": "\u2014",
-      "guard": "report only",
+      "approvalEnv": "github-prod-read",
+      "guard": "report only; `read-all-cbm-ffc-copilot-mcp-github-pat` from KV over OIDC; ungated lane (#834) so the daily audit is never cancelled waiting at a gate",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
     },
     {
       "number": 727,
       "title": "Repo - Phantom Revert Guard",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "727-phantom-revert-guard.yml",
-      "triggers": ["merge_group", "pull_request", "workflow_dispatch"],
+      "triggers": [
+        "merge_group",
+        "pull_request",
+        "workflow_dispatch"
+      ],
       "environments": [],
       "description": "Detects PRs that would silently revert work that landed on main while the PR was open. The classic failure mode (we hit it twice on 2026-05-03) is:  1. Branch B is forked from main at commit M0. 2. PR P1, P2, ... merge into main between M0 and now (HEAD = M_now). 3. Branch B is not updated; CI still passes because it tests B merged with M_now (the virtual merge commit), which is fine as a build -- but a subsequent squash- or rebase-merge of the stale branch writes B's old file tree, silently reverting everything P1, P2, ... added to files B never touched. 4. The PR's \"diff vs main\" shows those files as deleted/reverted.  This guard explicitly compares \"files modified on main since fork\" against \"files changed by this PR\" and fails when untouched-but-updated files fall in critical paths or the branch is sufficiently far behind.  Note: this guard reruns only when a new commit is pushed to the PR branch. If main advances while a PR is open and the PR author pushes nothing new, the guard will not automatically rerun. For full coverage, pair this guard with branch protection's \"Require branches to be up to date before merging\" rule, which forces a fresh CI pass after updating the branch. Manual reruns are supported via workflow_dispatch; supply head_sha and base_ref inputs to analyze a specific branch (defaults: HEAD of the dispatched ref, compared against the repository's default branch).",
       "safetyLevel": "",
@@ -817,11 +1998,17 @@
     {
       "number": 728,
       "title": "Repo - AI Agent Hooks Validate",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "728-ai-agent-hooks-validate.yml",
-      "triggers": ["pull_request", "push"],
+      "triggers": [
+        "merge_group",
+        "pull_request",
+        "push"
+      ],
       "environments": [],
-      "description": "",
+      "description": "Runs the AI-agent hook self-tests (.claude/hooks/test_hooks.py) and the staged-secret pre-commit scanner. Unfiltered and merge-queue evaluated, so the suite is checked against the MERGED result rather than after the fact.",
       "safetyLevel": "",
       "approvalEnv": "",
       "guard": "",
@@ -831,11 +2018,18 @@
     {
       "number": 729,
       "title": "Repo - Add Collaborator",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "729-repo-add-collaborator.yml",
-      "triggers": ["workflow_dispatch"],
-      "environments": ["github-prod"],
-      "description": "Reusable workflow that adds (or updates) one or more GitHub users as collaborators on a repository at a chosen permission level.  Two ways to use it: 1. Manually via the Actions tab (workflow_dispatch). 2. From another workflow via `uses:` (workflow_call) -- e.g. the website provisioning workflow (15) calls this instead of inlining the gh api PUT.  The privileged step runs with secrets.CBM_TOKEN (environment: github-prod), so callers do not need `actions: write` themselves -- they only need to be able to create/assign issues or dispatch this workflow.",
+      "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Reusable workflow that adds (or updates) one or more GitHub users as collaborators on a repository at a chosen permission level.  Two ways to use it: 1. Manually via the Actions tab (workflow_dispatch). 2. From another workflow via `uses:` (workflow_call) -- e.g. the website provisioning workflow (15) calls this instead of inlining the gh api PUT.  The privileged step runs with a PAT from Key Vault (environment: github-prod), so callers do not need `actions: write` themselves -- they only need to be able to create/assign issues or dispatch this workflow.",
       "safetyLevel": "Writes (**live default**)",
       "approvalEnv": "\u2705 github-prod",
       "guard": "\u26a0\ufe0f `dry_run` defaults to **false**",
@@ -845,9 +2039,14 @@
     {
       "number": 730,
       "title": "Repo - Audit Environment Approval Gates",
-      "apis": ["Repo"],
+      "apis": [
+        "Repo"
+      ],
       "file": "730-repo-audit-environment-gates.yml",
-      "triggers": ["push", "workflow_dispatch"],
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
       "environments": [],
       "description": "Read-only. Lists every GitHub Environment's required reviewers, wait timer, and deployment branch policy to the job summary (and the log). Answers \"which environments gate a deployment behind a human approval?\" \u2014 which the docs hedge on because environment protection rules can't be read from the agent sandbox proxy. Uses the built-in GITHUB_TOKEN (repo read is enough to read protection rules), so it needs no environment and no approval. Dispatch-only.",
       "safetyLevel": "Reads",
@@ -855,6 +2054,537 @@
       "guard": "report only (environment reviewer config)",
       "category": "GitHub (Website + Repo)",
       "categoryCode": "GH"
+    },
+    {
+      "number": 731,
+      "title": "Repo - Actions Run Metrics (30d per-workflow stats)",
+      "apis": [
+        "GH"
+      ],
+      "file": "731-actions-run-metrics.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Aggregates the last 30 days of Actions runs into per-workflow stats (runs, success rate, avg duration) as a JSON artifact \u2014 feeds the ffcadmin automation-metrics dashboard. Read-only against the GitHub API using the ambient GITHUB_TOKEN; no environment gate.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "GITHUB_TOKEN read-only; JSON artifact",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 732,
+      "title": "Repo - Bulk Create GitHub Repos",
+      "apis": [
+        "Repo"
+      ],
+      "file": "732-bulk-create-repos.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "One gated run creates FFC-EX-<domain> for every domain in a list, instead of one github-prod approval per domain (720 stays the single-repo path). Built for the \"ensure every charity .org domain has a repo at minimum\" pass: default template is the lightweight FFC-IN-Footer_Only_Template, and EnablePages \u2014 when turned on \u2014 is hardcoded to the github-default URL. This workflow never sets a CNAME and never touches DNS; a live custom domain is a separate, later, per-repo decision.  Mirrors 720's preflight (same collision + sibling-domain scan, same reasoning) and reuses scripts/Create-GitHubRepo.ps1 unchanged, just called once per clean domain instead of once per dispatch.",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "dispatch-only; creates FFC-EX-\\<domain\\> for every domain in a list under ONE approval instead of one-per-domain (720 stays the single-repo path); ungated preflight refuses per-domain on name collision or sibling-domain match before the gate is spent; no CNAME input and never touches DNS; `dry_run` default true",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 733,
+      "title": "Repo - Credential Rotation Reminders (quarterly)",
+      "apis": [
+        "GH"
+      ],
+      "file": "733-credential-rotation-reminders.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Opens (or refreshes) one rotation-reminder issue per credential family each quarter, each embedding its runbook link. GitHub issues only; the rotations themselves stay human/gated.",
+      "safetyLevel": "Writes (issues only)",
+      "approvalEnv": "\u2014",
+      "guard": "quarterly reminder issues; rotations stay human/gated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 734,
+      "title": "Repo - Stale Waiting-Run Janitor",
+      "apis": [
+        "Repo"
+      ],
+      "file": "734-stale-waiting-run-janitor.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Cancels (or, in dry-run, just reports) workflow runs left in the `waiting` state \u2014 i.e. paused at an environment approval gate \u2014 for longer than max_age_days. Scheduled read/triage runs that no one approves otherwise stack up indefinitely and the Actions history stops reflecting real state (see the 209/210 backlog cleared manually on 2026-07-07, issue #637).  It also warns before it reaps: a run inside the last warn_days of its life is reported to the Conductor Log with the exact instant it will be cancelled, and anything actually cancelled is reported too. Before #960 the only output was core.summary on this job \u2014 a page no human opens \u2014 so a gate that had waited a week on a human reviewer was destroyed silently, and the deadlines circulated by hand were wrong by a day (this is a daily cron, so a run dies at the first 06:31Z tick AFTER it crosses the threshold, not at the threshold).  Read + cancel only; never approves a gate. Uses the ambient GITHUB_TOKEN.",
+      "safetyLevel": "Writes (cancels runs)",
+      "approvalEnv": "\u2014",
+      "guard": "cancels runs left waiting >N days at a gate; never approves; dispatch dry-run supported",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 735,
+      "title": "Repo - Dependabot Affected Repos",
+      "apis": [
+        "Org"
+      ],
+      "file": "735-repo-dependabot-affected-repos.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod-read"
+      ],
+      "description": "Regenerates data/dependabot-affected-repos.json (the org repo inventory that feeds the smoke-protected Dependabot waves) and delivers it as an auto-merging PR. Migrated from FFC-IN-ClarkeMoyerAdmin. Runs on the UNGATED github-prod-read lane (#834): the org inventory it consumes is a Read, and a weekly gated run fires at 06:15 UTC with nobody watching. It still needs a real PAT \u2014 a PR opened by GITHUB_TOKEN does not trigger the pull_request checks / Copilot review this repo requires, so it would never satisfy branch protection. Two PATs come from Key Vault over OIDC on the READER identity, never GitHub secrets (#844), split by what they do (#848): `read-all-cbm-ffc-copilot-mcp-github-pat` for the org inventory READ, and `wr-all-cbm-datasync-github-pat` (fine-grained, this repo + FFC-IN-ffcadmin.org only, Contents + Pull requests RW) for the PR. A writer PAT on the ungated lane is a Clarke ruling (2026-09-28, #848): it cannot reach main (merge queue) and can only open PRs that still pass CI. Read-only against the org.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "github-prod-read",
+      "guard": "weekly org inventory (feeds smoke-protected waves); PR-only + auto-merge; reads on `read-all-cbm-ffc-copilot-mcp-github-pat`, PR on the 2-repo `wr-all-cbm-datasync-github-pat`, both from KV over OIDC on the ungated lane (#834, writer ruling #848)",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 736,
+      "title": "Repo - Archive / Application Denied (Admin)",
+      "apis": [
+        "Repo"
+      ],
+      "file": "736-repo-archive.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Destructive-adjacent, so heavily guarded. This workflow ONLY archives a repository (`archived: true`) \u2014 it NEVER deletes one. Archiving is fully reversible (a maintainer can unarchive from Settings), which is the deliberate safety choice: the worst case is a repo that is temporarily read-only, not data loss.  Five guards, all must pass for a live archive: 1. dispatch-only (never issue/label triggered \u2014 no accidental auto-archive) 2. dry_run defaults to true (preview only; you must pass dry_run=false) 3. typed confirmation: confirm_repo must exactly equal repo 4. org lock + hard denylist (refuses anything outside FreeForCharity, and always refuses the automation repo, the website template, and the org-wide .github repo) 5. github-prod environment approval gate (a human reviewer must approve the deployment)",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "ungated preflight (live archive requires a matching successful dry-run within 48h; fails fast on missing/already-archived; warns on recent push/Pages/open-issue references); archive-only (reversible, never deletes); `dry_run` default true; typed `confirm_repo`; org-locked + denylist",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 737,
+      "title": "Repo - Claim Sync",
+      "apis": [
+        "Repo"
+      ],
+      "file": "737-claim-sync.yml",
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Mechanizes the AGENTS.md work-claiming protocol (available = `is:open -label:claimed`). Two independent triggers:  1. Event-driven label sync (pull_request): parse Closes/Fixes/Refs #N from the PR body and add `claimed` to those open hub issues while the PR is active; remove it when the last open linked PR closes/merges. It also comments ON THE PR naming what it just claimed \u2014 `Refs #N` is both the claiming form and how people write a citation, and only the PR author can tell which they meant (#948). 2. Daily sweep (schedule): reconcile this repo's `claimed` labels against every open PR in the org. The pickup query in AGENTS.md is org-wide but trigger 1 is repo-local, so a hub issue implemented by a PR in a template or site repo read as unclaimed and invited a duplicate (#939). The sweep claims those, releases a claim once the last open PR referencing the issue \u2014 in any repo \u2014 is closed or merged, and still releases a stale hand-labeled claim after 48h of inactivity. It also REPORTS (never releases) claims whose only claimant is a draft PR older than 48h \u2014 a draft suppresses a pickup exactly as hard as a ready PR (#948). Cross-repo is READ-only here: every write targets this repo's own issues, so the ambient token suffices. (ffcadmin still needs its own sweep for ITS issues: cross-repo writes require CBM_TOKEN, which lives only in the gated github-prod environment \u2014 unusable for an ungated daily job.)  Writes issues/labels only; no external API; ungated. The decision logic lives in scripts/claim-sync-lib.js (unit-tested in tests/workflow-logic/).",
+      "safetyLevel": "Writes (issues/labels only)",
+      "approvalEnv": "\u2014",
+      "guard": "syncs `claimed` label from linked PRs (pull_request event, GITHUB_TOKEN) + daily sweep reconciling this repo's claims against every open PR in the org \u2014 one `search/issues` read, writes only this repo's issues (ambient GITHUB_TOKEN \u2014 CBM_TOKEN is gated-env-only and empty on schedule); releases when no open PR in any repo still references the issue, or after 48h idle for a hand-labeled claim; no external API, ungated; sweep `dry_run` via dispatch",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 738,
+      "title": "Repo - Fleet Smoke Engine Drift Audit",
+      "apis": [
+        "Org"
+      ],
+      "file": "738-fleet-smoke-engine-drift-audit.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Weekly byte-identity audit of the canonical post-deploy smoke engine across the FFC fleet. Two fix variants once raced into the fleet (2026-07-19), so this mechanically compares every deployed `.github/workflows/post-deploy-smoke.yml` against the canonical copy in FFC-IN-FFC_Single_Page_Template@main and upserts a single rolling issue on divergence (auto-closing when the fleet is uniform).  Read-only: GITHUB_TOKEN reads public repo contents org-wide and lists the org's public repos; the only write is the rolling issue in THIS repo. No external API, no environment gate. Comparison/report logic lives in scripts/fleet-smoke-drift-lib.js (unit-tested under tests/workflow-logic/).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "weekly SHA-256 byte-identity audit of `post-deploy-smoke.yml` across the fleet vs canonical (FFC-IN-FFC_Single_Page_Template@main); rolling issue upsert/close on divergence; GITHUB_TOKEN (public reads + own-repo issue), no external API, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 739,
+      "title": "Repo - Process Health Metrics Report",
+      "apis": [
+        "GH"
+      ],
+      "file": "739-process-health-metrics.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Weekly, read-only \"monitor the monitors\" report for the Agentic OS (process-assurance epic #752, issue #756). A REST sweep of THIS repo turns the backlog + data-pipeline signals into a metrics object and posts it as a new comment on the Conductor log (#719) \u2014 the comment thread is the visible trend history. Each comment embeds its metrics in a hidden data block; the next run reads the most recent block to render week-over-week deltas (\"trends over absolute numbers\"). The same JSON is uploaded as an artifact for later ffcadmin rendering (#723).  ONE finding does not go to #719: the Conductor-silence verdict (#1215) drives a rolling issue instead, assigned and labelled, the way 744 handles a stale public feed. #719 is the Conductor log, so delivering \"the Conductor has stopped\" there addresses it to the component that is down \u2014 four correct alarms reached nobody across a 30-day outage (#1269). A run that could not assess liveness leaves any open alarm open and raises none: an unreadable log cannot prove a recovery.  Read-only otherwise: the ambient GITHUB_TOKEN reads issues + Actions runs and writes one comment on #719 plus that one rolling issue, both in this repo. No external API, no environment gate, no Key Vault credential, no push to `main`. Aggregation/trend/render/delivery logic lives in scripts/process-health-metrics-lib.js (unit-tested under tests/workflow-logic/).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "weekly \"monitor the monitors\" REST sweep (backlog + data-pipeline signals) posted as a new comment on #719 with week-over-week trends (baseline read from the prior comment's hidden data block); the Conductor-silence verdict (#1215) additionally drives an assigned rolling issue, because #719 is read by the component the alarm is about (#1269); JSON artifact; GITHUB_TOKEN (own-repo issue/Actions reads + one comment + one rolling issue), no external API, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 740,
+      "title": "Repo - Scheduled Workflow Failure Alert (rolling issue)",
+      "apis": [
+        "GH"
+      ],
+      "file": "740-scheduled-workflow-failure-alert.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Watches every scheduled hub workflow (726 drift audit, 734 janitor, 738 smoke drift, Google 502 analytics + 504 GTM backups, and the other cron-driven monitors \u2014 the authoritative list is WATCHED_WORKFLOWS below). For each one it upserts ONE rolling alert issue PER WATCHED WORKFLOW, and closes that issue on the next success of that same workflow. The marker is keyed by workflow name precisely so a green run of one watched workflow can never close another's alert \u2014 with a dozen workflows watched, a shared marker would let a weekly job's success silently clear a daily job's outage.  IT IS NO LONGER HUB-ONLY (#1296). Until 2026-09-12 the target was `context.repo`, so every scheduled workflow in every satellite repo failed silently forever. The cost was measured: `FFC-IN-FFC_Single_Page_Template`'s Security Audit \u2014 the canonical template the 78-repo FFC-EX fleet derives from \u2014 was red every day from 2026-09-02 to 2026-09-12 reporting two critical Next.js unauthenticated-RCE advisories, and eleven days of a daily signal produced no notification of any kind (#1295). Nothing was broken; nothing was watching. The satellite list is WATCHED_SATELLITE_WORKFLOWS below, and every alert it raises is opened HERE, in the hub: one place to read, and satellite repos keep clean issue lists.  COVERAGE IS NOW EVERY SCHEDULED WORKFLOW BUT THIS ONE (#932). The watch list originally stopped at \"hub plumbing\" because that was #832's scope; the WHMCS lane (209/210/225/228) and the Azure inventory (320) were excluded for being out of that ticket's scope, not for being unwatchable. The evidence went the other way: 228 failed all four of its scheduled runs, 07-27 through 07-30, and no mechanism said a word \u2014 it surfaced only because a conductor audited `main`'s failure list by hand (#912). The lanes carrying live credentials and a payment/fraud pipeline were the ones with no alerting. Nothing about a WHMCS or Azure cron makes the poll unsound, so the only remaining exclusion is this workflow itself, which cannot watch itself without looping (#752).  POLL, NOT `workflow_run` (#843). This workflow used to trigger on the `workflow_run` completed event. That event has NEVER fired in this repository \u2014 `?event=workflow_run` returns 0 runs all time, while sibling repos show hundreds \u2014 so both this alerter and the Google one (732, now retired into this file) were `active` and had produced exactly zero runs. The alerting layer was dead for six days and nothing could tell us, because a `workflow_run` watcher cannot be tested on demand. The poll can: `workflow_dispatch` below is REQUIRED, not a convenience \u2014 it is what makes this alerter provable. That argument is what the `dry_run` input extends across repositories: the multi-repo sweep can now be rehearsed against live data without writing a single issue.  BEHAVIOUR CHANGE, deliberate: the event saw *every* run; the poll sees only the LATEST completed default-branch run per workflow, so a failure that self-heals between polls is missed. That is an acceptable \u2014 arguably better \u2014 fit, because the rolling issue answers \"is this workflow currently broken?\", which is exactly what latest-run state models. Do not add cursor/state tracking to chase the transient case; it would trade away the simplicity that makes this verifiable.  Consequence worth knowing: the poll model only makes sense for SCHEDULED workflows. For a dispatch-only workflow the \"latest run\" is whatever a human last ran by hand \u2014 a stale red would alert forever and a stale green would mean nothing. `test_watched_workflows_are_actually_scheduled` enforces that, and it is why 501 (workflow_dispatch/workflow_call only) is excluded even though retired 732 watched it.  Ambient GITHUB_TOKEN only, no environment: \u2014 the alerter must never be blocked by the very gate it is watching. That constraint survives the multi-repo change: the satellite repos are public, so their Actions history is readable without widening any credential. If a satellite read ever starts failing, this workflow says so loudly and goes red rather than reporting a clean sweep \u2014 see the unreadable-repo reporting at the end of the script. Reports `cancelled` as well as `failure`: a run cancelled before it reaches a runner (the 2026-07-24 726 incident) executes zero steps and is exactly the kind of silent breakage this workflow exists to surface.  It does NOT alert on a declined or expired approval gate. Those also surface as run-level `failure`, so the run conclusion alone cannot tell \"the job broke\" from \"a human said no\"; the job list can, and `actions: read` already allows reading it. See the discriminator in the step below.",
+      "safetyLevel": "Writes (issues only)",
+      "approvalEnv": "\u2014",
+      "guard": "**polls** every scheduled hub workflow \u2014 and, since #1296, `Security Audit` in satellite repos (the four core `FFC-IN-*` repos, plus `FFC-EX-canary` since #1533), whose scheduled workflows had no alerting at all \u2014 twice hourly (`schedule` + `workflow_dispatch`; the `workflow_run` event has never fired in this repo \u2014 #843) and upserts one rolling issue per watched workflow (marker keyed by workflow name, so only that workflow's own green run closes it); absorbs the retired 732 Google lane (502/504); reports `cancelled`/`timed_out` as well as `failure`, latest completed default-branch run only; does **not** alert on a declined/expired approval gate (no job `failure` + \u22651 job `cancelled` \u21d2 logged via `core.notice`, not an alert) \u2014 an unreadable job list still alerts, and a watched name matching no workflow fails the run loudly, as does a repo whose workflow list cannot be read (a sweep that has gone blind is never reported as a clean one); the run summary prints `repos/watched/checked/failing/...` so an empty result is distinguishable from a sweep that read nothing, `MAX_NEW_ALERTS_PER_RUN` bounds a first sweep, and a `dry_run` dispatch input rehearses the sweep without writing an issue; ambient GITHUB_TOKEN, no external API, ungated by design (must not be blocked by the gate it watches)",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 741,
+      "title": "Repo - Fleet Security Audit Coverage",
+      "apis": [
+        "Org"
+      ],
+      "file": "741-fleet-security-audit-coverage.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Weekly audit of whether each Node app in the FFC-EX fleet has dependency-vulnerability detection wired at all. A repo counts as covered only when it has BOTH `.github/workflows/security-audit.yml` and an `audit:high` script in package.json \u2014 the workflow without the script fails on every run, the script without the workflow never runs. Findings are upserted into a single rolling issue that auto-closes once the fleet is fully covered.  Why (#838): 34 of the 44 Node FFC-EX repos had no detection of any kind, so a published advisory against a charity site was invisible until somebody swept by hand \u2014 and nothing was measuring that, which is why #822's scope was estimated at 13 repos when the real number was 38. This workflow re-derives the fleet from the org listing every run rather than trusting a count carried between sessions.  It also answers the question presence cannot (#889, ledger L06): does each repo's package-lock.json actually RESOLVE? A lockfile that exists but is out of sync with package.json makes `npm ci` exit non-zero, so the nightly audit installs nothing, scans nothing and reports clean \u2014 a covered repo that is not being scanned. The verdict comes from running the real `npm ci --dry-run`, not from re-implementing npm's sync check, so this audit cannot hold a second opinion about semver from the one the fleet's own audits run on.  Read-only: GITHUB_TOKEN reads public repo contents org-wide and lists the org's public repos; the only write is the rolling issue in THIS repo. The lockfile stage additionally reads the npm registry (unauthenticated, no credential, and `npm ci --dry-run` downloads no package) \u2014 that is the one external API this workflow touches, and it is read-only. No environment gate. It reports coverage only and never bumps a dependency \u2014 remediation belongs to 822. Classification/report logic lives in scripts/fleet-audit-coverage-lib.js (unit-tested under tests/workflow-logic/).  Cost of the resolution check: one lockfile download plus one short npm run per Node repo (~44). That is the trade 742 declined \u2014 it never downloads a lockfile because it runs on demand across the whole fleet and writes files. This job is weekly and read-only, so it can afford to be the place that measures.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "weekly coverage audit of dependency-vulnerability detection across the FFC-EX fleet (a repo counts as covered only with BOTH `security-audit.yml` and an `audit:high` script) PLUS a lockfile-resolution check \u2014 real `npm ci --dry-run` per Node repo, since a lockfile that exists but does not resolve makes the nightly audit scan nothing (#889, ledger L06); rolling issue upsert/close on any gap; reports only \u2014 never bumps a dependency or writes to a fleet repo; GITHUB_TOKEN (public reads + own-repo issue), npm registry read-only, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 742,
+      "title": "Repo - Fleet Security Audit Backfill",
+      "apis": [
+        "Org"
+      ],
+      "file": "742-fleet-security-audit-backfill.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Closes the coverage gap that workflow 741 measures: opens one pull request per FFC-EX repo that lacks dependency-vulnerability detection, adding BOTH halves together \u2014 `.github/workflows/security-audit.yml` and the `audit:high` script it runs.  Why a hub workflow and not 34 hand-made PRs (#838): the fleet keeps growing, and a rollout that lives here also covers the 35th repo provisioned next month. The target list is re-derived from the org listing on every dispatch, never read from a checklist, which is the failure #838 was opened about (its scope was estimated at 13 repos when the real number was 38).  Never pushes a default branch \u2014 every change goes through a PR on the target repo. Never bumps a dependency: making the vulnerabilities visible is this workflow's job, upgrading them is #822's. A newly-wired repo whose audit goes red is this working correctly.  Two-job split so a preview costs nothing and needs nobody: - plan  \u2014 ungated, GITHUB_TOKEN, read-only. `dry_run=true` (the default) stops here, so anyone can see the exact planned diff without an approval. - apply \u2014 `dry_run=false` only, gated `github-prod` (a cross-repo write genuinely needs CBM_TOKEN). Acts on the plan the gate approver saw.  Decision logic lives in scripts/fleet-audit-backfill-lib.js behind scripts/fleet-audit-backfill.js, unit-tested under tests/workflow-logic/.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod (apply job only)",
+      "guard": "closes the gap 741 measures: opens one PR per uncovered FFC-EX repo adding BOTH halves of the audit pair (`security-audit.yml` + the `audit:high` script) in a single commit, never a `partial`; cron staggered deterministically by repo name across 06:00\u201306:59, skipping the crowded `:17`; `dry_run` (default true) runs the ungated `plan` job only, so a preview needs no approval; never pushes a target's default branch and never bumps a dependency (#822 owns remediation); repos with no `package-lock.json` are reported, not wired",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 743,
+      "title": "Website - Fleet Security Header Audit",
+      "apis": [],
+      "file": "743-fleet-security-header-audit.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Weekly audit of the security headers each FFC-delivered site ACTUALLY SERVES.  Why (#884): every FFC template ships `public/_headers`, and on this stack the file does nothing. `_headers` is a Cloudflare Pages / Netlify build feature; these sites are a GitHub Pages origin behind a Cloudflare proxy, and neither leg of that path reads it. FFC_Single_Page_Template ships the file with HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP and CORP \u2014 and its live response carries not one of them. The convergence plan was about to copy that file across the fleet and mark the gap closed, which would have produced green checklists and zero headers everywhere.  So this audit asserts on the RESPONSE and never on a file in a repo. Nothing in this repo measured a security header before it (#884). It reports only \u2014 remediation (Cloudflare Transform Rules per zone, and proxying the domains that bypass Cloudflare entirely) is a gated write and belongs elsewhere.  Read-only: plain HTTPS GETs to public websites, no credentials, no API, no environment gate. The only write is the rolling issue in THIS repo. Parsing/classification lives in scripts/fleet-security-header-lib.js (unit-tested under tests/workflow-logic/test_743_security_headers.py).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "weekly audit of the security headers each FFC-delivered site ACTUALLY SERVES (HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP), measured by fetching the live response and never by looking for a file in a repo \u2014 `public/_headers` is inert on this stack, so a source-file check reports coverage that does not exist (#884); scope is every domain in an FFC Cloudflare zone (derived column, not the curated host category); report-only CSP does not count as a CSP and a `<meta>` tag satisfies nothing; rolling issue upsert/close on any gap; plain HTTPS GETs to public sites, no credentials, no external API, GITHUB_TOKEN for the issue only, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 744,
+      "title": "Repo - Public Feed Freshness",
+      "apis": [
+        "GH"
+      ],
+      "file": "744-repo-public-feed-freshness.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Daily outcome check on the PUBLISHED Agentic OS status feed in FFC-IN-ffcadmin.org \u2014 the data behind https://ffcadmin.org/agentic-os/.  Why (#977): three separate mechanisms are supposed to keep that page current, and none of them checks whether its data is fresh. #921 (via 740) watches whether 502 succeeds, not whether its PR merged. #908 watches data-refresh PRs hanging behind main, not the publisher never opening one. #771 watches drift between the two copies, not both being equally stale. All three are PROCESS checks, and every one of them was green while the public feed sat three days old \u2014 502's deliver job had been failing since 2026-07-29 on a dead PAT (#848), and nobody connected the two.  This workflow asserts the outcome instead: how old is the timestamp the public page is actually serving. That catches all three causes above plus the next unknown one, and it is cheap.  Every published copy is checked and reported BY PATH rather than averaged, because copies are written separately and can disagree (#771). There is one copy as of 2026-08-11: FFC-IN-ffcadmin.org#904 deleted the dead `src/` render and #1180 deregistered it here. The by-path reporting stays regardless of the count \u2014 it is what makes a single unobserved path a finding instead of a smaller average.  A path that is missing, unreadable, or carries an absent, empty, non-ISO or future `generated_at` is reported as a FINDING, never as fresh. \"Could not check\" and \"checked, fine\" are different answers, and collapsing them is the exact fail-open this workflow exists to close (ledger L02).  Credentials: NONE beyond the ambient GITHUB_TOKEN. The two files are public and the only write is one issue in this repository. Using `read-all-cbm-github-pat` here would be circular: a freshness monitor that depends on the credential whose death it exists to reveal goes dark at precisely the moment it is needed. No Key Vault access, no environment, no approval gate.  Classification + report logic lives in scripts/public-feed-freshness-lib.js (unit-tested under tests/workflow-logic/).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "daily OUTCOME check on the published Agentic OS status feed in `FFC-IN-ffcadmin.org` (`agentic-os-status.json`, both the `public/data/` and `src/data/` copies), asserting how old the timestamp the public page actually serves is \u2014 the three existing mechanisms are all PROCESS checks (#921 watches whether 502 succeeds, #908 watches PRs stuck behind `main`, #771 watches drift between the two copies) and every one of them was green while the page sat three days stale (#977); stale after 36h, so one missed daily tick does not report; a path that is missing, unreadable, or carries an absent/empty/non-ISO/future `generated_at` is a finding and never a pass, and a registered path the run produced no observation for is reported rather than skipped; rolling issue upsert/close; **deliberately holds no Key Vault credential** \u2014 ambient GITHUB_TOKEN only, since a monitor depending on the credential whose death it reveals goes dark when it is needed; ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 745,
+      "title": "Repo - Agentic OS Board Audit",
+      "apis": [
+        "GH"
+      ],
+      "file": "745-agentic-os-board-audit.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod-read"
+      ],
+      "description": "Runs scripts/audit-agentic-os-board.py daily against the public \"Agentic OS\" board (org project #9) and reports to the Conductor Log (#719) when \u2014 and only when \u2014 the audit has something to say.  WHY A WORKFLOW AND NOT A SCRIPT (#969). The script landed in #968 and works: it found four real defects the first time it was pointed at the live board. But nothing invoked it, and a script that runs when a human remembers to run it is the same category of assurance as not having it. The board has NO auto-add automation \u2014 org project #9 enables only `Auto-add sub-issues`, while `Item closed` and `Pull request merged` are disabled \u2014 so every card and every Status transition is placed by hand, and that is not going to change. This audit is the compensating control, and a compensating control on a manual process has to be automatic or it inherits the same failure mode. It had already failed twice in two runs by the time #969 was filed, in both directions, and run 62's mess sat unnoticed for ~6 hours.  UNGATED, DELIBERATELY. `github-prod-read` has no required reviewers. A daily read-only audit pinned to a gated environment parks at an approval gate that nobody is watching at 07:47 UTC and is eventually reaped by janitor 734 \u2014 which is #834 exactly, and what tests/workflow-logic/test_gated_env_hygiene.py exists to prevent.  THE CREDENTIAL IS NOT read-all-cbm-github-pat, and that is a deviation from 969's text. The audit needs a real PAT \u2014 the ambient GITHUB_TOKEN is repository-scoped and cannot read an ORG-level ProjectsV2 board \u2014 but the secret #969 named has been dead since 2026-07-29T22:26Z (#848: 502's deliver job has failed on a 401 every day since). Wiring a new daily workflow to it would ship a guaranteed-red cron and manufacture a 740 alert on its first tick. This follows 726 instead: the same reader identity on the same ungated lane, loading read-all-cbm-ffc-copilot-mcp-github-pat, which 321 reported live on 2026-08-01T10:05Z. Key Vault stays the single source of truth (#844); rotation is a new KV version and no GitHub change.  SILENT WHEN CLEAN, following 734 and #967. A daily \"the board is clean\" comment on #719 trains everyone to stop reading the thread. Silence is reserved for the one outcome that established something: the audit ran, read both sides, and found nothing. An audit that could not complete is reported, never skipped.  Read-only against GitHub: no card is added, no Status is set, nothing is closed. The only write of any kind is the Conductor Log comment, which uses the ambient GITHUB_TOKEN and never the Key Vault PAT \u2014 an own-repo issue write belongs on the ambient token (#834's lesson from 726).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "github-prod-read",
+      "guard": "daily audit of the public Agentic OS board (org project #9) against the real backlog, running `scripts/audit-agentic-os-board.py` \u2014 which #968 shipped and nothing invoked, making it assurance only when a human remembered (#969); the board has NO auto-add so every card and Status is placed by hand and the audit is the compensating control, which on a manual process has to be automatic or it inherits the same failure mode; reports the three sets (missing from board / no Status / closed-or-merged but not `Done`) to the Conductor Log and is SILENT when clean, following 734; a run that could not read one of its two sides is reported as INCOMPLETE and never as clean, since the script exits 1 for both findings and enumeration failure and the exit code alone cannot tell them apart; read-only against GitHub (adds no card, sets no Status, closes nothing), Key Vault PAT on the reader identity for the org-level ProjectsV2 read the ambient token cannot do, ambient GITHUB_TOKEN for the issue comment, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 746,
+      "title": "Repo - Bulk Enable GitHub Pages",
+      "apis": [
+        "Repo"
+      ],
+      "file": "746-bulk-enable-pages.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "732 can create a stub FFC-EX-<domain> repo without GitHub Pages turned on (EnablePages defaults false there, and re-dispatching 732 for an EXISTING repo just gets skipped by its own preflight \u2014 it has no \"fix up an existing repo\" path). This workflow is that follow-up: for each domain, enable Pages on the GitHub-default URL (build_type=workflow, no CNAME, never touches DNS) and dispatch the repo's own deploy.yml so the site actually builds and serves 200. A manual dispatch of deploy.yml is required at all because a repo created via `gh repo create --template` does not fire a push event, so deploy.yml's `workflow_run` trigger (which waits on CI - Build and Test) never fires on its own \u2014 its `workflow_dispatch` trigger is the only way in until a real commit lands.",
+      "safetyLevel": "Writes (gated)",
+      "approvalEnv": "\u2705 github-prod",
+      "guard": "dispatch-only follow-up to 732: enables Pages (build_type=workflow, GitHub-default URL only, no CNAME/DNS) and dispatches deploy.yml on EXISTING FFC-EX-\\<domain\\> repos under ONE approval; 732 can only set Pages at creation time and its own preflight skips a domain whose repo already exists, so this is the only automated path to turn Pages on afterward; ungated preflight skips a domain with no matching repo or no deploy.yml on the default branch, without failing the rest of the batch; idempotent Pages-enable (GET before POST, never touches an already-configured \u2014 possibly custom-domain \u2014 repo); `dry_run` default true",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 747,
+      "title": "Repo - Conductor Liveness",
+      "apis": [
+        "GH"
+      ],
+      "file": "747-conductor-liveness.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Two-hourly OUTCOME check on whether the Conductor \u2014 the locally-run routine that is the only actor with promotion and merge authority \u2014 is still working.  RETIRED 2026-10-19: the local Conductor was retired and supervision moved to the FFC Cloudflare Automation Claude project, which posts no heartbeat to the log (#719). `conductor-silence` is now reported as context (INFO) and never as a finding; `merge-silence` and `pr-growth` keep their verdicts, because whether work is landing is still the outcome this workflow exists to assert.  Why (#1339): the Conductor posted its run 174 END to the Conductor Log (#719) at 2026-09-14T10:20Z and then went quiet for about five days. Nothing noticed. This repo has 17 monitoring workflows (730-746) and every one of them watches something that happens INSIDE GitHub Actions \u2014 waiting runs (734), scheduled-workflow failures (740), board drift (745), feed freshness (744) \u2014 so a routine whose only GitHub footprint is a comment on an issue is invisible to the entire fleet by construction. All 17 were green while 0 agentic-os PRs merged, the open pile grew from 4 to 13, and about 39 consecutive cloud-worker runs each correctly computed \"0 worker-actionable PRs\" and filed it as a normal terminal state. A terminal state reached 39 times in a row is not a terminal state, it is an outage.  744's header already makes this argument one level down: #921 watches whether 502 succeeds, not whether its PR merged; #908 watches PRs hanging behind main, not the publisher never opening one. Same shape, one level up. This workflow asserts the outcome instead \u2014 are the Conductor's comments still arriving, and is work still landing.  Four signals, each reported BY NAME with its measured value and never averaged into a single verdict:  conductor-silence  age of the newest `Run N \u2014 START / END` comment on #719 merge-silence      age of the newest merged agentic-os PR (independent) open-pr-cap        open agentic-os PR count vs the worker cap of 3, CONTEXT pr-growth          monotonic growth in that count across consecutive runs  open-pr-cap is deliberately never a finding on its own. The pile stood at 4 \u2014 above the cap \u2014 throughout the healthy window before the outage, so a level-triggered rule reports every ordinary day and teaches its reader to ignore it. Sustained growth is the shape a stalled supervisor makes, and pr-growth is what reports it.  An unreadable log, an empty comment page, a pattern that no longer matches the log's format (ledger L215), or a timestamp that is absent, empty, non-ISO or in the future is a FINDING, never \"alive\". \"Could not check\" and \"checked, fine\" are different answers and collapsing them is the exact fail-open this workflow exists to close (ledger L02).  Credentials: NONE beyond the ambient GITHUB_TOKEN. The log is a public issue in this repository and so are the PRs. Using a Key Vault PAT here would be circular in 744's sense, carried up a level: a liveness check must not depend on a credential whose death it might need to report, and it must not sit behind an environment gate that only the absent supervisor can approve. No Key Vault access, no environment, no approval gate.  Classification + report logic lives in scripts/conductor-liveness-lib.js (unit-tested under tests/workflow-logic/).",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "two-hourly OUTCOME check on whether the Conductor \u2014 the locally-run routine that is the only actor with promotion and merge authority \u2014 is still working; it went quiet mid-run on 2026-09-14 for ~5 days and nothing noticed, because all 17 monitoring workflows (730-746) watch things that happen INSIDE Actions and the Conductor's only GitHub footprint is its comments on the Conductor Log (#719), so its absence is invisible to the fleet by construction (#1339); four signals reported BY NAME with measured values and never averaged \u2014 `conductor-silence` (age of the newest `Run N \u2014 START / END` comment, warn 6h / alert 12h against an observed ~3h cadence), `merge-silence` (age of the newest merged `agentic-os` PR, the independent second signal, warn 24h / alert 48h), `open-pr-cap` (count vs the worker cap of 3, CONTEXT ONLY \u2014 the pile stood at 4 all through the healthy window, so a level-triggered rule reports every ordinary day) and `pr-growth` (strict monotonic growth across 3 consecutive runs, which is the shape a stalled supervisor actually makes); an unreadable log, an empty comment page, a START/END pattern that matches nothing (ledger L215) or an absent/empty/non-ISO/future timestamp is a finding and never \"alive\"; history carried forward in the rolling issue body; rolling issue upsert/close; **deliberately holds no Key Vault credential and no environment** \u2014 ambient GITHUB_TOKEN only, since a liveness check must not be blocked by a gate only the absent supervisor can approve, nor die with a PAT it might need to report; ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 748,
+      "title": "Repo - Template Provisioning Matrix",
+      "apis": [
+        "Repo"
+      ],
+      "file": "748-template-provisioning-matrix.yml",
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Proves that website provisioning (701) produces a site that passes its OWN CI on either template. For every template x sample charity pair it clones the template's default branch, applies the charity from tests/fixtures/sample-charities.json exactly as 701's content job does (701's real parse script, then scripts/Apply-WebsiteReactTemplate.ps1), and runs the checks that template's own CI runs, then reads the built pages for the charity's own donate/volunteer links (tests/workflow-logic/check_provisioned_build.py).  A red cell means a charity provisioned onto that template would ship a site whose CI fails (and so never deploys), would ship Free For Charity's identity under the charity's name (the templates' drift checks catch that), or would send the charity's donors or volunteers to FFC's own pages (the built-page check catches that).  Read-only: public template clones and a local build, no credentials, no environment gate, no writes anywhere. It runs on PRs that change the provisioning path, weekly (the templates change independently of this repo), and on demand. The fast offline half of the same test runs on every PR as tests/workflow-logic/test_sample_charities.py.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "proves 701's provisioning yields a site that passes its OWN CI on either template: for every template (Footer-Only, Single Page) x sample charity (`tests/fixtures/sample-charities.json`, all fictional) it clones the template's default branch, applies the charity through 701's real parse script and `scripts/Apply-WebsiteReactTemplate.ps1`, then runs that template's format/lint/unit/site-config/drift/build checks; the drift check is what catches Free For Charity's identity left under a charity's name; runs on PRs touching the provisioning path, weekly, and on demand; public template clones and a local build only, no credentials, no writes, ungated",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 749,
+      "title": "Org - Invite Member",
+      "apis": [
+        "Org"
+      ],
+      "file": "749-org-invite-member.yml",
+      "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod",
+        "github-prod-read"
+      ],
+      "description": "Invites one or more GitHub users to the FreeForCharity organization as a member (or admin), or updates the role of an existing member.  Why this exists next to 729 (Repo - Add Collaborator): an org MEMBER gets the org's base permission (Read) on every repo and can be added to teams, whereas an outside collaborator sees only the repos they were explicitly added to. The intended model is \"member for read-everything, 729 for write-where-named\". Nothing here touches repository permissions \u2014 pair it with 729 for the write grant.  Two jobs, one script (`scripts/org-invite-member.sh`): preflight  ungated, github-prod-read, READ PAT. Always runs. Validates the org/users/role and prints the plan (who would be invited, who is already a member, whose invitation is already pending). invite     github-prod (approval gate), WRITE PAT. Skipped entirely on a dry run, so a dry dispatch never parks on the gate or mints a writer credential (#983, test_dry_run_skips_write_gates.py). Runs the identical file with IN_DRY=false.  `dry_run` defaults to TRUE (unlike 729). Dispatch once to read the plan, then again with dry_run=false and approve the gate.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod (invite job only)",
+      "guard": "dry_run default true; ungated `preflight` on `github-prod-read` plans first (user exists, current membership, invitation already pending); the gated `invite` job is skipped at job level on a dry run (#983 shape); `PUT /orgs/{org}/memberships/{user}` is idempotent (re-run safe, never re-sends a pending invite); org membership only \u2014 pair with 729 for a repo write grant",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 750,
+      "title": "Repo - Charity-Lane Duplicate Lookup (read-only)",
+      "apis": [
+        "GH"
+      ],
+      "file": "750-charity-lane-lookup.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Where does this charity already exist? Run by the Onboarding Conductor before it queues a [CHARITY-LANE] item or provisions a repo (epic #1618), so the pipeline never builds a second site for a charity already in flight or live. A cloud session cannot search the whole org (its GitHub proxy serves only attached repos), so the search runs here.  SAFETY. No environment and no credential beyond the job token: it reads public data only (FreeForCharity repo names, org-wide issue/PR search, ffcadmin's docs/sites_list.csv, ProPublica for an EIN). The only write is the optional comment on a hub issue. Free-text inputs reach the script through env, never through ${{ }} in a run body.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "\u2014",
+      "guard": "no environment, no credential beyond the job token; public data only (FreeForCharity repo names, org-wide issue/PR search with a whole-phrase filter, ffcadmin `docs/sites_list.csv`, ProPublica by EIN); the only write is the optional result comment on a hub issue; free-text inputs reach scripts/charity_lane_lookup.py through env",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 751,
+      "title": "Website - Security Overrides Sync (FFC-EX)",
+      "apis": [
+        "GH"
+      ],
+      "file": "751-website-security-overrides-sync.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Brings named FFC-EX sites up to the dependency security floor of the template each one was made from, as one pull request per repo. Never merges.  Why this exists (#1640, epic #1618): the charity lane's Gate 3 CI row counts the site's Security Audit, and on most FFC-EX repos that audit is red in a way Dependabot cannot fix. The open advisory is transitive (`source-map-js` via `postcss`), and Dependabot bumps direct dependencies only. The templates fix it with a `pnpm.overrides` block that older sites lack. Measured 2026-10-12: about 90 open Dependabot PRs, nearly all still failing `pnpm audit (production)`; the same change made by hand turned five in-flight sites green.  What it changes, per repo, and nothing else: - `package.json`: the template's `pnpm.overrides` (template value wins on a shared key, repo-only keys kept, scoped keys a bare pin makes dead dropped), and `next` / `postcss` raised to the template's floor (scripts/fleet-overrides-sync.js); - `pnpm-lock.yaml`, regenerated with the repo's own pinned pnpm; - `types/*.d.ts` copied from the template, only when the build fails without them (Next 16.3 type-checks the test files; the template's matcher types are what fixed that there); - in `package.json`, the template's `@jest/globals` devDependency, only when the build fails on TS2307 for it (allowlisted, scripts/fleet-overrides-sync.js add-dev); - an allowlisted test file (`TEMPLATE_TEST_FILES`) the site already has, replaced with the template's version, only when the build log names it.  Two jobs, the 742 shape: - plan  \u2014 ungated, job token, read-only. Clones each repo anonymously, makes the change, installs, audits and builds. A repo is READY only when its high-level audit passes and it builds. dry_run=true (the default) stops here; the patches are uploaded as an artifact. - apply \u2014 dry_run=false only, gated `github-prod`. Applies exactly the patches the plan produced (the gate approver reviews that plan), pushes one branch per repo and opens a PR. It never merges, never approves and never enables auto-merge: landing is the target repo's merge condition.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod (apply job only)",
+      "guard": "dry_run default true; at most 10 named `FFC-EX-*` repos per run; ungated `plan` job (job token, read-only, no environment) clones each repo anonymously, detects its template from the drift-guard banner (refuses a repo matching neither), merges that template's `pnpm.overrides` and the `next`/`postcss` floor (scripts/fleet-overrides-sync.js), regenerates `pnpm-lock.yaml`, and marks a repo ready only when `pnpm audit --prod --audit-level high` and the build pass; the charity's own build runs with no token in its environment; the gated `apply` job applies exactly the planned patches, refuses any path outside `package.json`, `pnpm-lock.yaml` and `types/*.d.ts`, and opens one PR per repo; never merges, approves or enables auto-merge (#1640)",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 752,
+      "title": "Repo - Merge Queue Backfill (FFC-EX)",
+      "apis": [
+        "GH"
+      ],
+      "file": "752-repo-merge-queue-backfill.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod"
+      ],
+      "description": "Adds the repo-level \"Merge Queue + Branch Up-to-Date\" ruleset to named FFC-EX repos whose default branch has no merge queue. Never changes a repo that already has one, and never touches any other ruleset or setting.  Why this exists (epic #1618, 2026-10-12): GitHub cannot put a merge queue in an organization ruleset, so the queue exists per repo. 44 of 116 FFC-EX repos carried it and 72 did not: 701 never created it, and nothing backfilled it. With a queue on every site, `gh pr merge --auto` always means \"enqueue\", and 707 lands content PRs through the queue (#1654, #1655).  The ruleset body is config/merge-queue-ruleset.json, copied field for field from the one the 44 repos carry (merge method MERGE, ALLGREEN, 5-minute wait, repository-admin bypass).  Two jobs, the 742/751 shape: - plan  - ungated, job token, read-only. Per repo: public, not archived, merge commits not disabled (merge_method MERGE needs them; the job token usually cannot see the setting, so apply re-checks it), and no merge_queue rule on the default branch yet. Prints one `752-plan: <repo> <status> - <reason>` line each to the log. - apply - only when dry_run=false, on `github-prod` (Clarke approves the plan). Creates the ruleset on each ready repo, then re-reads the branch rules to confirm the queue is in force. Prints one `752-apply: <repo> <result>` line each. A 403 here means the PAT lacks Administration write on the repo; it is reported per repo.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod (apply job only)",
+      "guard": "dry_run default true; at most 10 named `FFC-EX-*` repos per run; ungated `plan` job (job token, read-only: public, not archived, merge commits allowed, no `merge_queue` rule yet); `apply` creates only the `config/merge-queue-ruleset.json` ruleset (the one 44 FFC-EX repos already carry), never edits or deletes another ruleset or setting, and re-reads the branch rules to confirm",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 753,
+      "title": "Repo - Charity-Lane Gate Broker (policy-bound approvals)",
+      "apis": [
+        "GH"
+      ],
+      "file": "753-charity-lane-gate-broker.yml",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "charity-lane-broker"
+      ],
+      "description": "Runs scripts/charity_lane_gate.py inside GitHub Actions, so the charity-lane pipeline and the weekly sites list no longer need an operator's PC or an agent session that can call `pending_deployments` (cloud sessions get 403). Approved by Clarke 2026-11-12 (\"yes do all of this\", project thread \"Make charity intake run autonomously\"). Design and threat model: docs/charity-intake-autonomy.md.  What it may do is exactly config/charity-lane-gate-policy.json on `main`: * dispatch one rule's workflow with inputs validated against that rule, identify the single run it created, and approve only the environments the rule lists (live-site check first for Cloudflare writes); * never approve a run it did not dispatch; * post every approval and refusal to the ledger issue.  Three entry points: * workflow_dispatch mode=run      one rule, inputs as a JSON object; * schedule / mode=advance         Gate 1/2: run 232 verdicts, accept each fraud-screened ACCEPT (max 3 per run); * schedule / mode=sequence        the weekly sites list: 601 then 703.  The credential is a fine-grained PAT held in Key Vault, scoped to this repo (Actions RW, Deployments RW, Issues RW, Contents R). The environment `charity-lane-broker` has NO reviewer and a deployment branch policy of `main` only, so the only code that can hold the PAT is reviewed code on main. test_only_753_uses_the_broker_environment (CI) fails any other workflow that names that environment.",
+      "safetyLevel": "Writes (policy approvals)",
+      "approvalEnv": "charity-lane-broker (no reviewer, `main` only)",
+      "guard": "approves environment gates only for runs it dispatched itself, only for the environments one rule in `config/charity-lane-gate-policy.json` lists, after validating every input against that rule (closed set, enum/pattern/maxlen); Cloudflare writes need the live-site check; never 113, 120 with DNS, 211 cancel/fraud, 226 reconcile or multi-order, a paid domain order, or any m365-prod write; daily `advance` accepts at most `advance.max_accepts` (3) fraud-screened ACCEPT orders; weekly `sequence weekly-sites-list` runs 601 then 703; refuses any ref but `main`; manual runs and re-runs only by clarkemoyer (schedules exempt); inputs reach the script via env; every approval and refusal is posted to #1608; loads `wr-all-ffc-charity-lane-broker-github-pat` (fine-grained, this repo only); only 753 may name the environment (test_charity_lane_gate.py); approved by Clarke 2026-11-12",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 754,
+      "title": "Org - Team Membership",
+      "apis": [
+        "Org"
+      ],
+      "file": "754-org-team-membership.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "github-prod",
+        "github-prod-read"
+      ],
+      "description": "Lists the organization's teams, or adds / removes people on one team.  Why this exists: FFC records a verified volunteer by membership of an org team (ffcadmin's `sponsoring-admins`, program plan section 8, docs/volunteer-site-builders.md), and until now only an org owner could change that by hand in the GitHub UI. With this a thread can add a new volunteer on Clarke's word, and he approves one github-prod gate.  Team membership only. Nothing here touches repository permissions: 729 gives a volunteer `push` on their one charity repo, and 749 invites them to the org. Adding someone who is not yet an org member makes GitHub send them an org invitation, and their team membership stays `pending` until they accept.  Two jobs, one script (`scripts/org-team-membership.sh`): preflight  ungated, github-prod-read, READ PAT. Always runs. action=list prints every team and its members; add/remove print the plan (who would be added, who is already on the team or pending). apply      github-prod (approval gate), WRITE PAT. Skipped entirely on a dry run and for action=list, so neither parks on the gate nor mints a writer credential (#983). Runs the identical file with IN_DRY=false.  `dry_run` defaults to TRUE. Dispatch once to read the plan, then again with dry_run=false and approve the gate.",
+      "safetyLevel": "Writes (dry-run default)",
+      "approvalEnv": "\u2705 github-prod (apply job only)",
+      "guard": "dry_run default true; action=list is read only; ungated `preflight` on `github-prod-read` lists teams and members or plans (user exists, current team membership, pending); the gated `apply` job is skipped at job level on a dry run or a list (#983 shape); add/remove are idempotent `PUT`/`DELETE /orgs/{org}/teams/{slug}/memberships/{user}`; `create_team` (default false) makes a closed team with no repository access; never touches org membership or repository permissions",
+      "category": "GitHub (Website + Repo)",
+      "categoryCode": "GH"
+    },
+    {
+      "number": 801,
+      "title": "Candid - Charity Check (EIN)",
+      "apis": [
+        "CANDID"
+      ],
+      "file": "801-candid-charity-check.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "candid-prod-read"
+      ],
+      "description": "Read-only: validates a nonprofit's IRS 501(c)(3) / Pub78 / BMF / OFAC standing via the Candid Charity Check v1 API. Used to verify an applicant's EIN during charity onboarding and to re-verify existing partners. Key comes from Azure Key Vault at run time via OIDC (candid-keys-from-kv); see docs/candid-api-and-mcp.md for the one-time setup.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "candid-prod-read",
+      "guard": "read-only IRS-status lookup; public org data only",
+      "category": "Candid (GuideStar)",
+      "categoryCode": "CANDID"
+    },
+    {
+      "number": 802,
+      "title": "Candid - Essentials Search",
+      "apis": [
+        "CANDID"
+      ],
+      "file": "802-candid-essentials-search.yml",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "environments": [
+        "candid-prod-read"
+      ],
+      "description": "Read-only: searches Candid's nonprofit database (Essentials v4) by EIN, organization name, or keywords and reports name / EIN / location / transparency-seal level / profile URL. Used during charity onboarding to locate an applicant's Candid (GuideStar) profile and seal level. Key comes from Azure Key Vault at run time via OIDC (candid-keys-from-kv); see docs/candid-api-and-mcp.md.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "candid-prod-read",
+      "guard": "read-only profile search; public org data only",
+      "category": "Candid (GuideStar)",
+      "categoryCode": "CANDID"
+    },
+    {
+      "number": 803,
+      "title": "Candid - Seal Widget Check",
+      "apis": [
+        "CANDID"
+      ],
+      "file": "803-candid-seal-check.yml",
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "environments": [],
+      "description": "Read-only: checks each charity's Candid footer badge the way a signed-out visitor meets it. The seal widget must be a real, visible seal, the badge must render in a page, and the shareable profile link must show the full profile. Blank input = self-test against known live answers. No credentials. Runs on a GitHub runner because cloud agent containers cannot reach Candid.",
+      "safetyLevel": "Reads",
+      "approvalEnv": "none (no credentials)",
+      "guard": "read-only signed-out fetch of public seal widgets and profile links",
+      "category": "Candid (GuideStar)",
+      "categoryCode": "CANDID"
     }
   ]
 }

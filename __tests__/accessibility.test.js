@@ -20,8 +20,9 @@ import Roadmap from '@/app/roadmap/page'
 import RoadmapSubmit from '@/app/roadmap/submit/page'
 import RoadmapSponsor from '@/app/roadmap/sponsor/page'
 import RoadmapMethodology from '@/app/roadmap/methodology/page'
-import IntakeHelpHub from '@/app/intake-help/page'
-import BoardRequirements from '@/app/intake-help/board-requirements/page'
+import AgenticOs from '@/app/agentic-os/page'
+import SessionInventory from '@/app/agentic-os/session-inventory/page'
+import AgenticOsArchitecture from '@/app/agentic-os/architecture/page'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 
 describe('Accessibility Tests', () => {
@@ -135,12 +136,19 @@ describe('Accessibility Tests', () => {
       const { container } = render(<RoadmapMethodology />)
       expect(await axe(container)).toHaveNoViolations()
     })
-    it('intake-help hub has no violations', async () => {
-      const { container } = render(<IntakeHelpHub />)
+  })
+
+  describe('Agentic OS Accessibility', () => {
+    it('agentic-os overview page has no violations', async () => {
+      const { container } = render(<AgenticOs />)
       expect(await axe(container)).toHaveNoViolations()
     })
-    it('intake-help board-requirements has no violations', async () => {
-      const { container } = render(<BoardRequirements />)
+    it('session-inventory dashboard has no violations', async () => {
+      const { container } = render(<SessionInventory />)
+      expect(await axe(container)).toHaveNoViolations()
+    })
+    it('architecture page has no violations', async () => {
+      const { container } = render(<AgenticOsArchitecture />)
       expect(await axe(container)).toHaveNoViolations()
     })
   })

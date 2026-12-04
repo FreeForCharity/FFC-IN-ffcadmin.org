@@ -100,7 +100,7 @@ export const volunteerMenu: NavMenu = {
         {
           label: 'Microsoft 365 Administrator',
           href: '/training-plan',
-          description: 'Run M365 email, identity & security — MS-900 + GitHub Foundations.',
+          description: 'Run M365 email, identity & security — AB-900 + GitHub Foundations.',
         },
         {
           label: 'Google Workspace Administrator',
@@ -156,6 +156,11 @@ export const operateMenu: NavMenu = {
           description: 'The workflow catalog: how FFC automates its infrastructure.',
         },
         {
+          label: 'Agentic OS',
+          href: '/agentic-os',
+          description: 'How FFC runs on AI agents: architecture, governance, session inventory.',
+        },
+        {
           label: 'Testing',
           href: '/testing',
           description: 'Testing strategy, live CI status, and best practices.',
@@ -197,10 +202,10 @@ export const operateMenu: NavMenu = {
             'Start here if you run a charity: eligibility, accounts to set up, how to apply.',
         },
         {
-          label: 'Intake Help',
-          href: '/intake-help',
+          label: 'Help for Charities',
+          href: 'https://freeforcharity.org/help-for-charities/',
           description:
-            'Help for charities completing intake: board, contact info, mailing address, and more.',
+            'Application help on freeforcharity.org: board, contact info, mailing address, and more.',
         },
       ],
     },
