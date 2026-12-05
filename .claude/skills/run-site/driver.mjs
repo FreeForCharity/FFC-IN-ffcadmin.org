@@ -28,7 +28,7 @@
 
 import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
-import { existsSync, statSync, accessSync, constants } from 'node:fs'
+import { statSync, accessSync, constants } from 'node:fs'
 import { dirname, resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -37,19 +37,27 @@ import { fileURLToPath } from 'node:url'
 // symlink so we never need `npx playwright install`. Override with
 // CHROME_PATH if needed — validated up front so a bad path fails loudly
 // here instead of as an opaque Playwright launch error later.
+function isExecutableFile(p) {
+  try {
+    if (!statSync(p).isFile()) return false
+    accessSync(p, constants.X_OK)
+    return true
+  } catch {
+    return false
+  }
+}
+
 function resolveChrome() {
   const override = process.env.CHROME_PATH
   if (override) {
-    try {
-      if (!statSync(override).isFile()) throw new Error('not a file')
-      accessSync(override, constants.X_OK)
-    } catch {
+    if (!isExecutableFile(override)) {
       console.error(`CHROME_PATH="${override}" is not an executable file.`)
       process.exit(1)
     }
     return override
   }
-  return ['/opt/pw-browsers/chromium'].find((p) => existsSync(p)) || undefined
+  // statSync follows the symlink, so this checks the real binary behind it.
+  return ['/opt/pw-browsers/chromium'].find(isExecutableFile) || undefined
 }
 const CHROME = resolveChrome()
 
@@ -71,7 +79,8 @@ const DEFAULT_ROUTES = (process.env.ROUTES || '/')
 const routes = process.argv.slice(2)
 const targets = routes.length ? routes : DEFAULT_ROUTES
 
-const slug = (p) => (p.replace(/^\/|\/$/g, '') || 'home').replace(/[^a-z0-9]+/gi, '-')
+// Lowercased so "/About/" and "/about/" can't collide on case-insensitive filesystems.
+const slug = (p) => (p.replace(/^\/|\/$/g, '') || 'home').toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const PASS = '\x1b[32m✓\x1b[0m'
 const FAIL = '\x1b[31m✗\x1b[0m'
