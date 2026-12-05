@@ -17,7 +17,7 @@ Runs automated tests and build verification on all pull requests and pushes to m
 
 ### What it does:
 
-**Build, Test, and Verify Job:**
+**Test and Build Job:**
 
 1. Checks out the code
 2. Installs pnpm (version from the packageManager field, currently 10.34.5)
