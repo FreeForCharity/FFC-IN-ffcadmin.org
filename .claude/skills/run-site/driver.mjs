@@ -79,7 +79,8 @@ const DEFAULT_ROUTES = (process.env.ROUTES || '/')
 const routes = process.argv.slice(2)
 const targets = routes.length ? routes : DEFAULT_ROUTES
 
-// Lowercased so "/About/" and "/about/" can't collide on case-insensitive filesystems.
+// Lowercased so filenames are identical on every filesystem; "/About/" and
+// "/about/" both write about.png (the later route overwrites the earlier).
 const slug = (p) => (p.replace(/^\/|\/$/g, '') || 'home').toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const PASS = '\x1b[32m✓\x1b[0m'
