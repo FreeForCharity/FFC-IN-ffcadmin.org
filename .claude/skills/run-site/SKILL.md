@@ -22,7 +22,7 @@ build are already present. The driver launches the pre-installed browser at
 container** you do **not** run `npx playwright install` — the repo's pinned
 Playwright may want a different browser build than the container ships, and
 pointing at the existing one avoids the mismatch. On a local machine or CI
-without a pre-installed browser, run `npx playwright install chromium` once, or
+without a pre-installed browser, run `pnpm exec playwright install chromium` once, or
 set `CHROME_PATH` to a system Chrome/Chromium.
 
 ## Setup
@@ -42,10 +42,18 @@ pnpm run build      # static export → out/. Do not cancel.
 Serve the export in the background, wait for the port, then drive it:
 
 ```bash
-# 1. Serve out/ on :3000 (this is `pnpm exec serve out -l 3000`)
-nohup pnpm exec serve out -l 3000 >/tmp/preview.log 2>&1 &
+# 1. Serve out/ on :3000. If :3000 already answers, stop: serve 14 would
+#    quietly listen on a random port instead (its --no-port-switching flag is
+#    ignored), and curl and the driver would then test whatever owns :3000.
+#    Run the serve binary directly so $! is the server itself; a `pnpm exec`
+#    wrapper's PID can be killed while the server keeps holding the port.
+if curl -s -o /dev/null http://localhost:3000; then
+  echo "port 3000 is busy; stop that server first (see Troubleshooting)"; exit 1
+fi
+nohup ./node_modules/.bin/serve out -l 3000 >/tmp/preview.log 2>&1 &
 echo $! > /tmp/preview.pid
-timeout 30 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done'
+timeout 30 bash -c 'until grep -q "0.0.0.0:3000" /tmp/preview.log; do sleep 1; done' \
+  || { cat /tmp/preview.log; kill $(cat /tmp/preview.pid); exit 1; }
 
 # 2. Drive it — screenshots the default route set (/)
 node .claude/skills/run-site/driver.mjs
@@ -92,8 +100,9 @@ pnpm run test:e2e   # playwright e2e — needs the pinned browser; see gotcha be
 
 ## Gotchas
 
-- **Cross-origin request failures are not counted as bugs.** Any failed request
-  to an origin other than the page's (a third-party embed, CDN, analytics, etc.)
+- **Cross-origin request failures are not counted as bugs.** Any network-level
+  request failure (no response at all; a third-party HTTP 4xx/5xx is neither
+  counted nor reported) to an origin other than the page's (a third-party embed, CDN, analytics, etc.)
   is counted and reported as "N third-party failed" — the driver does **not**
   fail the run on them; it only fails on same-origin problems. In this sandbox
   these are usually blocked embeds (`ERR_CONNECTION_RESET`), which render blank
@@ -102,8 +111,9 @@ pnpm run test:e2e   # playwright e2e — needs the pinned browser; see gotcha be
   prefetches the RSC payload and aborts those requests on navigate. The driver
   drops any `requestfailed` whose error text contains `ERR_ABORTED` (regardless
   of host), so they never count against a route.
-- **Trailing slashes matter.** The export writes `out/<route>/index.html`, so hit
-  `/privacy-policy/`, not `/privacy-policy`.
+- **Prefer trailing slashes.** The export writes `out/<route>/index.html`. The
+  local `serve` answers `/privacy-policy` too, but GitHub Pages and similar
+  hosts may not, so hit `/privacy-policy/` to match production.
 - **The repo's Playwright browser build ≠ the container's.** `pnpm run test:e2e`
   and any bare `chromium.launch()` may try a build the container doesn't have and
   error with "Executable doesn't exist … run npx playwright install". Do not
@@ -114,7 +124,9 @@ pnpm run test:e2e   # playwright e2e — needs the pinned browser; see gotcha be
 - **`browserType.launch: Executable doesn't exist at …chrome-headless-shell`**:
   Playwright version/browser mismatch. Use the driver (it sets `executablePath`)
   or export `CHROME_PATH=/opt/pw-browsers/chromium`.
-- **`EADDRINUSE` on :3000**: a previous server is still up. Stop it by pidfile
+- **Port 3000 is already in use** (step 1 prints "port 3000 is busy", or
+  `/tmp/preview.log` shows serve listening on some other port): a previous
+  server is still up. Stop it by pidfile
   (`kill $(cat /tmp/preview.pid)`) or port (`fuser -k 3000/tcp`). Avoid
   `pkill -f 'serve'` — that substring also matches the shell running it and kills
   your own command.
