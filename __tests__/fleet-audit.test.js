@@ -238,6 +238,7 @@ describe('analyzeFooter', () => {
       ein: true,
       supportedBy: true,
       projectOf: false,
+      projectOfFFC: false,
       copyrightCurrentYear: true,
       guidestarLink: true,
       statusClaim501c3: true,
@@ -251,11 +252,48 @@ describe('analyzeFooter', () => {
     expect(missingLevelChecks(f)).toEqual([])
   })
 
-  it('accepts the deployed legacy attribution ("A project of" + FFC link)', () => {
+  it('does NOT accept "A project of Free For Charity" (#1895)', () => {
     const legacy = L1_HTML.replace('Supported by', 'A project of')
     const f = analyzeFooter(legacy)
     expect(f.supportedBy).toBe(false)
     expect(f.projectOf).toBe(true)
+    expect(f.projectOfFFC).toBe(true)
+    expect(hasAttribution(f)).toBe(false)
+    expect(passesLevel1(f)).toBe(false)
+  })
+
+  it('does NOT accept "A project of https://freeforcharity.org" (old template line)', () => {
+    const f = analyzeFooter(
+      L1_HTML.replace(
+        'Supported by <a href="https://freeforcharity.org">Free For Charity</a>',
+        'A project of <a href="https://freeforcharity.org">https://freeforcharity.org</a>'
+      )
+    )
+    expect(f.projectOfFFC).toBe(true)
+    expect(hasAttribution(f)).toBe(false)
+  })
+
+  it('fails a footer saying BOTH "Supported by" and "A project of" FFC', () => {
+    // What a fork renders when it keeps the template's parentOrg = FFC.
+    const both = L1_HTML.replace(
+      'Free For Charity</a></p>',
+      'Free For Charity</a> | A project of <a href="https://freeforcharity.org">Free For Charity</a></p>'
+    )
+    const f = analyzeFooter(both)
+    expect(f.supportedBy).toBe(true)
+    expect(f.projectOfFFC).toBe(true)
+    expect(hasAttribution(f)).toBe(false)
+    expect(passesLevel1(f)).toBe(false)
+  })
+
+  it('still accepts "Supported by" FFC next to "A project of" a real fiscal sponsor', () => {
+    const sponsored = L1_HTML.replace(
+      'Free For Charity</a></p>',
+      'Free For Charity</a> | A project of <a href="https://sponsor.example.org">Example Sponsor</a></p>'
+    )
+    const f = analyzeFooter(sponsored)
+    expect(f.projectOf).toBe(true)
+    expect(f.projectOfFFC).toBe(false)
     expect(hasAttribution(f)).toBe(true)
     expect(passesLevel1(f)).toBe(true)
   })
@@ -580,7 +618,9 @@ describe('buildNotes', () => {
 
   it('reports missing attribution only when NEITHER wording is present', () => {
     const s = site({ stage: 'unknown', footer: analyzeFooter(ATTRIBUTION_ONLY_HTML) })
-    expect(buildNotes(s)).toBe('missing: hub link, attribution ("Supported by" / "A project of")')
+    expect(buildNotes(s)).toBe(
+      'missing: hub link, attribution ("Supported by", not "A project of" FFC)'
+    )
   })
 
   it('flags the false status claim prominently on pre-501c3 sites', () => {
@@ -605,12 +645,15 @@ describe('buildNotes', () => {
     )
   })
 
-  it('flags legacy attribution wording (target-standard progress)', () => {
+  it('names the "A project of Free For Charity" wording as the problem', () => {
     const legacy = site({
       stage: 'pre-501c3',
       footer: analyzeFooter(L1_HTML.replace('Supported by', 'A project of')),
     })
-    expect(buildNotes(legacy)).toBe('legacy attribution wording (target: "Supported by")')
+    expect(buildNotes(legacy)).toBe(
+      'missing: attribution ("Supported by", not "A project of" FFC); ' +
+        'says "A project of Free For Charity" (must be "Supported by")'
+    )
   })
 
   it('reports unreachable sites and redirect destinations', () => {
@@ -729,7 +772,7 @@ describe('buildSummary / buildMarkdownReport', () => {
     expect(md).toContain('| falseclaim.org | pre-501c3 | footer asserts 501(c)(3) status |')
     expect(md).toContain('## Attribution-only quick wins (close now)')
     expect(md).toContain(
-      '| quickwin.org | unknown | hub link, attribution ("Supported by" / "A project of") |'
+      '| quickwin.org | unknown | hub link, attribution ("Supported by", not "A project of" FFC) |'
     )
     expect(md).toContain('## Structural gaps (full adoption-checklist retrofit)')
     expect(md).toContain('| bare.org | unknown |')
