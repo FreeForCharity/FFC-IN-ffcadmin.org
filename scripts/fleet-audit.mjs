@@ -201,9 +201,10 @@ export function detectStatusClaim(body) {
   return false
 }
 
-// "A project of" followed (across any inline tags) by FFC's name or domain.
+// "A project of" followed (across inline tags, spaces or &nbsp;, and an optional
+// "the") by FFC's name or domain.
 const PROJECT_OF_FFC_RE =
-  /A\s+project\s+of\s*(?:<[^>]*>\s*)*(?:Free\s*For\s*Charity|(?:https?:\/\/)?(?:www\.)?freeforcharity\.org)/i
+  /A(?:\s|&nbsp;)+project(?:\s|&nbsp;)+of(?:\s|&nbsp;|<[^>]*>)*(?:the(?:\s|&nbsp;)+)?(?:Free(?:\s|&nbsp;)*For(?:\s|&nbsp;)*Charity|(?:https?:\/\/)?(?:www\.)?freeforcharity\.org)/i
 
 /**
  * Check an HTML body against the FFC footer standard. `year` is the

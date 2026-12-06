@@ -273,6 +273,16 @@ describe('analyzeFooter', () => {
     expect(hasAttribution(f)).toBe(false)
   })
 
+  it('does NOT accept "A project of" written with &nbsp; or "the"', () => {
+    for (const phrase of [
+      'A project of&nbsp;<a href="https://freeforcharity.org">Free For Charity</a>',
+      'A&nbsp;project&nbsp;of the Free For Charity',
+    ]) {
+      const f = analyzeFooter(`<footer><p>Supported by Free For Charity | ${phrase}</p></footer>`)
+      expect(f.projectOfFFC).toBe(true)
+    }
+  })
+
   it('fails a footer saying BOTH "Supported by" and "A project of" FFC', () => {
     // What a fork renders when it keeps the template's parentOrg = FFC.
     const both = L1_HTML.replace(
