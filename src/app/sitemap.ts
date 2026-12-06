@@ -202,7 +202,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    ...['development', 'maintenance', 'migration', 'summary'].map((s) => ({
+    ...['development', 'maintenance', 'migration', 'summary', 'host-shutdown'].map((s) => ({
       url: `${SITE_URL}/sites-list/${s}/`,
       lastModified: now,
       changeFrequency: 'weekly' as const,

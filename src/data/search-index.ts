@@ -171,6 +171,14 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'sites list summary counts health',
   },
   {
+    title: 'Host shutdown progress',
+    description:
+      'Progress retiring FFC legacy hosting: what is on each host, what has moved, and the workflows used.',
+    href: '/sites-list/host-shutdown',
+    category: 'Operations',
+    keywords: 'host shutdown hostpapa hostinger krystal interserver wpmu migration cutover',
+  },
+  {
     title: 'Terms of Service',
     description: 'The terms governing use of FFC services and this site.',
     href: '/terms-of-service',
