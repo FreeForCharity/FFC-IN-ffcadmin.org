@@ -7,6 +7,7 @@ const VIEWS = [
   { href: '/sites-list/maintenance', label: 'Maintenance', icon: '🔧' },
   { href: '/sites-list/development', label: 'Development', icon: '🛠️' },
   { href: '/sites-list/summary', label: 'Summary', icon: '🖨' },
+  { href: '/sites-list/host-shutdown', label: 'Host shutdown', icon: '🏁' },
 ]
 
 export function ViewNav({ current }: { current: string }) {
