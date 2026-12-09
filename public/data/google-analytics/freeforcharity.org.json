@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-07T07:27:37Z",
+  "updatedAt": "2026-12-08T07:24:11Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,13 +10,13 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2258",
-    "newUsers": "2407",
-    "sessions": "2678",
-    "screenPageViews": "3349",
-    "engagementRate": "0.38946975354742347",
-    "eventCount": "10421",
-    "keyEvents": "212"
+    "activeUsers": "2244",
+    "newUsers": "2390",
+    "sessions": "2672",
+    "screenPageViews": "3359",
+    "engagementRate": "0.39034431137724551",
+    "eventCount": "10433",
+    "keyEvents": "216"
   },
   "topPages": [
     {
@@ -25,53 +25,53 @@
     },
     {
       "path": "/domains/",
-      "views": "663"
+      "views": "651"
     },
     {
       "path": "/free-charity-web-hosting/",
-      "views": "413"
+      "views": "415"
     },
     {
       "path": "/501c3/",
-      "views": "158"
+      "views": "161"
     },
     {
       "path": "/pre501c3/",
-      "views": "60"
-    },
-    {
-      "path": "/help-for-charities/",
-      "views": "45"
+      "views": "68"
     },
     {
       "path": "/volunteer/",
-      "views": "41"
+      "views": "47"
+    },
+    {
+      "path": "/help-for-charities/",
+      "views": "43"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "31"
-    },
-    {
-      "path": "/free-training-programs/",
-      "views": "27"
+      "views": "29"
     },
     {
       "path": "/guidestar-guide/",
-      "views": "24"
+      "views": "27"
+    },
+    {
+      "path": "/free-training-programs/",
+      "views": "26"
     }
   ],
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1333"
+      "sessions": "1332"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1135"
+      "sessions": "1128"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "161"
+      "sessions": "163"
     },
     {
       "channel": "Referral",
@@ -79,7 +79,7 @@
     },
     {
       "channel": "Unassigned",
-      "sessions": "7"
+      "sessions": "8"
     },
     {
       "channel": "Organic Social",
@@ -88,12 +88,12 @@
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1551",
-    "newUsers": "1527",
-    "sessions": "1923",
-    "screenPageViews": "2110",
-    "engagementRate": "0.38845553822152884",
-    "eventCount": "7147",
-    "keyEvents": "212"
+    "activeUsers": "1525",
+    "newUsers": "1498",
+    "sessions": "1907",
+    "screenPageViews": "2096",
+    "engagementRate": "0.39119035133717883",
+    "eventCount": "7102",
+    "keyEvents": "216"
   }
 }
