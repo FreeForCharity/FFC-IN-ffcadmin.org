@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-08T07:24:11Z",
+  "updatedAt": "2026-12-09T07:28:29Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,90 +10,90 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2244",
-    "newUsers": "2390",
-    "sessions": "2672",
-    "screenPageViews": "3359",
-    "engagementRate": "0.39034431137724551",
-    "eventCount": "10433",
-    "keyEvents": "216"
+    "activeUsers": "2221",
+    "newUsers": "2370",
+    "sessions": "2656",
+    "screenPageViews": "3335",
+    "engagementRate": "0.38893072289156627",
+    "eventCount": "10355",
+    "keyEvents": "206"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "1298"
+      "views": "1297"
     },
     {
       "path": "/domains/",
-      "views": "651"
+      "views": "641"
     },
     {
       "path": "/free-charity-web-hosting/",
-      "views": "415"
+      "views": "405"
     },
     {
       "path": "/501c3/",
-      "views": "161"
+      "views": "165"
     },
     {
       "path": "/pre501c3/",
-      "views": "68"
+      "views": "70"
     },
     {
       "path": "/volunteer/",
-      "views": "47"
+      "views": "52"
     },
     {
       "path": "/help-for-charities/",
-      "views": "43"
+      "views": "39"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "29"
-    },
-    {
-      "path": "/guidestar-guide/",
-      "views": "27"
+      "views": "30"
     },
     {
       "path": "/free-training-programs/",
       "views": "26"
+    },
+    {
+      "path": "/guidestar-guide/",
+      "views": "25"
     }
   ],
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1332"
+      "sessions": "1301"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1128"
+      "sessions": "1143"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "163"
+      "sessions": "164"
     },
     {
       "channel": "Referral",
-      "sessions": "36"
+      "sessions": "37"
     },
     {
       "channel": "Unassigned",
-      "sessions": "8"
+      "sessions": "7"
     },
     {
       "channel": "Organic Social",
-      "sessions": "5"
+      "sessions": "4"
     }
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1525",
-    "newUsers": "1498",
-    "sessions": "1907",
-    "screenPageViews": "2096",
-    "engagementRate": "0.39119035133717883",
-    "eventCount": "7102",
-    "keyEvents": "216"
+    "activeUsers": "1502",
+    "newUsers": "1478",
+    "sessions": "1887",
+    "screenPageViews": "2071",
+    "engagementRate": "0.39056703762586115",
+    "eventCount": "7013",
+    "keyEvents": "206"
   }
 }
