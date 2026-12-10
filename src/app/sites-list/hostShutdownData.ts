@@ -49,6 +49,16 @@ export interface HostShutdownData {
   tooling: Tool[]
 }
 
+// One colour per stage, used by the bars, the legend and the table chips.
+export const STAGE_STYLE: Record<StageId, { bar: string; chip: string }> = {
+  todo: { bar: 'bg-gray-300', chip: 'bg-gray-100 text-gray-700' },
+  backup: { bar: 'bg-sky-400', chip: 'bg-sky-100 text-sky-800' },
+  copy: { bar: 'bg-indigo-500', chip: 'bg-indigo-100 text-indigo-800' },
+  parity: { bar: 'bg-amber-400', chip: 'bg-amber-100 text-amber-900' },
+  cutover: { bar: 'bg-orange-500', chip: 'bg-orange-100 text-orange-900' },
+  done: { bar: 'bg-teal-600', chip: 'bg-teal-100 text-teal-900' },
+}
+
 export function loadHostShutdown(): HostShutdownData | null {
   try {
     const raw = fs.readFileSync(path.join(process.cwd(), 'docs', 'host_shutdown.json'), 'utf8')
