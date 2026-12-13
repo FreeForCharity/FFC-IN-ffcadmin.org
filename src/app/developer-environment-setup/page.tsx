@@ -49,10 +49,11 @@ const agents: Agent[] = [
   {
     name: 'Google Gemini',
     vendor: 'Google',
-    easiest: 'Google Antigravity (agent-first IDE)',
-    easiestHref: '/developer-environment-setup/google-antigravity',
+    easiest: 'Google Antigravity App ($0 free plan, desktop only)',
+    easiestHref: '/site-owner/google-antigravity',
     advanced: [ANTIGRAVITY],
-    ifYouPay: 'Have a Google AI / Gemini plan? Use Gemini.',
+    advancedNote: 'full Antigravity IDE + local builds',
+    ifYouPay: 'Trying to stay 100% free (computer only) or have a Google AI plan? Use Antigravity.',
   },
   {
     name: 'GitHub Copilot',
@@ -122,15 +123,15 @@ const guideCards: GuideCard[] = [
   {
     href: '/developer-environment-setup/google-antigravity',
     name: 'Google Antigravity',
-    tagline: 'Google’s agent-first IDE',
+    tagline: 'Google’s agent-first desktop app & IDE',
     level: 'Advanced',
     gradient: 'from-emerald-500 to-teal-600',
     emoji: '🚀',
     bullets: [
       'Gemini agents built in; add Claude or Codex too',
-      'Dedicated Agent Manager alongside a VS Code-style editor',
+      'Standalone Antigravity App plus full VS Code-style IDE',
       'Local builds, tests, Playwright, and bigger refactors',
-      'Free public preview, sign in with a Google account',
+      '$0 Free Plan with weekly quota (desktop only — no mobile app)',
     ],
   },
 ]
@@ -302,7 +303,15 @@ export default function DeveloperEnvironmentSetupPage() {
                 Our recommendation for new developers is{' '}
                 <strong>Claude at the personal Pro level</strong>, using{' '}
                 <strong>Claude Desktop</strong> on your computer and <strong>Claude Mobile</strong>{' '}
-                on your phone. It is the gentlest on-ramp to the FFC workflow.
+                on your phone. It is the gentlest on-ramp to the FFC workflow. Trying to stay{' '}
+                <strong>100% free ($0)</strong> and only edit from a computer? See our{' '}
+                <Link
+                  href="/site-owner/google-antigravity"
+                  className="underline font-semibold text-emerald-950 hover:text-emerald-700"
+                >
+                  free Google Antigravity guide
+                </Link>{' '}
+                (major limitation: no mobile phone editing).
               </p>
             </div>
           </div>

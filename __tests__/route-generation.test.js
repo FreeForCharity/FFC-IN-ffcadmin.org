@@ -349,6 +349,30 @@ describe('Route Generation Tests', () => {
     })
   })
 
+  describe('Site Owner Google Antigravity Free-Plan Page', () => {
+    const pagePath = path.join(outDir, 'site-owner', 'google-antigravity', 'index.html')
+
+    it('should generate index.html with a self-canonical URL', () => {
+      expect(fs.existsSync(pagePath)).toBe(true)
+      if (fs.existsSync(pagePath)) {
+        const content = fs.readFileSync(pagePath, 'utf-8')
+        expect(content).toContain(
+          '<link rel="canonical" href="https://ffcadmin.org/site-owner/google-antigravity/"/>'
+        )
+      }
+    })
+
+    it('clearly explains the 100% free positioning and desktop-only mobile limitation', () => {
+      if (fs.existsSync(pagePath)) {
+        const content = fs.readFileSync(pagePath, 'utf-8')
+        expect(content).toMatch(/100% free/i)
+        expect(content).toMatch(/mobile phone/i)
+        expect(content).toMatch(/Claude/i)
+        expect(content).toMatch(/ChatGPT/i)
+      }
+    })
+  })
+
   describe('Roadmap & Intake-Help Route Generation', () => {
     const roadmapRoutes = ['roadmap', 'roadmap/submit', 'roadmap/sponsor', 'roadmap/methodology']
     const intakeHelpSlugs = [
