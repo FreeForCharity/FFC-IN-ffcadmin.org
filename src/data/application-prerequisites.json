@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "source": "https://freeforcharity.org/data/application-prerequisites.json",
+  "note": "Generated from FFC-IN-freeforcharity.org src/data/application-prerequisites.ts. Do not edit copies by hand.",
+  "tracks": {
+    "501c3": {
+      "name": "501(c)(3)",
+      "page": "https://freeforcharity.org/501c3/"
+    },
+    "pre501c3": {
+      "name": "Pre-501(c)(3)",
+      "page": "https://freeforcharity.org/pre501c3/"
+    }
+  },
+  "items": [
+    {
+      "key": "github",
+      "label": "GitHub account for your website maintainer",
+      "what": "A personal GitHub username for whoever will edit the website.",
+      "guides": ["github-account"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#maintainer"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#maintainer"
+      }
+    },
+    {
+      "key": "officer-linkedin",
+      "label": "LinkedIn profiles for your Chair, Secretary and Treasurer",
+      "what": "A working personal LinkedIn profile for each of the three officers.",
+      "guides": ["linkedin"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#officer-linkedin"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#officer-linkedin"
+      }
+    },
+    {
+      "key": "facebook-page",
+      "label": "Charity Facebook Page",
+      "what": "A public Facebook Page in the Nonprofit Organization category.",
+      "guides": ["facebook-organization", "facebook"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#charity-social"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#charity-social"
+      }
+    },
+    {
+      "key": "linkedin-page",
+      "label": "Charity LinkedIn Page",
+      "what": "A LinkedIn organization Page for the charity.",
+      "guides": ["linkedin-organization"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#charity-social"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#charity-social"
+      }
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram account",
+      "what": "The charity's public Instagram profile.",
+      "guides": ["instagram-organization"],
+      "501c3": {
+        "requirement": "optional",
+        "fieldGuide": "https://freeforcharity.org/501c3/#other-social"
+      },
+      "pre501c3": {
+        "requirement": "optional",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#other-social"
+      }
+    },
+    {
+      "key": "candid",
+      "label": "Candid (GuideStar) profile",
+      "what": "A claimed Candid profile, with its public and full profile links.",
+      "guides": ["candid-organization"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#candid"
+      },
+      "pre501c3": {
+        "requirement": "optional",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#candid"
+      }
+    },
+    {
+      "key": "zeffy",
+      "label": "Zeffy donation form",
+      "what": "A live Zeffy donation form (free; the charity keeps 100%).",
+      "guides": ["zeffy-organization"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#donations-volunteers"
+      },
+      "pre501c3": {
+        "requirement": "optional",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#donations-volunteers"
+      }
+    },
+    {
+      "key": "idealist",
+      "label": "Idealist volunteer page",
+      "what": "An Idealist organization page that lists your volunteer opportunities.",
+      "guides": ["idealist-organization"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#donations-volunteers"
+      },
+      "pre501c3": {
+        "requirement": "optional",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#donations-volunteers"
+      }
+    },
+    {
+      "key": "public-phone",
+      "label": "Public phone number (Google Voice)",
+      "what": "A phone number you are happy to show in the website footer.",
+      "guides": ["google-voice"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#public-contact"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#public-contact"
+      }
+    },
+    {
+      "key": "techsoup",
+      "label": "TechSoup validation",
+      "what": "Whether TechSoup has validated your organization yet.",
+      "guides": ["techsoup"],
+      "501c3": {
+        "requirement": "not-asked",
+        "fieldGuide": "https://freeforcharity.org/501c3/#techsoup-email"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#techsoup-email"
+      }
+    },
+    {
+      "key": "ai-assistant",
+      "label": "AI assistant for your team",
+      "what": "Which AI tools your team uses, and how you plan to use them.",
+      "guides": ["ai-assistant-organization"],
+      "501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/501c3/#certifications"
+      },
+      "pre501c3": {
+        "requirement": "required",
+        "fieldGuide": "https://freeforcharity.org/pre501c3/#certifications"
+      }
+    }
+  ]
+}
