@@ -41,6 +41,10 @@ export interface SiteData {
   nsMatch: string
   redirectTarget: string
   lighthouse: string
+  // IRS status of the charity's EIN (Pub 78 / revocation list), from
+  // workflow 237 via 703. A label only; the EIN itself is never in the data.
+  einStatus: string
+  einChecked: string
   // Repo-maintained enrichment (#422) and refresh diff (#425).
   owner: string
   changed: string
@@ -236,6 +240,20 @@ export function lighthouseBadge(score: number): string {
   if (score >= 90) return 'text-green-700 bg-green-100 border-green-200'
   if (score >= 50) return 'text-yellow-700 bg-yellow-100 border-yellow-200'
   return 'text-red-700 bg-red-100 border-red-200'
+}
+
+/**
+ * Badge classes for the EIN Status label written upstream: green "Valid
+ * (Pub 78)", red "Revoked <date>", amber for "Not in Pub 78" / "Not found at
+ * IRS", grey for "No EIN on file" or anything unrecognised.
+ */
+export function einBadge(status: string): string {
+  const s = status.toLowerCase()
+  if (s.startsWith('valid')) return 'text-green-700 bg-green-100 border-green-200'
+  if (s.startsWith('revoked')) return 'text-red-700 bg-red-100 border-red-200'
+  if (s.startsWith('not in') || s.startsWith('not found'))
+    return 'text-yellow-700 bg-yellow-100 border-yellow-200'
+  return 'text-gray-600 bg-gray-100 border-gray-200'
 }
 
 // ---------------------------------------------------------------------------
