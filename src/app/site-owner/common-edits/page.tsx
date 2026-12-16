@@ -19,6 +19,7 @@ interface QuickEdit {
   blurb: string
   prompt: string
   caution?: string
+  link?: { href: string; label: string }
 }
 
 const quickEdits: QuickEdit[] = [
@@ -72,6 +73,14 @@ const quickEdits: QuickEdit[] = [
       'adjust our brand accent color to <color or hex code>. Keep the text easy to read and make sure the contrast still meets accessibility guidelines.',
     caution:
       'Ask the assistant to confirm the new colors stay accessible (readable contrast) before publishing.',
+  },
+  {
+    title: 'Add the "Powered by Free For Charity" badge',
+    blurb:
+      'Shows supporters your hosting is donated, so their gifts go to your mission. The badge page has the embed code and usage terms.',
+    prompt:
+      'add the "Powered by Free For Charity" badge to our footer, using the embed code and terms on https://freeforcharity.org/badge/.',
+    link: { href: 'https://freeforcharity.org/badge/', label: 'Get the badge and its embed code' },
   },
 ]
 
@@ -149,6 +158,18 @@ export default function CommonEditsCookbookPage() {
                   changed before publishing, and once I approve and the checks pass, publish
                   it.&rdquo;
                 </PromptBox>
+                {edit.link && (
+                  <p className="mt-3 text-sm">
+                    <a
+                      href={edit.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-emerald-700 underline hover:text-emerald-900"
+                    >
+                      {edit.link.label} →
+                    </a>
+                  </p>
+                )}
                 {edit.caution && (
                   <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-xs text-amber-900">
                     <strong>Tip:</strong> {edit.caution}

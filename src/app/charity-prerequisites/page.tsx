@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 import FocusStatement from '@/components/FocusStatement'
 import { getSetupGuide } from '@/data/setup-guides'
+import applicationPrerequisites from '@/data/application-prerequisites.json'
 import {
   ACCEPT_INVITATION_PATH,
   GITHUB_INVITE_GUIDANCE,
@@ -90,6 +91,108 @@ const PERSONAL_PREREQS = [
 
 /** Organizational prerequisites that come once the charity is recognized. */
 const ORG_PREREQS = ['techsoup', 'goodstack', 'microsoft-365-organization', 'canva-organization']
+
+type Requirement = 'required' | 'optional' | 'not-asked'
+type TrackKey = '501c3' | 'pre501c3'
+type TrackEntry = { requirement: string; fieldGuide: string }
+type PrerequisiteItem = {
+  key: string
+  label: string
+  what: string
+  guides: string[]
+} & Record<TrackKey, TrackEntry>
+
+/** Synced from freeforcharity.org by scripts/sync-application-prerequisites.mjs. */
+const APPLICATION_ITEMS = applicationPrerequisites.items as PrerequisiteItem[]
+const TRACKS: { key: TrackKey; name: string }[] = [
+  { key: '501c3', name: '501(c)(3)' },
+  { key: 'pre501c3', name: 'Pre-501(c)(3)' },
+]
+
+const REQUIREMENT_STYLE: Record<Requirement, { label: string; className: string }> = {
+  required: { label: 'Required', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  optional: { label: 'Optional', className: 'bg-gray-50 text-gray-700 border-gray-200' },
+  'not-asked': { label: 'Not asked', className: 'bg-white text-gray-500 border-gray-200' },
+}
+
+function RequirementCell({ entry, trackName }: { entry: TrackEntry; trackName: string }) {
+  const style = REQUIREMENT_STYLE[entry.requirement as Requirement] ?? REQUIREMENT_STYLE.optional
+  const badge = (
+    <span
+      className={`inline-block rounded-full border px-2 py-0.5 text-xs font-semibold ${style.className}`}
+    >
+      {style.label}
+    </span>
+  )
+  if (entry.requirement === 'not-asked') return badge
+  return (
+    <span className="flex flex-col items-start gap-1">
+      {badge}
+      <a
+        href={entry.fieldGuide}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs text-blue-700 underline hover:text-blue-900"
+      >
+        See the {trackName} field
+      </a>
+    </span>
+  )
+}
+
+function ApplicationChecklist() {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+      <table className="min-w-full text-left text-sm">
+        <caption className="sr-only">What the charity application asks for, by track</caption>
+        <thead className="bg-gray-50 text-gray-700">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-semibold">
+              What the application asks for
+            </th>
+            {TRACKS.map((t) => (
+              <th key={t.key} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+                {t.name}
+              </th>
+            ))}
+            <th scope="col" className="px-4 py-3 font-semibold">
+              How to set it up
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {APPLICATION_ITEMS.map((item) => (
+            <tr key={item.key} id={`prereq-${item.key}`}>
+              <th scope="row" className="px-4 py-3 align-top font-normal">
+                <span className="block font-semibold text-gray-900">{item.label}</span>
+                <span className="block text-gray-600">{item.what}</span>
+              </th>
+              {TRACKS.map((t) => (
+                <td key={t.key} className="px-4 py-3 align-top">
+                  <RequirementCell entry={item[t.key]} trackName={t.name} />
+                </td>
+              ))}
+              <td className="px-4 py-3 align-top">
+                {item.guides
+                  .map((slug) => getSetupGuide(slug))
+                  .filter((g): g is NonNullable<typeof g> => Boolean(g))
+                  .map((g) => (
+                    <Link
+                      key={g.slug}
+                      href={`/guides/${g.slug}`}
+                      className="block text-blue-700 underline hover:text-blue-900"
+                    >
+                      {g.shortTitle}
+                    </Link>
+                  ))}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 
 function GuideChips({ slugs }: { slugs: string[] }) {
   const guides = slugs
@@ -209,6 +312,16 @@ export default function CharityPrerequisitesPage() {
             hub.
           </p>
           <GuideChips slugs={PERSONAL_PREREQS} />
+
+          <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
+            What the application asks for
+          </h3>
+          <p className="text-gray-600 text-sm mb-4 max-w-3xl">
+            This list comes straight from the application on freeforcharity.org, so it always
+            matches the form. Each row says whether your track requires it and links to the field
+            that asks for it.
+          </p>
+          <ApplicationChecklist />
         </section>
 
         {/* Step 3: Organizational prerequisites */}

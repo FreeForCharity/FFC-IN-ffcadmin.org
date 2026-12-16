@@ -60,16 +60,18 @@ export default function PageHeader({ page }: PageHeaderProps) {
               Apply at freeforcharity.org →
             </a>
           </p>
-          <p className="text-blue-900 sm:text-right">
-            <a
-              href={page.publicSourceUrl}
-              className="underline hover:no-underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Public version for charity visitors →
-            </a>
-          </p>
+          {page.publicSourceUrl && (
+            <p className="text-blue-900 sm:text-right">
+              <a
+                href={page.publicSourceUrl}
+                className="underline hover:no-underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Public version for charity visitors →
+              </a>
+            </p>
+          )}
         </div>
         {page.relatedFfcAdminPaths && page.relatedFfcAdminPaths.length > 0 && (
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 text-sm text-blue-900">

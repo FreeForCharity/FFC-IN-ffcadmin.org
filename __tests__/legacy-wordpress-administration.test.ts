@@ -30,14 +30,21 @@ describe('Legacy WordPress Administration data', () => {
     }
   })
 
-  test('every page declares a public-source URL on freeforcharity.org', () => {
-    for (const page of LEGACY_WP_ADMIN_PAGES) {
+  test('every public-source URL is on freeforcharity.org', () => {
+    for (const page of LEGACY_WP_ADMIN_PAGES.filter((p) => p.publicSourceUrl)) {
       expect(page.publicSourceUrl).toMatch(/^https:\/\/freeforcharity\.org\//)
     }
   })
 
+  test('the escalation runbook has no public version to link (it 404s)', () => {
+    const runbook = LEGACY_WP_ADMIN_PAGES.find((p) => p.slug === 'wordpress-escalation-runbook')
+    expect(runbook?.publicSourceUrl).toBeUndefined()
+  })
+
   test('public-source URLs are unique', () => {
-    const urls = LEGACY_WP_ADMIN_PAGES.map((p) => p.publicSourceUrl)
+    const urls = LEGACY_WP_ADMIN_PAGES.flatMap((p) =>
+      p.publicSourceUrl ? [p.publicSourceUrl] : []
+    )
     expect(new Set(urls).size).toBe(urls.length)
   })
 
