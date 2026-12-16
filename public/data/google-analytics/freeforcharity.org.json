@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14T07:38:51Z",
+  "updatedAt": "2026-12-15T07:29:12Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,18 +10,18 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2221",
-    "newUsers": "2332",
-    "sessions": "2682",
-    "screenPageViews": "3309",
-    "engagementRate": "0.38105891126025354",
-    "eventCount": "10314",
-    "keyEvents": "204"
+    "activeUsers": "2122",
+    "newUsers": "2144",
+    "sessions": "2576",
+    "screenPageViews": "3004",
+    "engagementRate": "0.359860248447205",
+    "eventCount": "9602",
+    "keyEvents": "203"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "1205"
+      "views": "924"
     },
     {
       "path": "/domains/",
@@ -33,7 +33,7 @@
     },
     {
       "path": "/501c3/",
-      "views": "179"
+      "views": "180"
     },
     {
       "path": "/pre501c3/",
@@ -45,7 +45,7 @@
     },
     {
       "path": "/volunteer/",
-      "views": "50"
+      "views": "48"
     },
     {
       "path": "/help-for-charities/",
@@ -53,7 +53,7 @@
     },
     {
       "path": "/site-owner/training/",
-      "views": "29"
+      "views": "27"
     },
     {
       "path": "/free-training-programs/",
@@ -63,23 +63,23 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1325"
+      "sessions": "1233"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1131"
+      "sessions": "1121"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "168"
+      "sessions": "166"
     },
     {
       "channel": "Referral",
-      "sessions": "46"
+      "sessions": "43"
     },
     {
       "channel": "Unassigned",
-      "sessions": "7"
+      "sessions": "8"
     },
     {
       "channel": "Organic Social",
@@ -88,12 +88,12 @@
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1503",
-    "newUsers": "1479",
-    "sessions": "1899",
-    "screenPageViews": "2082",
-    "engagementRate": "0.39231174302264349",
-    "eventCount": "7032",
-    "keyEvents": "204"
+    "activeUsers": "1494",
+    "newUsers": "1473",
+    "sessions": "1883",
+    "screenPageViews": "2058",
+    "engagementRate": "0.394583112055231",
+    "eventCount": "6966",
+    "keyEvents": "203"
   }
 }
