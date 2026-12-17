@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:23:25Z",
+  "generated_at": "2026-12-17T07:24:41Z",
   "org": "FreeForCharity",
   "repo": "FreeForCharity/FFC-Cloudflare-Automation",
   "repos": [
@@ -16,10 +16,145 @@
       "title": "Conductor liveness: merge-silence ALERT",
       "state": "open",
       "assignee": null,
-      "updated_at": "2026-12-16T06:28:45Z",
+      "updated_at": "2026-12-17T06:33:30Z",
       "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2048",
       "labels": [
         "bug",
+        "agentic-os"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1744,
+      "title": "🚨 Copilot review is quota-refused for `clarkemoyer` — the account every agent uses — so condition 2 fails on every agent-opened PR while a human member's PRs review fine (org billing-source fix)",
+      "state": "open",
+      "assignee": "clarkemoyer",
+      "updated_at": "2026-12-17T06:30:35Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1744",
+      "labels": [
+        "bug",
+        "agentic-os",
+        "blocked"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1743,
+      "title": "condition 2 reads the Copilot check run on the head only, defeating the \"earlier commit\" clause it implements",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-17T06:22:55Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1743",
+      "labels": [
+        "bug",
+        "agentic-os"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1971,
+      "title": "Copilot code review has not run here since 2026-11-30, and the AGENTS.md re-request remedy returns 201 Created while doing nothing",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-17T03:25:16Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1971",
+      "labels": [
+        "agentic-os",
+        "claimed"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 2058,
+      "title": "726's ruleset audit never reads bypass_actors, so an OrganizationAdmin bypass on the ruleset that gates merge condition 2 is invisible to the fleet audit",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T18:21:18Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2058",
+      "labels": [
+        "bug",
+        "agentic-os",
+        "agent-ready"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1445,
+      "title": "WHMCS orders held in Fraud status (FraudLabs Pro review)",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T13:32:01Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1445",
+      "labels": [
+        "agentic-os",
+        "whmcs"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1797,
+      "title": "The stand-in clause gates on \"no check run\" but excludes \"a Copilot failure\", and this outage's refusal has neither — so an actively-REFUSED PR qualifies for a Claude stand-in (exercised on #1790 and #1795 today)",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T12:21:00Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1797",
+      "labels": [
+        "bug",
+        "documentation",
+        "agentic-os",
+        "agent-ready"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 2057,
+      "title": "Public Agentic OS status feed is stale or unreadable",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T10:15:41Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2057",
+      "labels": [
+        "bug",
+        "agentic-os"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1603,
+      "title": "Key Vault credential health: dead, expiring, or unverifiable credentials",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T09:27:10Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1603",
+      "labels": [
+        "security",
+        "agentic-os",
+        "priority: high"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1714,
+      "title": "740 cannot see a duplicate of its own rolling alert: #1659 and #1700 share one marker for 745, and `open.find` orphans one of them permanently",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T08:21:08Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1714",
+      "labels": [
+        "bug",
+        "agentic-os",
+        "agent-ready"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 719,
+      "title": "Agentic OS Conductor Log",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T07:49:34Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/719",
+      "labels": [
         "agentic-os"
       ]
     },
@@ -39,72 +174,6 @@
     },
     {
       "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1971,
-      "title": "Copilot code review has not run here since 2026-11-30, and the AGENTS.md re-request remedy returns 201 Created while doing nothing",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-16T00:29:25Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1971",
-      "labels": [
-        "agentic-os",
-        "claimed"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1445,
-      "title": "WHMCS orders held in Fraud status (FraudLabs Pro review)",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-15T13:34:43Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1445",
-      "labels": [
-        "agentic-os",
-        "whmcs"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1603,
-      "title": "Key Vault credential health: dead, expiring, or unverifiable credentials",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-15T09:32:00Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1603",
-      "labels": [
-        "security",
-        "agentic-os",
-        "priority: high"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1714,
-      "title": "740 cannot see a duplicate of its own rolling alert: #1659 and #1700 share one marker for 745, and `open.find` orphans one of them permanently",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-15T08:24:37Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1714",
-      "labels": [
-        "bug",
-        "agentic-os",
-        "agent-ready"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 719,
-      "title": "Agentic OS Conductor Log",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-15T07:51:19Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/719",
-      "labels": [
-        "agentic-os"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
       "number": 2049,
       "title": "classify-merge-lane.py guards its own file but not scripts/copilot_review_condition2.py, so a change to the condition-2 implementation classifies AGENT",
       "state": "open",
@@ -115,20 +184,6 @@
         "bug",
         "agentic-os",
         "testing"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1744,
-      "title": "🚨 Copilot review is quota-refused for `clarkemoyer` — the account every agent uses — so condition 2 fails on every agent-opened PR while a human member's PRs review fine (org billing-source fix)",
-      "state": "open",
-      "assignee": "clarkemoyer",
-      "updated_at": "2026-12-14T09:22:03Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1744",
-      "labels": [
-        "bug",
-        "agentic-os",
-        "blocked"
       ]
     },
     {
@@ -265,21 +320,6 @@
       "labels": [
         "documentation",
         "agentic-os"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1797,
-      "title": "The stand-in clause gates on \"no check run\" but excludes \"a Copilot failure\", and this outage's refusal has neither — so an actively-REFUSED PR qualifies for a Claude stand-in (exercised on #1790 and #1795 today)",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-09T08:13:20Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1797",
-      "labels": [
-        "bug",
-        "documentation",
-        "agentic-os",
-        "agent-ready"
       ]
     },
     {
@@ -776,19 +816,6 @@
         "bug",
         "agentic-os",
         "agent-ready"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1743,
-      "title": "condition 2 reads the Copilot check run on the head only, defeating the \"earlier commit\" clause it implements",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-11-15T00:26:10Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1743",
-      "labels": [
-        "bug",
-        "agentic-os"
       ]
     },
     {
@@ -3174,14 +3201,29 @@
   "ready_issues": [
     {
       "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1689,
-      "title": "guard_bash rule 8 reads an absolute --input path as the gh api endpoint and blocks a correct call",
+      "number": 2058,
+      "title": "726's ruleset audit never reads bypass_actors, so an OrganizationAdmin bypass on the ruleset that gates merge condition 2 is invisible to the fleet audit",
       "state": "open",
       "assignee": null,
-      "updated_at": "2026-12-16T03:20:11Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1689",
+      "updated_at": "2026-12-16T18:21:18Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2058",
       "labels": [
         "bug",
+        "agentic-os",
+        "agent-ready"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1797,
+      "title": "The stand-in clause gates on \"no check run\" but excludes \"a Copilot failure\", and this outage's refusal has neither — so an actively-REFUSED PR qualifies for a Claude stand-in (exercised on #1790 and #1795 today)",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T12:21:00Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1797",
+      "labels": [
+        "bug",
+        "documentation",
         "agentic-os",
         "agent-ready"
       ]
@@ -3192,8 +3234,22 @@
       "title": "740 cannot see a duplicate of its own rolling alert: #1659 and #1700 share one marker for 745, and `open.find` orphans one of them permanently",
       "state": "open",
       "assignee": null,
-      "updated_at": "2026-12-15T08:24:37Z",
+      "updated_at": "2026-12-16T08:21:08Z",
       "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1714",
+      "labels": [
+        "bug",
+        "agentic-os",
+        "agent-ready"
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1689,
+      "title": "guard_bash rule 8 reads an absolute --input path as the gh api endpoint and blocks a correct call",
+      "state": "open",
+      "assignee": null,
+      "updated_at": "2026-12-16T03:20:11Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1689",
       "labels": [
         "bug",
         "agentic-os",
@@ -3210,21 +3266,6 @@
       "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1826",
       "labels": [
         "bug",
-        "agentic-os",
-        "agent-ready"
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1797,
-      "title": "The stand-in clause gates on \"no check run\" but excludes \"a Copilot failure\", and this outage's refusal has neither — so an actively-REFUSED PR qualifies for a Claude stand-in (exercised on #1790 and #1795 today)",
-      "state": "open",
-      "assignee": null,
-      "updated_at": "2026-12-09T08:13:20Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/1797",
-      "labels": [
-        "bug",
-        "documentation",
         "agentic-os",
         "agent-ready"
       ]
@@ -4616,9 +4657,52 @@
       ]
     }
   ],
-  "ready_count": 103,
+  "ready_count": 104,
   "ready_rule": "Open issues labeled 'agent-ready' and NOT 'claimed': unblocked, one-PR-scoped and carrying acceptance criteria — the queue a sandboxed agent can pick from now. An 'agent-ready' issue with an open PR against it carries 'claimed' (applied by workflow 737) and is excluded here until that PR closes; ready_count counts exactly the rows in ready_issues. A strict subset of backlog_issues, which stays the full 'agentic-os' topic set (epics, machine-managed rolling issues, human-blocked items and durable findings all remain counted there).",
   "in_flight_prs": [
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1874,
+      "title": "docs: `gh` is present and REST-capable in the worker sandbox; GraphQL is what is refused",
+      "state": "open",
+      "draft": false,
+      "assignee": null,
+      "updated_at": "2026-12-17T06:29:31Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pull/1874",
+      "labels": [
+        "bug",
+        "documentation",
+        "agentic-os"
+      ],
+      "linked_agentic_issues": [
+        1820,
+        1360,
+        1696,
+        1576,
+        1413,
+        1503,
+        1019
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
+      "number": 1959,
+      "title": "feat(1805): publish each workflow's declared inputs so an input change collides with the guard prose",
+      "state": "open",
+      "draft": false,
+      "assignee": null,
+      "updated_at": "2026-12-17T06:28:30Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pull/1959",
+      "labels": [
+        "agentic-os",
+        "testing"
+      ],
+      "linked_agentic_issues": [
+        1805,
+        1538,
+        1084
+      ]
+    },
     {
       "repo": "FreeForCharity/FFC-Cloudflare-Automation",
       "number": 1973,
@@ -4626,7 +4710,7 @@
       "state": "open",
       "draft": false,
       "assignee": null,
-      "updated_at": "2026-12-16T03:20:16Z",
+      "updated_at": "2026-12-17T03:26:16Z",
       "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pull/1973",
       "labels": [
         "documentation",
@@ -4671,49 +4755,6 @@
       ],
       "linked_agentic_issues": [
         1081
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1874,
-      "title": "docs: `gh` is present and REST-capable in the worker sandbox; GraphQL is what is refused",
-      "state": "open",
-      "draft": false,
-      "assignee": null,
-      "updated_at": "2026-12-15T03:32:59Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pull/1874",
-      "labels": [
-        "bug",
-        "documentation",
-        "agentic-os"
-      ],
-      "linked_agentic_issues": [
-        1820,
-        1360,
-        1696,
-        1576,
-        1413,
-        1503,
-        1019
-      ]
-    },
-    {
-      "repo": "FreeForCharity/FFC-Cloudflare-Automation",
-      "number": 1959,
-      "title": "feat(1805): publish each workflow's declared inputs so an input change collides with the guard prose",
-      "state": "open",
-      "draft": false,
-      "assignee": null,
-      "updated_at": "2026-12-15T03:32:21Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pull/1959",
-      "labels": [
-        "agentic-os",
-        "testing"
-      ],
-      "linked_agentic_issues": [
-        1805,
-        1538,
-        1084
       ]
     },
     {
@@ -4844,15 +4885,8 @@
     }
   ],
   "in_flight_prs_rule": "Open pull requests that are agent work on this backlog, across every repository listed in `repos` — the same org-wide scope as the backlog above, and as the pickup query in AGENTS.md. A PR is listed when it carries the agentic-os label, or when its body references an agentic-os issue in its OWN repository (e.g. 'Closes #123' / 'Refs #123'); a bare #123 is repo-local, so the same number in two repos is two different issues. Both paths genuinely fire: some PRs do carry the label, applied by the authoring agent or by hand, but NO automation applies it (see FFC-Cloudflare-Automation#1070), so the referenced-issue path is what makes this listing reliable rather than best-effort. `open_prs_total` is the unfiltered open-PR count over exactly these same repositories.",
-  "open_prs_total": 77,
+  "open_prs_total": 78,
   "conductor_log": [
-    {
-      "author": "clarkemoyer",
-      "created_at": "2026-12-13T21:40:28Z",
-      "body": "## Cloud worker — landing sweep, 2026-12-13 ~21:10–21:45Z\n\nSix open `agentic-os` PRs, so this was a landing run, not new work. Bootstrap: hooks were **NOT\nWIRED** (`/home/user`, no `.claude` above the clones) and were rendered from the tracked template —\n`guard_bash.py` refused an L50 pipeline later in the same run, so enforcement is observed, not\nassumed. `CLOCK: ok`.\n\n### Cohort state (measured, REST only — GraphQL is 403 for this session class)\n\n| PR        | lane   | CI                      …",
-      "truncated": true,
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/719#issuecomment-7680890651"
-    },
     {
       "author": "clarkemoyer",
       "created_at": "2026-12-14T03:41:45Z",
@@ -4915,16 +4949,23 @@
       "body": "### 745 Agentic OS board audit — 91 finding(s)\n\nBoard: FreeForCharity project #9 (Agentic OS) · `expected=249` `board=717` · repos swept: 162\n\nBoth denominators are printed deliberately: run 62 reported \"0 missing\" off an expected set that was one item short, and a short denominator was the only thing a reader could have found suspicious (#966).\n\n#### Missing from the board: 58\n\n_open `agentic-os` items with no card — add them to org project #9_\n\n- [FreeForCharity/FFC-Cloudflare-Automation#1682]…",
       "truncated": true,
       "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/719#issuecomment-7727719340"
+    },
+    {
+      "author": "github-actions[bot]",
+      "created_at": "2026-12-16T07:49:34Z",
+      "body": "### 745 Agentic OS board audit — 89 finding(s)\n\nBoard: FreeForCharity project #9 (Agentic OS) · `expected=247` `board=717` · repos swept: 162\n\nBoth denominators are printed deliberately: run 62 reported \"0 missing\" off an expected set that was one item short, and a short denominator was the only thing a reader could have found suspicious (#966).\n\n#### Missing from the board: 56\n\n_open `agentic-os` items with no card — add them to org project #9_\n\n- [FreeForCharity/FFC-Cloudflare-Automation#1682]…",
+      "truncated": true,
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/719#issuecomment-7763228851"
     }
   ],
   "conductor_log_rule": "The last 10 comments on the Conductor log issue #719, ordered OLDEST FIRST — element 0 is the oldest of the 10, and the LAST element is the most recent. Each body is redacted and truncated to 500 characters. Hub-only: there is one log. This is a tail, not the whole thread, so an entry's absence means it fell off the end of the window, not that it was never written; and the newest entry here is at most as recent as `generated_at`, never fresher.",
   "pending_gates": [
     {
-      "run_id": 49232403022,
-      "workflow_name": "Clone+deploy ptuganda.org -> FFC-EX-ptuganda.org (dry_run=false)",
-      "environment": "github-prod",
-      "created_at": "2026-12-14T07:06:17Z",
-      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/actions/runs/49232403022"
+      "run_id": 49967447530,
+      "workflow_name": "WHMCS Ticket Reply Batch (dry_run=false)",
+      "environment": "whmcs-prod",
+      "created_at": "2026-12-17T03:25:03Z",
+      "url": "https://github.com/FreeForCharity/FFC-Cloudflare-Automation/actions/runs/49967447530"
     }
   ],
   "pending_gates_scope": "Environment approval gates are a hub concept: FFC's deployment environments live on FreeForCharity/FFC-Cloudflare-Automation alone, so — unlike the backlog and in-flight PR panels above, which are org-wide — this panel covers only that repository."
