@@ -411,8 +411,9 @@ into the categories below.
 - **Cloud file storage (Google Drive or Microsoft OneDrive) + scanning**
   - _What:_ A **Google Drive or Microsoft OneDrive** account, plus the ability to
     **scan documents** (a phone scan app counts), to store the charity's **core
-    files** — state formation/incorporation papers, the IRS determination memo,
-    board documents.
+    files** — state formation/incorporation papers, IRS paperwork, board
+    documents. (These are the charity's own records: FFC never asks for the IRS
+    letter, because it confirms status by EIN.)
   - _You:_ One secure, backed-up home for documents you reuse constantly; scanning
     the IRS memo the moment it arrives means it's never lost.
   - _FFC:_ Clean, organized documents make validation fast, and shared storage
@@ -801,7 +802,10 @@ of stuck onboardings.")
 
 **501(c)(3) track only:**
 
-- IRS 501(c)(3) determination letter
+- Nothing to upload for IRS status: FFC never asks for the IRS determination
+  letter. It looks the organization up by **EIN** on the validation sites it uses
+  (such as the IRS Tax Exempt Organization Search and Candid), so the organization
+  must be findable there by its EIN.
 - Most recent Form 990
 - Annual report (if available)
 - Financial statements (past 2 years)
@@ -828,7 +832,7 @@ status and documentation**:
 | -------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Landing page   | <https://freeforcharity.org/501c3/>                                   | <https://freeforcharity.org/pre501c3/>                                                                           |
 | How you apply  | **WHMCS client portal** (see Section 3)                               | **WHMCS client portal** (see Section 3)                                                                          |
-| Legal status   | Already IRS-recognized; has EIN + **IRS determination letter**        | Not yet recognized; working **IRS Form 1023** + state nonprofit formation + charitable-solicitation registration |
+| Legal status   | Already IRS-recognized; **findable by EIN** on IRS TEOS and Candid    | Not yet recognized; working **IRS Form 1023** + state nonprofit formation + charitable-solicitation registration |
 | Board          | **Seated** legal board (officers)                                     | **Planned** board members                                                                                        |
 | Transparency   | **Candid/GuideStar to Gold** (Form 990, financials); see Sections 5–6 | No 990 yet; GuideStar deferred until recognized                                                                  |
 | Extra accounts | TechSoup, VolunteerMatch, PayPal emphasized                           | Deferred / as-available                                                                                          |
@@ -1005,17 +1009,19 @@ uniformly (see Section 4).
 
 ## 6. Candid / GuideStar seal progression
 
-FFC requires **at minimum the Gold seal**, plus a **board roster + IRS
-determination letter** uploaded on top of the Candid baseline. Below Gold, the
+FFC requires **at minimum the Gold seal**, plus a **board roster** uploaded on
+top of the Candid baseline. FFC does **not** ask for the IRS determination letter:
+it confirms 501(c)(3) status itself by looking the organization up by EIN on the
+validation sites it uses. Below Gold, the
 charity is routed back to "complete your GuideStar Gold seal first" instead of
 to scheduling.
 
-| Seal         | FFC stance              | Charity must supply                                                                                                                                         |
-| ------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Bronze**   | Starting                | Mission statement; address/contact; EIN; leadership names & titles                                                                                          |
-| **Silver**   | Starting                | Program names & descriptions; geographic service areas; goals & beneficiary populations                                                                     |
-| **Gold**     | **Minimum requirement** | Most recent Form 990; audited financials (when available); fiscal-year financial data; DEI data; **+ board roster + IRS determination letter (FFC add-on)** |
-| **Platinum** | Preferred               | Quantitative impact metrics; strategic planning documents / board reports                                                                                   |
+| Seal         | FFC stance              | Charity must supply                                                                                                              |
+| ------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Bronze**   | Starting                | Mission statement; address/contact; EIN; leadership names & titles                                                               |
+| **Silver**   | Starting                | Program names & descriptions; geographic service areas; goals & beneficiary populations                                          |
+| **Gold**     | **Minimum requirement** | Most recent Form 990; audited financials (when available); fiscal-year financial data; DEI data; **+ board roster (FFC add-on)** |
+| **Platinum** | Preferred               | Quantitative impact metrics; strategic planning documents / board reports                                                        |
 
 Charity also supplies three artifacts after publishing: **Full Profile link**,
 **Public Profile link**, and **Seal Code** (embed snippet). Annual ~30-minute
