@@ -114,8 +114,9 @@ _Who reads what:_ a **charity applicant** follows Sections 1–4 (their journey)
 **FFC volunteers/admins** also use Sections 5–8 (the back-office that runs after
 submission). The **Glossary** at the end defines the terms.
 
-1. **Eligibility floor** (Section 1) — US-based, with a US-citizen contact; an
-   active 501(c)(3) **or** the pre-501(c)(3) track.
+1. **Eligibility floor** (Section 1) — US-based, applied for by a lawful US
+   resident in the US, from a US internet connection with no VPN; an active
+   501(c)(3) **or** the pre-501(c)(3) track.
 2. **Phase 0 prerequisites** (Section 2) — devices, the three security tools +
    passkeys, the applicant's personal accounts, and org basics; then create the
    organization **LinkedIn + Facebook Pages**. Ends with the **self-check** (2c).
@@ -141,23 +142,36 @@ submission). The **Glossary** at the end defines the terms.
 A charity must clear these before any application is meaningful. Failing one of
 these generally results in a polite decline rather than a fix-and-retry.
 
-1. **US-based charity** with a **US-citizen point of contact**. (International
-   charities are politely declined — US-only restriction.)
-2. **501(c)(3) status active** — or on the **pre-501(c)(3) track** for
+1. **US-based charity**, and the application is done by a **lawful US
+   resident who is in the US** when they submit it. US citizenship is **not**
+   required. (International charities are politely declined — US-only
+   restriction.)
+2. **Submitted from a US internet (IP) address, not through a VPN.** FFC's fraud
+   screening holds applications that come from outside the US or from behind a
+   VPN.
+3. **A full US mailing address the founder is comfortable being public.** If the
+   founder has no address they're comfortable making public, they get one from a
+   **registered agent service** before applying (see Group F).
+4. **501(c)(3) status active** — or on the **pre-501(c)(3) track** for
    organizations not yet recognized (see Section 1a; this track has its own
    landing page on freeforcharity.org that points into the WHMCS
-   application flow — see Section 3).
-3. **(501(c)(3) track only)** at minimum a Gold Candid (GuideStar) seal (see
+   application flow — see Section 3). An organization that is waiting on its IRS
+   determination is **not yet findable by EIN** in the IRS lookups FFC uses, so it
+   applies on the **pre-501(c)(3) track**.
+5. **(501(c)(3) track only)** at minimum a Gold Candid (GuideStar) seal (see
    Section 6). This is **not** a universal gate — a pre-501(c)(3) organization
    cannot yet hold a Gold seal (no Form 990), and instead works the IRS 1023 /
    state-formation track. Listed here as track-specific, not track-agnostic.
    _Legacy discrepancy: the older `wordpress-service-delivery-stages` page lists
    Gold as an **unqualified** eligibility floor; per the current two-track model
    it is 501(c)(3)-only. The legacy page is the one that needs reconciling._
-4. **Annual revenue under $1 million — a HARD gate.** Measured **per year** (e.g.
-   the most recent Form 990). Organizations at or above $1M/year are declined.
-5. **Priority criterion:** not federally grant-funded. (Drives prioritization,
-   not an absolute bar.)
+6. **Annual revenue under $1 million — a HARD gate.** Measured **per year**.
+   Organizations at or above $1M/year are declined. FFC checks this itself from
+   public records; it asks the charity for **no financial information**.
+7. **No federal grant funding — a requirement**, not just a priority.
+8. **Fiscally sponsored projects and chapters** can apply, but the **fiscal
+   sponsor must apply too**, in addition to the chapter or fiscally sponsored
+   entity.
 
 ### 1a. The pre-501(c)(3) track
 
@@ -411,8 +425,9 @@ into the categories below.
 - **Cloud file storage (Google Drive or Microsoft OneDrive) + scanning**
   - _What:_ A **Google Drive or Microsoft OneDrive** account, plus the ability to
     **scan documents** (a phone scan app counts), to store the charity's **core
-    files** — state formation/incorporation papers, the IRS determination memo,
-    board documents.
+    files** — state formation/incorporation papers, IRS paperwork, board
+    documents. (These are the charity's own records: FFC never asks for the IRS
+    letter, because it confirms status by EIN.)
   - _You:_ One secure, backed-up home for documents you reuse constantly; scanning
     the IRS memo the moment it arrives means it's never lost.
   - _FFC:_ Clean, organized documents make validation fast, and shared storage
@@ -435,6 +450,18 @@ into the categories below.
     lockout.
   - _FFC:_ A fallback channel if the primary contact goes dark, so accounts don't
     become orphaned.
+- **The organization's starting email address (one, matching its email track)**
+  - _What:_ A free address for the organization, created **before** FFC approves
+    it for Google Workspace or Microsoft 365: a **Gmail** address for the
+    **Google Workspace** track, or an **Outlook.com** address for the
+    **Microsoft 365** track. Only the one for the chosen track is needed, not
+    both. It must be **recoverable**: a recovery phone number and recovery email
+    belonging to the accountable people (Group G), with the password and recovery
+    codes kept in the password manager.
+  - _You:_ It is the organization's predecessor address — used to sign up for
+    each service — and later its recovery address if a login is ever lost.
+  - _FFC:_ Every organizational account has a recoverable address behind it, so
+    nothing is orphaned when a person leaves.
 
 #### Group D — Personal accounts (you, the human — MFA-secured where available)
 
@@ -453,7 +480,9 @@ into the categories below.
     website; one personal account works across every charity and role you hold.
   - _FFC:_ The website work order lives in GitHub and we add your account to the
     charity's repository as a writer; a real, secured personal identity keeps the
-    contribution history accountable.
+    contribution history accountable. The application asks for the **website
+    maintainer's GitHub username**, and the repository invitation sent to it
+    **expires after 7 days**.
   - _Guide:_ <https://ffcadmin.org/guides/github-account/>
 - **A personal LinkedIn profile — applicant and every board / planned-board
   member**
@@ -575,10 +604,13 @@ into the categories below.
     your mission**.
   - _You:_ A listed contact number for donors, partners, and the people you serve.
   - _FFC:_ Satisfies the contact number GuideStar and public listings expect.
-- **A US mailing address you accept will be public**
-  - _What:_ A US mailing address for the organization. A **PO box is fine**, and
-    many use their **home address** — but you must **understand and accept that it
-    becomes public** and associated with the nonprofit's activity.
+- **A full US mailing address you accept will be public**
+  - _What:_ A **full** US mailing address for the organization, provided by the
+    person founding the charity. A **PO box is fine**, and many use their **home
+    address** — but you must **understand and accept that it becomes public** and
+    associated with the nonprofit's activity. If you don't have an address you're
+    comfortable making public, get one from a **registered agent service** rather
+    than founding the charity without one.
   - _You:_ Incorporation, the IRS, GuideStar, Microsoft 365 nonprofit validation,
     and domain records all require a real address.
   - _FFC:_ Confirms a real US-based entity and the public contact point that
@@ -592,6 +624,18 @@ into the categories below.
   - _You:_ No page, mailbox, or account dies with a single login.
   - _FFC:_ Continuity — we never end up with an orphaned page/account behind one
     unreachable person.
+- **Three named officers** — Chair or President, Secretary and Treasurer
+  - _What:_ For each officer: name, personal LinkedIn profile, their **own** phone
+    number and their **own** email address. Consent comes from the **applicant**
+    who submits the application; FFC does not ask each board member separately —
+    their consent is implied by serving on the board and being added to the form.
+  - _You:_ The people accountable for the charity are clear from day one.
+  - _FFC:_ Real, reachable officers behind every account and decision.
+- **Fiscal sponsor (fiscally sponsored projects and chapters only)**
+  - _What:_ The fiscal sponsor submits its own FFC application, in addition to
+    the chapter or fiscally sponsored entity.
+  - _You:_ Both applications move together, with no surprise hold later.
+  - _FFC:_ The legal entity responsible for the project is on record.
 - **Up-front acknowledgment of the FFC Terms of Service (Supported Charities)**
   - _What:_ Read and **accept the FFC Terms of Service** before any work begins —
     including the **full-stack commitment** (adopt and use the complete FFC stack,
@@ -711,6 +755,11 @@ If you get stuck on any item, use **Contact us for help**.
 - [ ] A **drafted mission statement**.
 - [ ] **Three comparable charities** (exact/near-exact mission) identified.
 - [ ] A **public org phone number** (e.g., Google Voice).
+- [ ] The organization's **starting email address** for its track (Gmail for
+      Google Workspace, or Outlook.com for Microsoft 365), recoverable.
+- [ ] _(501(c)(3) track)_ The organization's **Zeffy** (donations) and **Idealist**
+      (volunteers) accounts. _(Pre-501(c)(3) track: identify your donation and
+      volunteer sources now; these accounts come after recognition.)_
 
 **Organization pages (the hard gate — required before applying):**
 
@@ -719,8 +768,17 @@ If you get stuck on any item, use **Contact us for help**.
 
 **Governance, eligibility & materials:**
 
-- [ ] US-based, with a **US-citizen point of contact**.
-- [ ] A **US mailing address** I accept will be public (PO box or home is fine).
+- [ ] US-based, and I'm a **lawful US resident** applying **from the US** (no
+      US citizenship required).
+- [ ] I'll submit from a **US internet connection** with **any VPN switched off**.
+- [ ] A **full US mailing address** I accept will be public (PO box or home is
+      fine; otherwise a registered agent service address).
+- [ ] Annual revenue **under $1 million**, and **no federal grant funding**.
+- [ ] Three **officers** (Chair or President, Secretary, Treasurer) with their
+      LinkedIn profiles and their own phone numbers and email addresses.
+- [ ] The **website maintainer's GitHub username** ready for the application.
+- [ ] _(Fiscally sponsored projects and chapters)_ My **fiscal sponsor** is applying
+      too.
 - [ ] At least **two accountable people** (primary + backup admin).
 - [ ] I've **acknowledged the FFC Terms of Service** — including the
       **full-stack commitment** to adopt and use the **complete Free For Charity
@@ -762,9 +820,13 @@ technical-competence signals.
 3. _(501(c)(3) track)_ **Provide Candid/GuideStar profile links** (Public Profile
    and Full Profile).
 4. **Provide board contact information** — President/Chair, Secretary, Treasurer
-   (optionally Vice and Member-At-Large); on the pre-501(c)(3) track, the
-   **planned** board.
-5. **Designate primary + technical contacts**, including timezone and preferred
+   (optionally Vice and Member-At-Large), each with their personal LinkedIn
+   profile and their own phone and email; on the pre-501(c)(3) track, the
+   **planned** board. The applicant's submission is the consent; FFC doesn't ask
+   each member separately.
+5. **Give the website maintainer's GitHub username** (the repository invitation
+   sent to it expires after 7 days).
+6. **Designate primary + technical contacts**, including timezone and preferred
    contact hours.
 
 **Exit gate:** application submitted through WHMCS, all fields completed and
@@ -793,7 +855,8 @@ of stuck onboardings.")
   themselves (see the social-page litmus test in Purpose)
 - Mission statement
 - Programs and services list
-- Current operating budget
+- A **full US mailing address** the organization accepts will be public (or a
+  registered agent service address)
 - Current website URL (if any)
 - Social media links
 - High-resolution logo files
@@ -801,11 +864,20 @@ of stuck onboardings.")
 
 **501(c)(3) track only:**
 
-- IRS 501(c)(3) determination letter
-- Most recent Form 990
-- Annual report (if available)
-- Financial statements (past 2 years)
+- Nothing to upload for IRS status: FFC never asks for the IRS determination
+  letter. It looks the organization up by **EIN** on the validation sites it uses
+  (such as the IRS Tax Exempt Organization Search and Candid), so the organization
+  must be findable there by its EIN.
+- The organization's **Zeffy** and **Idealist** accounts
 - Strategic plan (if available)
+
+**No financial information.** FFC asks for no Form 990, financial statements,
+operating budget or annual report. (The 501(c)(3) track's Candid Gold seal needs
+the Form 990 — that goes to **Candid** as part of its own process, not to FFC.)
+
+**Fiscally sponsored projects and chapters:**
+
+- The **fiscal sponsor's own application** to FFC, alongside yours
 
 **Pre-501(c)(3) track instead:**
 
@@ -824,14 +896,14 @@ the application (the intake
 steps in Section 3) — and **this is where the two tracks diverge**, on **legal
 status and documentation**:
 
-|                | **501(c)(3) track**                                                   | **pre-501(c)(3) track**                                                                                          |
-| -------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Landing page   | <https://freeforcharity.org/501c3/>                                   | <https://freeforcharity.org/pre501c3/>                                                                           |
-| How you apply  | **WHMCS client portal** (see Section 3)                               | **WHMCS client portal** (see Section 3)                                                                          |
-| Legal status   | Already IRS-recognized; has EIN + **IRS determination letter**        | Not yet recognized; working **IRS Form 1023** + state nonprofit formation + charitable-solicitation registration |
-| Board          | **Seated** legal board (officers)                                     | **Planned** board members                                                                                        |
-| Transparency   | **Candid/GuideStar to Gold** (Form 990, financials); see Sections 5–6 | No 990 yet; GuideStar deferred until recognized                                                                  |
-| Extra accounts | TechSoup, VolunteerMatch, PayPal emphasized                           | Deferred / as-available                                                                                          |
+|                | **501(c)(3) track**                                                     | **pre-501(c)(3) track**                                                                                          |
+| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Landing page   | <https://freeforcharity.org/501c3/>                                     | <https://freeforcharity.org/pre501c3/>                                                                           |
+| How you apply  | **WHMCS client portal** (see Section 3)                                 | **WHMCS client portal** (see Section 3)                                                                          |
+| Legal status   | Already IRS-recognized; **findable by EIN** on IRS TEOS and Candid      | Not yet recognized; working **IRS Form 1023** + state nonprofit formation + charitable-solicitation registration |
+| Board          | **Seated** legal board (officers)                                       | **Planned** board members                                                                                        |
+| Transparency   | **Candid/GuideStar to Gold** (Form 990 filed with Candid); Sections 5–6 | No 990 yet; GuideStar deferred until recognized                                                                  |
+| Extra accounts | **Zeffy and Idealist required**; TechSoup emphasized                    | Identify donation and volunteer sources now; accounts after recognition                                          |
 
 After acceptance, FFC then provides the **services** (not prerequisites) — in
 the **gated order** described in Section 4a: the **website first** (built and
@@ -1005,17 +1077,19 @@ uniformly (see Section 4).
 
 ## 6. Candid / GuideStar seal progression
 
-FFC requires **at minimum the Gold seal**, plus a **board roster + IRS
-determination letter** uploaded on top of the Candid baseline. Below Gold, the
+FFC requires **at minimum the Gold seal**, plus a **board roster** uploaded on
+top of the Candid baseline. FFC does **not** ask for the IRS determination letter:
+it confirms 501(c)(3) status itself by looking the organization up by EIN on the
+validation sites it uses. Below Gold, the
 charity is routed back to "complete your GuideStar Gold seal first" instead of
 to scheduling.
 
-| Seal         | FFC stance              | Charity must supply                                                                                                                                         |
-| ------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Bronze**   | Starting                | Mission statement; address/contact; EIN; leadership names & titles                                                                                          |
-| **Silver**   | Starting                | Program names & descriptions; geographic service areas; goals & beneficiary populations                                                                     |
-| **Gold**     | **Minimum requirement** | Most recent Form 990; audited financials (when available); fiscal-year financial data; DEI data; **+ board roster + IRS determination letter (FFC add-on)** |
-| **Platinum** | Preferred               | Quantitative impact metrics; strategic planning documents / board reports                                                                                   |
+| Seal         | FFC stance              | Charity must supply                                                                                                              |
+| ------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Bronze**   | Starting                | Mission statement; address/contact; EIN; leadership names & titles                                                               |
+| **Silver**   | Starting                | Program names & descriptions; geographic service areas; goals & beneficiary populations                                          |
+| **Gold**     | **Minimum requirement** | Most recent Form 990; audited financials (when available); fiscal-year financial data; DEI data; **+ board roster (FFC add-on)** |
+| **Platinum** | Preferred               | Quantitative impact metrics; strategic planning documents / board reports                                                        |
 
 Charity also supplies three artifacts after publishing: **Full Profile link**,
 **Public Profile link**, and **Seal Code** (embed snippet). Annual ~30-minute
@@ -1033,6 +1107,13 @@ organization **Facebook Page** and **LinkedIn Page** are created by the applican
 themselves from their personal accounts (see Phase 0 Group D and the Section 2b
 flow), on both tracks. These (plus the personal LinkedIn profiles) are also
 **formal validation checks** — see Section 5a (checks 4, 7, 8).
+
+**Applicant-created (501(c)(3) track):** the organization's **Zeffy** account for
+donations (guide: <https://ffcadmin.org/guides/zeffy-organization/>) and its
+**Idealist** organization account for volunteers (guide:
+<https://ffcadmin.org/guides/idealist-organization/>) are required before applying.
+On the pre-501(c)(3) track these platforms can't be fully set up yet, so the
+applicant identifies their donation and volunteer sources instead.
 
 **FFC-supported org accounts** — FFC provides guidance/admin support; several are
 501(c)(3)-emphasized and happen during/after validation, not in Phase 0:
@@ -1156,6 +1237,20 @@ All policy questions for this document are **resolved** (founder-approved,
   [onboarding acknowledgment](./charity-onboarding-acknowledgment.md). _(Decision:
   folded into the Terms of Service rather than a standalone AUP, to avoid
   duplicating the legal layer.)_
+
+- **Requirements confirmed by the founder (2026-12-17).** The application is done
+  by a lawful US resident in the US (no citizenship required), from a US IP
+  address with no VPN, with a full US mailing address the founder accepts will
+  be public (or a registered agent service address). Revenue under $1M and **no
+  federal grant funding** are both requirements. Fiscally sponsored projects and
+  chapters can apply if the fiscal sponsor applies too. Candid Gold stays
+  required on the 501(c)(3) track. An organization not yet findable by EIN in the
+  IRS lookups is on the pre-501(c)(3) track. The organization needs one
+  recoverable starting address for its email track (Gmail for Google Workspace,
+  Outlook.com for Microsoft 365). Zeffy and Idealist organization accounts are
+  required for 501(c)(3)s. Officers give their LinkedIn, own phone and own
+  email, with consent from the applicant. The application asks for the website
+  maintainer's GitHub username. **FFC asks for no financial information.**
 
 **Maintenance / follow-up tasks** (engineering, not policy):
 
