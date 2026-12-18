@@ -68,6 +68,11 @@ export const volunteerMenu: NavMenu = {
           description: 'Volunteer badges that map 1:1 to GitHub access roles.',
         },
         {
+          label: 'Volunteer Roster',
+          href: '/volunteer-roster',
+          description: 'Everyone who has opened pull requests in FFC repos, with GitHub links.',
+        },
+        {
           label: 'Continuing Education',
           href: '/continuing-education',
           description: 'Earn free CE credit (CPE/PDU/CEU) toward your certification.',
