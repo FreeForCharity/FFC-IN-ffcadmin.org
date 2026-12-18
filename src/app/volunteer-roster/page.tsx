@@ -4,12 +4,12 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import {
   ROSTER_GENERATED_AT,
   formatMonth,
-  githubPrSearchUrl,
+  githubPrLinks,
   githubProfileUrl,
   githubRepoUrl,
   rosterTotals,
   totalPrs,
-  volunteersBySide,
+  listedVolunteers,
   type GithubVolunteer,
 } from '@/data/github-volunteers'
 
@@ -62,16 +62,21 @@ function RosterTable({ people, caption }: { people: GithubVolunteer[]; caption: 
                 >
                   @{v.login}
                 </a>
-                <div className="mt-0.5">
-                  <a
-                    href={githubPrSearchUrl(v.login)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-gray-600 underline hover:text-gray-900"
-                  >
-                    View pull requests
-                  </a>
-                </div>
+                <ul className="mt-0.5 space-y-0.5">
+                  {githubPrLinks(v).map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${link.label} by @${v.login}`}
+                        className="text-xs font-normal text-gray-600 underline hover:text-gray-900"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </th>
               <td className="px-4 py-3 text-right tabular-nums">
                 {totalPrs(v)}
@@ -116,9 +121,9 @@ function RosterTable({ people, caption }: { people: GithubVolunteer[]; caption: 
 
 export default function VolunteerRosterPage() {
   const totals = rosterTotals()
-  const ffc = volunteersBySide('ffc')
-  const charity = volunteersBySide('charity')
-  const unplaced = volunteersBySide('unplaced')
+  const ffc = listedVolunteers('ffc')
+  const charity = listedVolunteers('charity')
+  const unlisted = totals.volunteers - ffc.length - charity.length
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -156,6 +161,8 @@ export default function VolunteerRosterPage() {
           <p className="text-xs text-gray-500 mt-3">
             Counted from pull requests in public FreeForCharity repositories, as of{' '}
             {ROSTER_GENERATED_AT}. The founder and automated bots are not included.
+            {unlisted > 0 &&
+              ` ${unlisted} ${unlisted === 1 ? 'volunteer is' : 'volunteers are'} counted but not named.`}
           </p>
         </section>
 
@@ -176,16 +183,6 @@ export default function VolunteerRosterPage() {
           </p>
           <RosterTable people={charity} caption="Charity-side site managers" />
         </section>
-
-        {unplaced.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">New contributors</h2>
-            <p className="text-gray-600 text-sm mb-4">
-              Recent contributors we haven&apos;t added to a group yet.
-            </p>
-            <RosterTable people={unplaced} caption="New contributors not yet placed" />
-          </section>
-        )}
 
         <section className="bg-white rounded-xl shadow p-6 border border-gray-200 text-sm text-gray-700">
           <h2 className="text-lg font-bold text-gray-900 mb-2">How this roster is counted</h2>

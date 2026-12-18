@@ -70,7 +70,7 @@ export const volunteerMenu: NavMenu = {
         {
           label: 'Volunteer Roster',
           href: '/volunteer-roster',
-          description: 'Everyone who has opened pull requests in FFC repos, with GitHub links.',
+          description: 'FFC volunteers and charity site managers, with their GitHub profiles.',
         },
         {
           label: 'Continuing Education',

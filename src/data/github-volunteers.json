@@ -4,6 +4,7 @@
     {
       "login": "aariasblueelephant-create",
       "side": "charity",
+      "listed": true,
       "prs": 406,
       "merged": 404,
       "agentPrs": 0,
@@ -14,6 +15,7 @@
     {
       "login": "SheilaAllen",
       "side": "charity",
+      "listed": true,
       "prs": 0,
       "merged": 113,
       "agentPrs": 113,
@@ -24,6 +26,7 @@
     {
       "login": "3xyy",
       "side": "charity",
+      "listed": true,
       "prs": 107,
       "merged": 107,
       "agentPrs": 0,
@@ -34,6 +37,7 @@
     {
       "login": "phoganuci",
       "side": "ffc",
+      "listed": true,
       "prs": 101,
       "merged": 98,
       "agentPrs": 0,
@@ -48,6 +52,7 @@
     {
       "login": "drewrobertssth",
       "side": "charity",
+      "listed": true,
       "prs": 100,
       "merged": 89,
       "agentPrs": 0,
@@ -58,6 +63,7 @@
     {
       "login": "Lalexander7414",
       "side": "charity",
+      "listed": true,
       "prs": 66,
       "merged": 59,
       "agentPrs": 0,
@@ -68,6 +74,7 @@
     {
       "login": "patrickbearup94-ops",
       "side": "charity",
+      "listed": true,
       "prs": 54,
       "merged": 50,
       "agentPrs": 0,
@@ -78,6 +85,7 @@
     {
       "login": "BrianLenzmeier",
       "side": "charity",
+      "listed": true,
       "prs": 45,
       "merged": 44,
       "agentPrs": 0,
@@ -88,6 +96,7 @@
     {
       "login": "amcpeek19",
       "side": "charity",
+      "listed": true,
       "prs": 36,
       "merged": 34,
       "agentPrs": 0,
@@ -98,6 +107,7 @@
     {
       "login": "2fatdogs",
       "side": "charity",
+      "listed": true,
       "prs": 31,
       "merged": 31,
       "agentPrs": 0,
@@ -108,6 +118,7 @@
     {
       "login": "DrDan1861",
       "side": "charity",
+      "listed": true,
       "prs": 28,
       "merged": 27,
       "agentPrs": 0,
@@ -118,6 +129,7 @@
     {
       "login": "solomon-vpmin",
       "side": "charity",
+      "listed": true,
       "prs": 16,
       "merged": 16,
       "agentPrs": 0,
@@ -128,6 +140,7 @@
     {
       "login": "vk0xcipher",
       "side": "charity",
+      "listed": true,
       "prs": 16,
       "merged": 15,
       "agentPrs": 0,
@@ -138,6 +151,7 @@
     {
       "login": "Xuehong-pdx",
       "side": "charity",
+      "listed": true,
       "prs": 16,
       "merged": 12,
       "agentPrs": 0,
@@ -148,6 +162,7 @@
     {
       "login": "JoelTor1305",
       "side": "ffc",
+      "listed": true,
       "prs": 0,
       "merged": 12,
       "agentPrs": 15,
@@ -162,16 +177,17 @@
     {
       "login": "jazzvalentine92",
       "side": "ffc",
+      "listed": true,
       "prs": 14,
       "merged": 12,
       "agentPrs": 0,
       "repos": [
         "FFC-EX-emc-professional.com",
         "FFC-EX-hclwellness.org",
-        "FFC-EX-cvrs-us.org",
-        "FFC-EX-harmonycenterfoundation.org",
+        "FFC-EX-ksgf.org",
         "FFC-EX-exceptionalridersprogram.org",
-        "FFC-EX-ksgf.org"
+        "FFC-EX-harmonycenterfoundation.org",
+        "FFC-EX-cvrs-us.org"
       ],
       "firstPr": "2026-12",
       "lastPr": "2026-12"
@@ -179,6 +195,7 @@
     {
       "login": "thesammyagent",
       "side": "ffc",
+      "listed": true,
       "prs": 14,
       "merged": 11,
       "agentPrs": 0,
@@ -194,6 +211,7 @@
     {
       "login": "ldelpozzo",
       "side": "charity",
+      "listed": true,
       "prs": 7,
       "merged": 3,
       "agentPrs": 0,
@@ -204,6 +222,7 @@
     {
       "login": "aaronprojects1",
       "side": "charity",
+      "listed": true,
       "prs": 6,
       "merged": 6,
       "agentPrs": 0,
@@ -214,6 +233,7 @@
     {
       "login": "AmazingPythonCoder",
       "side": "charity",
+      "listed": true,
       "prs": 6,
       "merged": 6,
       "agentPrs": 0,
@@ -224,6 +244,7 @@
     {
       "login": "anbministries",
       "side": "charity",
+      "listed": true,
       "prs": 6,
       "merged": 5,
       "agentPrs": 0,
@@ -234,6 +255,7 @@
     {
       "login": "brant-collins",
       "side": "charity",
+      "listed": true,
       "prs": 4,
       "merged": 3,
       "agentPrs": 0,
@@ -244,6 +266,7 @@
     {
       "login": "camerensmith",
       "side": "ffc",
+      "listed": true,
       "prs": 0,
       "merged": 4,
       "agentPrs": 4,
@@ -254,6 +277,7 @@
     {
       "login": "Cole-Parsons",
       "side": "charity",
+      "listed": true,
       "prs": 4,
       "merged": 4,
       "agentPrs": 0,
@@ -264,6 +288,7 @@
     {
       "login": "Jeff-Kazzee",
       "side": "ffc",
+      "listed": true,
       "prs": 4,
       "merged": 4,
       "agentPrs": 0,
@@ -274,6 +299,7 @@
     {
       "login": "JWV619",
       "side": "charity",
+      "listed": true,
       "prs": 4,
       "merged": 4,
       "agentPrs": 0,
@@ -284,6 +310,7 @@
     {
       "login": "rrfskin-care",
       "side": "charity",
+      "listed": true,
       "prs": 3,
       "merged": 2,
       "agentPrs": 0,
@@ -294,6 +321,7 @@
     {
       "login": "thesammygit",
       "side": "ffc",
+      "listed": true,
       "prs": 3,
       "merged": 3,
       "agentPrs": 0,
@@ -304,16 +332,18 @@
     {
       "login": "davegreen-ffc",
       "side": "ffc",
+      "listed": true,
       "prs": 0,
       "merged": 1,
       "agentPrs": 2,
-      "repos": ["FFC-EX-nittanypost245.org", "FFC-EX-legioninthewoods.org"],
+      "repos": ["FFC-EX-legioninthewoods.org", "FFC-EX-nittanypost245.org"],
       "firstPr": "2026-01",
       "lastPr": "2026-01"
     },
     {
       "login": "masterpost619",
       "side": "charity",
+      "listed": true,
       "prs": 2,
       "merged": 2,
       "agentPrs": 0,
@@ -324,6 +354,7 @@
     {
       "login": "TiffanyLawrence",
       "side": "charity",
+      "listed": true,
       "prs": 2,
       "merged": 2,
       "agentPrs": 0,
@@ -334,6 +365,7 @@
     {
       "login": "Tyler-Carlotto",
       "side": "ffc",
+      "listed": true,
       "prs": 0,
       "merged": 2,
       "agentPrs": 2,
@@ -344,6 +376,7 @@
     {
       "login": "flaviomartil",
       "side": "outside",
+      "listed": false,
       "prs": 1,
       "merged": 0,
       "agentPrs": 0,
@@ -354,6 +387,7 @@
     {
       "login": "goldspruce",
       "side": "charity",
+      "listed": true,
       "prs": 1,
       "merged": 1,
       "agentPrs": 0,
@@ -364,6 +398,7 @@
     {
       "login": "LBCron",
       "side": "charity",
+      "listed": true,
       "prs": 1,
       "merged": 0,
       "agentPrs": 0,
@@ -374,6 +409,7 @@
     {
       "login": "loucapo",
       "side": "charity",
+      "listed": true,
       "prs": 1,
       "merged": 1,
       "agentPrs": 0,
@@ -384,6 +420,7 @@
     {
       "login": "mmatchyn2",
       "side": "outside",
+      "listed": false,
       "prs": 1,
       "merged": 0,
       "agentPrs": 0,
@@ -394,6 +431,7 @@
     {
       "login": "sporting2impact",
       "side": "charity",
+      "listed": true,
       "prs": 1,
       "merged": 0,
       "agentPrs": 0,
@@ -404,6 +442,7 @@
     {
       "login": "TariQMah",
       "side": "outside",
+      "listed": false,
       "prs": 1,
       "merged": 1,
       "agentPrs": 0,
@@ -414,6 +453,7 @@
     {
       "login": "unprofessor",
       "side": "ffc",
+      "listed": true,
       "prs": 1,
       "merged": 1,
       "agentPrs": 0,

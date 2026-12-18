@@ -10,11 +10,15 @@
  *  - A PR counts for its author. Pull requests opened by the Copilot coding
  *    agent count for the people it was assigned to (the human who asked).
  *  - Bots, and accounts in EXCLUDED_LOGINS, are left out.
- *  - Whether someone is FFC-side, charity-side or an outside contributor is a
- *    human decision: the script keeps each person's existing `side` and marks
- *    anyone new as 'unplaced' so a maintainer can place them in the JSON.
+ *  - Whether someone is FFC-side, charity-side or an outside contributor, and
+ *    whether they are named on the public page (`listed`), are human decisions:
+ *    the script keeps both from the existing JSON. Anyone new comes in as
+ *    'unplaced' and unlisted, and is never shown until a maintainer places them.
  *  - Only public repositories are searched, so private repo names never land
  *    on the public page.
+ *  - The JSON is rebuilt from PR history each run, so an entry added by hand
+ *    for someone with no PRs is dropped. Commit the result through a PR so a
+ *    maintainer reviews every new name before it goes public.
  */
 import fs from 'fs'
 import path from 'path'
@@ -37,7 +41,10 @@ async function search(q, page) {
   url.searchParams.set('q', q)
   url.searchParams.set('per_page', '100')
   url.searchParams.set('page', String(page))
-  for (let attempt = 0; attempt < 6; attempt++) {
+  // A fixed order keeps pages stable while the script walks them.
+  url.searchParams.set('sort', 'created')
+  url.searchParams.set('order', 'asc')
+  for (let attempt = 0; attempt < 8; attempt++) {
     const res = await fetch(url, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -45,20 +52,42 @@ async function search(q, page) {
         'User-Agent': 'ffcadmin-volunteer-roster',
       },
     })
-    if (res.ok) return res.json()
-    if (res.status === 403 || res.status === 429) {
-      await sleep(20000)
+    if (res.ok) {
+      const body = await res.json()
+      if (body.incomplete_results) {
+        // GitHub timed out part of the search; try again rather than undercount.
+        await sleep(5000)
+        continue
+      }
+      return body
+    }
+    const text = await res.text()
+    // GitHub's secondary rate limit is a 403 that may carry no retry headers,
+    // so the message is the only reliable sign of it.
+    const rateLimited =
+      res.status === 429 ||
+      (res.status === 403 &&
+        (res.headers.get('retry-after') ||
+          res.headers.get('x-ratelimit-remaining') === '0' ||
+          /rate limit/i.test(text)))
+    if (rateLimited) {
+      const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000 - Date.now()
+      const wait =
+        Number(res.headers.get('retry-after')) * 1000 ||
+        (res.headers.get('x-ratelimit-remaining') === '0' && reset > 0 ? reset + 1000 : 60000)
+      await sleep(wait)
       continue
     }
-    throw new Error(`GitHub search failed (${res.status}): ${await res.text()}`)
+    throw new Error(`GitHub search failed (${res.status}): ${text}`)
   }
-  throw new Error('GitHub search kept hitting the rate limit')
+  throw new Error('GitHub search kept hitting the rate limit or returning incomplete results')
 }
 
 const day = (d) => d.toISOString().slice(0, 10)
 
 /** Search caps results at 1000, so split the created-date window until each fits. */
 async function collect(from, to, items) {
+  // items is a Map keyed by PR id, so a PR seen twice is counted once.
   const q = `org:${ORG} is:pr is:public created:${day(from)}..${day(to)}`
   const first = await search(q, 1)
   if (first.total_count > 1000 && to - from > 86400000) {
@@ -67,18 +96,25 @@ async function collect(from, to, items) {
     await collect(new Date(mid.getTime() + 86400000), to, items)
     return
   }
-  items.push(...first.items)
+  if (first.total_count > 1000) {
+    console.warn(
+      `Warning: ${day(from)} has ${first.total_count} PRs; only the first 1000 are counted.`
+    )
+  }
+  const add = (list) => list.forEach((pr) => items.set(pr.id, pr))
+  add(first.items)
   const pages = Math.ceil(Math.min(first.total_count, 1000) / 100)
-  for (let p = 2; p <= pages; p++) items.push(...(await search(q, p)).items)
+  for (let p = 2; p <= pages; p++) add((await search(q, p)).items)
 }
 
 const isBot = (u) => !u || u.type === 'Bot' || u.login.endsWith('[bot]')
 
 const existing = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null
-const sideOf = new Map((existing?.volunteers ?? []).map((v) => [v.login, v.side]))
+const previous = new Map((existing?.volunteers ?? []).map((v) => [v.login, v]))
 
-const items = []
-await collect(new Date(START), new Date(), items)
+const found = new Map()
+await collect(new Date(START), new Date(), found)
+const items = [...found.values()]
 
 const people = new Map()
 for (const pr of items) {
@@ -102,16 +138,22 @@ for (const pr of items) {
 }
 
 const volunteers = [...people.entries()]
-  .map(([login, p]) => ({
-    login,
-    side: sideOf.get(login) ?? 'unplaced',
-    prs: p.prs,
-    merged: p.merged,
-    agentPrs: p.agentPrs,
-    repos: [...p.repos.entries()].sort((a, b) => b[1] - a[1]).map(([r]) => r),
-    firstPr: p.dates.sort()[0],
-    lastPr: p.dates[p.dates.length - 1],
-  }))
+  .map(([login, p]) => {
+    const dates = [...p.dates].sort()
+    const before = previous.get(login)
+    return {
+      login,
+      side: before?.side ?? 'unplaced',
+      // New accounts stay off the public page until a maintainer lists them.
+      listed: before?.listed ?? false,
+      prs: p.prs,
+      merged: p.merged,
+      agentPrs: p.agentPrs,
+      repos: [...p.repos.entries()].sort((a, b) => b[1] - a[1]).map(([r]) => r),
+      firstPr: dates[0],
+      lastPr: dates[dates.length - 1],
+    }
+  })
   .sort((a, b) => b.prs + b.agentPrs - (a.prs + a.agentPrs) || a.login.localeCompare(b.login))
 
 fs.writeFileSync(
@@ -120,4 +162,6 @@ fs.writeFileSync(
 )
 console.log(`Wrote ${volunteers.length} accounts from ${items.length} PRs to ${outFile}`)
 const unplaced = volunteers.filter((v) => v.side === 'unplaced').map((v) => v.login)
-if (unplaced.length) console.log(`Unplaced (set their side by hand): ${unplaced.join(', ')}`)
+if (unplaced.length) {
+  console.log(`New accounts to review (set side and listed by hand): ${unplaced.join(', ')}`)
+}

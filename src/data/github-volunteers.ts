@@ -8,6 +8,11 @@
  *  - 'charity': charity-side site managers doing the same work in FFC's system
  *  - 'outside': one-off outside contributors with no FFC tie (not counted)
  *  - 'unplaced': new accounts the refresh script found and nobody has placed yet
+ *
+ * `listed` says whether the person is named on the public page. Everyone placed
+ * as 'ffc' or 'charity' is counted in the totals either way, the same split as
+ * publicVolunteers() and recognitionAggregate() in recognition.ts. New accounts
+ * come in unlisted.
  */
 import data from './github-volunteers.json'
 
@@ -16,6 +21,8 @@ export type VolunteerSide = 'ffc' | 'charity' | 'outside' | 'unplaced'
 export interface GithubVolunteer {
   login: string
   side: VolunteerSide
+  /** Named on the public roster page. */
+  listed: boolean
   /** Pull requests the person opened themselves. */
   prs: number
   /** Pull requests opened and merged, including agent-assisted ones. */
@@ -34,15 +41,31 @@ export const ROSTER_GENERATED_AT: string = data.generatedAt
 
 export const githubProfileUrl = (login: string) => `https://github.com/${login}`
 export const githubRepoUrl = (repo: string) => `https://github.com/FreeForCharity/${repo}`
-export const githubPrSearchUrl = (login: string) =>
+const prSearch = (q: string) =>
   `https://github.com/search?q=${encodeURIComponent(
-    `org:FreeForCharity is:pr involves:${login}`
+    `org:FreeForCharity is:pr is:public ${q}`
   )}&type=pullrequests`
+
+/** GitHub search for the pull requests a person opened themselves. */
+export const githubAuthoredPrsUrl = (login: string) => prSearch(`author:${login}`)
+
+/** GitHub search for the Copilot coding-agent pull requests assigned to a person. */
+export const githubAgentPrsUrl = (login: string) =>
+  prSearch(`author:app/copilot-swe-agent assignee:${login}`)
+
+/** One link per kind of pull request the person has, matching the table's counts. */
+export function githubPrLinks(v: Pick<GithubVolunteer, 'login' | 'prs' | 'agentPrs'>) {
+  const links: { label: string; href: string }[] = []
+  if (v.prs > 0) links.push({ label: 'Pull requests', href: githubAuthoredPrsUrl(v.login) })
+  if (v.agentPrs > 0) links.push({ label: 'Copilot requests', href: githubAgentPrsUrl(v.login) })
+  return links
+}
 
 export const totalPrs = (v: GithubVolunteer) => v.prs + v.agentPrs
 
-export function volunteersBySide(side: VolunteerSide): GithubVolunteer[] {
-  return GITHUB_VOLUNTEERS.filter((v) => v.side === side)
+/** People named on the public page for one side. 'unplaced' and 'outside' never show. */
+export function listedVolunteers(side: 'ffc' | 'charity'): GithubVolunteer[] {
+  return GITHUB_VOLUNTEERS.filter((v) => v.side === side && v.listed)
 }
 
 /** Everyone counted as a volunteer: FFC-side plus charity-side. */
