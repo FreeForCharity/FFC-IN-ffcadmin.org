@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: 'Volunteer Roster',
   description:
-    'Every volunteer who has opened pull requests in Free For Charity repositories, FFC-side and charity-side, with links to their GitHub profiles and work.',
+    'Every volunteer and outside contributor who has opened pull requests in Free For Charity repositories, with links to their GitHub profiles and work.',
   keywords:
     'volunteer roster, GitHub volunteers, nonprofit volunteers, Free For Charity contributors, charity site managers',
   alternates: {
@@ -123,7 +123,8 @@ export default function VolunteerRosterPage() {
   const totals = rosterTotals()
   const ffc = listedVolunteers('ffc')
   const charity = listedVolunteers('charity')
-  const unlisted = totals.volunteers - ffc.length - charity.length
+  const outside = listedVolunteers('outside')
+  const unlisted = totals.contributors - ffc.length - charity.length - outside.length
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -142,11 +143,12 @@ export default function VolunteerRosterPage() {
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <section className="mb-12" aria-label="Roster totals">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {[
               { value: totals.volunteers, label: 'Volunteers' },
               { value: totals.ffc, label: 'FFC volunteers and board' },
               { value: totals.charity, label: 'Charity-side site managers' },
+              { value: totals.outside, label: 'Outside contributors' },
               { value: totals.merged.toLocaleString('en-US'), label: 'Pull requests merged' },
             ].map((s) => (
               <div
@@ -160,9 +162,11 @@ export default function VolunteerRosterPage() {
           </div>
           <p className="text-xs text-gray-500 mt-3">
             Counted from pull requests in public FreeForCharity repositories, as of{' '}
-            {ROSTER_GENERATED_AT}. The founder and automated bots are not included.
+            {ROSTER_GENERATED_AT}. Outside contributors are counted separately from volunteers, and
+            the merged total covers everyone listed. The founder and automated bots are not
+            included.
             {unlisted > 0 &&
-              ` ${unlisted} ${unlisted === 1 ? 'volunteer is' : 'volunteers are'} counted but not named.`}
+              ` ${unlisted} ${unlisted === 1 ? 'person is' : 'people are'} counted but not named.`}
           </p>
         </section>
 
@@ -183,6 +187,17 @@ export default function VolunteerRosterPage() {
           </p>
           <RosterTable people={charity} caption="Charity-side site managers" />
         </section>
+
+        {outside.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Outside contributors</h2>
+            <p className="text-gray-600 text-sm mb-4">
+              Developers with no other tie to FFC who found an issue and sent a fix. We count them
+              on their own, apart from volunteers.
+            </p>
+            <RosterTable people={outside} caption="Outside contributors" />
+          </section>
+        )}
 
         <section className="bg-white rounded-xl shadow p-6 border border-gray-200 text-sm text-gray-700">
           <h2 className="text-lg font-bold text-gray-900 mb-2">How this roster is counted</h2>

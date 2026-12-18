@@ -31,8 +31,9 @@ on freeforcharity.org, grant applications).
 
 One record per GitHub account that has opened a pull request in a public
 FreeForCharity repository. A pull request opened by the Copilot coding agent
-counts for the person it was assigned to. The founder, bots and `outside`
-accounts are not counted.
+counts for the person it was assigned to. The founder and bots are left out.
+Accounts placed as `outside` (developers with no other FFC tie) are counted as
+their own category, outside contributors, and kept apart from the volunteer total.
 
 ```jsonc
 {
@@ -56,8 +57,9 @@ accounts are not counted.
 Refresh it with `GITHUB_TOKEN=$(gh auth token) node scripts/generate-github-volunteers.mjs`
 and commit the result through a PR. The script keeps `side` and `listed` from the
 existing file and adds new accounts as `unplaced` and unlisted, so a maintainer
-reviews every new name before it goes public. People counted are those placed as
-`ffc` or `charity`; see `src/data/github-volunteers.ts`.
+reviews every new name before it goes public. Volunteers are those placed as
+`ffc` or `charity`; outside contributors are reported next to them, for example
+"37 volunteers and 3 outside contributors". See `src/data/github-volunteers.ts`.
 
 ## `volunteer-hours.json`
 

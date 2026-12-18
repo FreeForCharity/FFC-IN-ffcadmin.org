@@ -4,6 +4,7 @@ import {
   formatMonth,
   githubPrLinks,
   listedVolunteers,
+  outsideContributors,
   githubProfileUrl,
   rosterTotals,
   totalPrs,
@@ -46,11 +47,19 @@ describe('GitHub volunteer roster data', () => {
     expect(countedVolunteers().some((v) => v.side === 'outside')).toBe(false)
   })
 
-  it('never names unplaced or outside accounts, and new accounts start unlisted', () => {
+  it('counts outside contributors as their own category', () => {
+    const totals = rosterTotals()
+    expect(totals.outside).toBe(outsideContributors().length)
+    expect(outsideContributors().every((v) => v.side === 'outside')).toBe(true)
+    expect(totals.contributors).toBe(totals.volunteers + totals.outside)
+  })
+
+  it('never names unplaced accounts, and listing follows side', () => {
     for (const v of GITHUB_VOLUNTEERS) {
-      if (v.side === 'unplaced' || v.side === 'outside') {
+      if (v.side === 'unplaced') {
         expect(listedVolunteers('ffc')).not.toContain(v)
         expect(listedVolunteers('charity')).not.toContain(v)
+        expect(listedVolunteers('outside')).not.toContain(v)
       }
       expect(typeof v.listed).toBe('boolean')
     }

@@ -376,7 +376,7 @@
     {
       "login": "flaviomartil",
       "side": "outside",
-      "listed": false,
+      "listed": true,
       "prs": 1,
       "merged": 0,
       "agentPrs": 0,
@@ -420,9 +420,9 @@
     {
       "login": "mmatchyn2",
       "side": "outside",
-      "listed": false,
+      "listed": true,
       "prs": 1,
-      "merged": 0,
+      "merged": 1,
       "agentPrs": 0,
       "repos": ["FFC-Cloudflare-Automation"],
       "firstPr": "2026-12",
@@ -442,7 +442,7 @@
     {
       "login": "TariQMah",
       "side": "outside",
-      "listed": false,
+      "listed": true,
       "prs": 1,
       "merged": 1,
       "agentPrs": 0,

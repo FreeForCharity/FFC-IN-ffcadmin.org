@@ -6,11 +6,13 @@
  * Each person's `side` is set by hand in that JSON:
  *  - 'ffc': FFC volunteers and board members
  *  - 'charity': charity-side site managers doing the same work in FFC's system
- *  - 'outside': one-off outside contributors with no FFC tie (not counted)
+ *  - 'outside': outside contributors with no other FFC tie, counted as their own
+ *    category (shown on the page, not in the volunteer total)
  *  - 'unplaced': new accounts the refresh script found and nobody has placed yet
  *
  * `listed` says whether the person is named on the public page. Everyone placed
- * as 'ffc' or 'charity' is counted in the totals either way, the same split as
+ * as 'ffc' or 'charity' is counted as a volunteer either way, and 'outside' as an
+ * outside contributor, the same split as
  * publicVolunteers() and recognitionAggregate() in recognition.ts. New accounts
  * come in unlisted.
  */
@@ -63,8 +65,8 @@ export function githubPrLinks(v: Pick<GithubVolunteer, 'login' | 'prs' | 'agentP
 
 export const totalPrs = (v: GithubVolunteer) => v.prs + v.agentPrs
 
-/** People named on the public page for one side. 'unplaced' and 'outside' never show. */
-export function listedVolunteers(side: 'ffc' | 'charity'): GithubVolunteer[] {
+/** People named on the public page for one side. 'unplaced' accounts never show. */
+export function listedVolunteers(side: 'ffc' | 'charity' | 'outside'): GithubVolunteer[] {
   return GITHUB_VOLUNTEERS.filter((v) => v.side === side && v.listed)
 }
 
@@ -73,14 +75,23 @@ export function countedVolunteers(): GithubVolunteer[] {
   return GITHUB_VOLUNTEERS.filter((v) => v.side === 'ffc' || v.side === 'charity')
 }
 
+/** Outside contributors: placed as 'outside', counted apart from volunteers. */
+export function outsideContributors(): GithubVolunteer[] {
+  return GITHUB_VOLUNTEERS.filter((v) => v.side === 'outside')
+}
+
 export function rosterTotals() {
   const counted = countedVolunteers()
+  const outside = outsideContributors()
+  const everyone = [...counted, ...outside]
   return {
     volunteers: counted.length,
     ffc: counted.filter((v) => v.side === 'ffc').length,
     charity: counted.filter((v) => v.side === 'charity').length,
-    prs: counted.reduce((n, v) => n + totalPrs(v), 0),
-    merged: counted.reduce((n, v) => n + v.merged, 0),
+    outside: outside.length,
+    contributors: everyone.length,
+    prs: everyone.reduce((n, v) => n + totalPrs(v), 0),
+    merged: everyone.reduce((n, v) => n + v.merged, 0),
   }
 }
 
