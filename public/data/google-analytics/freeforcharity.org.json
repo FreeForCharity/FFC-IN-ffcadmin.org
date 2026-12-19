@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T07:23:59Z",
+  "updatedAt": "2026-12-18T07:24:03Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -11,25 +11,25 @@
   },
   "metrics": {
     "activeUsers": "2184",
-    "newUsers": "2200",
-    "sessions": "2624",
-    "screenPageViews": "3060",
-    "engagementRate": "0.34870426829268292",
-    "eventCount": "9772",
-    "keyEvents": "199"
+    "newUsers": "2202",
+    "sessions": "2626",
+    "screenPageViews": "3054",
+    "engagementRate": "0.34577303884234578",
+    "eventCount": "9750",
+    "keyEvents": "201"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "942"
+      "views": "939"
     },
     {
       "path": "/domains/",
-      "views": "594"
+      "views": "581"
     },
     {
       "path": "/free-charity-web-hosting/",
-      "views": "434"
+      "views": "424"
     },
     {
       "path": "/501c3/",
@@ -37,19 +37,19 @@
     },
     {
       "path": "/pre501c3/",
-      "views": "76"
+      "views": "80"
+    },
+    {
+      "path": "/volunteer/",
+      "views": "52"
     },
     {
       "path": "/site-owner/accept-invitation/",
       "views": "51"
     },
     {
-      "path": "/volunteer/",
-      "views": "50"
-    },
-    {
       "path": "/help-for-charities/",
-      "views": "30"
+      "views": "33"
     },
     {
       "path": "/free-training-programs/",
@@ -63,11 +63,11 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1299"
+      "sessions": "1317"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1106"
+      "sessions": "1091"
     },
     {
       "channel": "AI Assistant",
@@ -75,11 +75,11 @@
     },
     {
       "channel": "Referral",
-      "sessions": "43"
+      "sessions": "41"
     },
     {
       "channel": "Unassigned",
-      "sessions": "7"
+      "sessions": "8"
     },
     {
       "channel": "Organic Social",
@@ -88,12 +88,12 @@
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1537",
-    "newUsers": "1510",
-    "sessions": "1914",
-    "screenPageViews": "2099",
-    "engagementRate": "0.38349007314524558",
-    "eventCount": "7084",
-    "keyEvents": "199"
+    "activeUsers": "1533",
+    "newUsers": "1509",
+    "sessions": "1910",
+    "screenPageViews": "2091",
+    "engagementRate": "0.38167539267015704",
+    "eventCount": "7053",
+    "keyEvents": "201"
   }
 }
