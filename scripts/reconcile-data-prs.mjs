@@ -84,8 +84,26 @@
  * it instantly. Both are human judgement; this script only makes the condition
  * legible.
  *
+ *   5. auto-merge armed by a bot -> re-arm with MERGE_TOKEN (hub thread, 2026-12-14)
+ *
+ * The fifth cause stalled the whole merge queue for a week. When auto-merge is
+ * armed with the ambient GITHUB_TOKEN, the PR is enqueued by
+ * `github-actions[bot]`, and GitHub does not start workflow runs for events a
+ * GITHUB_TOKEN caused -- so the merge group never gets its required
+ * `Test and Build` run. The queue waits out its 60-minute check timeout, drops
+ * the entry, and rebuilds every group behind it. Measured 2026-12-14: #2082,
+ * #2086, #2088 and #2089 had been cycling in and out of the queue since
+ * 2026-12-06, the only merge-group CI runs that week were for PRs a person had
+ * queued, and the sites-list sync (#2120) sat behind them for four days.
+ *
+ * So arming is done only with MERGE_TOKEN, a token that belongs to a user, and
+ * an existing bot arming is replaced (disable, then enable as that user). With
+ * no MERGE_TOKEN the reconciler does not arm at all: a bot-armed PR does not
+ * merge either, and it holds up every PR queued behind it. That PR then shows
+ * up as stuck after STUCK_AFTER_HOURS, which is the alarm.
+ *
  * Auth: the workflow's built-in GITHUB_TOKEN (contents: write, pull-requests:
- * write). Unlike the data generators, this script does NOT degrade to exit 0 on
+ * write) for everything except arming, which uses MERGE_TOKEN. Unlike the data generators, this script does NOT degrade to exit 0 on
  * an API failure — silence is the failure mode it exists to remove.
  */
 
@@ -204,6 +222,11 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
   // get the push back.
   const needsUpdate = !pr.draft && behindBy > 0 && !threadBlocked
   const needsAutoMerge = !pr.draft && !pr.autoMergeEnabled
+  // Cause 5: a bot arming enqueues the PR as the bot, and the merge group then
+  // never gets its required CI run. Only fixable with a user token.
+  const autoMergeByBot =
+    Boolean(pr.autoMergeEnabled) && /\[bot\]$/.test(pr.autoMergeEnabledBy || '')
+  const needsReArm = !pr.draft && autoMergeByBot && Boolean(pr.mergeTokenAvailable)
   // A required check stuck in `action_required` never reports, so auto-merge has
   // nothing to fire on however current and armed the PR is. Drafts are skipped
   // for the same reason as everything else here: a human is holding it.
@@ -220,6 +243,8 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
     ageMs,
     needsUpdate,
     needsAutoMerge,
+    autoMergeByBot,
+    needsReArm,
     needsApproval,
     // Age only. Whether it is actually stuck is decided from the state AFTER
     // this cycle's remedies — judging it from the plan would flag a PR the
@@ -313,6 +338,9 @@ export function buildSummary(results, { dryRun = false, verdict } = {}) {
 }
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+// A user's token, used ONLY to arm auto-merge (cause 5). Never the ambient one.
+// Read per call, not at import, so a test can run with and without it.
+const mergeTokenValue = () => process.env.MERGE_TOKEN || ''
 const repo = process.env.GITHUB_REPOSITORY || 'FreeForCharity/FFC-IN-ffcadmin.org'
 
 function headers() {
@@ -475,13 +503,10 @@ async function rerunRun(runId) {
   return { ok, status, message: body?.message || '' }
 }
 
-async function enableAutoMerge(nodeId) {
-  const query =
-    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
-    '{pullRequest{number}}}'
+async function autoMergeMutation(query, nodeId) {
   const res = await fetch(`${API}/graphql`, {
     method: 'POST',
-    headers: headers(),
+    headers: { ...headers(), Authorization: `Bearer ${mergeTokenValue()}` },
     body: JSON.stringify({ query, variables: { id: nodeId } }),
   })
   const body = await res.json().catch(() => null)
@@ -489,9 +514,26 @@ async function enableAutoMerge(nodeId) {
   return { ok: res.ok && !body?.errors, message }
 }
 
+/** Arms as the MERGE_TOKEN user, so the merge group's checks actually run. */
+function enableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
+      '{pullRequest{number}}}',
+    nodeId
+  )
+}
+
+function disableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){disablePullRequestAutoMerge(input:{pullRequestId:$id}){pullRequest{number}}}',
+    nodeId
+  )
+}
+
 export async function main() {
   if (!token) throw new Error('GITHUB_TOKEN is required — refusing to report a silent success.')
   const dryRun = /^(1|true)$/i.test(process.env.DRY_RUN || '')
+  const mergeToken = mergeTokenValue()
   const stuckAfterMs = process.env.STUCK_AFTER_HOURS
     ? Number(process.env.STUCK_AFTER_HOURS) * 3600000
     : DEFAULT_STUCK_AFTER_MS
@@ -506,6 +548,8 @@ export async function main() {
       headRef: pr.head.ref,
       draft: pr.draft,
       autoMergeEnabled: Boolean(pr.auto_merge),
+      autoMergeEnabledBy: pr.auto_merge?.enabled_by?.login || '',
+      mergeTokenAvailable: Boolean(mergeToken),
       createdAtMs: new Date(pr.created_at).getTime(),
     }
 
@@ -683,7 +727,28 @@ export async function main() {
 
     await clearApprovals()
 
-    if (plan.needsAutoMerge && result.outcome !== 'blocked') {
+    if (plan.needsReArm && result.outcome !== 'blocked') {
+      if (dryRun) {
+        result.actions.push('would re-arm auto-merge (armed by a bot)')
+      } else {
+        const off = await disableAutoMerge(pr.node_id)
+        const on = off.ok ? await enableAutoMerge(pr.node_id) : off
+        if (off.ok && on.ok) {
+          result.actions.push('re-armed auto-merge (was armed by a bot)')
+        } else {
+          result.outcome = 'blocked'
+          result.reason = `re-arm auto-merge: ${(on.message || off.message).slice(0, 120)}`
+        }
+      }
+    } else if (plan.autoMergeByBot && !mergeToken) {
+      result.actions.push('armed by a bot; set MERGE_TOKEN so the merge queue runs its checks')
+    }
+
+    if (plan.needsAutoMerge && result.outcome !== 'blocked' && !mergeToken) {
+      // Arming with the ambient token is cause 5 itself: leave it unarmed and
+      // let the stuck threshold report it, rather than jam the queue.
+      result.actions.push('not armed: no MERGE_TOKEN (a bot arming jams the merge queue)')
+    } else if (plan.needsAutoMerge && result.outcome !== 'blocked') {
       if (dryRun) {
         result.actions.push('would enable auto-merge')
       } else {
@@ -698,7 +763,9 @@ export async function main() {
       }
     }
 
-    if (result.outcome === 'ok' && result.actions.length) result.outcome = 'reconciled'
+    // The two MERGE_TOKEN notes report a remedy that did NOT happen.
+    const done = result.actions.filter((a) => !/^(not armed|armed by a bot)/.test(a))
+    if (result.outcome === 'ok' && done.length) result.outcome = 'reconciled'
     results.push(result)
   }
 
