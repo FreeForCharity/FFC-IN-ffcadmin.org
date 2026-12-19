@@ -33,6 +33,9 @@ let isDataBranch,
 beforeAll(async () => {
   // Read at module scope by the script, so they must be set before the import.
   process.env.GITHUB_TOKEN = 'test-token'
+  // Cause 5: arming needs a user token. Most tests run with one; the
+  // no-token tests delete it and restore it themselves.
+  process.env.MERGE_TOKEN = 'merge-token'
   process.env.GITHUB_REPOSITORY = 'FreeForCharity/FFC-IN-ffcadmin.org'
   delete process.env.GITHUB_STEP_SUMMARY
   const mod = await import('../scripts/reconcile-data-prs.mjs')
@@ -101,6 +104,23 @@ describe('planFor', () => {
     expect(plan.old).toBe(false)
   })
 
+  it('asks to re-arm only a bot arming, and only with a merge token', () => {
+    const bot = { autoMergeEnabled: true, autoMergeEnabledBy: 'github-actions[bot]' }
+    expect(planFor(pr({ ...bot, mergeTokenAvailable: true }), { nowMs: NOW }).needsReArm).toBe(true)
+    expect(planFor(pr({ ...bot, mergeTokenAvailable: false }), { nowMs: NOW }).needsReArm).toBe(
+      false
+    )
+    expect(
+      planFor(pr({ ...bot, mergeTokenAvailable: true, draft: true }), { nowMs: NOW }).needsReArm
+    ).toBe(false)
+    const person = {
+      autoMergeEnabled: true,
+      autoMergeEnabledBy: 'clarkemoyer',
+      mergeTokenAvailable: true,
+    }
+    expect(planFor(pr(person), { nowMs: NOW }).needsReArm).toBe(false)
+  })
+
   it('asks for an update when the branch is behind', () => {
     const plan = planFor(pr({ behindBy: 4 }), { nowMs: NOW })
     expect(plan.needsUpdate).toBe(true)
@@ -155,7 +175,9 @@ describe('planFor', () => {
       Object.keys(plan)
         .filter((k) => /^needs/.test(k))
         .sort()
-    ).toEqual(['needsApproval', 'needsAutoMerge', 'needsUpdate'])
+    ).toEqual(['needsApproval', 'needsAutoMerge', 'needsReArm', 'needsUpdate'])
+    // needsReArm is about WHO armed it (cause 5), never about threads.
+    expect(plan.needsReArm).toBe(false)
   })
 
   it('treats an absent unresolvedThreads as none, not as a block', () => {
@@ -503,6 +525,20 @@ describe('reconcile-data-prs.yml workflow contract', () => {
     expect(perms.contents).toBe('write') // update-branch
     expect(perms['pull-requests']).toBe('write') // arm auto-merge
     expect(perms.actions).toBe('write') // re-run an unapproved check
+    expect(perms['id-token']).toBe('write') // Key Vault OIDC for MERGE_TOKEN
+  })
+
+  it('loads MERGE_TOKEN from Key Vault or the GH_MERGE_PAT secret, never GITHUB_TOKEN', () => {
+    // Cause 5: a GITHUB_TOKEN arming enqueues the PR as github-actions[bot], and
+    // the merge group then never gets its required check.
+    const steps = workflow.jobs.reconcile.steps
+    const kv = steps.find((s) => s.uses === './.github/actions/azure-kv-secrets')
+    expect(kv).toBeDefined()
+    expect(kv.with.secrets).toContain('MERGE_TOKEN=${{ vars.KV_SECRET_GH_MERGE_PAT }}')
+    const fallback = steps.find((s) => s.env?.GH_MERGE_PAT && s.run?.includes('GITHUB_ENV'))
+    expect(fallback).toBeDefined()
+    expect(fallback.env.GH_MERGE_PAT).toContain('secrets.GH_MERGE_PAT')
+    expect(JSON.stringify(steps)).not.toMatch(/MERGE_TOKEN[^,]*secrets\.GITHUB_TOKEN/)
   })
 
   it('covers the window the data workflows actually run in', () => {
@@ -807,6 +843,91 @@ describe('main() wiring (mocked API, no network)', () => {
     await expect(main()).rejects.toThrow(/#732/)
     expect(calls).toContain('PUT /repos/FreeForCharity/FFC-IN-ffcadmin.org/pulls/732/update-branch')
     expect(calls).toContain('POST /graphql')
+  })
+
+  it('arms auto-merge with MERGE_TOKEN, not the ambient token', async () => {
+    fakeApi({ pulls: [apiPr({ number: 733, auto_merge: null })] })
+    await main()
+    const mutation = global.fetch.mock.calls.find(
+      ([url, init]) =>
+        String(url).endsWith('/graphql') && String(init.body).includes('enablePullRequestAutoMerge')
+    )
+    expect(mutation).toBeDefined()
+    expect(mutation[1].headers.Authorization).toBe('Bearer merge-token')
+  })
+
+  it('re-arms a PR whose auto-merge a bot armed (cause 5)', async () => {
+    const calls = fakeApi({
+      pulls: [
+        apiPr({
+          number: 2088,
+          auto_merge: { merge_method: 'merge', enabled_by: { login: 'github-actions[bot]' } },
+        }),
+      ],
+    })
+    await main()
+    const bodies = global.fetch.mock.calls
+      .filter(([url]) => String(url).endsWith('/graphql'))
+      .map(([, init]) => String(init.body))
+    const off = bodies.findIndex((b) => b.includes('disablePullRequestAutoMerge'))
+    const on = bodies.findIndex((b) => b.includes('enablePullRequestAutoMerge'))
+    expect(off).toBeGreaterThanOrEqual(0)
+    expect(on).toBeGreaterThan(off)
+    expect(calls).toContain('POST /graphql')
+  })
+
+  it('leaves a PR a person armed alone', async () => {
+    const calls = fakeApi({
+      pulls: [
+        apiPr({
+          number: 2116,
+          auto_merge: { merge_method: 'merge', enabled_by: { login: 'clarkemoyer' } },
+        }),
+      ],
+    })
+    await main()
+    expect(calls).not.toContain('POST /graphql')
+  })
+
+  describe('without MERGE_TOKEN', () => {
+    beforeEach(() => {
+      delete process.env.MERGE_TOKEN
+    })
+    afterEach(() => {
+      process.env.MERGE_TOKEN = 'merge-token'
+    })
+
+    it('does not arm with the ambient token, and says why', async () => {
+      const log = jest.spyOn(console, 'log').mockImplementation(() => {})
+      const calls = fakeApi({ pulls: [apiPr({ number: 734, auto_merge: null })] })
+      await main()
+      expect(calls).not.toContain('POST /graphql')
+      const summary = log.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(summary).toContain('not armed: no MERGE_TOKEN')
+      // A remedy that did not happen is not a reconciliation.
+      expect(summary).not.toContain('| reconciled')
+    })
+
+    it('reports a bot arming it cannot fix, without touching it', async () => {
+      const log = jest.spyOn(console, 'log').mockImplementation(() => {})
+      const calls = fakeApi({
+        pulls: [
+          apiPr({
+            number: 2089,
+            auto_merge: { merge_method: 'merge', enabled_by: { login: 'github-actions[bot]' } },
+          }),
+        ],
+      })
+      await main()
+      expect(calls).not.toContain('POST /graphql')
+      expect(log.mock.calls.map((c) => c.join(' ')).join('\n')).toContain('armed by a bot')
+    })
+
+    it('still goes red on an old unarmed PR, so the missing token is noticed', async () => {
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      fakeApi({ pulls: [apiPr({ number: 735, auto_merge: null, created_at: hoursAgo(30) })] })
+      await expect(main()).rejects.toThrow(/#735/)
+    })
   })
 
   describe('thread-blocked data PR (#1388)', () => {

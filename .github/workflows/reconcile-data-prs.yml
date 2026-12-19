@@ -15,8 +15,16 @@ run-name: 'Reconcile data PRs: ${{ github.event_name }}'
 # auto-merge where the creating workflow never did.
 #
 # Writes only to PR branches already opened by the data workflows (update-branch
-# + auto-merge). No deployment environment, no external API, no credential
-# beyond the ambient GITHUB_TOKEN, so this is ungated by design.
+# + auto-merge). No deployment environment and no external API, so this is
+# ungated by design.
+#
+# Auto-merge is armed with MERGE_TOKEN, a user token, never the GITHUB_TOKEN.
+# When github-actions[bot] arms it, the bot enqueues the PR, GitHub starts no
+# workflow for that merge_group, the required "Test and Build" check never
+# arrives, and the queue times the group out every hour (measured 2026-12-14
+# to 12-19: only PRs queued by a person ever merged). MERGE_TOKEN comes from
+# Key Vault (vars.KV_SECRET_GH_MERGE_PAT) or the GH_MERGE_PAT secret. Without
+# it the script reports what it would arm and arms nothing.
 #
 # A PR still un-reconciled after STUCK_AFTER_HOURS fails this run on purpose: a
 # red scheduled run is what the existing failure-alert layer already watches
@@ -53,6 +61,7 @@ jobs:
       contents: write # update-branch pushes a merge commit to the PR branch
       pull-requests: write # arm auto-merge
       actions: write # re-run a check stuck in `action_required` (never approved)
+      id-token: write # Azure OIDC, only when MERGE_TOKEN comes from Key Vault
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -62,7 +71,42 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Choose the merge token source
+        id: merge_token
+        env:
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_KEY_VAULT_NAME: ${{ vars.AZURE_KEY_VAULT_NAME }}
+          KV_SECRET_GH_MERGE_PAT: ${{ vars.KV_SECRET_GH_MERGE_PAT }}
+          GH_MERGE_PAT: ${{ secrets.GH_MERGE_PAT }}
+        run: |
+          if [ -n "$AZURE_CLIENT_ID" ] && [ -n "$AZURE_KEY_VAULT_NAME" ] && [ -n "$KV_SECRET_GH_MERGE_PAT" ]; then
+            echo "source=kv" >> "$GITHUB_OUTPUT"
+          elif [ -n "$GH_MERGE_PAT" ]; then
+            echo "source=secret" >> "$GITHUB_OUTPUT"
+          else
+            echo "source=none" >> "$GITHUB_OUTPUT"
+            echo "::warning::No merge token (vars.KV_SECRET_GH_MERGE_PAT or secrets.GH_MERGE_PAT); auto-merge will not be armed."
+          fi
+
+      - name: Load merge token from Key Vault
+        if: steps.merge_token.outputs.source == 'kv'
+        uses: ./.github/actions/azure-kv-secrets
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          vault-name: ${{ vars.AZURE_KEY_VAULT_NAME }}
+          secrets: |
+            MERGE_TOKEN=${{ vars.KV_SECRET_GH_MERGE_PAT }}
+
+      - name: Use merge token secret (fallback)
+        if: steps.merge_token.outputs.source == 'secret'
+        env:
+          GH_MERGE_PAT: ${{ secrets.GH_MERGE_PAT }}
+        run: echo "MERGE_TOKEN=${GH_MERGE_PAT}" >> "$GITHUB_ENV"
+
       # No dependency install: the script uses only Node built-ins and fetch.
+      # MERGE_TOKEN, when loaded, reaches the script through $GITHUB_ENV.
       - name: Reconcile open data PRs
         run: node scripts/reconcile-data-prs.mjs
         env:
