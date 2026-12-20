@@ -10,16 +10,56 @@ metrics are tracked as follow-ups (see #187).
 
 ## Files
 
-| File                               | Produced by                            | Workflow                                       | Cadence                   |
-| ---------------------------------- | -------------------------------------- | ---------------------------------------------- | ------------------------- |
-| `public/data/ci-status.json`       | `scripts/generate-ci-status.mjs`       | `.github/workflows/update-ci-status.yml`       | After each CI run + daily |
-| `public/data/domain-expiry.json`   | `scripts/generate-domain-expiry.mjs`   | `.github/workflows/update-domain-expiry.yml`   | Weekly                    |
-| `public/data/volunteer-hours.json` | `scripts/generate-volunteer-hours.mjs` | `.github/workflows/update-volunteer-hours.yml` | On issue events + daily   |
+| File                               | Produced by                              | Workflow                                       | Cadence                   |
+| ---------------------------------- | ---------------------------------------- | ---------------------------------------------- | ------------------------- |
+| `public/data/ci-status.json`       | `scripts/generate-ci-status.mjs`         | `.github/workflows/update-ci-status.yml`       | After each CI run + daily |
+| `public/data/domain-expiry.json`   | `scripts/generate-domain-expiry.mjs`     | `.github/workflows/update-domain-expiry.yml`   | Weekly                    |
+| `public/data/volunteer-hours.json` | `scripts/generate-volunteer-hours.mjs`   | `.github/workflows/update-volunteer-hours.yml` | On issue events + daily   |
+| `src/data/github-volunteers.json`  | `scripts/generate-github-volunteers.mjs` | None yet: run by hand and commit through a PR  | On demand                 |
 
 Each generator writes a committed JSON file; its workflow opens a rolling pull
 request with the refreshed data (same pattern as `update-sites-data.yml`). No
 secrets are hardcoded — workflows use `${{ secrets.* }}` / the default
 `GITHUB_TOKEN` only.
+
+## `github-volunteers.json` (volunteer roster)
+
+**The source of record for who FFC's volunteers are.** It feeds the public
+[Volunteer Roster](https://ffcadmin.org/volunteer-roster/) page and is the number
+to use anywhere FFC reports a volunteer count (annual reports, the impact metric
+on freeforcharity.org, grant applications).
+
+One record per GitHub account that has opened a pull request in a public
+FreeForCharity repository. A pull request opened by the Copilot coding agent
+counts for the person it was assigned to. The founder and bots are left out.
+Accounts placed as `outside` (developers with no other FFC tie) are counted as
+their own category, outside contributors, and kept apart from the volunteer total.
+
+```jsonc
+{
+  "generatedAt": "2026-12-18",
+  "volunteers": [
+    {
+      "login": "octocat",
+      "side": "charity", // 'ffc' | 'charity' | 'outside' | 'unplaced' (set by hand)
+      "listed": true, // named on the public page (set by hand; new accounts start false)
+      "prs": 12, // PRs the person opened
+      "merged": 11, // of all their PRs, how many merged
+      "agentPrs": 0, // Copilot coding-agent PRs assigned to them
+      "repos": ["FFC-EX-example.org"], // public repos, most active first
+      "firstPr": "2026-06",
+      "lastPr": "2026-12",
+    },
+  ],
+}
+```
+
+Refresh it with `GITHUB_TOKEN=$(gh auth token) node scripts/generate-github-volunteers.mjs`
+and commit the result through a PR. The script keeps `side` and `listed` from the
+existing file and adds new accounts as `unplaced` and unlisted, so a maintainer
+reviews every new name before it goes public. Volunteers are those placed as
+`ffc` or `charity`; outside contributors are reported next to them, for example
+"37 volunteers and 3 outside contributors". See `src/data/github-volunteers.ts`.
 
 ## `volunteer-hours.json`
 

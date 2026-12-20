@@ -47,6 +47,7 @@ This repository contains the administrative portal for Free For Charity, built w
 - 🌐 [Deployment Guide](DEPLOYMENT.md) - GitHub Pages deployment instructions
 - 🔧 [Issue Resolution](ISSUE_RESOLUTION.md) - Troubleshooting common problems
 - 📋 [Sites List](https://ffcadmin.org/sites-list) - Master list with health checks and categorization
+- 🙋 [Volunteer Roster](https://ffcadmin.org/volunteer-roster) - FFC's source of record for who its volunteers are (FFC-side and charity-side), from GitHub pull requests; data in `src/data/github-volunteers.json` ([data contract](docs/data-contracts.md))
 
 **For Understanding the Project:**
 

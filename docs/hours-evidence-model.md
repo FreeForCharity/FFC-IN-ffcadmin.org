@@ -10,6 +10,11 @@ stored and automated is the separate backend epic (#361/#362); whichever backend
 is chosen must emit records matching `HoursEntry` (ideally as committed JSON, per
 the #337 scheduled-Actions pattern) so everything downstream consumes one shape.
 
+Who counts as a volunteer is a separate record: the
+[Volunteer Roster](https://ffcadmin.org/volunteer-roster/), from
+`src/data/github-volunteers.json` (see [`data-contracts.md`](./data-contracts.md)).
+Hours entries describe what a volunteer did; the roster is the list of volunteers.
+
 ## Principles
 
 - **Hybrid evidence.** GitHub activity is auto-evidenced; non-code work is

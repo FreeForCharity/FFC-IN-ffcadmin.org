@@ -307,7 +307,12 @@ export default function RecognitionPage() {
             <Link href="/get-involved" className="text-blue-600 underline hover:text-blue-800">
               Start contributing
             </Link>{' '}
-            — your merged work builds the commit history we recognize.
+            — your merged work builds the commit history we recognize. Everyone who has contributed
+            is on the{' '}
+            <Link href="/volunteer-roster" className="text-blue-600 underline hover:text-blue-800">
+              Volunteer Roster
+            </Link>
+            .
           </div>
         </section>
       </main>
