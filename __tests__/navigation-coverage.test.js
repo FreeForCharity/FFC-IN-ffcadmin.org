@@ -28,6 +28,7 @@ describe('Navigation Coverage', () => {
     { path: '/blog', name: 'Blog' },
     { path: '/legacy-wordpress-administration', name: 'Legacy WordPress Administration' },
     { path: '/volunteer', name: 'Volunteer' },
+    { path: '/volunteer-roster', name: 'Volunteer Roster' },
     { path: '/privacy-policy', name: 'Privacy Policy' },
     { path: '/cookie-policy', name: 'Cookie Policy' },
     { path: '/terms-of-service', name: 'Terms of Service' },

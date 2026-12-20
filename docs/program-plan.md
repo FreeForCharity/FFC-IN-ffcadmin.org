@@ -508,6 +508,8 @@ The public roadmap shows each sponsored card with the sponsoring admin's GitHub 
 
 A future Phase 2 deliverable: a public admin directory at `/volunteers` showing every verified volunteer who holds or has held a sponsorship, with their current and completed sponsorships (not every `next-gen-website-team` member, since that team predates this program).
 
+The [Volunteer Roster](https://ffcadmin.org/volunteer-roster/) (`/volunteer-roster`, data in `src/data/github-volunteers.json`) is now FFC's source of record for who its volunteers are: every FFC-side volunteer and charity-side site manager with pull requests in public FreeForCharity repos, linked to their GitHub profiles. The sponsorship directory above will build on it.
+
 ---
 
 ## 9. Public roadmap UI
@@ -850,8 +852,8 @@ The benefit of this transition is that FFC owns the domain registrations directl
 
 ### Phase 2: Volunteer tracking system (3-4 weeks, ~Q3 2026)
 
-- `volunteers.json` data file in coordination repo with structured volunteer records
-- Public admin directory at `/volunteers` on FFCadmin
+- `volunteers.json` data file in coordination repo with structured volunteer records (started as `src/data/github-volunteers.json` on FFCadmin, Dec 2026)
+- Public admin directory at `/volunteers` on FFCadmin (started as `/volunteer-roster`, Dec 2026)
 - Capacity enforcement in verify-assignment workflow
 - Recruitment funnel integration (Idealist, Taproot intake feeding into prospect records)
 - Per-volunteer portfolio pages
