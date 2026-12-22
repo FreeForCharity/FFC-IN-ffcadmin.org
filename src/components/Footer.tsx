@@ -572,6 +572,17 @@ export default function Footer() {
               A 501(c)(3) nonprofit organization dedicated to providing free technology solutions
               for charitable causes.
             </p>
+            <p className="mt-2">
+              <a
+                href="https://www.interserver.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:opacity-80 transition-opacity"
+                style={{ color: 'var(--color-ffc-teal)' }}
+              >
+                Powered by InterServer
+              </a>
+            </p>
           </div>
         </div>
       </div>
