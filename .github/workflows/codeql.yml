@@ -1,9 +1,10 @@
 name: CodeQL
 
 # Scans every pull request as soon as it opens, on every push to it, in the
-# merge queue, on main, and weekly. GitHub's default setup covers the same
-# languages, but since 2026-12-22 it does not start a scan when a pull request
-# opens in this repository; it only starts on the next push.
+# merge queue, on main, and weekly. This replaces GitHub's CodeQL default setup,
+# which covered the same languages but stopped starting a scan when a pull
+# request opens here (first missed 2026-12-22). GitHub rejects these results
+# while default setup is on, so keep default setup off in this repository.
 
 on:
   pull_request:
