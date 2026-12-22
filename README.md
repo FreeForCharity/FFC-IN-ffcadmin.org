@@ -478,7 +478,7 @@ All pull requests automatically run:
 - ✅ Linter (`pnpm run lint`)
 - ✅ Build validation (`pnpm run build`)
 - ✅ Test suite (`pnpm test`)
-- ✅ Security scanning (CodeQL)
+- ✅ Security scanning (CodeQL, on every pull request)
 
 See [.github/workflows/README.md](./.github/workflows/README.md) for detailed CI/CD documentation.
 
