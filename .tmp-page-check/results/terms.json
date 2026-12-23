@@ -1,0 +1,1242 @@
+[
+  {
+    "site": "3dmc2.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:01:21 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-3dmc2.org/terms-of-service",
+        "title": "Terms of Service | 3D Management and Consulting LLC | Free For Charity",
+        "len": 7095,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 1,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "t: 3D Management and Consulting LLC, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:01:19 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-3dmc2.org/privacy-policy",
+        "title": "Privacy Policy | 3D Management and Consulting LLC | Free For Charity",
+        "len": 7528,
+        "law": [],
+        "nc": 1,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:01:19 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-3dmc2.org/terms-of-service",
+        "title": "Terms of Service | 3D Management and Consulting LLC | Free For Charity",
+        "len": 7047,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 1,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "t: 3D Management and Consulting LLC, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:01:19 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-3dmc2.org/privacy-policy",
+        "title": "Privacy Policy | 3D Management and Consulting LLC | Free For Charity",
+        "len": 7480,
+        "law": [],
+        "nc": 1,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://freeforcharity.github.io/FFC-EX-3dmc2.org/",
+    "tried": [
+      [
+        "https://3dmc2.org/",
+        522,
+        false,
+        "https://3dmc2.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-3dmc2.org/",
+        200,
+        true,
+        "https://freeforcharity.github.io/FFC-EX-3dmc2.org/terms-of-service"
+      ]
+    ],
+    "real": false,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "brianmustofoundation.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://brianmustofoundation.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://brianmustofoundation.org/terms-of-service"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-brianmustofoundation.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-brianmustofoundation.org"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "caresus.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://caresus.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://caresus.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-caresus.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-caresus.org/terms-of-ser"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "eastridgepto.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://eastridgepto.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://eastridgepto.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-eastridgepto.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-eastridgepto.org/terms-o"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "acharyaapp.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:11:44 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/terms-of-service/",
+        "title": "Terms of Service | Acharya App",
+        "len": 7218,
+        "law": [
+          "laws of the United States and the State of New Jersey, without regard to its conflict of law principles. Changes to Terms We reserve th"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ided through the free website program run by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:11:44 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/privacy-policy/",
+        "title": "Privacy Policy | Acharya App",
+        "len": 15558,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [
+          "ticipates in the free website program run by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " no cost. This site is built from a template Free For Charity maintains and is published as",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:11:44 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/terms-of-service/",
+        "title": "Terms of Service | Acharya App",
+        "len": 7218,
+        "law": [
+          "laws of the United States and the State of New Jersey, without regard to its conflict of law principles. Changes to Terms We reserve th"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ided through the free website program run by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:11:46 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/privacy-policy/",
+        "title": "Privacy Policy | Acharya App",
+        "len": 15558,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [
+          "ticipates in the free website program run by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " no cost. This site is built from a template Free For Charity maintains and is published as",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/",
+    "tried": [
+      [
+        "https://acharyaapp.org/",
+        200,
+        false,
+        "https://acharyaapp.org/lander"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/",
+        200,
+        true,
+        "https://freeforcharity.github.io/FFC-EX-acharyaapp.org/terms-of-service/"
+      ]
+    ],
+    "real": false,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    }
+  },
+  {
+    "site": "btsscv.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://btsscv.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://btsscv.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-btsscv.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-btsscv.org/terms-of-serv"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "catnipandcattitude.org",
+    "pages": {},
+    "base": "https://catnipandcattitude.org/",
+    "tried": [
+      [
+        "https://catnipandcattitude.org/",
+        200,
+        true,
+        "https://catnipandcattitude.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "everyvoicematters.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://everyvoicematters.org/",
+        "page.goto: net::ERR_CONNECTION_REFUSED at https://everyvoicematters.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-everyvoicematters.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-everyvoicematters.org/te"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "amargraves.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:00:13 GMT",
+        "url": "https://amargraves.org/terms-of-service",
+        "title": "Terms of Service | Amar Graves",
+        "len": 5805,
+        "law": [
+          "laws of the United States and the Commonwealth of Pennsylvania, without regard to its conflict of law principles. Changes to Terms We r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ontact us at: Amargraves Collective, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-amargraves.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:00:11 GMT",
+        "url": "https://amargraves.org/privacy-policy",
+        "title": "Privacy Policy | Amar Graves",
+        "len": 6390,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-amargraves.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:00:13 GMT",
+        "url": "https://amargraves.org/terms-of-service",
+        "title": "Terms of Service | Amar Graves",
+        "len": 5805,
+        "law": [
+          "laws of the United States and the Commonwealth of Pennsylvania, without regard to its conflict of law principles. Changes to Terms We r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ontact us at: Amargraves Collective, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-amargraves.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:00:11 GMT",
+        "url": "https://amargraves.org/privacy-policy",
+        "title": "Privacy Policy | Amar Graves",
+        "len": 6390,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-amargraves.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://amargraves.org/",
+    "tried": [
+      [
+        "https://amargraves.org/",
+        200,
+        true,
+        "https://amargraves.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": false
+    },
+    "cookie390": {
+      "notice": false
+    }
+  },
+  {
+    "site": "bucktownbullsbaseball.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:55 GMT",
+        "url": "https://bucktownbullsbaseball.org/terms-of-service/",
+        "title": "Terms of Service - Bucktown Bulls Youth Baseball – Buckeye, AZ",
+        "len": 6746,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org#manage-this-site",
+        "wide": 0,
+        "css": 44
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:56 GMT",
+        "url": "https://bucktownbullsbaseball.org/privacy-policy/",
+        "title": "Privacy Policy - Bucktown Bulls Youth Baseball – Buckeye, AZ",
+        "len": 3092,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org#manage-this-site",
+        "wide": 0,
+        "css": 44
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:55 GMT",
+        "url": "https://bucktownbullsbaseball.org/terms-of-service/",
+        "title": "Terms of Service - Bucktown Bulls Youth Baseball – Buckeye, AZ",
+        "len": 6691,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org#manage-this-site",
+        "wide": 0,
+        "css": 44
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:56 GMT",
+        "url": "https://bucktownbullsbaseball.org/privacy-policy/",
+        "title": "Privacy Policy - Bucktown Bulls Youth Baseball – Buckeye, AZ",
+        "len": 3037,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org#manage-this-site",
+        "wide": 0,
+        "css": 44
+      }
+    },
+    "base": "https://bucktownbullsbaseball.org/",
+    "tried": [
+      [
+        "https://bucktownbullsbaseball.org/",
+        200,
+        true,
+        "https://bucktownbullsbaseball.org/terms-of-service/"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": false
+    },
+    "cookie390": {
+      "notice": false
+    }
+  },
+  {
+    "site": "compassionstl.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:48:19 GMT",
+        "url": "https://compassionstl.org/terms-of-service",
+        "title": "Terms of Service | CompassionSTL – CompassionSTL",
+        "len": 6147,
+        "law": [
+          "laws of the United States and the State of Missouri, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "please contact us at: CompassionSTL, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:48:19 GMT",
+        "url": "https://compassionstl.org/privacy-policy",
+        "title": "Privacy Policy | CompassionSTL – CompassionSTL",
+        "len": 6861,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:48:19 GMT",
+        "url": "https://compassionstl.org/terms-of-service",
+        "title": "Terms of Service | CompassionSTL – CompassionSTL",
+        "len": 6147,
+        "law": [
+          "laws of the United States and the State of Missouri, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "please contact us at: CompassionSTL, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:48:19 GMT",
+        "url": "https://compassionstl.org/privacy-policy",
+        "title": "Privacy Policy | CompassionSTL – CompassionSTL",
+        "len": 6861,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://compassionstl.org/",
+    "tried": [
+      [
+        "https://compassionstl.org/",
+        200,
+        true,
+        "https://compassionstl.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    }
+  },
+  {
+    "site": "friendsof362.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:52:26 GMT",
+        "url": "https://friendsof362.org/terms-of-service",
+        "title": "Terms of Service | Friends of Pack 362 Inc. | Free For Charity",
+        "len": 6680,
+        "law": [
+          "laws of the United States and the State of New York, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "act us at: Friends of Pack 362 Inc., care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:52:26 GMT",
+        "url": "https://friendsof362.org/privacy-policy",
+        "title": "Privacy Policy | Friends of Pack 362 Inc. | Free For Charity",
+        "len": 7238,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:52:26 GMT",
+        "url": "https://friendsof362.org/terms-of-service",
+        "title": "Terms of Service | Friends of Pack 362 Inc. | Free For Charity",
+        "len": 6680,
+        "law": [
+          "laws of the United States and the State of New York, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "act us at: Friends of Pack 362 Inc., care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:52:26 GMT",
+        "url": "https://friendsof362.org/privacy-policy",
+        "title": "Privacy Policy | Friends of Pack 362 Inc. | Free For Charity",
+        "len": 7238,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://friendsof362.org/",
+    "tried": [
+      [
+        "https://friendsof362.org/",
+        200,
+        true,
+        "https://friendsof362.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "americanlegionpost64.org",
+    "pages": {},
+    "base": "https://staging.americanlegionpost64.org/",
+    "tried": [
+      [
+        "https://staging.americanlegionpost64.org/",
+        200,
+        true,
+        "https://staging.americanlegionpost64.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "bulldogztowing.com",
+    "pages": {},
+    "base": "https://bulldogztowing.com/",
+    "tried": [
+      [
+        "https://bulldogztowing.com/",
+        200,
+        true,
+        "https://bulldogztowing.com/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "cortesdesignworks.com",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:07:43 GMT",
+        "url": "https://cortesdesignworks.com/terms-of-service/",
+        "title": "Terms of Service | Cortes Design Works",
+        "len": 5885,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          " use our Services. This website is hosted by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com#manage-this-site",
+        "wide": 0,
+        "css": 11
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:07:43 GMT",
+        "url": "https://cortesdesignworks.com/privacy-policy/",
+        "title": "Privacy Policy | Cortes Design Works",
+        "len": 4563,
+        "law": [],
+        "nc": 0,
+        "bad": [
+          "s) show profile pictures from Gravatar, a service run by A",
+          "er requests those images from Gravatar, which receives you"
+        ],
+        "none": 0,
+        "ffc": [
+          "his website is run This website is hosted by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p",
+          "ve proxy in front of the site are managed by Free For Charity, which includes filtering abu"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com#manage-this-site",
+        "wide": 0,
+        "css": 11
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:07:43 GMT",
+        "url": "https://cortesdesignworks.com/terms-of-service/",
+        "title": "Terms of Service | Cortes Design Works",
+        "len": 5840,
+        "law": [
+          "laws of the United States and the State of Arizona, without regard to its conflict of law principles. Changes to Terms We reserve the r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          " use our Services. This website is hosted by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com#manage-this-site",
+        "wide": 0,
+        "css": 11
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:07:43 GMT",
+        "url": "https://cortesdesignworks.com/privacy-policy/",
+        "title": "Privacy Policy | Cortes Design Works",
+        "len": 4518,
+        "law": [],
+        "nc": 0,
+        "bad": [
+          "s) show profile pictures from Gravatar, a service run by A",
+          "er requests those images from Gravatar, which receives you"
+        ],
+        "none": 0,
+        "ffc": [
+          "his website is run This website is hosted by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p",
+          "ve proxy in front of the site are managed by Free For Charity, which includes filtering abu"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com#manage-this-site",
+        "wide": 0,
+        "css": 11
+      }
+    },
+    "base": "https://cortesdesignworks.com/",
+    "tried": [
+      [
+        "https://cortesdesignworks.com/",
+        200,
+        true,
+        "https://cortesdesignworks.com/terms-of-service/"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": false
+    },
+    "cookie390": {
+      "notice": false
+    }
+  },
+  {
+    "site": "genesisbridgecharities.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://genesisbridgecharities.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://genesisbridgecharities.org/terms-of-servi"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-genesisbridgecharities.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-genesisbridgecharities.o"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "aprilhansen.com",
+    "pages": {},
+    "base": "https://aprilhansen.com/",
+    "tried": [
+      [
+        "https://aprilhansen.com/",
+        200,
+        true,
+        "https://aprilhansen.com/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "busineighbor.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://busineighbor.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://busineighbor.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-busineighbor.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-busineighbor.org/terms-o"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "ctvip.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:11 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-ctvip.org/terms-of-service/",
+        "title": "Terms of Service | Volunteers In Psychotherapy (VIP)",
+        "len": 7913,
+        "law": [
+          "laws of the United States and the State of Connecticut, without regard to its conflict of law principles. Changes to Terms We reserve t"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ided through the free website program run by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-ctvip.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:09 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-ctvip.org/privacy-policy/",
+        "title": "Privacy Policy | Volunteers In Psychotherapy (VIP)",
+        "len": 16253,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [
+          "ticipates in the free website program run by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " no cost. This site is built from a template Free For Charity maintains and is published as",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-ctvip.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:11 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-ctvip.org/terms-of-service/",
+        "title": "Terms of Service | Volunteers In Psychotherapy (VIP)",
+        "len": 7913,
+        "law": [
+          "laws of the United States and the State of Connecticut, without regard to its conflict of law principles. Changes to Terms We reserve t"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "ided through the free website program run by Free For Charity. Free For Charity supplies th",
+          "for this site's content and for these Terms. Free For Charity's own terms govern its separa"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-ctvip.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 03:04:09 GMT",
+        "url": "https://freeforcharity.github.io/FFC-EX-ctvip.org/privacy-policy/",
+        "title": "Privacy Policy | Volunteers In Psychotherapy (VIP)",
+        "len": 16253,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [
+          "ticipates in the free website program run by Free For Charity, a US 501(c)(3) nonprofit tha",
+          " no cost. This site is built from a template Free For Charity maintains and is published as",
+          " the address in the Contact section — not to Free For Charity. If a request reaches Free Fo",
+          " content-delivery infrastructure arranged by Free For Charity. Like any web server, those p"
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-ctvip.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://freeforcharity.github.io/FFC-EX-ctvip.org/",
+    "tried": [
+      [
+        "https://ctvip.org/",
+        "page.goto: Timeout 35000ms exceeded."
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-ctvip.org/",
+        200,
+        true,
+        "https://freeforcharity.github.io/FFC-EX-ctvip.org/terms-of-service/"
+      ]
+    ],
+    "real": false,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "rgb(0, 0, 0)"
+    }
+  },
+  {
+    "site": "nittanypost245.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:53:30 GMT",
+        "url": "https://nittanypost245.org/terms-of-service",
+        "title": "Terms of Service | Nittany American Legion Post 245 | American Legion Post 245",
+        "len": 7296,
+        "law": [
+          "laws of the United States and the Commonwealth of Pennsylvania, without regard to its conflict of law principles. Changes to Terms We r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "t: Nittany American Legion Post 245, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:53:32 GMT",
+        "url": "https://nittanypost245.org/privacy-policy",
+        "title": "Privacy Policy | Nittany American Legion Post 245 | American Legion Post 245",
+        "len": 7734,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:53:30 GMT",
+        "url": "https://nittanypost245.org/terms-of-service",
+        "title": "Terms of Service | Nittany American Legion Post 245 | American Legion Post 245",
+        "len": 7183,
+        "law": [
+          "laws of the United States and the Commonwealth of Pennsylvania, without regard to its conflict of law principles. Changes to Terms We r"
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [
+          "t: Nittany American Legion Post 245, care of Free For Charity, which provides this website "
+        ],
+        "man": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:53:32 GMT",
+        "url": "https://nittanypost245.org/privacy-policy",
+        "title": "Privacy Policy | Nittany American Legion Post 245 | American Legion Post 245",
+        "len": 7621,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://nittanypost245.org/",
+    "tried": [
+      [
+        "https://nittanypost245.org/",
+        200,
+        true,
+        "https://nittanypost245.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "bearupinternationalministries.org",
+    "pages": {},
+    "base": "https://bearupinternationalministries.org/",
+    "tried": [
+      [
+        "https://bearupinternationalministries.org/",
+        200,
+        true,
+        "https://bearupinternationalministries.org/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "cactuswrenpreschool.com",
+    "pages": {},
+    "base": "https://cactuswrenpreschool.com/",
+    "tried": [
+      [
+        "https://cactuswrenpreschool.com/",
+        200,
+        true,
+        "https://cactuswrenpreschool.com/terms-of-service"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  },
+  {
+    "site": "dmgasatx.org",
+    "pages": {},
+    "base": null,
+    "tried": [
+      [
+        "https://dmgasatx.org/",
+        "page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmgasatx.org/terms-of-service/"
+      ],
+      [
+        "https://freeforcharity.github.io/FFC-EX-dmgasatx.org/",
+        "page.goto: Navigation to \"https://freeforcharity.github.io/FFC-EX-dmgasatx.org/terms-of-se"
+      ]
+    ],
+    "real": false
+  },
+  {
+    "site": "vpmin.org",
+    "pages": {
+      "t1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:55:51 GMT",
+        "url": "https://vpmin.org/terms-of-service/",
+        "title": "Terms of Service | Viewpoint Ministries International",
+        "len": 6564,
+        "law": [
+          "laws of the United States and the State of Maryland, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-vpmin.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p1280": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:55:51 GMT",
+        "url": "https://vpmin.org/privacy-policy/",
+        "title": "Privacy Policy | Viewpoint Ministries International",
+        "len": 13141,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-vpmin.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "t390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:55:51 GMT",
+        "url": "https://vpmin.org/terms-of-service/",
+        "title": "Terms of Service | Viewpoint Ministries International",
+        "len": 6564,
+        "law": [
+          "laws of the United States and the State of Maryland, without regard to its conflict of law principles. Changes to Terms We reserve the "
+        ],
+        "nc": 0,
+        "bad": [],
+        "none": 0,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-vpmin.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      },
+      "p390": {
+        "status": 200,
+        "mod": "Wed, 23 Dec 2026 02:55:51 GMT",
+        "url": "https://vpmin.org/privacy-policy/",
+        "title": "Privacy Policy | Viewpoint Ministries International",
+        "len": 13141,
+        "law": [],
+        "nc": 0,
+        "bad": [],
+        "none": 2,
+        "ffc": [],
+        "man": "https://github.com/FreeForCharity/FFC-EX-vpmin.org#manage-this-site",
+        "wide": 0,
+        "css": 1
+      }
+    },
+    "base": "https://vpmin.org/",
+    "tried": [
+      [
+        "https://vpmin.org/",
+        200,
+        true,
+        "https://vpmin.org/terms-of-service/"
+      ]
+    ],
+    "real": true,
+    "cookie1280": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    },
+    "cookie390": {
+      "notice": true,
+      "dialog": true,
+      "shade": "oklab(0 0 0 / 0.5)"
+    }
+  }
+]
