@@ -1,0 +1,50 @@
+# TEMPORARY, branch only: opens published charity pages and takes pictures.
+# Publishes nothing. Not for main.
+name: zz tmp page check
+on:
+  push:
+    branches: [claude/project-thread-9m9ywb]
+    paths: ['.tmp-page-check/only.txt']
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          cd .tmp-page-check; npm i --no-audit --no-fund playwright@1.56.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node terms.mjs ${{ matrix.shard }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look-${{ matrix.shard }}
+          path: .tmp-page-check/out
+          retention-days: 3
+  collect:
+    needs: look
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/in
+          merge-multiple: true
+      - run: |
+          O="$GITHUB_WORKSPACE/.tmp-page-check/results"; rm -rf "$O"; mkdir -p "$O"
+          jq -s add "$RUNNER_TEMP"/in/terms-*.json > "$O/terms.json"; cp "$RUNNER_TEMP"/in/*.jpg "$O"/ || true
+          cd "$GITHUB_WORKSPACE"; git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f .tmp-page-check/results; git commit -qm 'chore: temporary page check results'; git pull -q --rebase; git push -q
