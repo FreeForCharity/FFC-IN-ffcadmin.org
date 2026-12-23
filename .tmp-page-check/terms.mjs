@@ -17,8 +17,8 @@ for (const t of T) {
   const o = { site: t.site, pages: {} }; res.push(o);
   const dom = t.site === 'americanlegionpost64.org' || t.site === 'centralpa4thfest.org' ? t.base : `https://${t.site.toLowerCase()}/`; const gh = `https://freeforcharity.github.io/${t.repo}/`;
   let base = null; const tried = [];
-  { const c = await b.newContext(); const p = await c.newPage();
-    for (const u of [dom, gh]) { try { const d = await open(p, u + 'terms-of-service/'); const ours = d.man.toLowerCase().includes(t.repo.toLowerCase()); tried.push([u, d.status, ours, d.url]); if (ours || (u === gh && d.status === 200 && d.url.startsWith(gh))) { base = u; break; } } catch (e) { tried.push([u, String(e.message).split('\n')[0].slice(0, 90)]); } }
+  { const c = await b.newContext();
+    for (const u of [dom, gh]) { const p = await c.newPage(); try { const d = await open(p, u + 'terms-of-service/'); const ours = d.man.toLowerCase().includes(t.repo.toLowerCase()); tried.push([u, d.status, ours, d.url]); if (ours || (u === gh && d.status === 200 && d.url.startsWith(gh))) { base = u; break; } } catch (e) { tried.push([u, String(e.message).split('\n')[0].slice(0, 90)]); } }
     await c.close(); }
   o.base = base; o.tried = tried; o.real = base === dom;
   if (!base) { console.log(t.site, 'NOT OURS', JSON.stringify(tried)); continue; }
@@ -46,6 +46,6 @@ for (const t of T) {
     } catch (e) { f.error = String(e.message).split('\n')[0].slice(0, 140); }
     o['cookie' + w] = f; await c2.close();
   }
-  const k = o.pages.t1280 || {}; console.log(t.site, base, k.status, k.law, 'nc', k.nc, 'bad', o.pages.p1280?.bad?.length, 'none', o.pages.p1280?.none, 'cookie', JSON.stringify(o.cookie1280), JSON.stringify(o.cookie390));
+  const k = o.pages.t1280 || {}; console.log(t.site, base, k.status, JSON.stringify(k.law), 'nc', k.nc, 'bad', o.pages.p1280?.bad?.length, 'none', o.pages.p1280?.none, 'cookie', JSON.stringify(o.cookie1280), JSON.stringify(o.cookie390));
 }
 fs.writeFileSync(`out/terms-${shard}.json`, JSON.stringify(res)); await b.close(); process.exit(0);
