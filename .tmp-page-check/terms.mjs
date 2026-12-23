@@ -10,7 +10,8 @@ const read = () => {
   const x = document.body.innerText.replace(/\s+/g, ' '); const m = (re) => (x.match(re) || []).map((y) => y.slice(0, 200)); const foot = document.querySelector('footer')?.innerText.replace(/\s+/g, ' ') || '';
   return { url: location.href, title: document.title, len: x.length, law: m(/laws of the United States.{0,110}/g), nc: (x.match(/North Carolina/g) || []).length, bad: m(/.{30}(leave comments|Comments Cookies|Gravatar|Login Cookies|Registered Users|Spam Detection|upload images).{20}/gi), none: m(/no visitor comments.{0,40}/g).length, ffc: m(/.{45}Free For Charity.{30}/gi).filter((y) => !foot.includes(y.slice(20, 60))).slice(0, 4), man: [...document.querySelectorAll('a[href*="#manage-this-site"]')].map((a) => a.href).pop() || '', wide: document.documentElement.scrollWidth - innerWidth, css: document.styleSheets.length };
 };
-const open = async (p, u) => { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 35000 }); await p.waitForLoadState('load', { timeout: 10000 }).catch(() => {}); await sleep(900); return { status: r.status(), mod: r.headers()['last-modified'] || '', ...(await p.evaluate(read)) }; };
+const open = async (p, u) => { let o = await open1(p, u); if (o.status === 404 && /[a-z]\/$/.test(u) && /(service|policy)\/$/.test(u)) { for (const v of [u.slice(0, -1), u.slice(0, -1) + '.html']) { o = await open1(p, v); if (o.status === 200) break; } } return o; };
+const open1 = async (p, u) => { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 35000 }); await p.waitForLoadState('load', { timeout: 10000 }).catch(() => {}); await sleep(900); return { status: r.status(), mod: r.headers()['last-modified'] || '', ...(await p.evaluate(read)) }; };
 const res = [];
 for (const t of T) {
   const o = { site: t.site, pages: {} }; res.push(o);
