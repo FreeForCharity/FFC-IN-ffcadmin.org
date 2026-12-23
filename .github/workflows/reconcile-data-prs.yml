@@ -52,7 +52,9 @@ jobs:
     permissions:
       contents: write # update-branch pushes a merge commit to the PR branch
       pull-requests: write # arm auto-merge
-      actions: write # re-run a check stuck in `action_required` (never approved)
+      # Re-run a check stuck in `action_required`, and start the checks of merge
+      # queue entries that got none because GITHUB_TOKEN added them.
+      actions: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
