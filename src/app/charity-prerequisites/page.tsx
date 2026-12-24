@@ -59,19 +59,35 @@ const VALUE = [
 const ELIGIBILITY = [
   {
     title: 'A 501(c)(3) — or on the pre-501(c)(3) track',
-    body: 'Recognized public charities qualify. Forming organizations can start on the pre-501(c)(3) track and grow into full eligibility.',
+    body: 'Recognized public charities qualify; FFC looks them up by EIN in the IRS database and on donor-research sites such as Candid. Forming organizations, including any still waiting on their IRS determination, start on the pre-501(c)(3) track.',
+  },
+  {
+    title: 'A lawful US resident, applying from the US',
+    body: 'The application is done by a lawful US resident who is in the US (citizenship isn’t required), from a US internet connection with any VPN switched off. FFC’s fraud screening holds applications from outside the US or behind a VPN.',
   },
   {
     title: 'Under $1M in annual revenue',
-    body: 'A hard gate, measured per year (e.g. your most recent Form 990). FFC focuses on the smaller charities that need the most help.',
+    body: 'A hard gate, measured per year. FFC focuses on the smaller charities that need the most help, and asks you for no financial information.',
   },
   {
-    title: 'Not primarily federally funded',
-    body: 'Priority goes to organizations that are not already federally funded.',
+    title: 'No federal grant funding',
+    body: 'A requirement, not just a priority: organizations with federal grant funding are not eligible.',
   },
   {
     title: 'Three named officers',
-    body: 'A Chair or President, a Secretary and a Treasurer who own the accounts and decisions, plus a US mailing address and a public phone number.',
+    body: 'A Chair or President, a Secretary and a Treasurer, each with a personal LinkedIn profile and their own phone number and email. The applicant adds them; FFC doesn’t ask each one separately.',
+  },
+  {
+    title: 'A full US address you’re comfortable making public',
+    body: 'The founder provides a full US mailing address that will be public. If you don’t have one you’re comfortable sharing, get an address from a registered agent service first.',
+  },
+  {
+    title: 'Fiscally sponsored? Your sponsor applies too',
+    body: 'Fiscally sponsored projects and chapters can apply, but the fiscal sponsor must also submit its own application.',
+  },
+  {
+    title: 'Candid Gold (501(c)(3) track)',
+    body: 'A Candid (GuideStar) Gold seal is required before service. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
   },
 ]
 
@@ -90,7 +106,14 @@ const PERSONAL_PREREQS = [
 ]
 
 /** Organizational prerequisites that come once the charity is recognized. */
-const ORG_PREREQS = ['techsoup', 'goodstack', 'microsoft-365-organization', 'canva-organization']
+const ORG_PREREQS = [
+  'zeffy-organization',
+  'idealist-organization',
+  'techsoup',
+  'goodstack',
+  'microsoft-365-organization',
+  'canva-organization',
+]
 
 type Requirement = 'required' | 'optional' | 'not-asked'
 type TrackKey = '501c3' | 'pre501c3'
@@ -312,6 +335,13 @@ export default function CharityPrerequisitesPage() {
             hub.
           </p>
           <GuideChips slugs={PERSONAL_PREREQS} />
+          <p className="text-gray-600 text-sm mt-4 max-w-3xl">
+            Your GitHub username goes on the application as the <strong>website maintainer</strong>.
+            Also create the organization&apos;s <strong>starting email address</strong> for its
+            email track — a Gmail address for Google Workspace, or an Outlook.com address for
+            Microsoft 365, not both — and make it recoverable. It&apos;s used to sign up for each
+            service and to recover accounts later.
+          </p>
 
           <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
             What the application asks for
@@ -330,7 +360,10 @@ export default function CharityPrerequisitesPage() {
             3. Organizational setup (once recognized)
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
-            After 501(c)(3) recognition, get your charity validated so donated software unlocks —{' '}
+            After 501(c)(3) recognition, set up the organization&apos;s <strong>Zeffy</strong>{' '}
+            (donations) and <strong>Idealist</strong> (volunteers) accounts — both are required for
+            501(c)(3)s, and pre-501(c)(3) applicants identify their donation and volunteer sources
+            now. Then get your charity validated so donated software unlocks —{' '}
             <strong>TechSoup</strong> (QuickBooks, Microsoft, Adobe) and <strong>Goodstack</strong>{' '}
             (Google for Nonprofits, Canva, and more — Google now relies on Goodstack as its
             nonprofit validator) — and stand up the organization-level accounts.

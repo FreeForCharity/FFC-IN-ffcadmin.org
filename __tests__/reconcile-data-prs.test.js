@@ -28,7 +28,9 @@ let isDataBranch,
   buildThreadBlockComment,
   DATA_BRANCH_PREFIX,
   DEFAULT_STUCK_AFTER_MS,
-  THREAD_BLOCK_ISSUE
+  THREAD_BLOCK_ISSUE,
+  planQueueChecks,
+  QUEUE_WORKFLOWS
 
 beforeAll(async () => {
   // Read at module scope by the script, so they must be set before the import.
@@ -38,6 +40,8 @@ beforeAll(async () => {
   const mod = await import('../scripts/reconcile-data-prs.mjs')
   isDataBranch = mod.isDataBranch
   planFor = mod.planFor
+  planQueueChecks = mod.planQueueChecks
+  QUEUE_WORKFLOWS = mod.QUEUE_WORKFLOWS
   decideRunOutcome = mod.decideRunOutcome
   buildSummary = mod.buildSummary
   main = mod.main
@@ -211,6 +215,39 @@ describe('planFor', () => {
 
   it('defaults the threshold to three hours', () => {
     expect(DEFAULT_STUCK_AFTER_MS).toBe(3 * HOUR)
+  })
+})
+
+describe('planQueueChecks', () => {
+  const sha = 'c'.repeat(40)
+  const ref = (n) => ({
+    ref: `refs/heads/gh-readonly-queue/main/pr-${n}-${'d'.repeat(40)}`,
+    object: { sha },
+  })
+
+  it('asks for the one workflow that is missing', () => {
+    const runs = new Map([[sha, new Set([QUEUE_WORKFLOWS[0]])]])
+    expect(planQueueChecks([ref(7)], new Set([7]), runs)).toEqual([
+      {
+        number: 7,
+        branch: `gh-readonly-queue/main/pr-7-${'d'.repeat(40)}`,
+        missing: [QUEUE_WORKFLOWS[1]],
+      },
+    ])
+  })
+
+  it('ignores the leftover branch of a merged entry, and any other branch', () => {
+    expect(planQueueChecks([ref(7)], new Set([8]), new Map())).toEqual([])
+    const other = { ref: 'refs/heads/gh-readonly-queue-notes', object: { sha } }
+    expect(planQueueChecks([other], new Set([7]), new Map())).toEqual([])
+  })
+
+  it('names workflows that the merge queue and a dispatch can both start', () => {
+    for (const file of QUEUE_WORKFLOWS) {
+      const doc = yaml.load(fs.readFileSync(path.join(process.cwd(), file), 'utf-8'))
+      const on = doc.on ?? doc[true]
+      expect(Object.keys(on)).toEqual(expect.arrayContaining(['merge_group', 'workflow_dispatch']))
+    }
   })
 })
 
@@ -601,6 +638,9 @@ describe('main() wiring (mocked API, no network)', () => {
     postComment = {},
     commentsGet = {},
     issueCommentPages = null,
+    // Merge queue branches, and how GitHub answers a workflow dispatch on one.
+    queueRefs = [],
+    dispatch = {},
   }) => {
     const calls = []
     commentPagesRequested.length = 0
@@ -637,6 +677,11 @@ describe('main() wiring (mocked API, no network)', () => {
         if (issueCommentPages) return reply(200, issueCommentPages[page - 1] ?? [])
         return reply(200, page === 1 ? issueComments : [])
       }
+      if (u.includes('/git/matching-refs/heads/gh-readonly-queue/')) return reply(200, queueRefs)
+      if (/\/actions\/workflows\/[^/]+\/dispatches$/.test(u)) {
+        calls[calls.length - 1] += ` ${JSON.parse(init.body).ref}`
+        return reply(dispatch.status ?? 204, { message: dispatch.message ?? '' })
+      }
       if (u.includes('/pulls?state=open')) return reply(200, pulls)
       // Single-PR read: how the script learns the head sha AFTER update-branch.
       if (/\/pulls\/\d+$/.test(u)) return reply(200, { head: { sha: newHeadSha } })
@@ -670,12 +715,62 @@ describe('main() wiring (mocked API, no network)', () => {
     jest.restoreAllMocks()
   })
 
+  describe('merge queue entries that got no checks (cause 5)', () => {
+    const sha = 'a'.repeat(40)
+    const branch = `gh-readonly-queue/main/pr-100-${'b'.repeat(40)}`
+    const queueRefs = [{ ref: `refs/heads/${branch}`, object: { sha } }]
+    const run = (file) => ({ path: `.github/workflows/${file}`, conclusion: null })
+
+    it('starts CI and CodeQL on the queue branch the entry is waiting on', async () => {
+      const calls = fakeApi({ pulls: [apiPr()], queueRefs })
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      await main()
+      const dispatches = calls.filter((c) => c.includes('/dispatches'))
+      expect(dispatches).toHaveLength(2)
+      for (const file of ['ci.yml', 'codeql.yml']) {
+        expect(dispatches.some((c) => c.includes(file) && c.endsWith(branch))).toBe(true)
+      }
+    })
+
+    it('starts nothing when a person queued it and the checks already run', async () => {
+      const calls = fakeApi({
+        pulls: [apiPr()],
+        queueRefs,
+        runsBySha: { [sha]: [run('ci.yml'), run('codeql.yml')] },
+      })
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      await main()
+      expect(calls.filter((c) => c.includes('/dispatches'))).toHaveLength(0)
+    })
+
+    it('only reports in a dry run', async () => {
+      process.env.DRY_RUN = 'true'
+      const calls = fakeApi({ pulls: [apiPr()], queueRefs })
+      const log = jest.spyOn(console, 'log').mockImplementation(() => {})
+      await main()
+      expect(calls.filter((c) => c.includes('/dispatches'))).toHaveLength(0)
+      expect(log.mock.calls.flat().join('\n')).toContain('#100: would start ci.yml')
+    })
+
+    it('goes red when GitHub refuses to start them, and still sweeps the PRs', async () => {
+      const calls = fakeApi({
+        pulls: [apiPr({ auto_merge: null })],
+        queueRefs,
+        dispatch: { status: 403, message: 'Resource not accessible by integration' },
+      })
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      await expect(main()).rejects.toThrow(/could not start ci\.yml.*403/)
+      expect(calls).toContain('POST /graphql')
+    })
+  })
+
   it('ignores PRs that are not on data branches', async () => {
     const calls = fakeApi({
       pulls: [apiPr({ number: 730, head: { ref: 'dependabot/npm_and_yarn/js-yaml-5.2.2' } })],
     })
     await main()
     expect(calls).toEqual([
+      'GET /repos/FreeForCharity/FFC-IN-ffcadmin.org/git/matching-refs/heads/gh-readonly-queue/',
       'GET /repos/FreeForCharity/FFC-IN-ffcadmin.org/pulls?state=open&per_page=100',
     ])
   })
@@ -1041,6 +1136,7 @@ describe('main() wiring (mocked API, no network)', () => {
           },
         })
       }
+      if (u.includes('/git/matching-refs/')) return reply(200, [])
       throw new Error(`unexpected request: ${u}`)
     })
     await expect(main()).resolves.toBeUndefined()

@@ -514,5 +514,71 @@
     "activeUsers": "1497",
     "sessions": "1889",
     "screenPageViews": "2060"
+  },
+  {
+    "date": "2026-12-14",
+    "activeUsers": "1503",
+    "sessions": "1899",
+    "screenPageViews": "2082"
+  },
+  {
+    "date": "2026-12-15",
+    "activeUsers": "1494",
+    "sessions": "1883",
+    "screenPageViews": "2058"
+  },
+  {
+    "date": "2026-12-16",
+    "activeUsers": "1517",
+    "sessions": "1890",
+    "screenPageViews": "2068"
+  },
+  {
+    "date": "2026-12-17",
+    "activeUsers": "1537",
+    "sessions": "1914",
+    "screenPageViews": "2099"
+  },
+  {
+    "date": "2026-12-18",
+    "activeUsers": "1533",
+    "sessions": "1910",
+    "screenPageViews": "2091"
+  },
+  {
+    "date": "2026-12-19",
+    "activeUsers": "1558",
+    "sessions": "1936",
+    "screenPageViews": "2120"
+  },
+  {
+    "date": "2026-12-20",
+    "activeUsers": "1572",
+    "sessions": "1939",
+    "screenPageViews": "2128"
+  },
+  {
+    "date": "2026-12-21",
+    "activeUsers": "1591",
+    "sessions": "1956",
+    "screenPageViews": "2142"
+  },
+  {
+    "date": "2026-12-22",
+    "activeUsers": "1578",
+    "sessions": "1936",
+    "screenPageViews": "2122"
+  },
+  {
+    "date": "2026-12-23",
+    "activeUsers": "1629",
+    "sessions": "1995",
+    "screenPageViews": "2197"
+  },
+  {
+    "date": "2026-12-24",
+    "activeUsers": "1665",
+    "sessions": "2033",
+    "screenPageViews": "2237"
   }
 ]
