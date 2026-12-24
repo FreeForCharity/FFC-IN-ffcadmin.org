@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "node scripts/generate-sites-alerts.mjs && next build",
+    "build": "node scripts/generate-sites-alerts.mjs && next build && tsx scripts/generate-share-images.ts",
     "start": "next start",
     "lint": "eslint .",
     "export": "next build",

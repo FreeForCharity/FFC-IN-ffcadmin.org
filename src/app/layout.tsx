@@ -4,6 +4,7 @@ import './globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import CookieConsent from '@/components/CookieConsent'
+import TextLinkTracking from '@/components/TextLinkTracking'
 import BackToTop from '@/components/BackToTop'
 import SisterSiteBanner from '@/components/SisterSiteBanner'
 import { assetPath } from '@/lib/assetPath'
@@ -172,6 +173,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'https://facebook.com/FreeForCharity',
                 'https://linkedin.com/company/freeforcharity',
                 'https://youtube.com/@FreeForCharity',
+                'https://x.com/freeforcharity1',
               ],
             }),
           }}
@@ -212,6 +214,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-grow">{children}</main>
         <Footer />
         <CookieConsent />
+        <TextLinkTracking />
         <BackToTop />
       </body>
     </html>

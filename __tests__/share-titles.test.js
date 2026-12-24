@@ -1,7 +1,7 @@
 /**
- * Share Title Tests
+ * Share Title and Picture Tests
  *
- * Every page must carry its own share title and description, because that is
+ * Every page must carry its own share title, description and picture, because that is
  * what Facebook, LinkedIn, and X show when someone posts the link. Pages get
  * them from their own `metadata`; a title or description set on `openGraph` in
  * the root layout would override all of them at once.
@@ -47,6 +47,8 @@ const pages = findPages(OUT_DIR)
       shareTitle: read(html, /<meta property="og:title" content="([^"]*)"/),
       shareDescription: read(html, /<meta property="og:description" content="([^"]*)"/),
       twitterTitle: read(html, /<meta name="twitter:title" content="([^"]*)"/),
+      shareImage: read(html, /<meta property="og:image" content="([^"]*)"/),
+      twitterImage: read(html, /<meta name="twitter:image" content="([^"]*)"/),
       canonical: read(html, /<link rel="canonical" href="([^"]*)"/),
     }
   })
@@ -82,6 +84,23 @@ describe('Share titles', () => {
     const wrong = pages.filter(
       (p) => p.route !== '/' && (!p.canonical || p.canonical === `${SITE_URL}/`)
     )
+    expect(wrong.map((p) => p.route)).toEqual([])
+  })
+
+  // scripts/generate-share-images.ts draws these at the end of the build.
+  it('gives every page its own share picture, saved as a .png', () => {
+    const wrong = pages.filter(({ route, shareImage, twitterImage }) => {
+      const url = `${SITE_URL}${route}opengraph-image.png`
+      return shareImage?.split('?')[0] !== url || twitterImage !== shareImage
+    })
+    expect(wrong.map((p) => p.route)).toEqual([])
+  })
+
+  it('publishes each share picture at 1200x630', () => {
+    const wrong = pages.filter(({ route }) => {
+      const png = fs.readFileSync(path.join(OUT_DIR, route, 'opengraph-image.png'))
+      return png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630
+    })
     expect(wrong.map((p) => p.route)).toEqual([])
   })
 })
