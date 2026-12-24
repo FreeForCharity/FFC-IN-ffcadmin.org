@@ -11,6 +11,12 @@
  * messaging app; whether the person sent the text cannot be seen.
  */
 
+/**
+ * The Google Analytics property both sites report to. This site loads it
+ * through Tag Manager, and an event sent without naming it goes nowhere.
+ */
+const GA_MEASUREMENT_ID = 'G-541Y8JRDLX'
+
 /** FFC's text line, digits only without the US country code. */
 const FFC_TEXT_DIGITS = '5202228104'
 
@@ -20,6 +26,7 @@ const VOLUNTEER_PATHS = /^\/(volunteer|movsm)(\/|$)/
 export type TextLinkEvent = {
   name: 'volunteer_apply' | 'contact_text'
   params: {
+    send_to: string
     conversion_destination: 'sms'
     conversion_source: string
     conversion_label?: string
@@ -41,6 +48,7 @@ export function textLinkEvent(
   return {
     name: VOLUNTEER_PATHS.test(pathname) ? 'volunteer_apply' : 'contact_text',
     params: {
+      send_to: GA_MEASUREMENT_ID,
       conversion_destination: 'sms',
       conversion_source: pathname,
       ...(text ? { conversion_label: text } : {}),
