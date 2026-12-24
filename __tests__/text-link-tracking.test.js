@@ -14,6 +14,8 @@ describe('textLinkEvent', () => {
       expect(textLinkEvent(FFC_SMS_HREF, page, ' Text FFC ')).toEqual({
         name: 'volunteer_apply',
         params: {
+          // Without this, Google's tag drops the event (checked live 2026-12-24).
+          send_to: 'G-541Y8JRDLX',
           conversion_destination: 'sms',
           conversion_source: page,
           conversion_label: 'Text FFC',
