@@ -1,4 +1,9 @@
-import { FFC_SMS_DISPLAY, FFC_SMS_HREF, VOLUNTEER_NEXT_STEP } from '@/data/volunteer-signup'
+import {
+  FFC_SMS_DISPLAY,
+  FFC_SMS_HREF,
+  VOLUNTEER_NEXT_STEP,
+  idealistUrlFor,
+} from '@/data/volunteer-signup'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -83,6 +88,16 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
             </Link>
           </div>
           <p className="mt-3 text-sm text-gray-600">{VOLUNTEER_NEXT_STEP}</p>
+          <p className="mt-2 text-sm">
+            <a
+              href={idealistUrlFor(role.slug)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-600 underline hover:text-gray-900"
+            >
+              Or apply on Idealist
+            </a>
+          </p>
         </section>
 
         {/* Before you start — account prerequisites (shared with the matching track) */}

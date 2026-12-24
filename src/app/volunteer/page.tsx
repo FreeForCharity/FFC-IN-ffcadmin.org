@@ -1,6 +1,7 @@
 import {
   FFC_SMS_DISPLAY,
   FFC_SMS_HREF,
+  IDEALIST_BOARD,
   VOLUNTEER_FIRST_STEPS,
   VOLUNTEER_NEXT_STEP,
 } from '@/data/volunteer-signup'
@@ -579,6 +580,14 @@ export default function VolunteerPage() {
               >
                 Text FFC: {FFC_SMS_DISPLAY}
               </a>
+              <a
+                href={IDEALIST_BOARD}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block mt-2 text-sm text-emerald-900/80 underline hover:text-emerald-950"
+              >
+                Or apply on Idealist
+              </a>
               <h4 className="text-sm font-bold text-emerald-900 mt-5 mb-2">Your first steps</h4>
               <ul className="space-y-2 text-sm">
                 {VOLUNTEER_FIRST_STEPS.map((step) => (
@@ -615,17 +624,9 @@ export default function VolunteerPage() {
               className="underline hover:text-gray-700"
             >
               Taproot Foundation
-            </a>{' '}
-            or{' '}
-            <a
-              href="https://www.idealist.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-gray-700"
-            >
-              Idealist
             </a>
-            . Wherever you found us, the next step is the same: text FFC.
+            . Wherever you found us, the next step is the same: text FFC, or apply on Idealist if
+            you prefer a formal application.
           </p>
         </div>
       </section>
