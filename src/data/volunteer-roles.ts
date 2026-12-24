@@ -133,6 +133,26 @@ export const VOLUNTEER_ROLES: VolunteerRole[] = [
     icon: '🎨',
   },
   {
+    slug: 'social-media',
+    title: 'Social Media Volunteer',
+    tagline: 'Keep a charity visible with three good posts a week',
+    intro:
+      'Plan, draft, and schedule three posts a week for a charity. AI helps you draft, Canva handles the graphics, and a person at the charity approves every post before it goes out.',
+    keywords:
+      'social media volunteer, nonprofit social media, Facebook Page volunteer, charity posts, Canva social templates, UTM links',
+    responsibilities: [
+      'Keep a simple calendar of three posts a week',
+      'Draft posts and get each one approved by the charity',
+      'Make graphics from the charity’s own Canva templates',
+      'Tag links and report which posts worked',
+    ],
+    startHref: '/training/social-media',
+    pathId: 'social-media',
+    startLabel: 'Start the Social Media track',
+    gradient: 'from-blue-600 to-violet-700',
+    icon: '📣',
+  },
+  {
     slug: 'military-volunteers',
     title: 'Military Volunteers (MOVSM)',
     tagline: 'Serve charities and earn recognition for it',

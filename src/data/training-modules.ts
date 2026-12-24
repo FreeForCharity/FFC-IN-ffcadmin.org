@@ -749,6 +749,25 @@ export const TRAINING_MODULES: TrainingModule[] = [
     icon: '🎨',
     responsibility: 'The charity’s visual identity and marketing assets.',
     tiers: {
+      T2: {
+        objective: 'Make on-brand graphics from the charity’s own Canva templates.',
+        directives: [
+          {
+            id: 'm-brand-t2-1',
+            text: 'Join the charity’s Canva team from your own account, and use its Brand Kit colors, fonts, and logo.',
+            link: { url: '/guides/canva', label: 'Canva setup' },
+          },
+          {
+            id: 'm-brand-t2-2',
+            text: 'Start every graphic by copying an approved template. If there isn’t one, ask a Canva designer volunteer for a set.',
+            link: { url: '/canva-designer-path', label: 'Canva Designer path' },
+          },
+          {
+            id: 'm-brand-t2-3',
+            text: 'Keep words on the image few and large enough to read on a phone, and add alt text when you post it.',
+          },
+        ],
+      },
       T3: {
         objective: 'Deliver a complete brand kit and template library in Canva.',
         directives: [
@@ -760,6 +779,126 @@ export const TRAINING_MODULES: TrainingModule[] = [
           {
             id: 'm-brand-t3-2',
             text: 'Build brand kits, social templates, and print/email collateral for nonprofits.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'social-access',
+    title: 'Page Access',
+    icon: '🔐',
+    responsibility: 'Working on the charity’s pages without sharing a password.',
+    tiers: {
+      T2: {
+        objective: 'Post for the charity from your own secured profile.',
+        directives: [
+          {
+            id: 'm-saccess-t2-1',
+            text: 'Ask the charity to give your own Facebook profile a role on its Page. Never ask for, or accept, a shared password.',
+            link: { url: '/guides/facebook-organization', label: 'Facebook Page roles' },
+          },
+          {
+            id: 'm-saccess-t2-2',
+            text: 'Take only the access you need to create posts. The charity keeps full control and can remove your role at any time.',
+          },
+          {
+            id: 'm-saccess-t2-3',
+            text: 'If the charity also uses Instagram or LinkedIn, set those up the same way.',
+            link: { url: '/guides', label: 'All setup guides' },
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'social-posting',
+    title: 'Three Posts a Week',
+    icon: '🗓️',
+    responsibility: 'A steady, simple posting calendar.',
+    tiers: {
+      T2: {
+        objective: 'Plan, draft, and schedule one full week for one charity.',
+        directives: [
+          {
+            id: 'm-spost-t2-1',
+            text: 'Plan three posts: something the charity did, someone it helped or thanked, and one clear request.',
+          },
+          {
+            id: 'm-spost-t2-2',
+            text: 'Draft with your AI assistant, then rewrite until it sounds like the charity. Give each post one link and one thing to do.',
+          },
+          {
+            id: 'm-spost-t2-3',
+            text: 'Schedule approved posts in Meta Business Suite.',
+            link: { url: 'https://business.facebook.com/', label: 'Meta Business Suite' },
+          },
+          {
+            id: 'm-spost-t2-4',
+            text: 'Check comments and messages, and pass questions to the right person at the charity.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'social-approval',
+    title: 'Approval & Permission',
+    icon: '✅',
+    responsibility: 'Nothing goes out in the charity’s name unchecked.',
+    tiers: {
+      T2: {
+        objective: 'Get every post approved, and keep people’s stories and data safe.',
+        directives: [
+          {
+            id: 'm-sapprove-t2-1',
+            text: 'A person at the charity reads and approves every post before it is published. Check each name, date, and number with them.',
+          },
+          {
+            id: 'm-sapprove-t2-2',
+            text: 'Get permission before posting anyone’s photo or story, and a parent’s permission for a child.',
+          },
+          {
+            id: 'm-sapprove-t2-3',
+            text: 'Never use an AI-made image as if it showed the charity’s real people or work.',
+          },
+          {
+            id: 'm-sapprove-t2-4',
+            text: 'Keep passwords, private messages, and donor details out of AI tools.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'social-results',
+    title: 'Links & Results',
+    icon: '🔗',
+    responsibility: 'Knowing which posts led people to visit, give, or sign up.',
+    tiers: {
+      T2: {
+        objective: 'Tag every link the same way, and report what worked.',
+        directives: [
+          {
+            id: 'm-sresults-t2-1',
+            text: 'Add tags to every link you post: utm_source (facebook), utm_medium (always social), utm_campaign (one name for the whole push), and utm_content (the post number and topic).',
+            link: {
+              url: 'https://support.google.com/analytics/answer/10917952',
+              label: 'Google’s guide to tagged links',
+            },
+          },
+          {
+            id: 'm-sresults-t2-2',
+            text: 'Use lowercase and hyphens, never spaces. For example: ?utm_source=facebook&utm_medium=social&utm_campaign=spring-food-drive&utm_content=post-04-volunteers',
+          },
+          {
+            id: 'm-sresults-t2-3',
+            text: 'Open each tagged link yourself before you post it.',
+          },
+          {
+            id: 'm-sresults-t2-4',
+            text: 'Once a month, tell the charity which posts brought visits and sign-ups, and do more of what worked. A Data & Analytics volunteer can pull the numbers.',
+            link: { url: '/training/data-analytics', label: 'Data & Analytics track' },
           },
         ],
       },
@@ -927,6 +1066,30 @@ export const LEARNING_PATHS: LearningPath[] = [
       { moduleId: 'accounts-access', tier: 'T1' },
       { moduleId: 'building-with-ai', tier: 'T1' },
       { moduleId: 'analytics-seo', tier: 'T1', optional: true },
+    ],
+  },
+  {
+    id: 'social-media',
+    title: 'Social Media Volunteer',
+    persona: 'You keep a charity visible with three good posts a week.',
+    intro:
+      'The social media path: secure your own accounts, plan and draft three posts a week, get each one approved, make graphics from Canva templates, and tag links so the charity can see what worked.',
+    icon: '📣',
+    gradient: 'from-blue-600 to-violet-700',
+    href: '/training/social-media',
+    prerequisiteGuides: [
+      'multi-factor-authentication',
+      'password-manager',
+      'ai-assistant',
+      'facebook',
+      'canva',
+    ],
+    entries: [
+      { moduleId: 'social-access', tier: 'T2' },
+      { moduleId: 'social-posting', tier: 'T2' },
+      { moduleId: 'social-approval', tier: 'T2' },
+      { moduleId: 'brand-design', tier: 'T2' },
+      { moduleId: 'social-results', tier: 'T2' },
     ],
   },
 ]

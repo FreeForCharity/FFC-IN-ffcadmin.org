@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/get-involved/' },
   title: 'Get Involved',
   description:
-    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, or Canva Designer — or just edit your own charity’s FFC website. Start building and make an impact.',
+    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, Canva Designer, or Social Media — or just edit your own charity’s FFC website. Start building and make an impact.',
 }
 
 const steps = [

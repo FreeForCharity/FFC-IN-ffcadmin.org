@@ -313,6 +313,14 @@ export default function Footer() {
                   Canva Designer
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/training/social-media"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Social Media
+                </Link>
+              </li>
             </ul>
           </div>
 
