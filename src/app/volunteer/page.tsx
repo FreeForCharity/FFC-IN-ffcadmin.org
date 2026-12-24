@@ -1,3 +1,10 @@
+import {
+  FFC_SMS_DISPLAY,
+  FFC_SMS_HREF,
+  IDEALIST_BOARD,
+  VOLUNTEER_FIRST_STEPS,
+  VOLUNTEER_NEXT_STEP,
+} from '@/data/volunteer-signup'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -564,18 +571,39 @@ export default function VolunteerPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
               <h3 className="text-lg font-bold text-emerald-900 mb-2">
-                New here? Start the easy way
+                New here? Text FFC to get started
               </h3>
-              <p className="text-sm text-emerald-900/90 mb-3">
-                Text <strong>Clarke Moyer at (520) 222-8104</strong> to become a volunteer and
-                we&apos;ll point you to the right next step.
-              </p>
+              <p className="text-sm text-emerald-900/90 mb-3">{VOLUNTEER_NEXT_STEP}</p>
               <a
-                href="sms:520-222-8104"
-                className="inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-900"
+                href={FFC_SMS_HREF}
+                className="inline-flex items-center px-5 py-2 bg-emerald-700 text-white rounded-lg text-sm font-semibold hover:bg-emerald-800"
               >
-                Text (520)&nbsp;222-8104 →
+                Text FFC: {FFC_SMS_DISPLAY}
               </a>
+              <a
+                href={IDEALIST_BOARD}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block mt-2 text-sm text-emerald-900/80 underline hover:text-emerald-950"
+              >
+                Or apply on Idealist
+              </a>
+              <h4 className="text-sm font-bold text-emerald-900 mt-5 mb-2">Your first steps</h4>
+              <ul className="space-y-2 text-sm">
+                {VOLUNTEER_FIRST_STEPS.map((step) => (
+                  <li key={step.href}>
+                    <a
+                      href={step.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-emerald-800 underline hover:text-emerald-950"
+                    >
+                      {step.label}
+                    </a>
+                    <span className="text-emerald-900/80"> {step.description}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
               <h3 className="text-lg font-bold text-blue-900 mb-2">Already a volunteer?</h3>
@@ -587,44 +615,19 @@ export default function VolunteerPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-xl p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">Common ways volunteers find us</h3>
-            <p className="text-sm text-gray-600 mb-3">
-              Many volunteers come through these platforms — they&apos;re also tools we recommend to
-              the charities we serve:
-            </p>
-            <ul className="space-y-2 text-sm text-gray-700">
-              <li className="flex items-start">
-                <span className="text-teal-600 mr-2 mt-0.5">&bull;</span>
-                <span>
-                  <a
-                    href="https://taprootfoundation.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 underline hover:text-blue-800"
-                  >
-                    Taproot Foundation
-                  </a>{' '}
-                  — skills-based pro bono projects.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-teal-600 mr-2 mt-0.5">&bull;</span>
-                <span>
-                  <a
-                    href="https://www.idealist.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 underline hover:text-blue-800"
-                  >
-                    Idealist
-                  </a>{' '}
-                  (now home to VolunteerMatch, which merged with Idealist in 2025) — nonprofit
-                  volunteer and role listings.
-                </span>
-              </li>
-            </ul>
-          </div>
+          <p className="text-xs text-gray-500 text-center max-w-2xl mx-auto">
+            Some volunteers first find us on{' '}
+            <a
+              href="https://taprootfoundation.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-gray-700"
+            >
+              Taproot Foundation
+            </a>
+            . Wherever you found us, the next step is the same: text FFC, or apply on Idealist if
+            you prefer a formal application.
+          </p>
         </div>
       </section>
 

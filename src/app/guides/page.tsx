@@ -117,6 +117,16 @@ const guides = baseGuides.map((guide) => ({
 }))
 
 /** A grid of setup-guide cards (shared by the Personal and Organizational sections). */
+/** The guides a charity site owner needs, in order (see /site-owner/). */
+const SITE_OWNER_SHORT_LIST = [
+  { label: 'Edit My Charity Website: the overview', href: '/site-owner' },
+  { label: 'Create your GitHub account', href: '/guides/github-account' },
+  { label: 'Turn on multi-factor authentication', href: '/guides/multi-factor-authentication' },
+  { label: 'Accept your repository invitation', href: '/site-owner/accept-invitation' },
+  { label: 'Set up your AI assistant', href: '/guides/ai-assistant' },
+  { label: 'Common edits cookbook', href: '/site-owner/common-edits' },
+]
+
 function SetupGuideGrid({ guides }: { guides: SetupGuide[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -155,6 +165,31 @@ export default function GuidesPage() {
           </p>
         </div>
       </div>
+
+      {/* Site owners: the short list */}
+      <section className="pt-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto bg-emerald-50 border border-emerald-200 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-emerald-900 mb-1">
+            Editing your charity&apos;s website? Start with these
+          </h2>
+          <p className="text-sm text-emerald-900/90 mb-4">
+            Site owners only need this short list, in this order. Everything else on this page is
+            for FFC volunteers.
+          </p>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-decimal list-inside text-sm">
+            {SITE_OWNER_SHORT_LIST.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="font-semibold text-emerald-800 underline hover:text-emerald-950"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* Guides List */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">

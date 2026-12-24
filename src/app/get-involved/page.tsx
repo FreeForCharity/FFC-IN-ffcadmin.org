@@ -288,7 +288,8 @@ export default function GetInvolved() {
                     href={`/volunteer/${role.slug}`}
                     className={`mt-auto block text-center w-full px-4 py-2.5 bg-gradient-to-r ${role.gradient} text-white rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm`}
                   >
-                    Explore the {role.title.replace(' Volunteer', '').replace(' (MOVSM)', '')} role
+                    Explore the {role.title.replace(' (MOVSM)', '').replace(/ Volunteers?$/, '')}{' '}
+                    role
                   </Link>
                 </div>
               </div>

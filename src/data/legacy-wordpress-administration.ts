@@ -83,8 +83,8 @@ export interface LegacyWpAdminPage {
   /** Card / hub-grid description, ~1 sentence. */
   summary: string
   category: LegacyWpAdminCategoryId
-  /** Public-facing canonical page on freeforcharity.org. */
-  publicSourceUrl: string
+  /** Public-facing canonical page on freeforcharity.org; omitted when there is none. */
+  publicSourceUrl?: string
   /** Optional cross-link from another section of ffcadmin.org (e.g. /training-plan/). */
   relatedFfcAdminPaths?: string[]
   /**
@@ -245,7 +245,6 @@ export const LEGACY_WP_ADMIN_PAGES: LegacyWpAdminPage[] = [
     summary:
       'Where to escalate when something breaks: vendor support paths, the FFC Global Admin 48-hour threshold, founder escalation, and a P1–P4 severity matrix. (Vendor specifics are DRAFT — confirm before relying on them.)',
     category: 'wordpress-operations',
-    publicSourceUrl: 'https://freeforcharity.org/escalation-runbook/',
     relatedLeaves: [
       { slug: 'wordpress-hosting-techstack', note: 'the layered stack each vendor owns' },
       { slug: 'wordpress-web-hosting', note: 'host-level incidents start here' },
