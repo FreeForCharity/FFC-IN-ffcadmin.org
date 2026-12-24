@@ -124,7 +124,7 @@ describe('Navigation Coverage', () => {
     test('Social media links are present in footer', () => {
       expect(footerComponent).toContain('facebook.com/FreeForCharity')
       expect(footerComponent).toContain('youtube.com/@FreeForCharity')
-      expect(footerComponent).toContain('twitter.com/FreeForCharity')
+      expect(footerComponent).toContain('x.com/freeforcharity1')
       expect(footerComponent).toContain('linkedin.com/company/freeforcharity')
     })
   })

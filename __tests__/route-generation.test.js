@@ -222,7 +222,7 @@ describe('Route Generation Tests', () => {
     })
   })
 
-  describe('Test Case 4.3b: Volunteer Recruitment Landing Pages', () => {
+  describe('Test Case 4.3b: Volunteer "Start Here" Pages', () => {
     const roleSlugs = [
       'web-developer',
       'microsoft-365-admin',
@@ -236,6 +236,14 @@ describe('Route Generation Tests', () => {
       for (const slug of roleSlugs) {
         const rolePath = path.join(outDir, 'volunteer', slug, 'index.html')
         expect(fs.existsSync(rolePath)).toBe(true)
+      }
+    })
+
+    it('every role page sends people who have not signed up to its recruiting page', () => {
+      for (const slug of roleSlugs) {
+        const content = fs.readFileSync(path.join(outDir, 'volunteer', slug, 'index.html'), 'utf-8')
+        expect(content).toContain(`href="https://freeforcharity.org/volunteer/${slug}/"`)
+        expect(content).toContain('Your first steps')
       }
     })
 

@@ -1,10 +1,14 @@
 /**
- * Volunteer recruitment landing pages (#189).
+ * Volunteer "start here" pages (#189).
  *
- * Each entry renders a keyword-tuned landing page at /volunteer/<slug> via the
- * dynamic route src/app/volunteer/[role]/page.tsx. Keep these focused on
- * recruitment intent; the deep curriculum lives in the training tracks.
+ * Each entry renders /volunteer/<slug> via src/app/volunteer/[role]/page.tsx,
+ * for volunteers who have already said yes. Recruiting, and every social post,
+ * goes to the page with the same slug on freeforcharity.org; the deep
+ * curriculum lives in the training tracks.
  */
+
+/** The matching recruiting page. Its slug must exist on freeforcharity.org. */
+export const recruitingUrl = (slug: string) => `https://freeforcharity.org/volunteer/${slug}/`
 
 export interface VolunteerRole {
   slug: string
