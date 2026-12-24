@@ -1,9 +1,3 @@
-import {
-  FFC_SMS_DISPLAY,
-  FFC_SMS_HREF,
-  VOLUNTEER_NEXT_STEP,
-  idealistUrlFor,
-} from '@/data/volunteer-signup'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -74,30 +68,19 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
             ))}
           </ul>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <a
-              href={FFC_SMS_HREF}
-              className="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors text-sm"
-            >
-              Text FFC to get started: {FFC_SMS_DISPLAY}
-            </a>
             <Link
               href={role.startHref}
-              className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm"
+              className="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors text-sm"
             >
               {role.startLabel}
             </Link>
-          </div>
-          <p className="mt-3 text-sm text-gray-600">{VOLUNTEER_NEXT_STEP}</p>
-          <p className="mt-2 text-sm">
             <a
-              href={idealistUrlFor(role.slug)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 underline hover:text-gray-900"
+              href="sms:520-222-8104"
+              className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm"
             >
-              Or apply on Idealist
+              Text FFC to get started
             </a>
-          </p>
+          </div>
         </section>
 
         {/* Before you start — account prerequisites (shared with the matching track) */}
