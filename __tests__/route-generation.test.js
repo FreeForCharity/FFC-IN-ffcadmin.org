@@ -201,7 +201,7 @@ describe('Route Generation Tests', () => {
   })
 
   describe('Test Case 4.3a: New Volunteer Training Tracks', () => {
-    const trackSlugs = ['google-workspace-admin', 'data-analytics']
+    const trackSlugs = ['google-workspace-admin', 'data-analytics', 'social-media']
 
     it('should generate index.html for each new training track', () => {
       for (const slug of trackSlugs) {
@@ -229,6 +229,7 @@ describe('Route Generation Tests', () => {
       'google-workspace-admin',
       'data-analytics',
       'canva-designer',
+      'social-media',
       'military-volunteers',
     ]
 

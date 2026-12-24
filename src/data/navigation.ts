@@ -122,6 +122,11 @@ export const volunteerMenu: NavMenu = {
           href: '/canva-designer-path',
           description: 'Canva Designer certification path for nonprofits.',
         },
+        {
+          label: 'Social Media',
+          href: '/training/social-media',
+          description: 'Three approved posts a week, with links you can measure.',
+        },
       ],
     },
   ],
