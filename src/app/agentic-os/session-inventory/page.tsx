@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     'The org-wide inventory of AI agent pull-request sessions across all FreeForCharity public repositories: per-repo Claude and Copilot session counts, date ranges, and task categories.',
   keywords:
     'agent sessions, AI agent inventory, Claude Code sessions, Copilot sessions, nonprofit AI transparency, Free For Charity',
+  alternates: { canonical: 'https://ffcadmin.org/agentic-os/session-inventory/' },
 }
 
 // Hoisted so the lint rule's Literal-in-JSX-href selector doesn't match (same

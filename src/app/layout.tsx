@@ -32,19 +32,16 @@ export const metadata: Metadata = {
     'nonprofit technology volunteer',
     '501c3 free website',
   ],
+  // No title or description here on purpose: Next.js then fills each page's share
+  // title and description from that page's own metadata. Setting them here would
+  // make every page share under the same title.
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Free For Charity Admin',
-    title: 'Free For Charity Admin | Volunteer & Admin Training Hub',
-    description:
-      'Training hub for Free For Charity volunteers. Explore Microsoft 365 Administrator and Canva Designer certification paths while helping nonprofits.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free For Charity Admin | Volunteer & Admin Training Hub',
-    description:
-      'Training hub for Free For Charity volunteers. Explore Microsoft 365 Administrator and Canva Designer certification paths while helping nonprofits.',
   },
   icons: {
     icon: assetPath('/Svgs/ffc-logo.svg'),
