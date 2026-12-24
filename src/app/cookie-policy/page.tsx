@@ -96,36 +96,38 @@ export default function CookiePolicy() {
                     settings, but doing so may break core functionality.
                   </p>
                   <div className="bg-gray-50 p-4 rounded-lg">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b">
-                          <th className="text-left py-2 pr-4">Name</th>
-                          <th className="text-left py-2 pr-4">Type</th>
-                          <th className="text-left py-2 pr-4">Purpose</th>
-                          <th className="text-left py-2">Duration</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-b">
-                          <td className="py-2 pr-4 font-mono">cookie-consent</td>
-                          <td className="py-2 pr-4">Cookie</td>
-                          <td className="py-2 pr-4">Stores your cookie preferences</td>
-                          <td className="py-2">12 months</td>
-                        </tr>
-                        <tr className="border-b">
-                          <td className="py-2 pr-4 font-mono">
-                            ffc-sister-site-banner-dismissed-v1
-                          </td>
-                          <td className="py-2 pr-4">Local storage</td>
-                          <td className="py-2 pr-4">
-                            Remembers that you dismissed the &ldquo;looking for a free site or to
-                            donate?&rdquo; banner so it stays hidden. No personal data; never leaves
-                            your device.
-                          </td>
-                          <td className="py-2">Until cleared</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-b">
+                            <th className="text-left py-2 pr-4">Name</th>
+                            <th className="text-left py-2 pr-4">Type</th>
+                            <th className="text-left py-2 pr-4">Purpose</th>
+                            <th className="text-left py-2">Duration</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr className="border-b">
+                            <td className="py-2 pr-4 font-mono">cookie-consent</td>
+                            <td className="py-2 pr-4">Cookie</td>
+                            <td className="py-2 pr-4">Stores your cookie preferences</td>
+                            <td className="py-2">12 months</td>
+                          </tr>
+                          <tr className="border-b">
+                            <td className="py-2 pr-4 font-mono">
+                              ffc-sister-site-banner-dismissed-v1
+                            </td>
+                            <td className="py-2 pr-4">Local storage</td>
+                            <td className="py-2 pr-4">
+                              Remembers that you dismissed the &ldquo;looking for a free site or to
+                              donate?&rdquo; banner so it stays hidden. No personal data; never
+                              leaves your device.
+                            </td>
+                            <td className="py-2">Until cleared</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
 
@@ -173,32 +175,34 @@ export default function CookiePolicy() {
                       reports website traffic. We use Google Analytics to understand how users
                       interact with our website.
                     </p>
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b">
-                          <th className="text-left py-2 pr-4">Cookie Name</th>
-                          <th className="text-left py-2 pr-4">Purpose</th>
-                          <th className="text-left py-2">Duration</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-b">
-                          <td className="py-2 pr-4 font-mono">_ga</td>
-                          <td className="py-2 pr-4">Distinguishes unique users</td>
-                          <td className="py-2">2 years</td>
-                        </tr>
-                        <tr className="border-b">
-                          <td className="py-2 pr-4 font-mono">_ga_*</td>
-                          <td className="py-2 pr-4">Maintains session state</td>
-                          <td className="py-2">2 years</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2 pr-4 font-mono">_gid</td>
-                          <td className="py-2 pr-4">Distinguishes users</td>
-                          <td className="py-2">24 hours</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-b">
+                            <th className="text-left py-2 pr-4">Cookie Name</th>
+                            <th className="text-left py-2 pr-4">Purpose</th>
+                            <th className="text-left py-2">Duration</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr className="border-b">
+                            <td className="py-2 pr-4 font-mono">_ga</td>
+                            <td className="py-2 pr-4">Distinguishes unique users</td>
+                            <td className="py-2">2 years</td>
+                          </tr>
+                          <tr className="border-b">
+                            <td className="py-2 pr-4 font-mono">_ga_*</td>
+                            <td className="py-2 pr-4">Maintains session state</td>
+                            <td className="py-2">2 years</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2 pr-4 font-mono">_gid</td>
+                            <td className="py-2 pr-4">Distinguishes users</td>
+                            <td className="py-2">24 hours</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                     <p className="text-xs mt-2 text-gray-600">
                       Privacy Policy:{' '}
                       <a
@@ -218,27 +222,29 @@ export default function CookiePolicy() {
                       Microsoft Clarity is a user behavior analytics tool that helps us understand
                       how users interact with our website through session recordings and heatmaps.
                     </p>
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b">
-                          <th className="text-left py-2 pr-4">Cookie Name</th>
-                          <th className="text-left py-2 pr-4">Purpose</th>
-                          <th className="text-left py-2">Duration</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-b">
-                          <td className="py-2 pr-4 font-mono">_clck</td>
-                          <td className="py-2 pr-4">Persists Clarity User ID</td>
-                          <td className="py-2">1 year</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2 pr-4 font-mono">_clsk</td>
-                          <td className="py-2 pr-4">Session cookie</td>
-                          <td className="py-2">1 day</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-b">
+                            <th className="text-left py-2 pr-4">Cookie Name</th>
+                            <th className="text-left py-2 pr-4">Purpose</th>
+                            <th className="text-left py-2">Duration</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr className="border-b">
+                            <td className="py-2 pr-4 font-mono">_clck</td>
+                            <td className="py-2 pr-4">Persists Clarity User ID</td>
+                            <td className="py-2">1 year</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2 pr-4 font-mono">_clsk</td>
+                            <td className="py-2 pr-4">Session cookie</td>
+                            <td className="py-2">1 day</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                     <p className="text-xs mt-2 text-gray-600">
                       Privacy Policy:{' '}
                       <a

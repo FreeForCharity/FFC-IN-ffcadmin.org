@@ -136,12 +136,7 @@ export default function Page() {
       </aside>
 
       <p>
-        The charity-facing version of this page on{' '}
-        <a href={page.publicSourceUrl} target="_blank" rel="noopener noreferrer">
-          freeforcharity.org
-        </a>{' '}
-        is access-controlled (it is an internal FFC SOP). This ffcadmin.org copy is the
-        operations-team reference for volunteer admins onboarding to backup duty.
+        This page is the operations-team reference for volunteer admins onboarding to backup duty.
       </p>
 
       <h2>When to run a manual full backup</h2>

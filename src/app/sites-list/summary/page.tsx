@@ -90,37 +90,39 @@ export default function OpsSummaryPage() {
           {problems.length === 0 ? (
             <p className="text-sm text-gray-500">No managed site is errored or unreachable. 🎉</p>
           ) : (
-            <table className="min-w-full bg-white border border-gray-200 rounded-lg text-sm">
-              <thead className="bg-gray-50">
-                <tr>
-                  {['Domain', 'Health', 'Tier', 'Server'].map((h) => (
-                    <th
-                      key={h}
-                      scope="col"
-                      className="px-3 py-2 text-left text-xs font-bold uppercase text-gray-500"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {problems.map((s) => (
-                  <tr key={s.domain}>
-                    <td className="px-3 py-1.5 font-medium">{s.domain}</td>
-                    <td className="px-3 py-1.5">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${healthBadge(s.siteHealth)}`}
+            <div className="overflow-x-auto">
+              <table className="min-w-full bg-white border border-gray-200 rounded-lg text-sm">
+                <thead className="bg-gray-50">
+                  <tr>
+                    {['Domain', 'Health', 'Tier', 'Server'].map((h) => (
+                      <th
+                        key={h}
+                        scope="col"
+                        className="px-3 py-2 text-left text-xs font-bold uppercase text-gray-500"
                       >
-                        {s.siteHealth || 'N/A'}
-                      </span>
-                    </td>
-                    <td className="px-3 py-1.5 text-xs text-gray-600">{s.workTier}</td>
-                    <td className="px-3 py-1.5 text-xs text-gray-600">{s.serverInUse || '—'}</td>
+                        {h}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {problems.map((s) => (
+                    <tr key={s.domain}>
+                      <td className="px-3 py-1.5 font-medium">{s.domain}</td>
+                      <td className="px-3 py-1.5">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${healthBadge(s.siteHealth)}`}
+                        >
+                          {s.siteHealth || 'N/A'}
+                        </span>
+                      </td>
+                      <td className="px-3 py-1.5 text-xs text-gray-600">{s.workTier}</td>
+                      <td className="px-3 py-1.5 text-xs text-gray-600">{s.serverInUse || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </section>
 
