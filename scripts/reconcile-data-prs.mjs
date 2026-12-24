@@ -77,21 +77,6 @@
  *    the run is then green. It goes red only if the escalation itself fails,
  *    which is the one state the operator can act on by reading this job.
  *
- *   5. merge queue entry with no checks -> dispatch them on its queue branch
- *
- * The fifth cause held up everyone's PRs, not only the data ones. A queue entry
- * added by the ambient GITHUB_TOKEN starts no `merge_group` run, because GitHub
- * starts no workflow for events that token causes. The entry then waits out the
- * queue's 60-minute limit, is dropped, and this job adds it again. Measured
- * 2026-12-18 to 2026-12-22: every `merge_group` run belonged to a PR queued by a
- * person or a PAT, never to one queued by `github-actions[bot]`, and PRs behind
- * them (#2140, #2144) waited for hours.
- *
- * `workflow_dispatch` is the documented exception: that token may start it. So
- * the same CI and CodeQL workflows are dispatched on the entry's own queue
- * branch, and they report on the commit the queue is waiting for. No check is
- * skipped or faked; the queue still decides from their results.
- *
  * Deliberately NOT done: resolving a thread, and disarming auto-merge. #1379's
  * threads are substantive (a missing `domain-expiry.json` entry; a Tier 6
  * reclassification that `scripts/generate-sites-alerts.mjs:35` drops from health
@@ -99,9 +84,32 @@
  * it instantly. Both are human judgement; this script only makes the condition
  * legible.
  *
+ *   5. auto-merge armed by a bot -> re-arm with MERGE_TOKEN
+ *
+ * The fifth cause froze the public status pages from 2026-12-05. When auto-merge
+ * is armed with the ambient GITHUB_TOKEN, the PR is enqueued by
+ * `github-actions[bot]`, and GitHub starts no workflow for events that token
+ * causes, so the merge group never gets its required `Test and Build` run. The
+ * queue waits out its 60-minute limit, drops the entry, and holds up every PR
+ * behind it. #2082, #2086, #2088 and #2089 cycled that way from 2026-12-06.
+ *
+ * Dispatching the missing checks on the queue branch was tried (2026-12-22) and
+ * is not enough: on 2026-12-24 `Test and Build` and CodeQL passed on the queue
+ * commits of #2082, #2086 and #2089, and the queue dropped all three anyway. In
+ * the same days every PR queued by a user merged.
+ *
+ * So arming is done only with MERGE_TOKEN, a token that belongs to a user, and
+ * an existing bot arming is replaced (disable, then enable as that user). It is
+ * the data-sync token the hub's workflow 502 already uses to land its daily PR
+ * here, read from Key Vault at run time. With no MERGE_TOKEN the reconciler does
+ * not arm at all: a bot-armed PR does not merge either, and it holds up every PR
+ * queued behind it. That PR then shows up as stuck after STUCK_AFTER_HOURS,
+ * which is the alarm.
+ *
  * Auth: the workflow's built-in GITHUB_TOKEN (contents: write, pull-requests:
- * write, actions: write). Unlike the data generators, this script does NOT degrade to exit 0 on
- * an API failure — silence is the failure mode it exists to remove.
+ * write, actions: write) for everything except arming, which uses MERGE_TOKEN.
+ * Unlike the data generators, this script does NOT degrade to exit 0 on an API
+ * failure — silence is the failure mode it exists to remove.
  */
 
 import { pathToFileURL } from 'url'
@@ -110,12 +118,6 @@ const API = 'https://api.github.com'
 
 /** Long-lived data-refresh branches all share this prefix. */
 export const DATA_BRANCH_PREFIX = 'data/'
-
-/** Queue entries live on branches named `gh-readonly-queue/<base>/pr-<n>-<sha>`. */
-const QUEUE_REF = /^refs\/heads\/(gh-readonly-queue\/.+\/pr-(\d+)-[0-9a-f]{40})$/
-
-/** The workflows a queue entry needs. Both have `merge_group` and `workflow_dispatch`. */
-export const QUEUE_WORKFLOWS = ['.github/workflows/ci.yml', '.github/workflows/codeql.yml']
 
 /** A PR un-reconciled for longer than this is reported rather than left silent. */
 export const DEFAULT_STUCK_AFTER_MS = 3 * 60 * 60 * 1000
@@ -225,6 +227,11 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
   // get the push back.
   const needsUpdate = !pr.draft && behindBy > 0 && !threadBlocked
   const needsAutoMerge = !pr.draft && !pr.autoMergeEnabled
+  // Cause 5: a bot arming enqueues the PR as the bot, and the merge group then
+  // never gets its required CI run. Only fixable with a user token.
+  const autoMergeByBot =
+    Boolean(pr.autoMergeEnabled) && /\[bot\]$/.test(pr.autoMergeEnabledBy || '')
+  const needsReArm = !pr.draft && autoMergeByBot && Boolean(pr.mergeTokenAvailable)
   // A required check stuck in `action_required` never reports, so auto-merge has
   // nothing to fire on however current and armed the PR is. Drafts are skipped
   // for the same reason as everything else here: a human is holding it.
@@ -241,6 +248,8 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
     ageMs,
     needsUpdate,
     needsAutoMerge,
+    autoMergeByBot,
+    needsReArm,
     needsApproval,
     // Age only. Whether it is actually stuck is decided from the state AFTER
     // this cycle's remedies — judging it from the plan would flag a PR the
@@ -303,25 +312,6 @@ export function decideRunOutcome(results, { dryRun = false } = {}) {
   return { failed: !dryRun && reasons.length > 0, reasons, escalations }
 }
 
-/**
- * Which queue entries are missing which checks. Pure.
- *
- * `refs` is the raw ref listing, `openNumbers` the open PRs (GitHub can leave the
- * branch of a merged entry behind for a while), and `runPathsBySha` the workflow
- * files that already have a run on each commit, whatever event started it.
- */
-export function planQueueChecks(refs, openNumbers, runPathsBySha) {
-  const plan = []
-  for (const { ref, object } of refs) {
-    const match = QUEUE_REF.exec(ref)
-    if (!match || !openNumbers.has(Number(match[2]))) continue
-    const started = runPathsBySha.get(object.sha) || new Set()
-    const missing = QUEUE_WORKFLOWS.filter((path) => !started.has(path))
-    if (missing.length) plan.push({ number: Number(match[2]), branch: match[1], missing })
-  }
-  return plan
-}
-
 /** Job-summary markdown. Pure. */
 export function buildSummary(results, { dryRun = false, verdict } = {}) {
   const lines = [`## Data-PR reconciler${dryRun ? ' (dry-run)' : ''}`, '']
@@ -353,6 +343,9 @@ export function buildSummary(results, { dryRun = false, verdict } = {}) {
 }
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+// A user's token, used ONLY to arm auto-merge (cause 5). Never the ambient one.
+// Read per call, not at import, so a test can run with and without it.
+const mergeTokenValue = () => process.env.MERGE_TOKEN || ''
 const repo = process.env.GITHUB_REPOSITORY || 'FreeForCharity/FFC-IN-ffcadmin.org'
 
 function headers() {
@@ -515,54 +508,10 @@ async function rerunRun(runId) {
   return { ok, status, message: body?.message || '' }
 }
 
-/**
- * Start the checks of merge queue entries that got none (cause 5).
- *
- * Returns one line per entry it acted on, and one problem per refused dispatch.
- * An entry added later in this same cycle is picked up by the next one, 30
- * minutes on and well inside the queue's 60-minute limit.
- */
-async function startQueueChecks({ dryRun }) {
-  const refs = await ghJson(`/repos/${repo}/git/matching-refs/heads/gh-readonly-queue/`)
-  const lines = []
-  const problems = []
-  if (!refs.length) return { lines, problems }
-  const pulls = await ghJson(`/repos/${repo}/pulls?state=open&per_page=100`)
-  const runPathsBySha = new Map()
-  for (const { object } of refs) {
-    const runs = await ghJson(`/repos/${repo}/actions/runs?head_sha=${object.sha}&per_page=100`)
-    runPathsBySha.set(object.sha, new Set((runs.workflow_runs || []).map((r) => r.path)))
-  }
-  const plan = planQueueChecks(refs, new Set(pulls.map((p) => p.number)), runPathsBySha)
-  for (const { number, branch, missing } of plan) {
-    for (const path of missing) {
-      const file = path.split('/').pop()
-      if (dryRun) {
-        lines.push(`#${number}: would start ${file} on its queue branch`)
-        continue
-      }
-      const { ok, status, body } = await gh(`/repos/${repo}/actions/workflows/${file}/dispatches`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ref: branch }),
-      })
-      if (ok) lines.push(`#${number}: started ${file} on its queue branch`)
-      else
-        problems.push(
-          `#${number}: could not start ${file} on its queue branch: ${status} ${body?.message || ''}`.trim()
-        )
-    }
-  }
-  return { lines, problems }
-}
-
-async function enableAutoMerge(nodeId) {
-  const query =
-    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
-    '{pullRequest{number}}}'
+async function autoMergeMutation(query, nodeId) {
   const res = await fetch(`${API}/graphql`, {
     method: 'POST',
-    headers: headers(),
+    headers: { ...headers(), Authorization: `Bearer ${mergeTokenValue()}` },
     body: JSON.stringify({ query, variables: { id: nodeId } }),
   })
   const body = await res.json().catch(() => null)
@@ -570,16 +519,30 @@ async function enableAutoMerge(nodeId) {
   return { ok: res.ok && !body?.errors, message }
 }
 
+/** Arms as the MERGE_TOKEN user, so the merge group's checks actually run. */
+function enableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
+      '{pullRequest{number}}}',
+    nodeId
+  )
+}
+
+function disableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){disablePullRequestAutoMerge(input:{pullRequestId:$id}){pullRequest{number}}}',
+    nodeId
+  )
+}
+
 export async function main() {
   if (!token) throw new Error('GITHUB_TOKEN is required — refusing to report a silent success.')
   const dryRun = /^(1|true)$/i.test(process.env.DRY_RUN || '')
+  const mergeToken = mergeTokenValue()
   const stuckAfterMs = process.env.STUCK_AFTER_HOURS
     ? Number(process.env.STUCK_AFTER_HOURS) * 3600000
     : DEFAULT_STUCK_AFTER_MS
   const nowMs = Date.now()
-
-  // First, so that a failure further down cannot leave the queue waiting.
-  const queue = await startQueueChecks({ dryRun })
 
   const pulls = await listDataPulls()
   const results = []
@@ -590,6 +553,8 @@ export async function main() {
       headRef: pr.head.ref,
       draft: pr.draft,
       autoMergeEnabled: Boolean(pr.auto_merge),
+      autoMergeEnabledBy: pr.auto_merge?.enabled_by?.login || '',
+      mergeTokenAvailable: Boolean(mergeToken),
       createdAtMs: new Date(pr.created_at).getTime(),
     }
 
@@ -767,7 +732,28 @@ export async function main() {
 
     await clearApprovals()
 
-    if (plan.needsAutoMerge && result.outcome !== 'blocked') {
+    if (plan.needsReArm && result.outcome !== 'blocked') {
+      if (dryRun) {
+        result.actions.push('would re-arm auto-merge (armed by a bot)')
+      } else {
+        const off = await disableAutoMerge(pr.node_id)
+        const on = off.ok ? await enableAutoMerge(pr.node_id) : off
+        if (off.ok && on.ok) {
+          result.actions.push('re-armed auto-merge (was armed by a bot)')
+        } else {
+          result.outcome = 'blocked'
+          result.reason = `re-arm auto-merge: ${(on.message || off.message).slice(0, 120)}`
+        }
+      }
+    } else if (plan.autoMergeByBot && !mergeToken) {
+      result.actions.push('armed by a bot; needs MERGE_TOKEN so the merge queue runs its checks')
+    }
+
+    if (plan.needsAutoMerge && result.outcome !== 'blocked' && !mergeToken) {
+      // Arming with the ambient token is cause 5 itself: leave it unarmed and
+      // let the stuck threshold report it, rather than jam the queue.
+      result.actions.push('not armed: no MERGE_TOKEN (a bot arming jams the merge queue)')
+    } else if (plan.needsAutoMerge && result.outcome !== 'blocked') {
       if (dryRun) {
         result.actions.push('would enable auto-merge')
       } else {
@@ -782,17 +768,14 @@ export async function main() {
       }
     }
 
-    if (result.outcome === 'ok' && result.actions.length) result.outcome = 'reconciled'
+    // The two MERGE_TOKEN notes report a remedy that did NOT happen.
+    const done = result.actions.filter((a) => !/^(not armed|armed by a bot)/.test(a))
+    if (result.outcome === 'ok' && done.length) result.outcome = 'reconciled'
     results.push(result)
   }
 
   const verdict = decideRunOutcome(results, { dryRun })
-  verdict.reasons.push(...queue.problems)
-  verdict.failed ||= queue.problems.length > 0
-  let summary = buildSummary(results, { dryRun, verdict })
-  if (queue.lines.length) {
-    summary += `\n\n### Merge queue\n\n${queue.lines.map((l) => `- ${l}`).join('\n')}`
-  }
+  const summary = buildSummary(results, { dryRun, verdict })
   console.log(summary)
   if (process.env.GITHUB_STEP_SUMMARY) {
     const { appendFileSync } = await import('fs')

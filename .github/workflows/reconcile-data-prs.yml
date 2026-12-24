@@ -15,8 +15,15 @@ run-name: 'Reconcile data PRs: ${{ github.event_name }}'
 # auto-merge where the creating workflow never did.
 #
 # Writes only to PR branches already opened by the data workflows (update-branch
-# + auto-merge). No deployment environment, no external API, no credential
-# beyond the ambient GITHUB_TOKEN, so this is ungated by design.
+# + auto-merge). No deployment environment and no external API, so this is
+# ungated by design.
+#
+# Auto-merge is armed with MERGE_TOKEN, a user token, never the GITHUB_TOKEN.
+# When github-actions[bot] arms it, GitHub starts no workflow for the queue
+# entry, and the merge queue drops the PR after an hour. MERGE_TOKEN is
+# `wr-all-cbm-datasync-github-pat`, the Key Vault token the hub's workflow 502
+# already uses to land its daily data PR here. Nothing is stored in GitHub. If
+# it cannot be read, the script still runs, arms nothing and says so.
 #
 # A PR still un-reconciled after STUCK_AFTER_HOURS fails this run on purpose: a
 # red scheduled run is what the existing failure-alert layer already watches
@@ -52,9 +59,8 @@ jobs:
     permissions:
       contents: write # update-branch pushes a merge commit to the PR branch
       pull-requests: write # arm auto-merge
-      # Re-run a check stuck in `action_required`, and start the checks of merge
-      # queue entries that got none because GITHUB_TOKEN added them.
-      actions: write
+      actions: write # re-run a check stuck in `action_required` (never approved)
+      id-token: write # Azure OIDC login, to read MERGE_TOKEN from Key Vault
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -64,7 +70,21 @@ jobs:
         with:
           node-version: '24'
 
+      # The IDs below are non-secret and match whmcs-intake.yml, which reads the
+      # same vault with the same identity.
+      - name: Load merge token from Key Vault
+        continue-on-error: true # updating branches still works without it
+        uses: ./.github/actions/azure-kv-secrets
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID || 'db736be6-6776-4cbd-9f16-10f76de3a3c1' }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID || '80c64bf2-fa5b-425c-9a5a-1fcf282d3274' }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          vault-name: ${{ vars.AZURE_KEY_VAULT_NAME || 'kv-ffc-admin-prod-cbm' }}
+          secrets: |
+            MERGE_TOKEN=${{ vars.KV_SECRET_GH_MERGE_PAT || 'wr-all-cbm-datasync-github-pat' }}
+
       # No dependency install: the script uses only Node built-ins and fetch.
+      # MERGE_TOKEN, when loaded, reaches the script through $GITHUB_ENV.
       - name: Reconcile open data PRs
         run: node scripts/reconcile-data-prs.mjs
         env:
