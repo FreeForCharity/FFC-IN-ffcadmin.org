@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     'Live status of the Free For Charity Agentic OS: the automation backlog worked by sandboxed AI agents, in-flight pull requests, pending deployment gates, and the latest Conductor log entries.',
   keywords:
     'Free For Charity automation, agentic OS, AI agents, automation backlog, conductor log, deployment gates',
+  alternates: { canonical: 'https://ffcadmin.org/agentic-os/' },
 }
 
 // Hoisted so the lint rule's Literal-in-JSX-href selector doesn't match (same

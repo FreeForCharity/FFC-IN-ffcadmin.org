@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Our full technology stack: Next.js, React, Tailwind CSS, GitHub Pages, Cloudflare, and Microsoft 365. Learn the tools FFC volunteers use to build nonprofit websites.',
   keywords:
     'nonprofit technology, charity websites, GitHub Pages, Next.js, React, Cloudflare, volunteer web development',
+  alternates: { canonical: 'https://ffcadmin.org/tech-stack/' },
 }
 
 export default function TechStack() {

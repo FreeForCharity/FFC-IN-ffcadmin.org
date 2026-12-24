@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     'Live verification status for every Free For Charity website: the latest post-deploy and daily-uptime smoke test result per charity site, updated automatically.',
   keywords:
     'nonprofit website status, charity site uptime, smoke tests, Free For Charity fleet, site monitoring',
+  alternates: { canonical: 'https://ffcadmin.org/fleet-status/' },
 }
 
 // Hoisted so the lint rule's Literal-in-JSX-href selector doesn't match (same
