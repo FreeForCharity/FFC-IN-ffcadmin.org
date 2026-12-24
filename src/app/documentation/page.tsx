@@ -85,7 +85,7 @@ export default function Documentation() {
                 For urgent issues that require immediate attention:
               </p>
               <p className="text-gray-900 text-sm font-semibold">
-                Clarke Moyer:{' '}
+                Clarke Moyer, direct:{' '}
                 <a href="tel:520-222-8104" className="text-blue-600 hover:underline">
                   (520) 222-8104
                 </a>

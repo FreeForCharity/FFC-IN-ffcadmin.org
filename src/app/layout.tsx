@@ -166,6 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'NGO',
                 name: 'Free For Charity',
                 url: 'https://freeforcharity.org',
+                telephone: '+1-814-699-8028',
                 taxID: '46-2471893',
               },
               sameAs: [

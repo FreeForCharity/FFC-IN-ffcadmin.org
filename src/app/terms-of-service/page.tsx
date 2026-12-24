@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import PolicyCrossLinks from '@/components/PolicyCrossLinks'
 import PolicyTOC from '@/components/PolicyTOC'
+import FfcPhoneNumbers from '@/components/FfcPhoneNumbers'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/terms-of-service/' },
@@ -686,10 +687,7 @@ export default function TermsOfService() {
                   </a>
                 </p>
                 <p>
-                  Phone:{' '}
-                  <a href="tel:520-222-8104" className="text-blue-600 hover:underline">
-                    520-222-8104
-                  </a>
+                  Phone: <FfcPhoneNumbers />
                 </p>
               </div>
               <p className="mt-4 text-sm text-gray-600">

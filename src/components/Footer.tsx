@@ -414,7 +414,7 @@ export default function Footer() {
                     <p className="font-semibold text-white">E-mail</p>
                     <a
                       href="mailto:clarkemoyer@freeforcharity.org"
-                      className="text-gray-400 hover:text-white transition-colors"
+                      className="break-all text-gray-400 hover:text-white transition-colors"
                     >
                       clarkemoyer@freeforcharity.org
                     </a>
@@ -435,11 +435,19 @@ export default function Footer() {
                   <div>
                     <p className="font-semibold text-white">Call Us Today</p>
                     <a
-                      href="tel:520-222-8104"
+                      href="tel:+18146998028"
                       className="text-gray-400 hover:text-white transition-colors"
+                    >
+                      (814) 699-8028
+                    </a>
+                    <p className="text-gray-400">State College office, calls only</p>
+                    <a
+                      href="tel:520-222-8104"
+                      className="mt-2 inline-block text-gray-400 hover:text-white transition-colors"
                     >
                       (520) 222-8104
                     </a>
+                    <p className="text-gray-400">Clarke Moyer, direct</p>
                   </div>
                 </div>
               </div>
