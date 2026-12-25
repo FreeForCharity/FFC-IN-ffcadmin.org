@@ -189,8 +189,8 @@
       "status": "in_progress",
       "backup": "done",
       "backup_note": "Full cPanel backups of all 22 accounts are in OneDrive 1-Backups\\HostPapa, each byte-compared against the download.",
-      "summary": "All 22 HostPapa accounts were read from their backups on 2026-12-25, which settles the account list. Not yet on GitHub: foxtrotenterprises.com, hardpointconsulting.com, kieranrunnelsdev.org, shelteraid.us and staging.iawea.us. americanlegionpost64.org has a HostPapa account that was not tracked before.",
-      "next_step": "Build foxtrotenterprises.com and hardpointconsulting.com from the pages saved on 2026-12-25; confirm which host serves americanlegionpost64.org; sign off the eight Dec 23-24 cutover copies. Close HostPapa only with Clarke's yes once every account has a checked GitHub version.",
+      "summary": "All 22 HostPapa accounts were read from their backups on 2026-12-25, which settles the account list. foxtrotenterprises.com and hardpointconsulting.com are transferred away; a copy of each old site is live at its GitHub Pages address. kieranrunnelsdev.org and staging.iawea.us held only starter pages; shelteraid.us held an unfinished draft. The pages of all three are saved on GitHub branches. americanlegionpost64.org runs on the Post's own InterServer account, not an FFC one, so closing HostPapa does not touch it.",
+      "next_step": "Sign off the eight Dec 23-24 cutover copies. Close HostPapa only with Clarke's yes once every account has a checked GitHub version.",
       "sites": [
         {
           "domain": "falloutshelterecovillage.org",
@@ -375,24 +375,25 @@
         },
         {
           "domain": "foxtrotenterprises.com",
-          "plan": "confirm",
-          "stage": "backup",
+          "plan": "pages",
+          "stage": "done",
           "repo": "FFC-EX-foxtrotenterprises.com",
-          "note": "Not off HostPapa: its own Cloudflare zone still sends visitors to HostPapa's old server 204.44.192.77, which HostPapa retired in May 2026, so the site gives Cloudflare error 522 (checked 2026-12-24). Its public pages were saved from the HostPapa backup on 2026-12-25 (5 pages). FFC-EX-foxtrotenterprises.com still holds only the unbranded template. Clarke (2026-12-24): rebuild it as a repo, then ask the owner to point the domain.",
+          "note": "Domain transferred away (Clarke, 2026-12-25): no DNS zone, no domain switch. The old site (one page) is live as a copy only at its GitHub Pages default address, https://freeforcharity.github.io/FFC-EX-foxtrotenterprises.com/index.html, rebuilt from the HostPapa backup and checked at computer and phone width on 2026-12-25.",
           "updated_at": "2026-12-25"
         },
         {
           "domain": "hardpointconsulting.com",
-          "plan": "confirm",
-          "stage": "backup",
-          "note": "Not off HostPapa: DNS is at GoDaddy (ns35/ns36.domaincontrol.com, checked 2026-12-25), not Cloudflare, and the apex still points at HostPapa's retired old server 204.44.192.77, so the site is down. Its public pages were saved from the HostPapa backup on 2026-12-25 (7 pages). No repo yet. Clarke (2026-12-24): rebuild it as a repo, then ask the owner to point the domain.",
+          "plan": "pages",
+          "stage": "done",
+          "repo": "FFC-EX-hardpointconsulting.com",
+          "note": "Domain transferred away (Clarke, 2026-12-25): no DNS zone, no domain switch. The old site (six pages) is live as a copy only at its GitHub Pages default address, https://freeforcharity.github.io/FFC-EX-hardpointconsulting.com/index.html, rebuilt from the HostPapa backup and checked at computer and phone width on 2026-12-25.",
           "updated_at": "2026-12-25"
         },
         {
           "domain": "iawea.net",
           "plan": "confirm",
           "stage": "done",
-          "note": "Read from its HostPapa backup on 2026-12-25: WordPress with one post and one page, the same as a new install. The domain no longer points at the HostPapa server.",
+          "note": "Read from its HostPapa backup on 2026-12-25: WordPress with one post and one page, the same as a new install. The domain no longer points at the HostPapa server. The association moved to its own site on Wix in 2024.",
           "updated_at": "2026-12-25"
         },
         {
@@ -404,16 +405,16 @@
         },
         {
           "domain": "shelteraid.us",
-          "plan": "confirm",
+          "plan": "retire",
           "stage": "backup",
-          "note": "Read from its HostPapa backup on 2026-12-25: a WordPress site with 4 public pages, saved that day, and one address that gave an error. It has no GitHub copy. The domain no longer points at the HostPapa server (#359), so the backup may be the only copy.",
+          "note": "Clarke decided on 2026-12-25 not to build a site for it: the organization has closed, and the IRS lists its 501(c)(3) status as automatically revoked on 2026-05-15 with no reinstatement date. Its HostPapa backup held an unfinished draft page, saved on branch capture/shelteraid.us in FFC-IN-freeforcharity.org; nothing is published. The domain no longer points at the HostPapa server (#359). Its server account stays until Clarke approves the closing list.",
           "updated_at": "2026-12-25"
         },
         {
           "domain": "kieranrunnelsdev.org",
           "plan": "confirm",
-          "stage": "backup",
-          "note": "Read from its HostPapa backup on 2026-12-25: a WordPress site with 6 public pages, under .org (this list said .com before). The apex has no DNS now. No repo; its content exists only in the HostPapa account and its backup.",
+          "stage": "done",
+          "note": "Read from its HostPapa backup on 2026-12-25 and looked through page by page: an untouched starter theme (\"My Blog\", a sample page and one hello-world post), so there is no site to move. The saved pages are on branch capture/kieranrunnelsdev.org in FFC-IN-freeforcharity.org. The apex has no DNS now.",
           "updated_at": "2026-12-25"
         },
         {
@@ -421,7 +422,7 @@
           "plan": "pages",
           "stage": "backup",
           "repo": "FFC-EX-youngfatherscare.org",
-          "note": "Read from its HostPapa backup on 2026-12-25: WordPress with one post and one page, the same as a new install, so there looks to be no site to move. Proxied in FFC Cloudflare, but the page shows InterServer DirectAdmin's \"Shared IP\" placeholder (origin 192.64.86.203 has no site). Repo exists.",
+          "note": "Its HostPapa backup, read on 2026-12-25, is a new WordPress install with no content, so the GitHub site was written from public records and the charity's own application. It is served at the repo's GitHub Pages address. The domain still shows InterServer DirectAdmin's \"Shared IP\" placeholder (origin 192.64.86.203 has no site) until its switch is approved.",
           "updated_at": "2026-12-25",
           "links": [
             {
@@ -461,16 +462,16 @@
         {
           "domain": "staging.iawea.us",
           "plan": "retire",
-          "stage": "backup",
-          "note": "Read from its HostPapa backup on 2026-12-25: WordPress with 2 pages and 1 post, plus a home page that loads. iawea.us itself is on Wix and its HostPapa folder is empty. The name still pointed at HostPapa's retired old IP on 2026-12-06. No repo; worth a look before it is retired.",
+          "stage": "done",
+          "note": "Read from its HostPapa backup on 2026-12-25 and looked through: the Divi demo event page with placeholder text only, so there is no site to move. The saved page is on branch capture/staging.iawea.us in FFC-IN-freeforcharity.org. iawea.us itself is on Wix and its HostPapa folder is empty. The association moved to its own site on Wix in 2024.",
           "updated_at": "2026-12-25"
         },
         {
           "domain": "americanlegionpost64.org",
           "plan": "confirm",
-          "stage": "backup",
+          "stage": "done",
           "repo": "FFC-EX-americanlegionpost64.org",
-          "note": "Found in the HostPapa backups on 2026-12-25 and not tracked here before: a large WordPress site (about 62,900 files), with americanlegionpost64.com as its alias. The live site is still WordPress and its footer names InterServer, so confirm which host serves it before HostPapa closes. The GitHub version is on staging.americanlegionpost64.org.",
+          "note": "Not served by HostPapa. Its record in the Post's own Cloudflare account, read on 2026-12-25, points at 162.246.21.136, an InterServer server (vda2600.is.cc). It is the Post's own InterServer account, not one of FFC's (Clarke, 2026-12-25). The copy on HostPapa (account america1, backed up 2026-12-05) is an old one. americanlegionpost64.com is its alias. The GitHub version is on staging.americanlegionpost64.org.",
           "updated_at": "2026-12-25"
         },
         {
