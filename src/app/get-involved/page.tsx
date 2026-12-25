@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/get-involved/' },
   title: 'Get Involved',
   description:
-    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, or Canva Designer — or just edit your own charity’s FFC website. Start building and make an impact.',
+    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, Canva Designer, or Social Media — or just edit your own charity’s FFC website. Start building and make an impact.',
 }
 
 const steps = [
@@ -288,7 +288,8 @@ export default function GetInvolved() {
                     href={`/volunteer/${role.slug}`}
                     className={`mt-auto block text-center w-full px-4 py-2.5 bg-gradient-to-r ${role.gradient} text-white rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm`}
                   >
-                    Explore the {role.title.replace(' Volunteer', '').replace(' (MOVSM)', '')} role
+                    Explore the {role.title.replace(' (MOVSM)', '').replace(/ Volunteers?$/, '')}{' '}
+                    role
                   </Link>
                 </div>
               </div>

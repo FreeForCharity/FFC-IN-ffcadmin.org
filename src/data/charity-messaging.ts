@@ -7,6 +7,14 @@
  * fitting at a call site is fine; new claims are not.
  */
 
+/**
+ * FFC's State College, PA office line. Voice calls only: it runs on a phone
+ * menu and cannot receive texts, so never put it behind a "Text FFC" button.
+ */
+export const FFC_OFFICE_PHONE = '814-699-8028'
+export const FFC_OFFICE_TEL_HREF = 'tel:+18146998028'
+
+/** Clarke Moyer's direct number (text or call), and the only one that takes texts. */
 export const FFC_CONTACT_NAME = 'Clarke Moyer'
 export const FFC_CONTACT_PHONE = '520-222-8104'
 export const FFC_CONTACT_SMS_HREF = 'sms:520-222-8104'

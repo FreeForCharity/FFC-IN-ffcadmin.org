@@ -4,6 +4,7 @@ import './globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import CookieConsent from '@/components/CookieConsent'
+import TextLinkTracking from '@/components/TextLinkTracking'
 import BackToTop from '@/components/BackToTop'
 import SisterSiteBanner from '@/components/SisterSiteBanner'
 import { assetPath } from '@/lib/assetPath'
@@ -32,19 +33,16 @@ export const metadata: Metadata = {
     'nonprofit technology volunteer',
     '501c3 free website',
   ],
+  // No title or description here on purpose: Next.js then fills each page's share
+  // title and description from that page's own metadata. Setting them here would
+  // make every page share under the same title.
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Free For Charity Admin',
-    title: 'Free For Charity Admin | Volunteer & Admin Training Hub',
-    description:
-      'Training hub for Free For Charity volunteers. Explore Microsoft 365 Administrator and Canva Designer certification paths while helping nonprofits.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free For Charity Admin | Volunteer & Admin Training Hub',
-    description:
-      'Training hub for Free For Charity volunteers. Explore Microsoft 365 Administrator and Canva Designer certification paths while helping nonprofits.',
   },
   icons: {
     icon: assetPath('/Svgs/ffc-logo.svg'),
@@ -168,6 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'NGO',
                 name: 'Free For Charity',
                 url: 'https://freeforcharity.org',
+                telephone: '+1-814-699-8028',
                 taxID: '46-2471893',
               },
               sameAs: [
@@ -175,6 +174,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'https://facebook.com/FreeForCharity',
                 'https://linkedin.com/company/freeforcharity',
                 'https://youtube.com/@FreeForCharity',
+                'https://x.com/freeforcharity1',
               ],
             }),
           }}
@@ -215,6 +215,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-grow">{children}</main>
         <Footer />
         <CookieConsent />
+        <TextLinkTracking />
         <BackToTop />
       </body>
     </html>

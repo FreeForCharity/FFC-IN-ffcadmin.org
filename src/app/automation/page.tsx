@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'How Free For Charity automates Cloudflare, WHMCS, Microsoft 365, Zeffy, Google, and GitHub: the complete workflow catalog, the 3-digit numbering convention, and the safety model that protects every run.',
   keywords:
     'nonprofit automation, GitHub Actions, workflow catalog, Cloudflare automation, WHMCS automation, charity technology',
+  alternates: { canonical: 'https://ffcadmin.org/automation/' },
 }
 
 type Workflow = {

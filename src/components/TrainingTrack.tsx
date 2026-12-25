@@ -123,7 +123,7 @@ export default function TrainingTrack({
                     <span className={`mr-2 mt-0.5 ${a.check}`} aria-hidden="true">
                       &#10003;
                     </span>
-                    <span className="text-sm text-gray-700">
+                    <span className="min-w-0 text-sm text-gray-700 [overflow-wrap:anywhere]">
                       {d.text}
                       {d.link && (
                         <>

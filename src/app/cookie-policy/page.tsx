@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import PolicyCrossLinks from '@/components/PolicyCrossLinks'
 import PolicyTOC from '@/components/PolicyTOC'
+import FfcPhoneNumbers from '@/components/FfcPhoneNumbers'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/cookie-policy/' },
@@ -389,10 +390,7 @@ export default function CookiePolicy() {
                 </p>
                 <p className="mb-2">Emergency Contact: Clarke Moyer</p>
                 <p>
-                  Phone:{' '}
-                  <a href="tel:520-222-8104" className="text-blue-600 hover:underline">
-                    520-222-8104
-                  </a>
+                  Phone: <FfcPhoneNumbers />
                 </p>
               </div>
             </section>

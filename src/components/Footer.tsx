@@ -313,6 +313,14 @@ export default function Footer() {
                   Canva Designer
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/training/social-media"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Social Media
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -406,7 +414,7 @@ export default function Footer() {
                     <p className="font-semibold text-white">E-mail</p>
                     <a
                       href="mailto:clarkemoyer@freeforcharity.org"
-                      className="text-gray-400 hover:text-white transition-colors"
+                      className="break-all text-gray-400 hover:text-white transition-colors"
                     >
                       clarkemoyer@freeforcharity.org
                     </a>
@@ -427,11 +435,19 @@ export default function Footer() {
                   <div>
                     <p className="font-semibold text-white">Call Us Today</p>
                     <a
-                      href="tel:520-222-8104"
+                      href="tel:+18146998028"
                       className="text-gray-400 hover:text-white transition-colors"
+                    >
+                      (814) 699-8028
+                    </a>
+                    <p className="text-gray-400">State College office, calls only</p>
+                    <a
+                      href="tel:520-222-8104"
+                      className="mt-2 inline-block text-gray-400 hover:text-white transition-colors"
                     >
                       (520) 222-8104
                     </a>
+                    <p className="text-gray-400">Clarke Moyer, direct</p>
                   </div>
                 </div>
               </div>
@@ -513,11 +529,11 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://twitter.com/FreeForCharity"
+                href="https://x.com/freeforcharity1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Follow Free For Charity on Twitter"
+                aria-label="Follow Free For Charity on X (Twitter)"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
