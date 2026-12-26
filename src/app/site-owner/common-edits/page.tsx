@@ -129,8 +129,14 @@ export default function CommonEditsCookbookPage() {
           <Link href="/site-owner" className="underline font-medium">
             main Site Owner page
           </Link>
-          ). When in doubt, add: “follow the conventions in the repository&apos;s{' '}
-          <code>AGENTS.md</code>, and use FreeForCharity/FFC-IN-ffcadmin.org as an example.”
+          ). When in doubt, add: &ldquo;follow the conventions in the repository&apos;s{' '}
+          <code>AGENTS.md</code>, and use FreeForCharity/FFC-IN-ffcadmin.org as an example.&rdquo;
+          Using{' '}
+          <Link href="/site-owner/google-antigravity" className="underline font-medium">
+            Google Antigravity on the $0 free plan
+          </Link>
+          ? Start a fresh conversation for each edit and ask it to let GitHub Actions run the build
+          checks instead of running them locally, so your weekly quota lasts.
         </div>
 
         {/* Quick edits */}
@@ -287,7 +293,22 @@ export default function CommonEditsCookbookPage() {
               >
                 Claude Desktop setup guide
               </Link>
-              <span className="text-gray-500"> &mdash; how the assistant connects to GitHub</span>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; desktop + mobile connection details (recommended)
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/site-owner/google-antigravity"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Google Antigravity setup (100% free plan)
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; $0 option for charity managers on a computer (no mobile editing)
+              </span>
             </li>
           </ul>
         </div>

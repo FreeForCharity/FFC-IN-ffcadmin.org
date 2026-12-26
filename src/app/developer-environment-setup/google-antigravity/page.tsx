@@ -59,16 +59,20 @@ export default function GoogleAntigravitySetupGuide() {
             </div>
           </div>
           <p className="text-emerald-50 text-lg max-w-3xl">
-            Antigravity is a free, agent-first code editor built on the VS Code foundation. Its
-            built-in Gemini agents can plan work, write code, run our tests, and open pull requests
-            for you. This guide gets you from zero to opening your first FFC pull request.
+            Antigravity is Google&apos;s agent-first desktop app and code editor (built on the VS
+            Code foundation). Its built-in Gemini agents can plan work, write code, run our tests,
+            and open pull requests for you. This guide covers the full local developer setup — from
+            zero to opening your first FFC pull request.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Free public preview
+              $0 Free Plan (weekly quota)
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Sign in with Google
+              Desktop only — no mobile app
+            </span>
+            <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
+              Personal Google account
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
               ~30 minutes
@@ -78,16 +82,33 @@ export default function GoogleAntigravitySetupGuide() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Site-owner free-plan fast track */}
+        <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-5 mb-6">
+          <p className="text-sm text-emerald-900">
+            <strong>Just managing your one charity&apos;s website on the $0 Free Plan?</strong> You
+            don&apos;t need Node.js, pnpm, Playwright, or the full IDE steps below. Use our shorter,
+            plain-English{' '}
+            <Link
+              href="/site-owner/google-antigravity"
+              className="text-emerald-950 underline font-semibold hover:text-emerald-700"
+            >
+              Google Antigravity for Charity Site Owners
+            </Link>{' '}
+            guide instead (best only if you want to stay 100% free — note that Antigravity is
+            desktop-only and cannot manage your site from a mobile phone like Claude or ChatGPT).
+          </p>
+        </div>
+
         {/* Advanced positioning */}
         <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
           <p className="text-sm text-indigo-900">
-            <strong>This is an advanced environment.</strong> If you are new to development, start
-            with{' '}
+            <strong>This is an advanced developer environment (desktop only).</strong> If you are
+            new to development — or want to manage sites from your phone too — start with{' '}
             <Link
               href="/developer-environment-setup/claude-desktop"
               className="text-indigo-800 underline font-medium"
             >
-              Claude Desktop
+              Claude Desktop + Mobile
             </Link>{' '}
             — most charity website work never needs more. Come here when you want local builds,
             browser debugging, or larger refactors. Antigravity ships Gemini agents, but you can
@@ -157,9 +178,11 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded">
             <p className="text-emerald-900 text-sm">
-              <strong>Why we like it for volunteers:</strong> the free public preview signs in with
-              an ordinary Google account, and the agent can do almost everything in this guide for
-              you once it is connected. When in doubt, ask the agent.
+              <strong>Why we like it for $0 volunteers:</strong> the Free Individual plan signs in
+              with an ordinary personal Google account (no credit card), includes a weekly agent
+              quota, and the agent can do almost everything in this guide for you once it is
+              connected. The main trade-off is that Antigravity is <strong>desktop-only</strong> (no
+              mobile app for editing from your phone like Claude or ChatGPT).
             </p>
           </div>
         </section>
@@ -215,8 +238,10 @@ export default function GoogleAntigravitySetupGuide() {
               On first launch, Antigravity prompts you to sign in. Choose to sign in with Google.
             </li>
             <li>
-              Your browser opens. Sign in with your <strong>personal Gmail/Google account</strong> —
-              the free preview does not require a credit card or a paid plan.
+              Your browser opens. Sign in with your <strong>personal Gmail/Google account</strong>{' '}
+              (18+) — the $0 Free Plan does not require a credit card or a paid plan. Note that{' '}
+              <strong>Google Workspace accounts</strong> (such as <code>you@yourcharity.org</code>)
+              are not eligible for personal Antigravity plans.
             </li>
             <li>
               After authentication, the browser shows a success message and hands you back to the
@@ -280,15 +305,17 @@ export default function GoogleAntigravitySetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">5. Install Git, Node, and pnpm</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            FFC sites are Next.js projects, so you need Git, Node.js 20+ and pnpm 9 (our repos pin
-            pnpm 9). <strong>Do not look up install commands — let the agent do it for you.</strong>{' '}
-            Open the Agent Manager and ask:
+            FFC sites are Next.js projects, so you need Git, Node.js 20+, and pnpm (matching the
+            version pinned in each repo&apos;s{' '}
+            <code className="bg-gray-200 px-1 rounded">package.json</code>
+            ). <strong>Do not look up install commands — let the agent do it for you.</strong> Open
+            the Agent Manager and ask:
           </p>
           <PromptBox accent="emerald">
             &ldquo;Set up my machine for Free For Charity Next.js development. Check whether Git,
-            Node.js 20 LTS or newer, and pnpm 9 are installed, install anything missing using the
-            right method for my operating system, and confirm the versions when you are done. Our
-            repositories pin pnpm 9, so match that.&rdquo;
+            Node.js 20 LTS or newer, and pnpm (via Corepack or matching the repo&apos;s{' '}
+            <code>packageManager</code> field) are installed, install anything missing using the
+            right method for my operating system, and confirm the versions when you are done.&rdquo;
           </PromptBox>
         </section>
 
