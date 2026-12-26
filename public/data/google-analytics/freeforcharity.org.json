@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T07:23:51Z",
+  "updatedAt": "2026-12-26T07:22:51Z",
   "site": "freeforcharity.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,18 +10,18 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "2641",
-    "newUsers": "2622",
-    "sessions": "3111",
-    "screenPageViews": "3706",
-    "engagementRate": "0.33429765348762458",
-    "eventCount": "11293",
-    "keyEvents": "190"
+    "activeUsers": "2643",
+    "newUsers": "2624",
+    "sessions": "3104",
+    "screenPageViews": "3705",
+    "engagementRate": "0.33666237113402064",
+    "eventCount": "11300",
+    "keyEvents": "188"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "1309"
+      "views": "1318"
     },
     {
       "path": "/domains/",
@@ -29,19 +29,19 @@
     },
     {
       "path": "/free-charity-web-hosting/",
-      "views": "470"
+      "views": "463"
     },
     {
       "path": "/501c3/",
-      "views": "184"
-    },
-    {
-      "path": "/pre501c3/",
-      "views": "83"
+      "views": "187"
     },
     {
       "path": "/volunteer/",
-      "views": "83"
+      "views": "84"
+    },
+    {
+      "path": "/pre501c3/",
+      "views": "80"
     },
     {
       "path": "/site-owner/accept-invitation/",
@@ -49,7 +49,7 @@
     },
     {
       "path": "/site-owner/",
-      "views": "53"
+      "views": "54"
     },
     {
       "path": "/help-for-charities/",
@@ -63,15 +63,15 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "1767"
+      "sessions": "1776"
     },
     {
       "channel": "Organic Search",
-      "sessions": "1071"
+      "sessions": "1054"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "164"
+      "sessions": "177"
     },
     {
       "channel": "Referral",
@@ -79,21 +79,21 @@
     },
     {
       "channel": "Organic Social",
-      "sessions": "18"
+      "sessions": "19"
     },
     {
       "channel": "Unassigned",
-      "sessions": "8"
+      "sessions": "10"
     }
   ],
   "productionHostname": "freeforcharity.org",
   "metricsProduction": {
-    "activeUsers": "1718",
-    "newUsers": "1691",
-    "sessions": "2078",
-    "screenPageViews": "2310",
-    "engagementRate": "0.34985563041385948",
-    "eventCount": "7625",
-    "keyEvents": "189"
+    "activeUsers": "1709",
+    "newUsers": "1682",
+    "sessions": "2066",
+    "screenPageViews": "2292",
+    "engagementRate": "0.34946757018393032",
+    "eventCount": "7597",
+    "keyEvents": "187"
   }
 }
