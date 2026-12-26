@@ -111,48 +111,52 @@ export default function Page() {
       </p>
 
       <h2>Severity matrix</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Level</th>
-            <th>What it means</th>
-            <th>Examples</th>
-            <th>First response</th>
-          </tr>
-        </thead>
-        <tbody>
-          {severityMatrix.map((s) => (
-            <tr key={s.level}>
-              <td>
-                <strong>{s.level}</strong>
-              </td>
-              <td>{s.label}</td>
-              <td>{s.examples}</td>
-              <td>{s.firstResponse}</td>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>What it means</th>
+              <th>Examples</th>
+              <th>First response</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {severityMatrix.map((s) => (
+              <tr key={s.level}>
+                <td>
+                  <strong>{s.level}</strong>
+                </td>
+                <td>{s.label}</td>
+                <td>{s.examples}</td>
+                <td>{s.firstResponse}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Vendor escalation paths</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Vendor</th>
-            <th>Owns</th>
-            <th>How to escalate</th>
-          </tr>
-        </thead>
-        <tbody>
-          {vendors.map((v) => (
-            <tr key={v.name}>
-              <td>{v.name}</td>
-              <td>{v.scope}</td>
-              <td>{v.path}</td>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor</th>
+              <th>Owns</th>
+              <th>How to escalate</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {vendors.map((v) => (
+              <tr key={v.name}>
+                <td>{v.name}</td>
+                <td>{v.scope}</td>
+                <td>{v.path}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2>FFC internal escalation</h2>
       <ul>

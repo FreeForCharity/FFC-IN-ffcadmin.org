@@ -91,7 +91,7 @@ export default function DocSearch() {
             <div className="space-y-6">
               {section.docs.map((doc) => (
                 <div key={doc.name} className="border-l-4 border-blue-600 pl-4 py-2">
-                  <div className="flex items-start justify-between mb-2 gap-4">
+                  <div className="flex flex-col sm:flex-row items-start justify-between mb-2 gap-2 sm:gap-4">
                     <h3 className="text-xl font-semibold text-gray-900">{doc.name}</h3>
                     <div className="flex-shrink-0 flex items-center gap-2">
                       {doc.liveUrl && (

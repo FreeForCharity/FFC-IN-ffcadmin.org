@@ -87,7 +87,7 @@ const faqs = [
   {
     question: 'Do I need prior experience?',
     answer:
-      'No. The Web Developer, Global Administrator, and Canva Designer tracks all include guidance from scratch — the developer path starts with an AI agent (Claude Desktop) and no heavy local setup. We provide self-paced curricula with interactive checklists.',
+      'No. Every training track includes guidance from scratch — the developer path starts with an AI agent (Claude Desktop) and no heavy local setup. We provide self-paced curricula with interactive checklists.',
   },
   {
     question: 'How much time does it take?',
