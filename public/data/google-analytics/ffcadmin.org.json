@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T07:23:54Z",
+  "updatedAt": "2026-12-26T07:22:54Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,18 +10,18 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "559",
-    "newUsers": "523",
-    "sessions": "647",
-    "screenPageViews": "739",
-    "engagementRate": "0.18547140649149924",
-    "eventCount": "2159",
+    "activeUsers": "558",
+    "newUsers": "521",
+    "sessions": "644",
+    "screenPageViews": "734",
+    "engagementRate": "0.18788819875776397",
+    "eventCount": "2147",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "163"
+      "views": "161"
     },
     {
       "path": "/site-owner/accept-invitation/",
@@ -29,7 +29,7 @@
     },
     {
       "path": "/site-owner/",
-      "views": "53"
+      "views": "54"
     },
     {
       "path": "/site-owner/common-edits/",
@@ -41,19 +41,19 @@
     },
     {
       "path": "/guides/github-account/",
-      "views": "23"
+      "views": "22"
     },
     {
       "path": "/volunteer/",
       "views": "19"
     },
     {
-      "path": "/sites-list/",
+      "path": "/volunteer/microsoft-365-admin/",
       "views": "16"
     },
     {
-      "path": "/volunteer/microsoft-365-admin/",
-      "views": "15"
+      "path": "/sites-list/",
+      "views": "13"
     },
     {
       "path": "/guides/goodstack/",
@@ -63,7 +63,7 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "509"
+      "sessions": "505"
     },
     {
       "channel": "Organic Search",
@@ -75,7 +75,7 @@
     },
     {
       "channel": "AI Assistant",
-      "sessions": "11"
+      "sessions": "12"
     },
     {
       "channel": "Organic Social",
@@ -84,12 +84,12 @@
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
-    "activeUsers": "559",
-    "newUsers": "523",
-    "sessions": "647",
-    "screenPageViews": "739",
-    "engagementRate": "0.18547140649149924",
-    "eventCount": "2159",
+    "activeUsers": "558",
+    "newUsers": "521",
+    "sessions": "644",
+    "screenPageViews": "734",
+    "engagementRate": "0.18788819875776397",
+    "eventCount": "2147",
     "keyEvents": "1"
   }
 }
