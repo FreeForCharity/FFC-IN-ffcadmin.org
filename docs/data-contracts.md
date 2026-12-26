@@ -167,6 +167,15 @@ doesn't (no empty columns):
 | `NS Match`        | `Yes` / `No` | ⚠ NS flag next to the domain when `No`            |
 | `Redirect Target` | URL          | "→ target" detail under the Redirect health badge |
 | `Lighthouse`      | 0–100        | Badge (green ≥ 90, amber ≥ 50, red below)         |
+| `EIN Status`      | label        | EIN badge (below)                                 |
+| `EIN Checked`     | ISO date     | Tooltip on the EIN badge                          |
+
+`EIN Status` is the IRS status of the charity's EIN, written by the upstream
+generator (703) from workflow 237's report: `Valid (Pub 78)` (green),
+`Revoked YYYY-MM-DD` (red, IRS automatic revocation, not reinstated),
+`Not in Pub 78` or `Not found at IRS` (amber), `No EIN on file` (grey), or blank
+(no application and no EIN on the site). The EIN number itself is never in the
+data.
 
 **Refresh diff:** `update-sites-data.yml` copies the outgoing snapshot to
 `docs/sites_list.prev.csv` before overwriting — only when the upstream CSV
