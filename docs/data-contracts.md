@@ -280,3 +280,36 @@ this repo syncs.
 
 Loader: `src/lib/agenticOsData.ts` (null on missing/malformed file; the
 dashboard shows a stale warning when `generatedAt` is older than 90 days).
+
+## `src/data/expiring-domains.json`
+
+Domains FFC plans to let expire and is offering to other organizations, shown on
+**`/sites-list/expiring-domains`**. Hand-maintained: adding or changing a name is
+a pull request, and merging it is the approval.
+
+**The file is public.** Add a name only after FFC has confirmed that the group
+that used it no longer needs it. Names still being checked, or being offered back to that
+group, stay in FFC's own records. Never add an owner's name, contact details or a
+reason.
+
+```jsonc
+{
+  "domains": [
+    {
+      "domain": "riverside-readers.example",
+      "usedFor": "A reading program's website", // no people, no contact details
+      "status": "open", // 'open' | 'claimed' (promised to an organization)
+      "askBy": "2030-02-01", // last day to ask; at least 45 days before registryExpiry
+      "registryExpiry": "2030-04-15", // from the registry (RDAP), not WHMCS
+      "registryChecked": "2030-01-05", // the day the registry was read
+    },
+  ],
+}
+```
+
+Domains renew by themselves about a month before they expire, which is why `askBy`
+comes well before `registryExpiry`. WHMCS dates can be stale; see
+`docs/domain-registry-truth.md` in FFC-Cloudflare-Automation. Remove a name once it
+has moved or expired. `src/data/expiring-domains.ts` holds the rules, and
+`__tests__/expiring-domains.test.tsx` checks the committed file against them. The
+page is built statically, so a passed `askBy` shows as closed from the next deploy.
