@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-06T08:12:01.539Z",
+  "lastSyncedAt": "2026-12-27T08:10:16.735Z",
   "seenApplicationIds": [
     "ffc-262",
     "ffc-294",
@@ -50,8 +50,17 @@
     "ffc-509",
     "ffc-510",
     "ffc-517",
+    "ffc-518",
     "ffc-520",
-    "ffc-522"
+    "ffc-522",
+    "ffc-528",
+    "ffc-530",
+    "ffc-531",
+    "ffc-532",
+    "ffc-533",
+    "ffc-535",
+    "ffc-539",
+    "ffc-540"
   ],
   "pendingSeenIds": [
     "ffc-217",
@@ -124,12 +133,14 @@
     "ffc-502",
     "ffc-503",
     "ffc-513",
-    "ffc-518",
     "ffc-521",
     "ffc-523",
     "ffc-526",
     "ffc-527",
-    "ffc-528",
-    "ffc-529"
+    "ffc-529",
+    "ffc-534",
+    "ffc-536",
+    "ffc-541",
+    "ffc-542"
   ]
 }
