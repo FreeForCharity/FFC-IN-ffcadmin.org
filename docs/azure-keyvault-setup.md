@@ -11,8 +11,10 @@ This powers:
 - **`whmcs-intake.yml`** — local WHMCS intake; reads the WHMCS API credentials.
 - **`verify-assignment.yml`** and **`trigger-provisioning.yml`** — read the
   cross-repo `GH_PAT`.
+- **`reconcile-data-prs.yml`** — reads the data-sync PAT, used only to arm
+  auto-merge on the `data/*` pull requests.
 
-All three **skip cleanly** until the variables below are set, so CI stays green
+The first three **skip cleanly** until the variables below are set, so CI stays green
 before setup. A `secrets.GH_PAT` still works as a fallback for the latter two.
 
 ## What you configure (one time)
@@ -56,6 +58,7 @@ get/list **access policy** if the vault uses the legacy access-policy model.
 | `read-all-ffc-whmcs-api-identifier` | WHMCS API identifier                            |
 | `read-all-ffc-whmcs-api-secret`     | WHMCS API secret                                |
 | `read-all-cbm-github-pat`           | Cross-repo PAT (`repo`, `workflow`, `read:org`) |
+| `wr-all-cbm-datasync-github-pat`    | Fine-grained PAT that lands data PRs here       |
 
 WHMCS authenticates with identifier + secret only (no separate access key).
 Names are overridable — see the `KV_SECRET_*` variables below.
@@ -75,6 +78,7 @@ These are non-secret identifiers, so they are **variables**, not secrets:
 | `KV_SECRET_WHMCS_IDENTIFIER` | no       | defaults to `read-all-ffc-whmcs-api-identifier`      |
 | `KV_SECRET_WHMCS_SECRET`     | no       | defaults to `read-all-ffc-whmcs-api-secret`          |
 | `KV_SECRET_GH_PAT`           | no       | defaults to `read-all-cbm-github-pat`                |
+| `KV_SECRET_GH_MERGE_PAT`     | no       | defaults to `wr-all-cbm-datasync-github-pat`         |
 
 Setting `AZURE_CLIENT_ID` + `AZURE_KEY_VAULT_NAME` is what flips the guards from
 "skip" to "run".
