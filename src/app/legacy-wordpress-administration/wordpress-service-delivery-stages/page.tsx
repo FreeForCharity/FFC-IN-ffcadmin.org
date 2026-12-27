@@ -138,11 +138,15 @@ export default function Page() {
       <p>
         FFC delivers a charity website through an eight-stage lifecycle. Each stage has a clear exit
         gate, a clear owner role, and a documented way to handle the typical blockers. This page is
-        the operations-team reference; the charity-facing version on{' '}
-        <a href={page.publicSourceUrl} target="_blank" rel="noopener noreferrer">
-          freeforcharity.org
-        </a>{' '}
-        describes the same flow from the charity&apos;s perspective.
+        the operations-team reference. For the charity&apos;s view of the current process, see the{' '}
+        <a
+          href="https://freeforcharity.org/getting-started-checklist/#onboarding-journey"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          onboarding journey on freeforcharity.org
+        </a>
+        .
       </p>
 
       <h2>The &ldquo;filter out&rdquo; philosophy</h2>

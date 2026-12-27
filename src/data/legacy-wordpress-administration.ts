@@ -133,7 +133,6 @@ export const LEGACY_WP_ADMIN_PAGES: LegacyWpAdminPage[] = [
     summary:
       'Standard operating procedure for cPanel full and partial backups across FFC WordPress hosts.',
     category: 'wordpress-operations',
-    publicSourceUrl: 'https://freeforcharity.org/ffcadmin-free-for-charity-cpanel-backup-sop/',
     relatedLeaves: [
       {
         slug: 'wordpress-hosting-techstack',
@@ -160,7 +159,6 @@ export const LEGACY_WP_ADMIN_PAGES: LegacyWpAdminPage[] = [
     summary:
       'The intake → validation → build → handoff lifecycle FFC follows for every charity engagement.',
     category: 'charity-onboarding',
-    publicSourceUrl: 'https://freeforcharity.org/free-for-charity-ffc-service-delivery-stages/',
   },
   {
     slug: 'wordpress-charity-validation',
