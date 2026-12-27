@@ -53,7 +53,7 @@ interface RoadmapCardProps {
  */
 export default function RoadmapCard({ entry, section }: RoadmapCardProps) {
   const mission = MISSION_BADGE[entry.missionCategory]
-  const stage = STAGE_BADGE[entry.charityStage]
+  const stage = entry.charityStage ? STAGE_BADGE[entry.charityStage] : null
   const accent = entry.missionCategory === 'basic-needs' ? 'border-orange-300' : 'border-gray-200'
 
   return (
@@ -61,7 +61,7 @@ export default function RoadmapCard({ entry, section }: RoadmapCardProps) {
       <div className="mb-2 flex flex-wrap gap-1.5">
         {entry.readinessTier ? (
           <>
-            <Badge className={stage.className}>{stage.label}</Badge>
+            {stage && <Badge className={stage.className}>{stage.label}</Badge>}
             <Badge className={mission.className}>{mission.label}</Badge>
             <Badge className={TIER_BADGE[entry.readinessTier]}>{entry.readinessTier}</Badge>
           </>

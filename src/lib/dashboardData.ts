@@ -51,6 +51,9 @@ export interface FleetSmokeSite {
     conclusion: string | null
     event: string
     runUrl: string
+    // When the run started. Absent from snapshots older than #2088's fix.
+    startedAt?: string | null
+    // GitHub's last touch of the run record, which is not when the test ran.
     updatedAt: string
   } | null
   // State of the site's "Post-Deploy Smoke Test" workflow: 'active', a GitHub

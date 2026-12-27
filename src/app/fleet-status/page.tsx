@@ -118,7 +118,7 @@ function SiteTile({ site }: { site: FleetSmokeSite }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Latest run ({relativeAge(site.smoke.updatedAt)})
+            Latest run ({relativeAge(site.smoke.startedAt ?? site.smoke.updatedAt)})
           </a>
         )}
         {site.failureIssue && (
