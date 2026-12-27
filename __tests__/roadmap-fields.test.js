@@ -13,12 +13,15 @@
  */
 
 let liveUrlFrom, decodeUrlEntities, cleanCandidUrl, cleanEin
+let siteDomainFrom, withoutIntakeDuplicates
 
 beforeAll(async () => {
   const mod = await import('../scripts/lib/roadmap-fields.mjs')
   liveUrlFrom = mod.liveUrlFrom
   decodeUrlEntities = mod.decodeUrlEntities
   cleanCandidUrl = mod.cleanCandidUrl
+  siteDomainFrom = mod.siteDomainFrom
+  withoutIntakeDuplicates = mod.withoutIntakeDuplicates
   cleanEin = mod.cleanEin
 })
 
@@ -68,6 +71,15 @@ describe('cleanCandidUrl', () => {
     )
   })
 
+  it('rejects Candid pages that are not a charity profile (#2148)', () => {
+    for (const url of [
+      'https://app.candid.org/search?keyword=42-4087846',
+      'https://app.candid.org/user/profile',
+      'https://guidestar.org/',
+    ])
+      expect(cleanCandidUrl(url)).toBeUndefined()
+  })
+
   it('rejects non-Candid hosts, non-URLs, and empty values', () => {
     expect(cleanCandidUrl('https://example.org/guidestar.org')).toBeUndefined()
     expect(cleanCandidUrl('not a url')).toBeUndefined()
@@ -101,5 +113,27 @@ describe('cleanEin', () => {
     expect(cleanEin('EIN 462471893')).toBe('46-2471893')
     expect(cleanEin('pending')).toBeUndefined()
     expect(cleanEin(undefined)).toBeUndefined()
+  })
+})
+
+describe('withoutIntakeDuplicates (#2148)', () => {
+  it('reads the domain from custom-domain and GitHub Pages URLs', () => {
+    expect(siteDomainFrom('https://www.example.org/')).toBe('example.org')
+    expect(siteDomainFrom('https://freeforcharity.github.io/FFC-EX-example.org/')).toBe(
+      'example.org'
+    )
+    expect(siteDomainFrom(undefined)).toBeUndefined()
+  })
+
+  it('drops a site whose charity already has an intake issue, and keeps the rest', () => {
+    const portfolio = ['pages.org', 'laramiehealth.org', 'other.org'].map((charityName) => ({
+      charityName,
+    }))
+    const intake = [
+      { charityName: 'P', liveUrl: 'https://freeforcharity.github.io/FFC-EX-pages.org/' },
+      { charityName: 'Laramie Health' },
+      { charityName: 'Other Org Friends' },
+    ]
+    expect(withoutIntakeDuplicates(portfolio, intake)).toEqual([{ charityName: 'other.org' }])
   })
 })

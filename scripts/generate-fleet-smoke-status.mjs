@@ -123,6 +123,14 @@ export function hoursSince(iso, now = new Date()) {
 }
 
 /**
+ * When the latest attempt of a run started. `updated_at` is not usable for age:
+ * GitHub can bump it months later without running anything (#2088).
+ */
+export function runStartedAt(run) {
+  return run?.run_started_at || run?.created_at || null
+}
+
+/**
  * Pure tile-state decision (unit-tested). Given the cut-over domain, the latest
  * smoke run, and the smoke workflow's `state`, return the tile state plus a
  * human-readable `staleReason` when monitoring has stopped.
@@ -193,9 +201,9 @@ export function computeSiteState({
     }
 
   // Only judge staleness by age when we have a finite age. A run object without
-  // a usable `updated_at` yields Infinity; rather than render "Infinityh old",
+  // a usable start time yields Infinity; rather than render "Infinityh old",
   // fall through to the conclusion-based states below.
-  const ageH = hoursSince(run?.updated_at, now)
+  const ageH = hoursSince(runStartedAt(run), now)
   if (run && Number.isFinite(ageH) && ageH > STALE_HOURS)
     return {
       state: 'stale-monitor',
@@ -298,6 +306,7 @@ async function siteStatus(repo, now = new Date()) {
           conclusion: run.conclusion,
           event: run.event,
           runUrl: run.html_url,
+          startedAt: runStartedAt(run),
           updatedAt: run.updated_at,
         }
       : null,
