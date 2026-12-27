@@ -379,10 +379,31 @@ async function ghJson(path) {
   return body
 }
 
-/** Open PRs on `data/*` branches. One page: this repo never has 100 open PRs. */
+/** The only author whose data PRs this reconciler arms for merge. */
+export const DATA_PR_AUTHOR = 'github-actions[bot]'
+
+/**
+ * True only for a data PR this repo's own workflows opened. Pure.
+ *
+ * A branch name is not proof of origin: anyone can open a PR from a fork, or
+ * push a branch, called `data/...`. The reconciler arms auto-merge with a
+ * user's token, so a name-only match would merge an outside PR on its own.
+ * Two checks close that: the head branch lives in this repository (not a fork),
+ * and the PR was opened by `github-actions[bot]`, which is how every data
+ * workflow here opens its PR.
+ */
+export function isOwnDataPull(pr, ownRepo) {
+  if (!pr || !isDataBranch(pr.head?.ref)) return false
+  const headRepo = pr.head?.repo?.full_name
+  if (typeof headRepo !== 'string' || typeof ownRepo !== 'string') return false
+  if (headRepo.toLowerCase() !== ownRepo.toLowerCase()) return false
+  return pr.user?.login === DATA_PR_AUTHOR
+}
+
+/** Open data PRs opened here by our bot. One page: this repo never has 100 open PRs. */
 async function listDataPulls() {
   const pulls = await ghJson(`/repos/${repo}/pulls?state=open&per_page=100`)
-  return pulls.filter((p) => isDataBranch(p.head?.ref))
+  return pulls.filter((p) => isOwnDataPull(p, repo))
 }
 
 async function behindBy(pr) {

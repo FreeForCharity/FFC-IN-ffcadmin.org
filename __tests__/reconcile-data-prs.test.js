@@ -20,6 +20,7 @@ const yaml = require('js-yaml')
 const HOUR = 3600000
 
 let isDataBranch,
+  isOwnDataPull,
   planFor,
   decideRunOutcome,
   buildSummary,
@@ -40,6 +41,7 @@ beforeAll(async () => {
   delete process.env.GITHUB_STEP_SUMMARY
   const mod = await import('../scripts/reconcile-data-prs.mjs')
   isDataBranch = mod.isDataBranch
+  isOwnDataPull = mod.isOwnDataPull
   planFor = mod.planFor
   decideRunOutcome = mod.decideRunOutcome
   buildSummary = mod.buildSummary
@@ -93,6 +95,47 @@ describe('branch selection', () => {
     expect(isDataBranch(undefined)).toBe(false)
     expect(isDataBranch(null)).toBe(false)
     expect(isDataBranch(42)).toBe(false)
+  })
+})
+
+describe('isOwnDataPull (who may be auto-merged)', () => {
+  const REPO = 'FreeForCharity/FFC-IN-ffcadmin.org'
+  const pr = (over = {}) => ({
+    user: { login: 'github-actions[bot]' },
+    head: { ref: 'data/ci-status', repo: { full_name: REPO } },
+    ...over,
+  })
+
+  it('accepts a data PR opened by our bot from this repository', () => {
+    expect(isOwnDataPull(pr(), REPO)).toBe(true)
+  })
+
+  it('compares the repository name case-insensitively', () => {
+    expect(isOwnDataPull(pr(), 'freeforcharity/ffc-in-ffcadmin.org')).toBe(true)
+  })
+
+  it('rejects a data/ branch from a fork', () => {
+    const fork = pr({
+      head: { ref: 'data/ci-status', repo: { full_name: 'someone/FFC-IN-ffcadmin.org' } },
+    })
+    expect(isOwnDataPull(fork, REPO)).toBe(false)
+  })
+
+  it('rejects a data/ branch whose head repository is gone or missing', () => {
+    expect(isOwnDataPull(pr({ head: { ref: 'data/ci-status', repo: null } }), REPO)).toBe(false)
+    expect(isOwnDataPull(pr({ head: { ref: 'data/ci-status' } }), REPO)).toBe(false)
+  })
+
+  it('rejects a data/ PR opened by a person or another bot', () => {
+    expect(isOwnDataPull(pr({ user: { login: 'someone' } }), REPO)).toBe(false)
+    expect(isOwnDataPull(pr({ user: { login: 'dependabot[bot]' } }), REPO)).toBe(false)
+    expect(isOwnDataPull(pr({ user: null }), REPO)).toBe(false)
+  })
+
+  it('rejects a non-data branch even from our bot', () => {
+    expect(isOwnDataPull(pr({ head: { ref: 'main', repo: { full_name: REPO } } }), REPO)).toBe(
+      false
+    )
   })
 })
 
@@ -607,9 +650,15 @@ describe('main() wiring (mocked API, no network)', () => {
     draft: false,
     auto_merge: { merge_method: 'merge' },
     created_at: hoursAgo(0.2),
-    head: { ref: 'data/ci-status', sha: 'headsha1' },
+    user: { login: 'github-actions[bot]' },
     base: { ref: 'main' },
     ...over,
+    // A test that overrides `head` replaces ref/sha as before; the head repo
+    // stays this one unless the test sets it, since only same-repo PRs qualify.
+    head: {
+      repo: { full_name: 'FreeForCharity/FFC-IN-ffcadmin.org' },
+      ...(over.head ?? { ref: 'data/ci-status', sha: 'headsha1' }),
+    },
   })
 
   /** Which `page=` values the comments endpoint was asked for, in order. */
@@ -711,6 +760,32 @@ describe('main() wiring (mocked API, no network)', () => {
       pulls: [apiPr({ number: 730, head: { ref: 'dependabot/npm_and_yarn/js-yaml-5.2.2' } })],
     })
     await main()
+    expect(calls).toEqual([
+      'GET /repos/FreeForCharity/FFC-IN-ffcadmin.org/pulls?state=open&per_page=100',
+    ])
+  })
+
+  it('never touches a data/ PR from a fork or from a person', async () => {
+    const calls = fakeApi({
+      pulls: [
+        apiPr({
+          number: 801,
+          head: {
+            ref: 'data/ci-status',
+            sha: 'f1',
+            repo: { full_name: 'attacker/FFC-IN-ffcadmin.org' },
+          },
+        }),
+        apiPr({
+          number: 802,
+          user: { login: 'someone' },
+          head: { ref: 'data/roadmap', sha: 'f2' },
+        }),
+      ],
+      behind: { 'data/ci-status': 3, 'data/roadmap': 3 },
+    })
+    await main()
+    // Listing is the only request: no compare, no update-branch, no arming.
     expect(calls).toEqual([
       'GET /repos/FreeForCharity/FFC-IN-ffcadmin.org/pulls?state=open&per_page=100',
     ])
