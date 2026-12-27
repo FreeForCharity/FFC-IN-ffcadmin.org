@@ -141,6 +141,21 @@
   }
 }
 
+/* Keep phones from scrolling sideways. Long unbroken strings (repo names, URLs) wrap, and wide
+   tables contain their absolutely positioned children (sr-only text), which would otherwise
+   escape the scroll box and widen the page. */
+@layer base {
+  body {
+    overflow-wrap: break-word;
+  }
+  li {
+    overflow-wrap: anywhere;
+  }
+  .overflow-x-auto {
+    position: relative;
+  }
+}
+
 /* Native modal dialogs (Modern Web Guidance: ui-components/dialog and
    prevent-page-scroll-under-modal-dialog). Both rules are needed: without
    them, scrolling over the backdrop or inside the dialog scrolls the page

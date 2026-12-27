@@ -113,7 +113,7 @@ export default function AdoptFfcFooterGuide() {
             charity&apos;s new .org — or transfer the domain it already owns — in Cloudflare. The
             full sequence is on the{' '}
             <a
-              href="https://freeforcharity.org/charity-onboarding-journey/"
+              href="https://freeforcharity.org/getting-started-checklist/#onboarding-journey"
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-700 underline hover:text-emerald-900"

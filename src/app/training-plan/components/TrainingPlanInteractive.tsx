@@ -83,14 +83,12 @@ export function TrainingPlanInteractive({ prerequisites }: { prerequisites: Reac
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
               Executive Summary: Operation Digital Sovereignty
             </h2>
-            <p className="text-gray-600 italic">Commander,</p>
           </div>
 
           <div className="prose prose-lg max-w-none">
             <p className="text-gray-700 mb-4">
-              Per your directive, the following is the reconstituted and fully integrated
-              operational training plan for the Global Administrator and Code Owner track. This plan
-              has been restructured to align with the specific "Free for Charity" operational tempo.
+              This is the full training plan for the Global Administrator and Code Owner track at
+              Free For Charity.
             </p>
 
             <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded mb-6">
