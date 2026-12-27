@@ -76,7 +76,7 @@ describe('generate-domain-expiry', () => {
     const outPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'expiry-')), 'd.json')
     fs.writeFileSync(outPath, 'previous')
     global.fetch = jest.fn(async (url) =>
-      url.includes('iana.org') ? reply(200, BOOTSTRAP) : reply(403)
+      url === 'https://data.iana.org/rdap/dns.json' ? reply(200, BOOTSTRAP) : reply(403)
     )
     await expect(gen.main({ outPath, wait })).rejects.toThrow(/lookups failed/)
     expect(fs.readFileSync(outPath, 'utf8')).toBe('previous')
