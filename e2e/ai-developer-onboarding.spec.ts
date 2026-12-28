@@ -19,7 +19,7 @@ test.describe('AI-assisted developer onboarding', () => {
     await expect(section.getByText(/No shared credentials, paid overages/)).toBeVisible()
     await expect(section.getByRole('link', { name: 'Contributor ladder' })).toHaveAttribute(
       'href',
-      '/contributor-ladder'
+      '/contributor-ladder/'
     )
   })
   test('starter pathway is readable on a small screen', async ({ page }) => {
