@@ -1,0 +1,45 @@
+# AI-assisted developer first contribution
+
+**Wednesday office-hours track:** use your own AI coding assistant and complete a real, tested pull request. [Public developer pathway](https://ffcadmin.org/training/web-developer/), [environment setup](https://ffcadmin.org/developer-environment-setup/), [contributor ladder](https://ffcadmin.org/contributor-ladder/).
+
+## Required and optional
+
+| Milestone                                                                                                                                          | Required before                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Account security (own GitHub/AI identity, MFA, password manager, no shared secrets, no confidential data in agent prompts)                         | Training-repository write access                                       |
+| AI fundamentals (describe the scope, verify an agent's work, read the diff, ask for help rather than invent results)                               | First issue claim and PR                                               |
+| GitHub workflow (claim, branch, test, link issue, request owner/maintainer review); Planner tracks human progress, not duplicate engineering tasks | First PR                                                               |
+| Mentor validation of a successful, reviewed contribution                                                                                           | Requesting additional repository access or scheduled-agent eligibility |
+
+Finish role-specific site build, content, publishing, security and trust, and basic DNS/governance modules as relevant to authorized assignments. Microsoft 365 administration, AB-900 and MS-700 certification, advanced analytics, and Office application training are not first-PR prerequisites; follow the public role track for later responsibilities. Secure file sharing and Teams collaboration become required if the volunteer handles those resources. Prior practical proficiency can be demonstrated to a mentor rather than repeating material.
+
+## Starter repository
+
+[Make A Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org) is a real live-site training project, not permission to make unreviewed production changes. [Open starter issues](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) are intentionally small, complete tasks. Newcomers do not fork by default in this pilot. Scoped same-repository Write is **only after** a maintainer verifies identity, approves access, and confirms the repository's protective controls. It is not organization-wide write access or promotion to a Contributor Ladder role.
+
+The mentor must confirm required independent approvals from authorized maintainers, existing CI/merge queue, production deployment isolation, and workflow/secret safety before issuing access. A successful admin test does not prove a volunteer's permission boundary; verify with an approved test volunteer identity. If that check has not passed, work locally and review the diff together; do not grant access yet. Avoid privileged workflows, configuration, deployment, DNS, secrets and personal information. No training merges until production deployment readiness is established.
+
+## First 30–60 minutes
+
+1. Open the role page and [contribution guidance](https://freeforcharity.org/contribute/). Join the office hours with your GitHub username and preferred AI tool.
+2. Mentor confirms the security/access checklist; volunteer accepts their individual repository invitation when approved.
+3. Choose one unclaimed issue; confirm no existing assignment, agent claim, or open PR. Record the claim according to the repository's instructions.
+4. Read README.md, AGENTS.md and related code. Create a new feature branch from current main. Ask the agent to restate the acceptance criteria and test plan. Keep changes small, with no unrelated edits.
+5. Follow the repository's documented Node/pnpm versions and install, lint, test and build steps. Use local previews where relevant. Inspect the diff and check it against the acceptance criteria. If a test fails, report it truthfully. Never fabricate evidence.
+6. Open a PR from the branch to main using your own GitHub identity. Link the issue, list the changes, actual tests and outcomes, and risks or known limitations. Request review from a trusted organization/repository owner or maintainer.
+7. Respond to review feedback and let the authorized maintainer manage merging. Do not request auto-merge or deployment. Ask for help in the volunteer Getting Started channel rather than exposing private information in public issues.
+
+## Example agent instruction
+
+> Read README.md and AGENTS.md in this repository. Work only on the unclaimed starter issue I provide. Confirm scope and existing PRs first; propose a plan and tests. Create a separate feature branch; implement the smallest complete change, run the appropriate documented checks, and show me the diff and actual results. Never change workflow, secret, production, DNS or access settings. Do not merge or deploy. Prepare a PR linking the issue for owner/maintainer review. If access or acceptance criteria are unclear, stop and ask.
+
+## Mentor completion
+
+- Verify unique volunteer identity, MFA and scoped repository access (no passwords or tokens collected).
+- Check the PR is under their own GitHub identity, meets the scope, has actual checks, and received independent trusted review.
+- Log the PR link, learning demonstration and milestone in the volunteer's human training record. No personal details in public issues. Recognize the contribution even if the merge is awaiting review.
+- Discuss the next task and review cadence. Separately approve access to additional repositories under the contributor ladder.
+
+## Scheduled agents (after first successful review)
+
+Optional opt-in: schedule the volunteer's own agent during the last five hours before their allowance reset, if their provider supports scheduling and included usage. Set a hard time/usage limit, zero paid overage and an immediate stop mechanism. Claim one approved issue at a time, avoid conflicts and stop if none are available, scope changes or a permission block occurs. Open focused PRs with evidence; never share credentials, bypass checks, merge or deploy. The owner/maintainer review queue is the controlling limit; don't create more PRs than the team can review. Verify provider quota/scheduling details rather than assuming reset timing.
