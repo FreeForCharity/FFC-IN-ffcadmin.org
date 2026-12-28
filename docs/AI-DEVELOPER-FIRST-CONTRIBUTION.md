@@ -40,6 +40,10 @@ The mentor must confirm required independent approvals from authorized maintaine
 - Log the PR link, learning demonstration and milestone in the volunteer's human training record. No personal details in public issues. Recognize the contribution even if the merge is awaiting review.
 - Discuss the next task and review cadence. Separately approve access to additional repositories under the contributor ladder.
 
+## Recurring maintenance lane
+
+The training project already runs weekly Dependabot updates (npm and GitHub Actions), production dependency audits, security.txt expiry checks, Scorecard, and footer drift validation. A volunteer can take a dated maintenance review from the same starter queue: check open and recent bot PRs, review release notes and CI, verify public attribution and management links, record the audit results and recommend next steps. Do not merge bot PRs, dismiss alerts, change workflows or expose private security findings. Escalate sensitive defects privately to a maintainer. Renew the issue after the prior review closes or expires; do not leave competing weekly claims.
+
 ## Scheduled agents (after first successful review)
 
 Optional opt-in: schedule the volunteer's own agent during the last five hours before their allowance reset, if their provider supports scheduling and included usage. Set a hard time/usage limit, zero paid overage and an immediate stop mechanism. Claim one approved issue at a time, avoid conflicts and stop if none are available, scope changes or a permission block occurs. Open focused PRs with evidence; never share credentials, bypass checks, merge or deploy. The owner/maintainer review queue is the controlling limit; don't create more PRs than the team can review. Verify provider quota/scheduling details rather than assuming reset timing.
