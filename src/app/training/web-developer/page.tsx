@@ -64,6 +64,89 @@ export default function WebDeveloperTrainingPage() {
           ; you can ignore VS Code, Antigravity, and local builds until a task needs them.
         </div>
 
+        <section
+          aria-labelledby="first-pr"
+          className="mb-10 rounded-xl border border-blue-200 bg-white p-6 shadow-sm md:p-8"
+        >
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-800">
+            AI-assisted developer • first contribution
+          </p>
+          <h2 id="first-pr" className="mb-3 text-2xl font-bold text-gray-900">
+            Your first pull request
+          </h2>
+          <p className="mb-5 text-gray-700">
+            Bring your own AI coding assistant. Work on the real Make a Calendar Invite training
+            website, not a disposable exercise. You can start during Wednesday volunteer office
+            hours; no Microsoft exam or full training course is required first.
+          </p>
+          <ol className="list-decimal space-y-4 pl-6 text-gray-800">
+            <li>
+              <strong>Secure your accounts (required before access).</strong> Set up GitHub with
+              multi-factor authentication and a password manager; connect your preferred agent using
+              your own account. Never paste credentials, private records or tokens into a prompt or
+              pull request. Follow the{' '}
+              <Link href="/developer-environment-setup" className="text-blue-700 underline">
+                developer environment setup
+              </Link>
+              .
+            </li>
+            <li>
+              <strong>Get scoped access and claim one issue.</strong> Ask a mentor to verify your
+              GitHub identity and approve training-repository access. Browse the{' '}
+              <a
+                href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
+                className="text-blue-700 underline"
+              >
+                starter issue queue
+              </a>
+              ; check assignments and linked pull requests before claiming a task. Do not fork by
+              default, and do not assume training access extends to other repositories.
+            </li>
+            <li>
+              <strong>Build and verify.</strong> Read the repository README and AGENTS.md. Use a
+              separate feature branch and ask your AI agent to explain the task, proposed changes,
+              and relevant tests. Review every diff, run the documented checks, and include the test
+              results in your pull request. Stay within the issue's scope.
+            </li>
+            <li>
+              <strong>Open a pull request from your own branch.</strong> Link the issue, explain the
+              change, include evidence, and request a trusted owner or maintainer's review. Respond
+              to feedback; do not merge your own work or deploy. Keep credentials, workflows, DNS
+              and production settings out of training exercises.
+            </li>
+            <li>
+              <strong>Graduate by demonstrating competence.</strong> A mentor reviews your first
+              tested pull request and records the achievement. Continue the role-specific modules
+              below as your work requires. Access to additional repositories is separately approved
+              under the contributor ladder.
+            </li>
+          </ol>
+          <div className="mt-6 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">
+            <strong>Donate unused AI capacity:</strong> after your mentor confirms readiness, your
+            own scheduled agent may claim an approved task, work in a separate branch and open a
+            reviewable pull request. Stop at the agreed time or included usage limit, whichever
+            comes first. No shared credentials, paid overages, unattended merges or deployment. If
+            an issue is claimed or blocked, choose another approved task or stop.
+          </div>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <a
+              href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org"
+              className="font-semibold text-blue-700 underline"
+            >
+              Open the training repository
+            </a>
+            <a
+              href="https://freeforcharity.org/contribute/"
+              className="font-semibold text-blue-700 underline"
+            >
+              Volunteer office hours and contribution guidance
+            </a>
+            <Link href="/contributor-ladder" className="font-semibold text-blue-700 underline">
+              Contributor ladder
+            </Link>
+          </div>
+        </section>
+
         <TrainingTrack pathId="web-developer" accent="blue" />
 
         {/* Footer nav */}
