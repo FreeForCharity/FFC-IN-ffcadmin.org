@@ -15,12 +15,28 @@ metrics are tracked as follow-ups (see #187).
 | `public/data/ci-status.json`       | `scripts/generate-ci-status.mjs`         | `.github/workflows/update-ci-status.yml`       | After each CI run + daily |
 | `public/data/domain-expiry.json`   | `scripts/generate-domain-expiry.mjs`     | `.github/workflows/update-domain-expiry.yml`   | Weekly                    |
 | `public/data/volunteer-hours.json` | `scripts/generate-volunteer-hours.mjs`   | `.github/workflows/update-volunteer-hours.yml` | On issue events + daily   |
+| `agent-board.json` (see below)     | `scripts/generate-agent-board.mjs`       | `.github/workflows/update-agent-board.yml`     | Every 30 minutes          |
 | `src/data/github-volunteers.json`  | `scripts/generate-github-volunteers.mjs` | None yet: run by hand and commit through a PR  | On demand                 |
 
 Each generator writes a committed JSON file; its workflow opens a rolling pull
 request with the refreshed data (same pattern as `update-sites-data.yml`). No
 secrets are hardcoded — workflows use `${{ secrets.* }}` / the default
 `GITHUB_TOKEN` only.
+
+## `agent-board.json` (agent work board)
+
+The data behind [/agentic-os/board](https://ffcadmin.org/agentic-os/board/). It is
+the one file here that does **not** come through a pull request. The workflow
+replaces a single commit on the `agent-board-data` branch, and the page reads the
+file from there in the visitor's browser. A half-hourly pull request would fill the
+merge queue, and the board would go stale whenever the queue did.
+
+`public/data/agent-board.json` is a committed copy that the page falls back to. The
+page shows when the data was read, and says so in red once it is over three hours old.
+
+Rules for what a card is, its stage and its agent are in
+`scripts/agent-board-lib.mjs`. Only public repositories are read, and only people
+listed on the volunteer roster are named.
 
 ## `github-volunteers.json` (volunteer roster)
 

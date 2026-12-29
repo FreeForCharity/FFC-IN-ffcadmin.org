@@ -54,6 +54,14 @@ pnpm test              # Run tests
 
 **Why format comes before lint**: Prettier and ESLint can conflict on style rules. Running format first ensures code style is consistent before ESLint checks other rules. The `eslint-config-prettier` package disables conflicting ESLint style rules.
 
+## update-agent-board.yml - Agent work board data
+
+Every 30 minutes, reads issues and pull requests in the organization's public repositories and
+replaces the one file on the `agent-board-data` branch. The [agent work
+board](https://ffcadmin.org/agentic-os/board/) reads it from there. It opens no pull request and
+uses only the built-in `GITHUB_TOKEN`. If a run fails, the page keeps the last reading and shows its
+age.
+
 ## codeql.yml - Security Scanning
 
 Runs GitHub's CodeQL engine to detect security vulnerabilities in the JavaScript/TypeScript code and the GitHub Actions workflows. It replaces CodeQL default setup, which must stay off in this repository because GitHub rejects this workflow's results while it is on.

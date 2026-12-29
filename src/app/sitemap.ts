@@ -185,6 +185,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/agentic-os/board/`,
+      lastModified: now,
+      changeFrequency: 'hourly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/agentic-os/session-inventory/`,
       lastModified: now,
       changeFrequency: 'monthly',

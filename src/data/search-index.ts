@@ -127,6 +127,14 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'vscode visual studio code copilot ai setup environment',
   },
   {
+    title: 'Agent Work Board',
+    description:
+      'Tasks moving from ready to done across the public repositories, with the agent on each one.',
+    href: '/agentic-os/board',
+    category: 'Operations',
+    keywords: 'agent board kanban tasks claims volunteers ai bring your own agent dashboard',
+  },
+  {
     title: 'Agent Session Inventory',
     description:
       'Org-wide inventory of AI agent PR sessions across all FreeForCharity public repositories.',
