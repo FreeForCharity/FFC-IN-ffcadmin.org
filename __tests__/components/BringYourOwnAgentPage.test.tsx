@@ -4,7 +4,6 @@
 
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
-import { axe } from 'jest-axe'
 import BringYourOwnAgentPage from '@/app/bring-your-own-agent/page'
 import ContributorLadderPage from '@/app/contributor-ladder/page'
 import { INTERNSHIP_COURSES, LADDER_STEPS } from '@/data/contributor-ladder'
@@ -56,10 +55,5 @@ describe('Bring Your Own Agent page', () => {
       'href',
       '/contributor-ladder'
     )
-  })
-
-  it('has no accessibility violations', async () => {
-    const { container } = render(<BringYourOwnAgentPage />)
-    expect(await axe(container)).toHaveNoViolations()
   })
 })

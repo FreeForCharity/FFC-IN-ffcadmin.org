@@ -23,9 +23,23 @@ import RoadmapMethodology from '@/app/roadmap/methodology/page'
 import AgenticOs from '@/app/agentic-os/page'
 import SessionInventory from '@/app/agentic-os/session-inventory/page'
 import AgenticOsArchitecture from '@/app/agentic-os/architecture/page'
+import BringYourOwnAgent from '@/app/bring-your-own-agent/page'
+import ContributorLadder from '@/app/contributor-ladder/page'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 
 describe('Accessibility Tests', () => {
+  describe('Volunteer Path Accessibility', () => {
+    it('should not have accessibility violations on the bring your own agent page', async () => {
+      const { container } = render(<BringYourOwnAgent />)
+      expect(await axe(container)).toHaveNoViolations()
+    })
+
+    it('should not have accessibility violations on the contributor ladder page', async () => {
+      const { container } = render(<ContributorLadder />)
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
+
   describe('Home Page Accessibility', () => {
     it('should not have accessibility violations on home page', async () => {
       const { container } = render(<Home />)
