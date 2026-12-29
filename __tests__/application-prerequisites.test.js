@@ -22,6 +22,15 @@ describe('application prerequisites snapshot', () => {
     expect(validateFeed(snapshot)).toBeNull()
   })
 
+  it('is committed exactly as the sync writes it, so a refresh only opens for real changes', () => {
+    // Prettier once reformatted this file, and every daily sync then opened a
+    // whitespace-only PR that failed the format check (#2177).
+    const file = path.join(__dirname, '..', 'src', 'data', 'application-prerequisites.json')
+    expect(fs.readFileSync(file, 'utf8')).toBe(JSON.stringify(snapshot, null, 2) + '\n')
+    const ignored = fs.readFileSync(path.join(__dirname, '..', '.prettierignore'), 'utf8')
+    expect(ignored.split('\n')).toContain('src/data/application-prerequisites.json')
+  })
+
   it('rejects a broken feed', () => {
     expect(validateFeed({ version: 1, items: [] })).not.toBeNull()
     expect(

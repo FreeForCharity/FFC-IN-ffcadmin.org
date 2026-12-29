@@ -1065,6 +1065,36 @@ describe('main() wiring (mocked API, no network)', () => {
       expect(JSON.parse(post[1].body).body).toContain('12 behind `main`')
     })
 
+    it('still re-runs its waiting checks, which pushes nothing', async () => {
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      const calls = fakeApi({
+        pulls: [live1379()],
+        behind: { 'data/sites-list-sync': 12 },
+        threads: blockedThreads,
+        runs: [
+          { id: 71, conclusion: 'action_required' },
+          { id: 72, conclusion: 'success' },
+        ],
+      })
+      await main()
+      expect(calls).toContain(
+        'POST /repos/FreeForCharity/FFC-IN-ffcadmin.org/actions/runs/71/rerun'
+      )
+      expect(calls.some((c) => c.includes('/runs/72/rerun'))).toBe(false)
+      expect(calls.some((c) => c.includes('/update-branch'))).toBe(false)
+    })
+
+    it('goes red when that re-run is refused, even though the escalation landed', async () => {
+      jest.spyOn(console, 'log').mockImplementation(() => {})
+      fakeApi({
+        pulls: [live1379()],
+        threads: blockedThreads,
+        runs: [{ id: 71, conclusion: 'action_required' }],
+        rerun: { status: 403, message: 'Resource not accessible by integration' },
+      })
+      await expect(main()).rejects.toThrow(/re-run refused/)
+    })
+
     it('escalates once per head: an unchanged second sweep posts nothing', async () => {
       // AC2. Without the marker this comments every 30 minutes, which is the
       // loop in a louder costume.
@@ -1380,6 +1410,27 @@ describe('coverage of the data workflows (drift guard)', () => {
     for (const { file, branch } of prBranches()) {
       expect(isDataBranch(branch)).toBe(true) // ${file} opens a PR the reconciler must cover
       expect(file).toBeTruthy()
+    }
+  })
+
+  it('runs right after every workflow that opens a data PR (#2201)', () => {
+    const nameOf = (file) => yaml.load(fs.readFileSync(path.join(workflowsDir, file), 'utf-8')).name
+    const doc = yaml.load(
+      fs.readFileSync(path.join(workflowsDir, 'reconcile-data-prs.yml'), 'utf-8')
+    )
+    const trigger = (doc.on ?? doc[true]).workflow_run
+    expect(trigger.types).toEqual(['completed'])
+    expect(trigger.branches).toEqual(['main'])
+    const producers = [...new Set(prBranches().map((b) => nameOf(b.file)))].sort()
+    expect([...trigger.workflows].sort()).toEqual(producers)
+  })
+
+  it('leaves arming to the reconciler: no data workflow arms with the ambient token', () => {
+    // A GITHUB_TOKEN arming jams the merge queue (cause 5).
+    for (const { file } of prBranches()) {
+      expect(fs.readFileSync(path.join(workflowsDir, file), 'utf-8')).not.toContain(
+        'pr merge --auto'
+      )
     }
   })
 

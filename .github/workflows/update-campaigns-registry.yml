@@ -3,10 +3,12 @@ name: Update Campaigns Registry Data
 on:
   workflow_dispatch:
   schedule:
-    # Daily at 07:15 UTC, after the 06:45 UTC fleet-smoke-status refresh has
-    # committed the live/served fleet this collector reads
+    # Daily at 09:15 UTC. This collector reads the live/served fleet from `main`,
+    # so it runs well after the 06:45 UTC fleet-smoke-status refresh, whose PR
+    # needs time to pass its checks and merge. If that PR has not merged, the
+    # generator refuses the old snapshot instead of stamping it as today's
     # (FFC-Cloudflare-Automation#746, child of #745).
-    - cron: '15 7 * * *'
+    - cron: '15 9 * * *'
 
 permissions:
   contents: write
