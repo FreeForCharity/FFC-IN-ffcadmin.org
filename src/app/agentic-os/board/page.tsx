@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 const LIVE_DATA =
-  'https://raw.githubusercontent.com/FreeForCharity/FFC-IN-ffcadmin.org/agent-board-data/agent-board.json'
+  'https://raw.githubusercontent.com/FreeForCharity/FFC-IN-ffcadmin.org/agent-board-live/agent-board.json'
 
 export default function AgentBoardPage() {
   return (

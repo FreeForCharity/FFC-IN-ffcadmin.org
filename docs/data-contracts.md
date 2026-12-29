@@ -27,7 +27,7 @@ secrets are hardcoded — workflows use `${{ secrets.* }}` / the default
 
 The data behind [/agentic-os/board](https://ffcadmin.org/agentic-os/board/). It is
 the one file here that does **not** come through a pull request. The workflow
-replaces a single commit on the `agent-board-data` branch, and the page reads the
+replaces a single commit on the `agent-board-live` branch, and the page reads the
 file from there in the visitor's browser. A half-hourly pull request would fill the
 merge queue, and the board would go stale whenever the queue did.
 
