@@ -262,6 +262,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/bring-your-own-agent"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Bring Your Own Agent
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/contributor-ladder"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
