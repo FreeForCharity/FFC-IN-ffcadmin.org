@@ -55,6 +55,13 @@ describe('stages', () => {
     expect(card).toMatchObject({ stage: 'ready', place: 'example.org', forVolunteers: true })
   })
 
+  it('offers volunteers only tasks labeled agent-welcome', () => {
+    const live = issue({ number: 8, labels: [{ name: 'good first issue' }] })
+    const [card] = build({ issues: [live] }).cards
+    expect(card.stage).toBe('ready')
+    expect(card.forVolunteers).toBeUndefined()
+  })
+
   it('moves a task to claimed and reads the agent from the claim', () => {
     const timelines = {
       'ffc-ex-example.org#7': [comment(3, 'CLAIM: volunteer1 with ChatGPT, 2026-12-29 09:00')],

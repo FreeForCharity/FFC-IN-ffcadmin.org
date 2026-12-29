@@ -233,7 +233,7 @@ export default function AgentBoard({
           aria-valuetext={live ? 'Now' : `${age(now - time)} ago`}
           className="h-6 min-w-40 flex-1"
         />
-        <span className="w-28 text-right font-semibold">
+        <span className="ml-auto w-28 text-right font-semibold">
           {live ? 'Now' : `${age(now - time)} ago`}
         </span>
       </div>
