@@ -234,7 +234,9 @@ export function buildBoard({
       person: claim?.by ?? closer?.actor?.login ?? null,
       timed: !!timelines[key],
       queuedBy: by.agent,
-      forVolunteers: labels.includes('agent-welcome') || labels.includes('good first issue'),
+      // The rules let a volunteer's agent take only these. `good first issue` is
+      // also used on live sites, where volunteers' agents don't work yet.
+      forVolunteers: labels.includes('agent-welcome'),
       adminOnly: labels.includes('admin-only'),
       pulls: [],
       _claim: claim,
