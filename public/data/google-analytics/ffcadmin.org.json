@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T07:25:42Z",
+  "updatedAt": "2026-12-29T07:24:26Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -11,17 +11,17 @@
   },
   "metrics": {
     "activeUsers": "568",
-    "newUsers": "533",
-    "sessions": "657",
+    "newUsers": "537",
+    "sessions": "659",
     "screenPageViews": "744",
-    "engagementRate": "0.17960426179604261",
-    "eventCount": "2189",
+    "engagementRate": "0.17754172989377845",
+    "eventCount": "2200",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "157"
+      "views": "160"
     },
     {
       "path": "/site-owner/accept-invitation/",
@@ -29,7 +29,7 @@
     },
     {
       "path": "/site-owner/",
-      "views": "58"
+      "views": "60"
     },
     {
       "path": "/site-owner/common-edits/",
@@ -49,7 +49,7 @@
     },
     {
       "path": "/volunteer/microsoft-365-admin/",
-      "views": "16"
+      "views": "14"
     },
     {
       "path": "/sites-list/",
@@ -63,33 +63,33 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "516"
+      "sessions": "521"
     },
     {
       "channel": "Organic Search",
-      "sessions": "111"
+      "sessions": "108"
     },
     {
       "channel": "Referral",
-      "sessions": "16"
+      "sessions": "18"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "11"
+      "sessions": "8"
     },
     {
       "channel": "Organic Social",
-      "sessions": "2"
+      "sessions": "3"
     }
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
     "activeUsers": "568",
-    "newUsers": "533",
-    "sessions": "657",
+    "newUsers": "537",
+    "sessions": "659",
     "screenPageViews": "744",
-    "engagementRate": "0.17960426179604261",
-    "eventCount": "2189",
+    "engagementRate": "0.17754172989377845",
+    "eventCount": "2200",
     "keyEvents": "1"
   }
 }
