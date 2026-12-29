@@ -326,6 +326,10 @@ export default function AgenticOsStatus() {
 
       <section className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
         More on the Agentic OS:{' '}
+        <Link href="/agentic-os/board" className="text-blue-700 hover:underline">
+          agent work board
+        </Link>{' '}
+        (every public repository) ·{' '}
         <Link href="/agentic-os/session-inventory" className="text-blue-700 hover:underline">
           historical session inventory
         </Link>{' '}
