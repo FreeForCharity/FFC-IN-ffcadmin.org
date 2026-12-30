@@ -6,7 +6,7 @@ import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import BringYourOwnAgentPage from '@/app/bring-your-own-agent/page'
 import ContributorLadderPage from '@/app/contributor-ladder/page'
-import { INTERNSHIP_COURSES, LADDER_STEPS } from '@/data/contributor-ladder'
+import { CALENDAR_TRAINING_ACCESS, INTERNSHIP_COURSES, LADDER_STEPS } from '@/data/contributor-ladder'
 import { RECOGNITION_TIERS } from '@/data/recognition'
 
 describe('Contributor ladder data', () => {
@@ -24,6 +24,11 @@ describe('Contributor ladder data', () => {
 })
 
 describe('Contributor Ladder page', () => {
+  it('states the same conditional calendar training path as BYOA', () => {
+    render(<ContributorLadderPage />)
+    expect(screen.getByText(CALENDAR_TRAINING_ACCESS)).toBeInTheDocument()
+  })
+
   it('links every internship course and says who decides on credit', () => {
     render(<ContributorLadderPage />)
     for (const { course, href } of INTERNSHIP_COURSES) {
@@ -34,6 +39,18 @@ describe('Contributor Ladder page', () => {
 })
 
 describe('Bring Your Own Agent page', () => {
+  it('links the existing board and gates the calendar-only exception', () => {
+    render(<BringYourOwnAgentPage />)
+    expect(screen.getByRole('link', { name: 'Agent Work Board' })).toHaveAttribute(
+      'href',
+      'https://ffcadmin.org/agentic-os/board/'
+    )
+    expect(screen.getByText(/These access gates are not yet verified/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Outside this exception, use forks for eligible public volunteer tasks/)
+    ).toBeInTheDocument()
+  })
+
   it('says that the program is new and has no results yet', () => {
     render(<BringYourOwnAgentPage />)
     expect(screen.getByText(/there are no results to show yet/i)).toBeInTheDocument()
