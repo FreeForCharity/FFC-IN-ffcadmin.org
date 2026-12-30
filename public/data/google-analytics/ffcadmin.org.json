@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T07:24:26Z",
+  "updatedAt": "2026-12-30T07:23:35Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,26 +10,26 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "568",
-    "newUsers": "537",
-    "sessions": "659",
-    "screenPageViews": "744",
-    "engagementRate": "0.17754172989377845",
-    "eventCount": "2200",
+    "activeUsers": "564",
+    "newUsers": "535",
+    "sessions": "655",
+    "screenPageViews": "739",
+    "engagementRate": "0.18015267175572519",
+    "eventCount": "2190",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "160"
+      "views": "164"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "65"
+      "views": "62"
     },
     {
       "path": "/site-owner/",
-      "views": "60"
+      "views": "61"
     },
     {
       "path": "/site-owner/common-edits/",
@@ -41,7 +41,7 @@
     },
     {
       "path": "/guides/github-account/",
-      "views": "22"
+      "views": "21"
     },
     {
       "path": "/volunteer/",
@@ -63,11 +63,11 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "521"
+      "sessions": "519"
     },
     {
       "channel": "Organic Search",
-      "sessions": "108"
+      "sessions": "107"
     },
     {
       "channel": "Referral",
@@ -75,7 +75,7 @@
     },
     {
       "channel": "AI Assistant",
-      "sessions": "8"
+      "sessions": "7"
     },
     {
       "channel": "Organic Social",
@@ -84,12 +84,12 @@
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
-    "activeUsers": "568",
-    "newUsers": "537",
-    "sessions": "659",
-    "screenPageViews": "744",
-    "engagementRate": "0.17754172989377845",
-    "eventCount": "2200",
+    "activeUsers": "564",
+    "newUsers": "535",
+    "sessions": "655",
+    "screenPageViews": "739",
+    "engagementRate": "0.18015267175572519",
+    "eventCount": "2190",
     "keyEvents": "1"
   }
 }
