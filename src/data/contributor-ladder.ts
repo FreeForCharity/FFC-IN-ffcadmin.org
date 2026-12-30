@@ -23,13 +23,17 @@ export interface LadderStep {
   entry?: LadderEntry
 }
 
+/** Separate first-contribution pilot; never an automatic ladder permission. */
+export const CALENDAR_TRAINING_ACCESS =
+  'Verified trainees may use a feature branch in the Make A Calendar Invite repository only after an authorized maintainer verifies repository-scoped Write access, protected branches, independent required approvals, workflow and secret isolation, and a non-maintainer permission test. These access gates are not yet verified. Until then, practice locally with a mentor or use a permitted fork for an eligible public task; do not push to the training repository. Training merges also require the access gates and deployment readiness to be verified. Outside this exception, use forks for eligible public volunteer tasks.'
+
 export const LADDER_STEPS: LadderStep[] = [
   {
     id: 1,
     title: 'Contributor',
     role: 'none',
     access:
-      'Work in your own copy of a site and send changes back. A person at Free For Charity decides what goes in.',
+      'Use a fork for eligible public tasks outside the separately gated calendar training path. A person at Free For Charity decides what goes in.',
     entry: { label: 'Bring your own agent starts here', href: '/bring-your-own-agent' },
   },
   {
@@ -38,7 +42,7 @@ export const LADDER_STEPS: LadderStep[] = [
     role: 'triage',
     access: 'Label, assign and close tasks, and ask others to review changes.',
     entry: {
-      label: 'Course internships start here',
+      label: 'Proposed course internship entry',
       href: '/contributor-ladder#internship-courses',
     },
   },
