@@ -15,20 +15,20 @@ Finish role-specific site build, content, publishing, security and trust, and ba
 
 ## Starter repository
 
-[Make A Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org) is a real live-site training project, not permission to make unreviewed production changes. [Open starter issues](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) are intentionally small, complete tasks. Newcomers do not fork by default in this pilot. Scoped same-repository Write is **only after** a maintainer verifies identity, approves access, and confirms the repository's protective controls. It is not organization-wide write access or promotion to a Contributor Ladder role.
+[Make A Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org) is a real live-site training project, not permission to make unreviewed production changes. [Open starter issues](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) are intentionally small, complete tasks. The approved exception to fork-first contribution is scoped same-repository Write on this training repository **only after** a maintainer verifies identity, approves individual access, and confirms the repository's protective controls. This is not organization-wide write access or promotion to a Contributor Ladder role. The exception's access gates have not yet been verified; do not assume access has been granted. Outside the verified exception, use a fork for eligible public-repository tasks where permitted, or work locally with a mentor if the contribution path remains unclear.
 
-For verified volunteers, the preferred access route is a Free For Charity GitHub organization invitation and assignment to the dedicated volunteer training team, scoped to this repository. Existing members can be assigned to the team without a new organization invitation. Where an organization membership is not appropriate, a maintainer can instead approve an individual outside-collaborator invitation to this repository. Outside collaborators cannot join GitHub teams unless they first accept organization membership. Accept the relevant invitation with your own GitHub account; a mentor must verify access before work begins. These are the approved access paths, not a claim that the training team or access controls are already live.
+For verified volunteers after the repository safeguards pass, the planned access route is a Free For Charity GitHub organization invitation and assignment to a dedicated volunteer training team, scoped to this repository. Existing members can be assigned to the team without a new organization invitation. Where an organization membership is not appropriate, a maintainer can instead approve an individual outside-collaborator invitation to this repository. Outside collaborators cannot join GitHub teams unless they first accept organization membership. Accept the relevant invitation with your own GitHub account; a mentor must verify access before work begins. These are the approved access paths, not a claim that the training team or access controls are already live.
 
 The mentor must confirm required independent approvals from authorized maintainers, existing CI/merge queue, production deployment isolation, and workflow/secret safety before issuing access. A successful admin test does not prove a volunteer's permission boundary; verify with an approved test volunteer identity. If that check has not passed, work locally and review the diff together; do not grant access yet. Avoid privileged workflows, configuration, deployment, DNS, secrets and personal information. No training merges until production deployment readiness is established.
 
 ## First 30–60 minutes
 
 1. Open the role page and [contribution guidance](https://freeforcharity.org/contribute/). Join the office hours with your GitHub username and preferred AI tool.
-2. Mentor confirms the security/access checklist; volunteer accepts their individual repository invitation when approved.
+2. Mentor confirms the security/access checklist. Use a same-repository branch only after the training exception is verified and the volunteer's individual access is approved and confirmed. Otherwise use a permitted fork for an eligible task or work locally with the mentor.
 3. Choose one unclaimed issue; confirm no existing assignment, agent claim, or open PR. Record the claim according to the repository's instructions.
-4. Read README.md, AGENTS.md and related code. Create a new feature branch from current main. Ask the agent to restate the acceptance criteria and test plan. Keep changes small, with no unrelated edits.
+4. Read README.md, AGENTS.md and related code. Create a new feature branch from current main using the approved same-repository or permitted fork path. Ask the agent to restate the acceptance criteria and test plan. Keep changes small, with no unrelated edits.
 5. Follow the repository's documented Node/pnpm versions and install, lint, test and build steps. Use local previews where relevant. Inspect the diff and check it against the acceptance criteria. If a test fails, report it truthfully. Never fabricate evidence.
-6. Open a PR from the branch to main using your own GitHub identity. Link the issue, list the changes, actual tests and outcomes, and risks or known limitations. Request review from a trusted organization/repository owner or maintainer.
+6. When access and contribution path permit, open a PR from the branch to main using your own GitHub identity. Link the issue, list the changes, actual tests and outcomes, and risks or known limitations. Request review from a trusted organization/repository owner or maintainer.
 7. Respond to review feedback and let the authorized maintainer manage merging. Do not request auto-merge or deployment. Ask for help in the volunteer Getting Started channel rather than exposing private information in public issues.
 
 ## Example agent instruction
@@ -37,7 +37,7 @@ The mentor must confirm required independent approvals from authorized maintaine
 
 ## Mentor completion
 
-- Verify unique volunteer identity, MFA and scoped repository access (no passwords or tokens collected).
+- Verify unique volunteer identity and MFA, and confirm the permitted contribution path. Confirm scoped repository access only for the verified training exception (no passwords or tokens collected).
 - Check the PR is under their own GitHub identity, meets the scope, has actual checks, and received independent trusted review.
 - Log the PR link, learning demonstration and milestone in the volunteer's human training record. No personal details in public issues. Recognize the contribution even if the merge is awaiting review.
 - Discuss the next task and review cadence. Separately approve access to additional repositories under the contributor ladder.
