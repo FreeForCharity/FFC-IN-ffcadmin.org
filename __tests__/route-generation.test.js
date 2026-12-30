@@ -127,6 +127,17 @@ describe('Route Generation Tests', () => {
     })
   })
 
+  describe('Test Case 4.2f: Bring Your Own Agent Page', () => {
+    const pagePath = path.join(outDir, 'bring-your-own-agent', 'index.html')
+
+    it('should generate the page with a self-canonical URL', () => {
+      expect(fs.existsSync(pagePath)).toBe(true)
+      expect(fs.readFileSync(pagePath, 'utf-8')).toContain(
+        '<link rel="canonical" href="https://ffcadmin.org/bring-your-own-agent/"/>'
+      )
+    })
+  })
+
   describe('Test Case 4.2d: Continuing Education Pages', () => {
     const pillarPath = path.join(outDir, 'continuing-education', 'index.html')
     // Derive slugs from the data so the test never drifts as bodies are added/removed.

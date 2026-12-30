@@ -17,6 +17,7 @@ describe('Navigation Coverage', () => {
     { path: '/get-involved', name: 'Get Involved' },
     { path: '/developer-environment-setup', name: 'Developer Environment Setup' },
     { path: '/tech-stack', name: 'Tech Stack' },
+    { path: '/bring-your-own-agent', name: 'Bring Your Own Agent' },
     { path: '/contributor-ladder', name: 'Contributor Ladder' },
     { path: '/documentation', name: 'Documentation' },
     { path: '/testing', name: 'Testing' },

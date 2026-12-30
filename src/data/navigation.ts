@@ -58,6 +58,11 @@ export const volunteerMenu: NavMenu = {
           description: 'Web dev, Microsoft 365 / Google Workspace admin, data, design, military.',
         },
         {
+          label: 'Bring Your Own Agent',
+          href: '/bring-your-own-agent',
+          description: 'Put your own AI agent to work for small charities.',
+        },
+        {
           label: 'Contributor Ladder',
           href: '/contributor-ladder',
           description: 'Progress from Contributor to Maintainer to Mentor.',
