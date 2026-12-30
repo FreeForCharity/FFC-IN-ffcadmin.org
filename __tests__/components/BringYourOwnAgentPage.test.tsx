@@ -43,6 +43,19 @@ describe('Contributor Ladder page', () => {
 })
 
 describe('Bring Your Own Agent page', () => {
+  it('invites volunteers to weekly office hours from the hero and first step', () => {
+    render(<BringYourOwnAgentPage />)
+    const links = screen.getAllByRole('link', {
+      name: 'Free For Charity.org AI Volunteer Office Hours',
+    })
+    expect(links).toHaveLength(2)
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', 'https://freeforcharity.org/volunteer-office-hours/')
+    }
+    expect(screen.getByText(/Wednesdays 7:30–8:30 p.m. Eastern/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Preparation is optional/)).toHaveLength(2)
+  })
+
   it('links the existing board and gates the calendar-only exception', () => {
     render(<BringYourOwnAgentPage />)
     expect(screen.getByRole('link', { name: 'Agent Work Board' })).toHaveAttribute(
