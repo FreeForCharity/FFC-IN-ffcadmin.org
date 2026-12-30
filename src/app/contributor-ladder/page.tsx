@@ -473,8 +473,8 @@ export default function ContributorLadder() {
           </h2>
           <p className="text-gray-700 text-center mb-8 max-w-2xl mx-auto">
             Every step up gives you more to look after. Nothing is automatic: a person confirms each
-            change of access. The calendar training path is a separate exception, not promotion to
-            a ladder role.
+            change of access. The calendar training path is a separate exception, not promotion to a
+            ladder role.
           </p>
           <p className="text-gray-700 mb-6 max-w-2xl mx-auto">{CALENDAR_TRAINING_ACCESS}</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -542,9 +542,9 @@ export default function ContributorLadder() {
           <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
             Under the proposed course-intern pathway, if your college approves your internship and
             Free For Charity confirms your entry, you may start at Unpaid Intern instead of
-            Contributor. An internship course already comes with a structure that
-            a new volunteer doesn&apos;t have: an agreed project, set dates and hours, and
-            coursework that the college runs.
+            Contributor. An internship course already comes with a structure that a new volunteer
+            doesn&apos;t have: an agreed project, set dates and hours, and coursework that the
+            college runs.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -557,8 +557,8 @@ export default function ContributorLadder() {
             <div className="bg-white rounded-xl border border-gray-200 p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-2">What you still earn</h3>
               <p className="text-sm text-gray-700 leading-relaxed">
-                Outside the separately gated calendar pilot, Write access and approving changes
-                come from merged work and confirmed permissions. A person checks your changes too.
+                Outside the separately gated calendar pilot, Write access and approving changes come
+                from merged work and confirmed permissions. A person checks your changes too.
               </p>
             </div>
           </div>

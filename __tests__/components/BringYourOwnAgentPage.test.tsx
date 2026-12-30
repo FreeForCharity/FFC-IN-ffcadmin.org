@@ -6,7 +6,11 @@ import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import BringYourOwnAgentPage from '@/app/bring-your-own-agent/page'
 import ContributorLadderPage from '@/app/contributor-ladder/page'
-import { CALENDAR_TRAINING_ACCESS, INTERNSHIP_COURSES, LADDER_STEPS } from '@/data/contributor-ladder'
+import {
+  CALENDAR_TRAINING_ACCESS,
+  INTERNSHIP_COURSES,
+  LADDER_STEPS,
+} from '@/data/contributor-ladder'
 import { RECOGNITION_TIERS } from '@/data/recognition'
 
 describe('Contributor ladder data', () => {
