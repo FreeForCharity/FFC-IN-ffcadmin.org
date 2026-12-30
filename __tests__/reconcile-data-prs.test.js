@@ -674,6 +674,8 @@ describe('main() wiring (mocked API, no network)', () => {
     runs = [],
     runsBySha = {},
     newHeadSha = 'newsha',
+    // How many PR reads still name the old commit after an update-branch.
+    staleHeadReads = 0,
     rerun = {},
     // #1388: review threads are GraphQL-only, so the fake has to tell the
     // reviewThreads QUERY from the enableAutoMerge MUTATION. The query is
@@ -688,6 +690,8 @@ describe('main() wiring (mocked API, no network)', () => {
     issueCommentPages = null,
   }) => {
     const calls = []
+    let headReads = 0
+    process.env.NEW_HEAD_POLL_MS = '0'
     commentPagesRequested.length = 0
     global.fetch = jest.fn(async (url, init = {}) => {
       const u = String(url).replace('https://api.github.com', '')
@@ -724,10 +728,17 @@ describe('main() wiring (mocked API, no network)', () => {
       }
       if (u.includes('/pulls?state=open')) return reply(200, pulls)
       // Single-PR read: how the script learns the head sha AFTER update-branch.
-      if (/\/pulls\/\d+$/.test(u)) return reply(200, { head: { sha: newHeadSha } })
+      if (/\/pulls\/\d+$/.test(u)) {
+        headReads += 1
+        const number = Number(u.split('/').pop())
+        const oldSha = pulls.find((p) => p.number === number)?.head.sha
+        return reply(200, { head: { sha: headReads > staleHeadReads ? newHeadSha : oldSha } })
+      }
       if (u.includes('/actions/runs?head_sha=')) {
         const sha = decodeURIComponent(u.split('head_sha=')[1].split('&')[0])
-        return reply(200, { workflow_runs: runsBySha[sha] ?? runs })
+        // A new commit gets runs of its own; these need nothing unless a test says so.
+        const fallback = sha === newHeadSha ? [{ id: 1, conclusion: 'success' }] : runs
+        return reply(200, { workflow_runs: runsBySha[sha] ?? fallback })
       }
       if (/\/actions\/runs\/\d+\/rerun$/.test(u)) {
         const status = rerun.status ?? 201
@@ -752,6 +763,7 @@ describe('main() wiring (mocked API, no network)', () => {
   afterEach(() => {
     global.fetch = realFetch
     delete process.env.DRY_RUN
+    delete process.env.NEW_HEAD_POLL_MS
     jest.restoreAllMocks()
   })
 
@@ -865,12 +877,48 @@ describe('main() wiring (mocked API, no network)', () => {
     // with the stale `pr.head.sha` from the listing, so two lookups happened and
     // both hit the dead head. Caught by Copilot in review. Assert the second one
     // asks about the NEW head, which is the property that actually matters.
-    expect(runLookups.length).toBe(2)
     expect(runLookups[0]).toContain('head_sha=oldsha')
-    expect(runLookups[1]).toContain('head_sha=newsha')
+    expect(runLookups.length).toBeGreaterThan(1)
+    for (const lookup of runLookups.slice(1)) expect(lookup).toContain('head_sha=newsha')
     // And the re-run must be spent on a run belonging to that new head.
     expect(calls).toContain('POST /repos/FreeForCharity/FFC-IN-ffcadmin.org/actions/runs/88/rerun')
     expect(calls.some((c) => c.includes('/actions/runs/77/rerun'))).toBe(false)
+  })
+
+  it('waits for the new commit when GitHub still names the old one (#2204)', async () => {
+    // update-branch is asynchronous. On #2204 the first read still gave the old
+    // commit, so its dead runs were re-run and the new ones stayed held.
+    const calls = fakeApi({
+      pulls: [apiPr({ number: 2204, head: { ref: 'data/ci-status', sha: 'oldsha' } })],
+      behind: { 'data/ci-status': 2 },
+      staleHeadReads: 3,
+      runsBySha: {
+        oldsha: [{ id: 77, conclusion: 'action_required' }],
+        newsha: [{ id: 88, conclusion: 'action_required' }],
+      },
+    })
+    await main()
+    expect(calls).toContain('POST /repos/FreeForCharity/FFC-IN-ffcadmin.org/actions/runs/88/rerun')
+    expect(calls.some((c) => c.includes('/actions/runs/77/rerun'))).toBe(false)
+  })
+
+  it('ignores a review run, which does not mean the checks were created', async () => {
+    const review = { id: 5, conclusion: null, event: 'dynamic' }
+    fakeApi({
+      pulls: [apiPr({ number: 2204, head: { ref: 'data/ci-status', sha: 'oldsha' } })],
+      behind: { 'data/ci-status': 2 },
+      runsBySha: { newsha: [review] },
+    })
+    await expect(main()).rejects.toThrow(/checks on the updated branch did not show up/)
+  })
+
+  it('goes red when the updated branch never gets checks', async () => {
+    fakeApi({
+      pulls: [apiPr({ number: 2204, head: { ref: 'data/ci-status', sha: 'oldsha' } })],
+      behind: { 'data/ci-status': 2 },
+      staleHeadReads: 99,
+    })
+    await expect(main()).rejects.toThrow(/checks on the updated branch did not show up/)
   })
 
   it('re-reads after update-branch even when the OLD head had nothing to approve', async () => {

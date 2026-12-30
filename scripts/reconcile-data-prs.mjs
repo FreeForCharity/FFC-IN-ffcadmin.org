@@ -426,10 +426,45 @@ async function behindBy(pr) {
  * for, and the REST budget is shared org-wide (hub AGENTS.md).
  */
 async function unapprovedRunsFor(headSha) {
+  return (await runsFor(headSha)).filter(isUnapproved)
+}
+
+/** Pull request runs only: a review run starts by itself and says nothing about the checks. */
+async function runsFor(headSha) {
   const runs = await ghJson(
     `/repos/${repo}/actions/runs?head_sha=${encodeURIComponent(headSha)}&per_page=100`
   )
-  return (runs.workflow_runs || []).filter((r) => r.conclusion === 'action_required')
+  return (runs.workflow_runs || []).filter((r) => !r.event || r.event === 'pull_request')
+}
+
+const isUnapproved = (run) => run.conclusion === 'action_required'
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const NEW_HEAD_ATTEMPTS = 12
+// Read per call so tests can run without waiting.
+const newHeadPollMs = () => Number(process.env.NEW_HEAD_POLL_MS ?? 5000)
+
+/**
+ * Waiting runs on the commit an update-branch just created.
+ *
+ * update-branch answers 202 before the new commit exists, and its held runs
+ * appear a few seconds after that. Read at once, the PR still names the old
+ * commit, so the old commit's runs were re-run and the new ones stayed held
+ * (#2204, 2026-12-30). So wait for the head to move, then for its runs.
+ *
+ * Returns null when they do not show up in time; the caller says so.
+ */
+async function unapprovedRunsForNewHead(number, oldSha) {
+  for (let attempt = 1; attempt <= NEW_HEAD_ATTEMPTS; attempt += 1) {
+    const { head } = await ghJson(`/repos/${repo}/pulls/${number}`)
+    if (head.sha !== oldSha && (await runsFor(head.sha)).length) {
+      // CI and CodeQL are created a moment apart, so read once more for both.
+      await sleep(newHeadPollMs())
+      return unapprovedRunsFor(head.sha)
+    }
+    if (attempt < NEW_HEAD_ATTEMPTS) await sleep(newHeadPollMs())
+  }
+  return null
 }
 
 /**
@@ -642,15 +677,14 @@ export async function main() {
       // is the very mistake this branch exists to avoid. Ask the PR for its
       // current head first. (Caught in review on this PR: the first version used
       // `pr.head.sha`, and the test asserted only that two lookups happened, so
-      // it passed while approving nothing.)
+      // it passed while approving nothing.) That field also lags the update by a
+      // few seconds, so this waits for the new commit rather than asking once.
       const live = headMoved
-        ? await ghJson(`/repos/${repo}/pulls/${pr.number}`)
-            .then((fresh) => unapprovedRunsFor(fresh.head.sha))
-            .catch(() => null)
+        ? await unapprovedRunsForNewHead(pr.number, pr.head.sha).catch(() => null)
         : unapproved
       if (live === null) {
         result.outcome = 'blocked'
-        result.reason = 'could not re-read workflow runs after update-branch'
+        result.reason = 'the checks on the updated branch did not show up'
         return
       }
       if (!live.length) {
