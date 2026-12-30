@@ -53,15 +53,13 @@ export default function WebDeveloperTrainingPage() {
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-blue-50 border-l-4 border-blue-500 p-5 rounded mb-8 text-sm text-blue-900">
-          <strong>Practitioner level.</strong> {TIER_BLURB.T2} Set up your environment first, then
-          work through what you own below. Newcomers should start with{' '}
-          <Link
-            href="/developer-environment-setup/claude-desktop"
-            className="underline font-medium"
-          >
-            Claude Desktop
+          <strong>Practitioner level.</strong> {TIER_BLURB.T2} Set up your preferred AI assistant
+          and secure accounts with the{' '}
+          <Link href="/developer-environment-setup/" className="underline font-medium">
+            Developer Environment Setup guide
           </Link>
-          ; you can ignore VS Code, Antigravity, and local builds until a task needs them.
+          . Use your existing AI account, whether it is Claude, Codex, or another supported tool.
+          You can learn the role-specific modules alongside your first allowed contribution.
         </div>
 
         <section
@@ -76,9 +74,30 @@ export default function WebDeveloperTrainingPage() {
           </h2>
           <p className="mb-5 text-gray-700">
             Bring your own AI coding assistant. Work on the real Make a Calendar Invite training
-            website, not a disposable exercise. You can start during Wednesday volunteer office
-            hours; no Microsoft exam or full training course is required first.
+            website, not a disposable exercise. No Microsoft exam or full training course is
+            required before your first eligible task.
           </p>
+          <div className="mb-6 rounded-lg bg-blue-50 p-4">
+            <p className="mb-3 text-sm text-blue-900">
+              Free For Charity.org AI Volunteer Office Hours meet Wednesdays from 7:30 to 8:30 PM
+              Eastern. Get live help with setup, access, your first task or pull request;
+              preparation is optional.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://freeforcharity.org/volunteer-office-hours/"
+                className="inline-flex min-h-11 items-center rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800"
+              >
+                Join Wednesday AI Volunteer Office Hours
+              </a>
+              <Link
+                href="/agentic-os/board/"
+                className="inline-flex min-h-11 items-center rounded-md border border-blue-700 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-100"
+              >
+                Find Volunteer Tasks
+              </Link>
+            </div>
+          </div>
           <ol className="list-decimal space-y-4 pl-6 text-gray-800">
             <li>
               <strong>Secure your accounts (required before access).</strong> Set up GitHub with
@@ -147,6 +166,15 @@ export default function WebDeveloperTrainingPage() {
             </a>
             <Link href="/contributor-ladder" className="font-semibold text-blue-700 underline">
               Contributor ladder
+            </Link>
+            <Link href="/bring-your-own-agent/" className="font-semibold text-blue-700 underline">
+              Bring Your Own Agent
+            </Link>
+            <Link
+              href="/guides/website-templates-and-footer-standard/"
+              className="font-semibold text-blue-700 underline"
+            >
+              Templates &amp; Footer Standard
             </Link>
           </div>
         </section>
