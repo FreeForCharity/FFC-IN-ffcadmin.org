@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { INTERNSHIP_COURSES, ladderStep } from '@/data/contributor-ladder'
+import { CALENDAR_TRAINING_ACCESS, INTERNSHIP_COURSES, ladderStep } from '@/data/contributor-ladder'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/contributor-ladder/' },
@@ -165,7 +165,7 @@ export default function ContributorLadder() {
       description:
         'Deepen your involvement with a structured learning path. Work on larger features, documentation, and testing while building expertise in our technology stack.',
       requirements: [
-        'Complete 5+ merged contributions as a Contributor, or join on an approved internship course',
+        'Complete 5+ merged contributions as a Contributor, or qualify for the proposed course-intern pathway once confirmed',
         'Participate in code reviews and provide constructive feedback',
         'Demonstrate understanding of our architecture and standards',
         'Complete training in either Global Admin or Canva Designer track',
@@ -375,14 +375,15 @@ export default function ContributorLadder() {
             <li className="flex items-start">
               <span className="text-blue-600 mr-2 mt-0.5">&#8226;</span>
               <span>
-                <strong>On an internship course?</strong> You join{' '}
+                <strong>On an internship course?</strong> You may join{' '}
                 <a
                   href="#internship-courses"
                   className="text-blue-600 underline hover:text-blue-800"
                 >
                   one step up
                 </a>
-                , at Unpaid Intern.
+                , at Unpaid Intern, under the proposed course-intern pathway after Free For Charity
+                confirms your entry.
               </span>
             </li>
           </ul>
@@ -472,8 +473,10 @@ export default function ContributorLadder() {
           </h2>
           <p className="text-gray-700 text-center mb-8 max-w-2xl mx-auto">
             Every step up gives you more to look after. Nothing is automatic: a person confirms each
-            change of access.
+            change of access. The calendar training path is a separate exception, not promotion to
+            a ladder role.
           </p>
+          <p className="text-gray-700 mb-6 max-w-2xl mx-auto">{CALENDAR_TRAINING_ACCESS}</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-xl border border-gray-200 p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-2">
@@ -509,9 +512,9 @@ export default function ContributorLadder() {
             <div className="rounded-xl border border-gray-200 p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-2">Becoming an approver</h3>
               <p className="text-sm text-gray-700 leading-relaxed">
-                Approvers decide which volunteer changes go in. Free For Charity names them from the
-                top of this ladder, and nobody approves their own work. Today they are Clarke Moyer
-                and Tyler Carlotto. Read{' '}
+                Approvers decide which volunteer changes go in. Nobody approves their own work.
+                Today the named primary approvers are Clarke Moyer and Tyler Carlotto. The ladder
+                step that qualifies future approvers is still to be decided. Read{' '}
                 <a
                   href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/blob/main/APPROVERS.md"
                   target="_blank"
@@ -537,8 +540,9 @@ export default function ContributorLadder() {
             Joining through an internship course
           </h2>
           <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
-            If your college approves your internship with us for a course, you start at Unpaid
-            Intern instead of Contributor. An internship course already comes with a structure that
+            Under the proposed course-intern pathway, if your college approves your internship and
+            Free For Charity confirms your entry, you may start at Unpaid Intern instead of
+            Contributor. An internship course already comes with a structure that
             a new volunteer doesn&apos;t have: an agreed project, set dates and hours, and
             coursework that the college runs.
           </p>
@@ -546,15 +550,15 @@ export default function ContributorLadder() {
             <div className="bg-white rounded-xl border border-gray-200 p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-2">What starts higher</h3>
               <p className="text-sm text-gray-700 leading-relaxed">
-                You don&apos;t need five merged contributions first, and you help organize tasks
-                from the start.
+                With confirmed entry under this proposed path, you do not need five merged
+                contributions first. Organizing tasks still depends on confirmed permissions.
               </p>
             </div>
             <div className="bg-white rounded-xl border border-gray-200 p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-2">What you still earn</h3>
               <p className="text-sm text-gray-700 leading-relaxed">
-                Write access and approving changes come from merged work, the same as for everyone
-                else. A person checks your changes too.
+                Outside the separately gated calendar pilot, Write access and approving changes
+                come from merged work and confirmed permissions. A person checks your changes too.
               </p>
             </div>
           </div>
