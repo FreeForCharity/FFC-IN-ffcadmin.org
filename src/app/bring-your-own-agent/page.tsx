@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { LADDER_STEPS } from '@/data/contributor-ladder'
+import { CALENDAR_TRAINING_ACCESS, LADDER_STEPS } from '@/data/contributor-ladder'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/bring-your-own-agent/' },
@@ -29,7 +29,7 @@ const steps = [
   },
   {
     title: 'Your agent does the work',
-    body: 'It works in your own copy of the charity’s site, on your account. It needs no access to ours.',
+    body: 'Use your own fork for eligible public tasks, except for the separately gated calendar training path below.',
   },
   {
     title: 'You read all of it',
@@ -139,7 +139,7 @@ const faqs = [
   {
     question: 'I’m doing an internship course. Do I have to bring my own agent?',
     answer:
-      'No. For the internships on our course pages, Free For Charity pays for the AI credits your work needs. You also join the contributor ladder one step up.',
+      'No. For the internships on our course pages, Free For Charity pays for the AI credits your work needs. Under the proposed course-intern path, you may join the contributor ladder one step up after Free For Charity confirms your entry.',
   },
   {
     question: 'Is my time or my AI plan tax-deductible?',
@@ -248,7 +248,6 @@ export default function BringYourOwnAgentPage() {
         </div>
       </section>
 
-      {/* The live board goes in this section, linked or embedded, once its page exists. */}
       <section
         id="see-the-work"
         className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-200 scroll-mt-20"
@@ -256,14 +255,16 @@ export default function BringYourOwnAgentPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-4">See the work</h2>
           <p className="text-gray-700 mb-6">
-            Everything happens in public, so you don&apos;t have to take our word for it. We&apos;re
-            building a board that shows each task moving from open to claimed to approved. Until it
-            is ready, you can look at the same work on GitHub.
+            See how tasks move from open to claimed to approved on the existing{' '}
+            <ExternalLink href="https://ffcadmin.org/agentic-os/board/">
+              Agent Work Board
+            </ExternalLink>
+            . Choose Good for volunteers. GitHub remains the source of truth.
           </p>
           <ul className="space-y-3 text-gray-700">
             <li>
               <ExternalLink href={OPEN_TASKS}>Open tasks for volunteers&apos; agents</ExternalLink>,
-              across every charity site we look after.
+              from the practice site and eligible sites that are not live.
             </li>
             <li>
               <ExternalLink href={RECENT_CHANGES}>
@@ -292,7 +293,8 @@ export default function BringYourOwnAgentPage() {
             <Link href="/contributor-ladder#internship-courses" className={link}>
               approved internship course
             </Link>{' '}
-            join one step up.
+            may join one step up under the proposed course-intern pathway, after Free For Charity
+            confirms their entry.
           </p>
           <ol className="space-y-3">
             {LADDER_STEPS.map((step) => (
@@ -326,7 +328,8 @@ export default function BringYourOwnAgentPage() {
               ))}
             </ul>
             <p className="mt-4 text-gray-700">
-              Read the <ExternalLink href={RULES_REPO}>full rules</ExternalLink>.
+              Read the <ExternalLink href={RULES_REPO}>full rules</ExternalLink>. The fork
+              instructions apply outside the separately approved calendar training exception.
             </p>
           </div>
           <div>
@@ -370,8 +373,12 @@ export default function BringYourOwnAgentPage() {
             </li>
             <li>
               <strong>Practice.</strong> Take a small{' '}
-              <ExternalLink href={PRACTICE_ISSUES}>starter task</ExternalLink> on our practice site
-              and get it merged.
+              <ExternalLink href={PRACTICE_ISSUES}>starter task</ExternalLink> on our practice site.
+              Read the{' '}
+              <Link href="/training/web-developer" className={link}>
+                developer training guide
+              </Link>
+              . {CALENDAR_TRAINING_ACCESS}
             </li>
             <li>
               <strong>Ask to join.</strong> Open a{' '}
