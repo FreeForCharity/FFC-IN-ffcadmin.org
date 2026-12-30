@@ -95,8 +95,8 @@ export default function WebDeveloperTrainingPage() {
               verify your GitHub identity. Scoped same-repository Write is an exception for this
               training repository only, after a maintainer verifies the repository safeguards and
               approves and confirms your individual access. The access gates are not yet verified.
-              Otherwise, use a permitted fork for an eligible public task or work locally with
-              your mentor. Browse the{' '}
+              Otherwise, use a permitted fork for an eligible public task or work locally with your
+              mentor. Browse the{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
                 className="text-blue-700 underline"
