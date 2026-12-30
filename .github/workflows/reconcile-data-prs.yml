@@ -14,6 +14,11 @@ run-name: 'Reconcile data PRs: ${{ github.event_name }}'
 # (their crons are 05:00-09:00 UTC), update any behind `data/*` PR and arm
 # auto-merge where the creating workflow never did.
 #
+# It also runs right after each data workflow finishes. A data PR opened by the
+# bot has its checks held until something re-runs them, and Update CI Status
+# opens one after any merge to main, at any hour: #2201 opened at 17:07 UTC and
+# would have waited until 05:00 the next day.
+#
 # Writes only to PR branches already opened by the data workflows (update-branch
 # + auto-merge). No deployment environment and no external API, so this is
 # ungated by design.
@@ -36,6 +41,21 @@ on:
     # 2026-07-29 stall needed (06:53 -> 13:07). Deliberately not all day: the
     # REST budget is shared org-wide (hub AGENTS.md).
     - cron: '*/30 5-15 * * *'
+  workflow_run:
+    # Every workflow that opens a `data/*` PR. A test fails if one is missing.
+    workflows:
+      - Build Roadmap Data
+      - Sync Application Prerequisites
+      - Sync Applications
+      - Update Campaigns Registry Data
+      - Update CI Status Data
+      - Update Domain Expiry Data
+      - Update Fleet Smoke Status Data
+      - Sync Sites List Data
+      - Update Volunteer Hours Data
+      - WHMCS Intake (local)
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:

@@ -42,6 +42,10 @@ const ORG = 'FreeForCharity'
 const USER_AGENT = 'ffc-campaigns-registry'
 const FETCH_TIMEOUT_MS = 15_000
 
+// The fleet snapshot refreshes daily, so one older than this means today's
+// refresh has not merged yet.
+export const MAX_FLEET_AGE_HOURS = 24
+
 // Best-effort authoritative FFC campaign list once FFC-Cloudflare-Automation#744
 // commits it; until then the embedded ground truth below is used.
 const FFC_CAMPAIGNS_RAW_URL =
@@ -265,12 +269,31 @@ export function siteUrls(site) {
   return [...new Set(urls)]
 }
 
+/**
+ * Whether a fleet snapshot is recent enough to sweep. An old one misses new
+ * sites while every `lastSeen` still moves to today (#2175).
+ */
+export function isFleetFresh(fleet, nowMs = Date.now()) {
+  const generatedMs = Date.parse(fleet?.generatedAt ?? '')
+  if (!Number.isFinite(generatedMs)) return false
+  return nowMs - generatedMs <= MAX_FLEET_AGE_HOURS * 3_600_000
+}
+
 async function main() {
   let fleet
   try {
     fleet = JSON.parse(readFileSync(FLEET_SMOKE, 'utf8'))
   } catch (err) {
     console.warn(`Cannot read ${FLEET_SMOKE}: ${err.message}; leaving registry unchanged.`)
+    return
+  }
+
+  if (!isFleetFresh(fleet)) {
+    // `::warning::` so the skip shows on the run page, not only in its log.
+    console.log(
+      `::warning::Fleet snapshot is from ${fleet.generatedAt || 'an unknown time'}, over ` +
+        `${MAX_FLEET_AGE_HOURS}h old. Leaving the campaigns registry unchanged.`
+    )
     return
   }
 

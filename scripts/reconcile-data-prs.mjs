@@ -77,6 +77,9 @@
  *    the run is then green. It goes red only if the escalation itself fails,
  *    which is the one state the operator can act on by reading this job.
  *
+ * Its waiting checks are still re-run (step 3): that pushes nothing, so it does
+ * not re-arm the reviewer, and it leaves the review as the only open item.
+ *
  * Deliberately NOT done: resolving a thread, and disarming auto-merge. #1379's
  * threads are substantive (a missing `domain-expiry.json` entry; a Tier 6
  * reclassification that `scripts/generate-sites-alerts.mjs:35` drops from health
@@ -608,52 +611,6 @@ export async function main() {
     )
     const result = { ...plan, actions: [], outcome: 'ok', reason: '', progressing: false }
 
-    // Cause 4 (#1388). Handled before every remedy, because the cause-1 remedy
-    // makes this worse: `review_on_push: true` turns an update-branch into a
-    // fresh review. Escalate once per head and let the run pass; go red only if
-    // the escalation itself could not be delivered, which is the one state an
-    // operator reading this job can act on.
-    if (plan.threadBlocked) {
-      const marker = threadBlockMarker(pr.head.sha)
-      const comment = buildThreadBlockComment({
-        headSha: pr.head.sha,
-        hours: Math.round(plan.ageMs / 3600000),
-        threads,
-        // From the plan, never assumed: the trigger is `unresolvedThreads > 0`,
-        // which says nothing about either of these.
-        behindBy: plan.behindBy,
-        autoMergeEnabled: plan.autoMergeEnabled,
-      })
-      if (dryRun) {
-        result.outcome = 'escalated'
-        result.actions.push(`would escalate ${threads.length} unresolved thread(s) on the PR`)
-        result.reason = 'dry-run: not posted'
-      } else {
-        const posted = await alreadyEscalated(pr.number, marker).catch(() => null)
-        if (posted === null) {
-          result.outcome = 'blocked'
-          result.reason = 'could not read PR comments to check for an existing escalation'
-        } else if (posted) {
-          result.outcome = 'escalated'
-          result.reason = 'already escalated on this head'
-        } else {
-          const { ok, status, message } = await postComment(pr.number, comment)
-          if (ok) {
-            result.outcome = 'escalated'
-            result.actions.push(`escalated ${threads.length} unresolved thread(s) on the PR`)
-            result.reason = 'escalation comment posted'
-          } else {
-            // Named, never swallowed: with no comment delivered, a green run
-            // would be the silence this whole script exists to remove.
-            result.outcome = 'blocked'
-            result.reason = `escalation comment ${status}: ${message.slice(0, 120)}`
-          }
-        }
-      }
-      results.push(result)
-      continue
-    }
-
     // Before update-branch: an update pushes a new head, which abandons these
     // runs and creates fresh ones. Clearing them first means the approval is
     // spent on a head that is about to be replaced, so do the opposite --
@@ -714,6 +671,57 @@ export async function main() {
         result.actions.push(`re-ran ${live.length} unapproved workflow run(s)`)
         result.unapprovedRuns = 0
       }
+    }
+
+    // Cause 4 (#1388). Handled before the other remedies, because the cause-1 remedy
+    // makes this worse: `review_on_push: true` turns an update-branch into a
+    // fresh review. Escalate once per head and let the run pass; go red only if
+    // the escalation itself could not be delivered, which is the one state an
+    // operator reading this job can act on.
+    if (plan.threadBlocked) {
+      const marker = threadBlockMarker(pr.head.sha)
+      const comment = buildThreadBlockComment({
+        headSha: pr.head.sha,
+        hours: Math.round(plan.ageMs / 3600000),
+        threads,
+        // From the plan, never assumed: the trigger is `unresolvedThreads > 0`,
+        // which says nothing about either of these.
+        behindBy: plan.behindBy,
+        autoMergeEnabled: plan.autoMergeEnabled,
+      })
+      if (dryRun) {
+        result.outcome = 'escalated'
+        result.actions.push(`would escalate ${threads.length} unresolved thread(s) on the PR`)
+        result.reason = 'dry-run: not posted'
+      } else {
+        const posted = await alreadyEscalated(pr.number, marker).catch(() => null)
+        if (posted === null) {
+          result.outcome = 'blocked'
+          result.reason = 'could not read PR comments to check for an existing escalation'
+        } else if (posted) {
+          result.outcome = 'escalated'
+          result.reason = 'already escalated on this head'
+        } else {
+          const { ok, status, message } = await postComment(pr.number, comment)
+          if (ok) {
+            result.outcome = 'escalated'
+            result.actions.push(`escalated ${threads.length} unresolved thread(s) on the PR`)
+            result.reason = 'escalation comment posted'
+          } else {
+            // Named, never swallowed: with no comment delivered, a green run
+            // would be the silence this whole script exists to remove.
+            result.outcome = 'blocked'
+            result.reason = `escalation comment ${status}: ${message.slice(0, 120)}`
+          }
+        }
+      }
+      // Its checks still have to run, and re-running them pushes nothing, so the
+      // reviewer is not re-triggered. Left waiting, the PR shows a person an
+      // "Approve and run" button that does not unblock it (#2088, #2175, #2177
+      // and #2191 were approved by hand on 2026-12-29 and stayed blocked).
+      await clearApprovals()
+      results.push(result)
+      continue
     }
 
     if (plan.needsUpdate) {
