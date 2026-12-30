@@ -56,7 +56,7 @@ pnpm test              # Run tests
 
 ## update-agent-board.yml - Agent work board data
 
-Every 30 minutes, reads issues and pull requests in the organization's public repositories and
+Every hour at minute 11 UTC, reads issues and pull requests in the organization's public repositories and
 replaces the one file on the `agent-board-live` branch. The [agent work
 board](https://ffcadmin.org/agentic-os/board/) reads it from there. It opens no pull request and
 uses only the built-in `GITHUB_TOKEN`. If a run fails, the page keeps the last reading and shows its

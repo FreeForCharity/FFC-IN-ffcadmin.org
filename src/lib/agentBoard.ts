@@ -46,7 +46,7 @@ export const STAGES: { id: Stage; name: string; means: string }[] = [
 
 const HOUR = 3_600_000
 
-/** A refresh runs every 30 minutes; past this the page says the data is old. */
+/** A refresh is scheduled every hour; past this the page says the data is old. */
 export const STALE_AFTER_MS = 3 * HOUR
 
 /** Accepts only a file that looks like a board, so a bad fetch can't blank the page. */

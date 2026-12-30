@@ -196,6 +196,32 @@ describe('the page', () => {
     expect(await screen.findByText(/The board didn’t load/)).toBeInTheDocument()
   })
 
+  it('shows the exact UTC source timestamp and hourly cadence', async () => {
+    const snapshot = { ...board(), generated_at: '2026-12-29T12:11:00.000Z' }
+    global.fetch = jest.fn(async () => ({ ok: true, json: async () => snapshot }))
+    render(<AgentBoard liveUrl="/live.json" fallbackUrl="/fallback.json" />)
+    expect(await screen.findByText('2026-12-29 12:11:00 UTC')).toHaveAttribute(
+      'datetime',
+      snapshot.generated_at
+    )
+    expect(screen.getByText(/Scheduled hourly/)).toBeInTheDocument()
+  })
+
+  it('loads immediately when an initially hidden page becomes visible', async () => {
+    const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    try {
+      global.fetch = jest.fn(async () => ({ ok: true, json: async () => board() }))
+      render(<AgentBoard liveUrl="/live.json" fallbackUrl="/fallback.json" />)
+      expect(global.fetch).not.toHaveBeenCalled()
+      hidden.mockReturnValue(false)
+      fireEvent(document, new Event('visibilitychange'))
+      expect(await screen.findByRole('region', { name: 'Ready' })).toBeInTheDocument()
+      expect(global.fetch).toHaveBeenCalledTimes(1)
+    } finally {
+      hidden.mockRestore()
+    }
+  })
+
   it('says so when the data is old', async () => {
     const stale = { ...board(), generated_at: '2026-01-01T00:00:00Z' }
     global.fetch = jest.fn(async () => ({ ok: true, json: async () => stale }))

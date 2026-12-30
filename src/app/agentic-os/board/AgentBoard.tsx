@@ -22,12 +22,16 @@ const FILTERS = ['Everything', 'Good for volunteers', 'Claude', 'ChatGPT', 'Muse
 type Filter = (typeof FILTERS)[number]
 
 async function load(url: string): Promise<Board | null> {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 15_000)
   try {
-    const res = await fetch(url, { cache: 'no-cache' })
+    const res = await fetch(url, { cache: 'no-cache', signal: controller.signal })
     const data: unknown = res.ok ? await res.json() : null
     return isBoard(data) ? data : null
   } catch {
     return null
+  } finally {
+    clearTimeout(timeout)
   }
 }
 
@@ -93,19 +97,28 @@ export default function AgentBoard({
 
   useEffect(() => {
     let gone = false
+    let reading = false
     const read = async () => {
-      if (document.hidden) return
-      const next = (await load(liveUrl)) ?? (await load(fallbackUrl))
-      if (gone) return
-      setClock(Date.now())
-      if (next) setBoard((old) => (old && old.generated_at >= next.generated_at ? old : next))
-      setFailed(!next)
+      if (gone || document.hidden || reading) return
+      reading = true
+      try {
+        const next = (await load(liveUrl)) ?? (gone ? null : await load(fallbackUrl))
+        if (gone) return
+        setClock(Date.now())
+        if (next) setBoard((old) => (old && old.generated_at >= next.generated_at ? old : next))
+        setFailed(!next)
+      } finally {
+        reading = false
+      }
     }
+    const onVisibilityChange = () => void read()
     void read()
     const timer = setInterval(() => void read(), 5 * 60_000)
+    document.addEventListener('visibilitychange', onVisibilityChange)
     return () => {
       gone = true
       clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [liveUrl, fallbackUrl])
 
@@ -186,8 +199,12 @@ export default function AgentBoard({
         {active} tasks are in progress and {done} were finished in the last 72 hours.
       </p>
       <p className={`mb-4 text-sm ${old ? 'font-semibold text-red-700' : 'text-gray-600'}`}>
-        Last read from GitHub {age(Math.max(0, clock - now))} ago
-        {old ? '. The refresh has stopped, so this may be out of date' : ''}.
+        Last read from GitHub {age(Math.max(0, clock - now))} ago ·{' '}
+        <time dateTime={board.generated_at}>
+          {new Date(now).toISOString().slice(0, 19).replace('T', ' ')} UTC
+        </time>
+        {old ? '. The refresh has stopped, so this may be out of date' : ''}. Scheduled hourly; this
+        page checks for a new snapshot every five minutes while visible.
       </p>
 
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Show">

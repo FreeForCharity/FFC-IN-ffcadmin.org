@@ -4,7 +4,7 @@ name: Update Agent Board
 #
 # The file goes to its own branch, `agent-board-live`, as a single commit that is
 # replaced each time. It does not open a pull request, unlike the daily data
-# workflows here: a board that is read every half hour would add 48 pull requests
+# workflows here: a board that is read every hour would add 24 pull requests
 # a day, and those can wait in the merge queue for days
 # (FFC-Cloudflare-Automation#908). The page reads the file from that branch, so a
 # refresh needs no site rebuild and touches nothing on `main`.
@@ -13,7 +13,7 @@ name: Update Agent Board
 
 on:
   schedule:
-    - cron: '11,41 * * * *'
+    - cron: '11 * * * *'
   workflow_dispatch:
 
 permissions:
