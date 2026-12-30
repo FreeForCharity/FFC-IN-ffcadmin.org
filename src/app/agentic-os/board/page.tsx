@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
 import AgentBoard from './AgentBoard'
 
@@ -17,6 +18,20 @@ export default function AgentBoardPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="mb-2 text-3xl font-bold text-gray-900">Agent work board</h1>
+      <nav
+        aria-label="Related Agentic OS view"
+        className="mb-5 rounded-lg border border-gray-200 bg-gray-50 p-4"
+      >
+        <Link href="/agentic-os/" className="font-semibold text-blue-700 underline">
+          Agentic OS Status
+        </Link>
+        <p className="mt-1 text-sm text-gray-700">
+          This hourly board follows issue and pull request flow across public Free For Charity
+          repositories, with a volunteer task filter. Agentic OS Status is the daily operational
+          view of the automation backlog, related pull requests, deployment gates and Conductor log.
+          Both read GitHub; it remains the authoritative work record, not two separate queues.
+        </p>
+      </nav>
       <AgentBoard liveUrl={LIVE_DATA} fallbackUrl={assetPath('/data/agent-board.json')} />
 
       <section className="mt-12 grid gap-8 md:grid-cols-3">
