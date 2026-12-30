@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     'bring your own agent, AI volunteering, AI agents for nonprofits, open source volunteering, Free For Charity',
 }
 
+const OFFICE_HOURS_URL = 'https://freeforcharity.org/volunteer-office-hours/'
 const RULES_REPO = 'https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent'
 const PRACTICE_ISSUES =
   'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22'
@@ -180,8 +181,16 @@ export default function BringYourOwnAgentPage() {
             Run your own AI agent, on your own account, and point it at work that helps small
             charities. A person approves every change before it goes in.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#start" className={primaryButton}>
+          <p className="text-lg text-blue-100 max-w-3xl mx-auto mb-6">
+            Join our weekly live drop-in, Wednesdays 7:30–8:30 p.m. Eastern, for help setting up
+            your AI agent, choosing a first task or preparing a pull request. Preparation is
+            optional.
+          </p>
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+            <a href={OFFICE_HOURS_URL} className={primaryButton}>
+              Free For Charity.org AI Volunteer Office Hours
+            </a>
+            <a href="#start" className={outlineButton}>
               How to start
             </a>
             <a href="#see-the-work" className={outlineButton}>
@@ -353,6 +362,14 @@ export default function BringYourOwnAgentPage() {
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-6">How to start</h2>
           <ol className="list-decimal space-y-4 pl-6 text-gray-700">
+            <li>
+              <strong>Drop in on Wednesday.</strong> Join{' '}
+              <a href={OFFICE_HOURS_URL} className={link}>
+                Free For Charity.org AI Volunteer Office Hours
+              </a>{' '}
+              from 7:30–8:30 p.m. Eastern for setup, first-task, AI-agent and pull-request help.
+              Preparation is optional; you can also start on your own using the steps below.
+            </li>
             <li>
               <strong>Set up.</strong> You need a GitHub account and an AI agent.{' '}
               <Link href="/developer-environment-setup" className={link}>
