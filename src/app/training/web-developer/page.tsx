@@ -91,16 +91,20 @@ export default function WebDeveloperTrainingPage() {
               .
             </li>
             <li>
-              <strong>Get scoped access and claim one issue.</strong> Ask a mentor to verify your
-              GitHub identity and approve training-repository access. Browse the{' '}
+              <strong>Confirm your contribution path and claim one issue.</strong> Ask a mentor to
+              verify your GitHub identity. Scoped same-repository Write is an exception for this
+              training repository only, after a maintainer verifies the repository safeguards and
+              approves and confirms your individual access. The access gates are not yet verified.
+              Otherwise, use a permitted fork for an eligible public task or work locally with
+              your mentor. Browse the{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
                 className="text-blue-700 underline"
               >
                 starter issue queue
               </a>
-              ; check assignments and linked pull requests before claiming a task. Do not fork by
-              default, and do not assume training access extends to other repositories.
+              ; check assignments and linked pull requests before claiming a task. Do not assume
+              training access extends to other repositories.
             </li>
             <li>
               <strong>Build and verify.</strong> Read the repository README and AGENTS.md. Use a
@@ -139,7 +143,7 @@ export default function WebDeveloperTrainingPage() {
               href="https://freeforcharity.org/contribute/"
               className="font-semibold text-blue-700 underline"
             >
-              Volunteer office hours and contribution guidance
+              Volunteer and contribution guidance
             </a>
             <Link href="/contributor-ladder" className="font-semibold text-blue-700 underline">
               Contributor ladder
