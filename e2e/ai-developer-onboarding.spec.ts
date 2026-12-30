@@ -15,6 +15,8 @@ test.describe('AI-assisted developer onboarding', () => {
       'href',
       /good\+first\+issue/
     )
+    await expect(section.getByText(/The access gates are not yet verified/)).toBeVisible()
+    await expect(section.getByText(/use a permitted fork for an eligible public task/)).toBeVisible()
     await expect(section.getByText(/do not merge your own work or deploy/)).toBeVisible()
     await expect(section.getByText(/No shared credentials, paid overages/)).toBeVisible()
     await expect(section.getByRole('link', { name: 'Contributor ladder' })).toHaveAttribute(
