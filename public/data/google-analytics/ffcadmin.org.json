@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T07:23:35Z",
+  "updatedAt": "2026-12-31T07:23:24Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,22 +10,22 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "564",
-    "newUsers": "535",
-    "sessions": "655",
-    "screenPageViews": "739",
-    "engagementRate": "0.18015267175572519",
-    "eventCount": "2190",
+    "activeUsers": "578",
+    "newUsers": "546",
+    "sessions": "680",
+    "screenPageViews": "785",
+    "engagementRate": "0.19264705882352942",
+    "eventCount": "2291",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "164"
+      "views": "163"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "62"
+      "views": "67"
     },
     {
       "path": "/site-owner/",
@@ -33,11 +33,11 @@
     },
     {
       "path": "/site-owner/common-edits/",
-      "views": "31"
+      "views": "36"
     },
     {
       "path": "/site-owner/training/",
-      "views": "29"
+      "views": "34"
     },
     {
       "path": "/guides/github-account/",
@@ -48,48 +48,52 @@
       "views": "19"
     },
     {
-      "path": "/volunteer/microsoft-365-admin/",
-      "views": "14"
+      "path": "/agentic-os/board/",
+      "views": "16"
     },
     {
       "path": "/sites-list/",
-      "views": "13"
+      "views": "14"
     },
     {
-      "path": "/guides/goodstack/",
-      "views": "12"
+      "path": "/volunteer/microsoft-365-admin/",
+      "views": "14"
     }
   ],
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "519"
+      "sessions": "533"
     },
     {
       "channel": "Organic Search",
-      "sessions": "107"
+      "sessions": "111"
     },
     {
       "channel": "Referral",
-      "sessions": "18"
+      "sessions": "21"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "7"
+      "sessions": "9"
     },
     {
       "channel": "Organic Social",
-      "sessions": "3"
+      "sessions": "5"
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": "2"
     }
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
-    "activeUsers": "564",
-    "newUsers": "535",
-    "sessions": "655",
-    "screenPageViews": "739",
-    "engagementRate": "0.18015267175572519",
-    "eventCount": "2190",
+    "activeUsers": "578",
+    "newUsers": "546",
+    "sessions": "680",
+    "screenPageViews": "785",
+    "engagementRate": "0.19264705882352942",
+    "eventCount": "2291",
     "keyEvents": "1"
   }
 }

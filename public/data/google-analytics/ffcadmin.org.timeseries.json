@@ -616,5 +616,11 @@
     "activeUsers": "564",
     "sessions": "655",
     "screenPageViews": "739"
+  },
+  {
+    "date": "2026-12-31",
+    "activeUsers": "578",
+    "sessions": "680",
+    "screenPageViews": "785"
   }
 ]
