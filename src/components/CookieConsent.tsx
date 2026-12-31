@@ -163,7 +163,38 @@ const applyConsent = (prefs: ConsentPreferences, previousPrefs?: ConsentPreferen
     // Microsoft Clarity is now managed via Google Tag Manager
     // No direct Clarity initialization needed
   }
-  // Marketing consent currently loads no third-party tags (Meta Pixel removed, #189).
+  if (prefs.marketing) {
+    loadMetaPixel()
+  }
+}
+
+// Free For Charity Meta dataset (same ID as freeforcharity.org; domain
+// ffcadmin.org verified in Meta Business Settings 2026-12-30). Consent-gated:
+// nothing loads before marketing consent. Do not also add a Meta tag in GTM.
+const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID === 'disabled'
+    ? ''
+    : process.env.NEXT_PUBLIC_META_PIXEL_ID || '917005535805174'
+
+const loadMetaPixel = () => {
+  if (!META_PIXEL_ID || typeof window === 'undefined') return
+  const w = window as unknown as { fbq?: (...args: unknown[]) => void }
+  if (w.fbq) return
+  const script = document.createElement('script')
+  script.async = true
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+  document.head.appendChild(script)
+  const queue: unknown[][] = []
+  w.fbq = (...args: unknown[]) => {
+    queue.push(args)
+  }
+  script.onload = () => {
+    // fbevents.js replaces window.fbq with the real implementation.
+    const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq
+    fbq?.('init', META_PIXEL_ID)
+    fbq?.('track', 'PageView')
+    queue.forEach((args) => fbq?.(...args))
+  }
 }
 
 const loadGoogleAnalytics = () => {
@@ -449,11 +480,10 @@ export default function CookieConsent() {
                 </label>
               </div>
               <p className="text-sm text-gray-600 mb-2">
-                These cookies would be used to track visitors across websites to display relevant
-                ads. We do not currently use any marketing trackers; this preference is reserved in
-                case we add one in the future.
+                These cookies track visits to measure outreach and display relevant ads. They
+                load only if you enable marketing cookies.
               </p>
-              <p className="text-xs text-gray-500">Services: none currently active</p>
+              <p className="text-xs text-gray-500">Services: Meta Pixel</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-6">
