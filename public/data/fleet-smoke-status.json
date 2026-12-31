@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T06:50:27.447Z",
+  "generatedAt": "2026-12-31T06:52:16.890Z",
   "org": "FreeForCharity",
-  "repoCount": 209,
+  "repoCount": 210,
   "summary": {
     "passing": 64,
     "failing": 20,
     "running": 0,
-    "stale-monitor": 3,
-    "not-cutover": 81,
+    "stale-monitor": 2,
+    "not-cutover": 82,
     "not-deployed": 41,
     "pending": 0,
-    "unknown": 0
+    "unknown": 1
   },
   "sites": [
     {
@@ -22,9 +22,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org/actions/runs/52685750008",
-        "startedAt": "2026-12-30T05:19:05Z",
-        "updatedAt": "2026-12-30T05:20:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-3dmc2.org/actions/runs/52907638375",
+        "startedAt": "2026-12-31T05:19:16Z",
+        "updatedAt": "2026-12-31T05:20:04Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -39,9 +39,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aariasblueelephant.org/actions/runs/52685918716",
-        "startedAt": "2026-12-30T05:20:22Z",
-        "updatedAt": "2026-12-30T05:21:56Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aariasblueelephant.org/actions/runs/52907795990",
+        "startedAt": "2026-12-31T05:20:32Z",
+        "updatedAt": "2026-12-31T05:22:25Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -58,10 +58,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org/actions/runs/52685578706",
-        "startedAt": "2026-12-30T05:17:47Z",
-        "updatedAt": "2026-12-30T05:18:27Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-acharyaapp.org/actions/runs/52916139197",
+        "startedAt": "2026-12-31T06:29:29Z",
+        "updatedAt": "2026-12-31T06:30:48Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -74,11 +74,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-advocate4dads.org/actions/runs/52686013826",
-        "startedAt": "2026-12-30T05:21:02Z",
-        "updatedAt": "2026-12-30T05:21:22Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-advocate4dads.org/actions/runs/52918401072",
+        "startedAt": "2026-12-31T06:47:26Z",
+        "updatedAt": "2026-12-31T06:47:27Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -101,7 +101,7 @@
         "updatedAt": "2026-11-04T05:24:33Z"
       },
       "smokeWorkflowState": "active",
-      "staleReason": "latest smoke run is 1346h old (> 48h)",
+      "staleReason": "latest smoke run is 1370h old (> 48h)",
       "failureIssue": {
         "number": 18,
         "url": "https://github.com/FreeForCharity/FFC-EX-AllTypeTowing.com/issues/18"
@@ -116,9 +116,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amargraves.org/actions/runs/52685872007",
-        "startedAt": "2026-12-30T05:20:02Z",
-        "updatedAt": "2026-12-30T05:20:52Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amargraves.org/actions/runs/52907744584",
+        "startedAt": "2026-12-31T05:20:09Z",
+        "updatedAt": "2026-12-31T05:21:08Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -133,9 +133,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ambofoundation.org/actions/runs/52685577785",
-        "startedAt": "2026-12-30T05:17:47Z",
-        "updatedAt": "2026-12-30T05:18:39Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ambofoundation.org/actions/runs/52907477340",
+        "startedAt": "2026-12-31T05:17:54Z",
+        "updatedAt": "2026-12-31T05:19:26Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -150,9 +150,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-americanlegionpost64.org/actions/runs/52685742277",
-        "startedAt": "2026-12-30T05:19:02Z",
-        "updatedAt": "2026-12-30T05:20:34Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-americanlegionpost64.org/actions/runs/52907618354",
+        "startedAt": "2026-12-31T05:19:06Z",
+        "updatedAt": "2026-12-31T05:20:40Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -167,9 +167,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org/actions/runs/52686295001",
-        "startedAt": "2026-12-30T05:23:10Z",
-        "updatedAt": "2026-12-30T05:24:15Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amplifiedaid.org/actions/runs/52908120181",
+        "startedAt": "2026-12-31T05:23:11Z",
+        "updatedAt": "2026-12-31T05:24:38Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -182,11 +182,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amplifyhope.org/actions/runs/52686324085",
-        "startedAt": "2026-12-30T05:23:23Z",
-        "updatedAt": "2026-12-30T05:23:44Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-amplifyhope.org/actions/runs/52917746518",
+        "startedAt": "2026-12-31T06:42:13Z",
+        "updatedAt": "2026-12-31T06:42:14Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -203,10 +203,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "workflow_run",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-anbministries.org/actions/runs/52688438431",
-        "startedAt": "2026-12-30T05:39:41Z",
-        "updatedAt": "2026-12-30T05:40:41Z"
+        "event": "schedule",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-anbministries.org/actions/runs/52908242896",
+        "startedAt": "2026-12-31T05:24:12Z",
+        "updatedAt": "2026-12-31T05:25:11Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -221,9 +221,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-apollonianfp.org/actions/runs/52685780072",
-        "startedAt": "2026-12-30T05:19:19Z",
-        "updatedAt": "2026-12-30T05:20:04Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-apollonianfp.org/actions/runs/52907665707",
+        "startedAt": "2026-12-31T05:19:30Z",
+        "updatedAt": "2026-12-31T05:20:11Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -238,9 +238,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aprilhansen.com/actions/runs/52685688953",
-        "startedAt": "2026-12-30T05:18:37Z",
-        "updatedAt": "2026-12-30T05:19:29Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aprilhansen.com/actions/runs/52907577008",
+        "startedAt": "2026-12-31T05:18:45Z",
+        "updatedAt": "2026-12-31T05:19:35Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -258,9 +258,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aprilunlimited.com/actions/runs/52686303410",
-        "startedAt": "2026-12-30T05:23:14Z",
-        "updatedAt": "2026-12-30T05:23:59Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-aprilunlimited.com/actions/runs/52908140037",
+        "startedAt": "2026-12-31T05:23:21Z",
+        "updatedAt": "2026-12-31T05:23:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -275,9 +275,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-armstrongacesbaseball.org/actions/runs/52685749825",
-        "startedAt": "2026-12-30T05:19:05Z",
-        "updatedAt": "2026-12-30T05:19:57Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-armstrongacesbaseball.org/actions/runs/52907630572",
+        "startedAt": "2026-12-31T05:19:12Z",
+        "updatedAt": "2026-12-31T05:19:52Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -292,9 +292,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-avengedfastpitch.org/actions/runs/52685860016",
-        "startedAt": "2026-12-30T05:19:57Z",
-        "updatedAt": "2026-12-30T05:20:55Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-avengedfastpitch.org/actions/runs/52907706764",
+        "startedAt": "2026-12-31T05:19:51Z",
+        "updatedAt": "2026-12-31T05:20:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -308,10 +308,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bearupinternationalministries.org/actions/runs/52686085368",
-        "startedAt": "2026-12-30T05:21:36Z",
-        "updatedAt": "2026-12-30T05:23:03Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bearupinternationalministries.org/actions/runs/52912097680",
+        "startedAt": "2026-12-31T05:56:41Z",
+        "updatedAt": "2026-12-31T05:57:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -326,9 +326,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bintobetter.org/actions/runs/52685809467",
-        "startedAt": "2026-12-30T05:19:32Z",
-        "updatedAt": "2026-12-30T05:20:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bintobetter.org/actions/runs/52907699046",
+        "startedAt": "2026-12-31T05:19:47Z",
+        "updatedAt": "2026-12-31T05:20:37Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -343,9 +343,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-birthfree.org/actions/runs/52685712249",
-        "startedAt": "2026-12-30T05:18:48Z",
-        "updatedAt": "2026-12-30T05:19:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-birthfree.org/actions/runs/52907598717",
+        "startedAt": "2026-12-31T05:18:56Z",
+        "updatedAt": "2026-12-31T05:19:48Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -360,9 +360,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bowiesblessings.org/actions/runs/52685997992",
-        "startedAt": "2026-12-30T05:20:56Z",
-        "updatedAt": "2026-12-30T05:21:18Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bowiesblessings.org/actions/runs/52907856507",
+        "startedAt": "2026-12-31T05:21:02Z",
+        "updatedAt": "2026-12-31T05:21:47Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -379,10 +379,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-brianmustofoundation.org/actions/runs/52686281164",
-        "startedAt": "2026-12-30T05:23:04Z",
-        "updatedAt": "2026-12-30T05:24:11Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-brianmustofoundation.org/actions/runs/52917265216",
+        "startedAt": "2026-12-31T06:38:24Z",
+        "updatedAt": "2026-12-31T06:39:11Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -397,9 +397,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bringingpeople2people.org/actions/runs/52686054728",
-        "startedAt": "2026-12-30T05:21:21Z",
-        "updatedAt": "2026-12-30T05:22:04Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bringingpeople2people.org/actions/runs/52907906506",
+        "startedAt": "2026-12-31T05:21:26Z",
+        "updatedAt": "2026-12-31T05:22:47Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -412,11 +412,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-brooklynbikeguild.org/actions/runs/52685809176",
-        "startedAt": "2026-12-30T05:19:32Z",
-        "updatedAt": "2026-12-30T05:19:53Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-brooklynbikeguild.org/actions/runs/52910377762",
+        "startedAt": "2026-12-31T05:42:05Z",
+        "updatedAt": "2026-12-31T05:42:06Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -434,9 +434,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-browncanyonranch.org/actions/runs/52685943944",
-        "startedAt": "2026-12-30T05:20:32Z",
-        "updatedAt": "2026-12-30T05:21:22Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-browncanyonranch.org/actions/runs/52907805225",
+        "startedAt": "2026-12-31T05:20:37Z",
+        "updatedAt": "2026-12-31T05:21:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -450,10 +450,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-btsscv.org/actions/runs/52686140962",
-        "startedAt": "2026-12-30T05:22:01Z",
-        "updatedAt": "2026-12-30T05:22:49Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-btsscv.org/actions/runs/52913419006",
+        "startedAt": "2026-12-31T06:07:38Z",
+        "updatedAt": "2026-12-31T06:08:35Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -468,9 +468,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org/actions/runs/52685905715",
-        "startedAt": "2026-12-30T05:20:16Z",
-        "updatedAt": "2026-12-30T05:21:14Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bucktownbullsbaseball.org/actions/runs/52907771282",
+        "startedAt": "2026-12-31T05:20:21Z",
+        "updatedAt": "2026-12-31T05:21:19Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -488,9 +488,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bulldogztowing.com/actions/runs/52685565099",
-        "startedAt": "2026-12-30T05:17:42Z",
-        "updatedAt": "2026-12-30T05:18:32Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-bulldogztowing.com/actions/runs/52907472490",
+        "startedAt": "2026-12-31T05:17:51Z",
+        "updatedAt": "2026-12-31T05:18:44Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -502,12 +502,12 @@
       "cnameFile": null,
       "state": "not-cutover",
       "smoke": {
-        "status": "completed",
-        "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-burnsurvivorscharity.org/actions/runs/52686156519",
-        "startedAt": "2026-12-30T05:22:07Z",
-        "updatedAt": "2026-12-30T05:22:50Z"
+        "status": "in_progress",
+        "conclusion": null,
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-burnsurvivorscharity.org/actions/runs/52918661116",
+        "startedAt": "2026-12-31T06:49:34Z",
+        "updatedAt": "2026-12-31T06:49:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -522,9 +522,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-busineighbor.org/actions/runs/52685964507",
-        "startedAt": "2026-12-30T05:20:41Z",
-        "updatedAt": "2026-12-30T05:21:28Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-busineighbor.org/actions/runs/52907839969",
+        "startedAt": "2026-12-31T05:20:54Z",
+        "updatedAt": "2026-12-31T05:21:37Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -539,9 +539,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cactuswrenpreschool.com/actions/runs/52685778539",
-        "startedAt": "2026-12-30T05:19:18Z",
-        "updatedAt": "2026-12-30T05:20:12Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cactuswrenpreschool.com/actions/runs/52907666652",
+        "startedAt": "2026-12-31T05:19:31Z",
+        "updatedAt": "2026-12-31T05:20:15Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -559,9 +559,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-canadatokeywestcoastalrun.org/actions/runs/52686272491",
-        "startedAt": "2026-12-30T05:23:00Z",
-        "updatedAt": "2026-12-30T05:24:02Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-canadatokeywestcoastalrun.org/actions/runs/52908130906",
+        "startedAt": "2026-12-31T05:23:17Z",
+        "updatedAt": "2026-12-31T05:25:03Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -576,9 +576,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-canary/actions/runs/52685971401",
-        "startedAt": "2026-12-30T05:20:44Z",
-        "updatedAt": "2026-12-30T05:22:09Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-canary/actions/runs/52907849301",
+        "startedAt": "2026-12-31T05:20:58Z",
+        "updatedAt": "2026-12-31T05:21:47Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -594,11 +594,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-carefrequency.org/actions/runs/52685856327",
-        "startedAt": "2026-12-30T05:19:55Z",
-        "updatedAt": "2026-12-30T05:20:15Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-carefrequency.org/actions/runs/52918347767",
+        "startedAt": "2026-12-31T06:47:01Z",
+        "updatedAt": "2026-12-31T06:47:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -616,9 +616,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-caresus.org/actions/runs/52685742136",
-        "startedAt": "2026-12-30T05:19:02Z",
-        "updatedAt": "2026-12-30T05:20:00Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-caresus.org/actions/runs/52907604628",
+        "startedAt": "2026-12-31T05:18:59Z",
+        "updatedAt": "2026-12-31T05:19:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -633,9 +633,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-catnipandcattitude.org/actions/runs/52685892194",
-        "startedAt": "2026-12-30T05:20:10Z",
-        "updatedAt": "2026-12-30T05:20:56Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-catnipandcattitude.org/actions/runs/52907761575",
+        "startedAt": "2026-12-31T05:20:17Z",
+        "updatedAt": "2026-12-31T05:21:09Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -646,16 +646,16 @@
     },
     {
       "repo": "FFC-EX-centralpa4thfest.org",
-      "domain": "staging.centralpa4thfest.org",
-      "cnameFile": "staging.centralpa4thfest.org",
+      "domain": "centralpa4thfest.org",
+      "cnameFile": "centralpa4thfest.org",
       "state": "passing",
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-centralpa4thfest.org/actions/runs/52685935467",
-        "startedAt": "2026-12-30T05:20:29Z",
-        "updatedAt": "2026-12-30T05:21:23Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-centralpa4thfest.org/actions/runs/52915932888",
+        "startedAt": "2026-12-31T06:27:45Z",
+        "updatedAt": "2026-12-31T06:28:36Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -670,9 +670,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cityarts.net/actions/runs/52686281280",
-        "startedAt": "2026-12-30T05:23:04Z",
-        "updatedAt": "2026-12-30T05:23:58Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cityarts.net/actions/runs/52908134882",
+        "startedAt": "2026-12-31T05:23:19Z",
+        "updatedAt": "2026-12-31T05:24:17Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -687,9 +687,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-clarasbridge.org/actions/runs/52686091120",
-        "startedAt": "2026-12-30T05:21:38Z",
-        "updatedAt": "2026-12-30T05:22:33Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-clarasbridge.org/actions/runs/52907949424",
+        "startedAt": "2026-12-31T05:21:48Z",
+        "updatedAt": "2026-12-31T05:22:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -702,11 +702,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-closingchapters.org/actions/runs/52686271741",
-        "startedAt": "2026-12-30T05:23:00Z",
-        "updatedAt": "2026-12-30T05:23:21Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-closingchapters.org/actions/runs/52918372815",
+        "startedAt": "2026-12-31T06:47:12Z",
+        "updatedAt": "2026-12-31T06:47:13Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -724,9 +724,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cochiserobotics.org/actions/runs/52685610314",
-        "startedAt": "2026-12-30T05:18:02Z",
-        "updatedAt": "2026-12-30T05:18:54Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cochiserobotics.org/actions/runs/52907513516",
+        "startedAt": "2026-12-31T05:18:12Z",
+        "updatedAt": "2026-12-31T05:18:48Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -741,9 +741,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-communitychristianpentecostal.org/actions/runs/52685666796",
-        "startedAt": "2026-12-30T05:18:27Z",
-        "updatedAt": "2026-12-30T05:19:49Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-communitychristianpentecostal.org/actions/runs/52907563922",
+        "startedAt": "2026-12-31T05:18:38Z",
+        "updatedAt": "2026-12-31T05:19:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -758,9 +758,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-communitytechsupply.org/actions/runs/52686078319",
-        "startedAt": "2026-12-30T05:21:32Z",
-        "updatedAt": "2026-12-30T05:21:53Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-communitytechsupply.org/actions/runs/52907909482",
+        "startedAt": "2026-12-31T05:21:28Z",
+        "updatedAt": "2026-12-31T05:22:05Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -778,9 +778,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org/actions/runs/52686136124",
-        "startedAt": "2026-12-30T05:21:59Z",
-        "updatedAt": "2026-12-30T05:22:51Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-compassionstl.org/actions/runs/52907998909",
+        "startedAt": "2026-12-31T05:22:12Z",
+        "updatedAt": "2026-12-31T05:25:32Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -796,11 +796,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cornerstonecommunities.org/actions/runs/52686215554",
-        "startedAt": "2026-12-30T05:22:34Z",
-        "updatedAt": "2026-12-30T05:22:50Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cornerstonecommunities.org/actions/runs/52918353526",
+        "startedAt": "2026-12-31T06:47:03Z",
+        "updatedAt": "2026-12-31T06:47:04Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -818,9 +818,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-coronadonationalforestheritagesociety.org/actions/runs/52685707742",
-        "startedAt": "2026-12-30T05:18:46Z",
-        "updatedAt": "2026-12-30T05:19:41Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-coronadonationalforestheritagesociety.org/actions/runs/52907603621",
+        "startedAt": "2026-12-31T05:18:59Z",
+        "updatedAt": "2026-12-31T05:19:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -835,9 +835,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com/actions/runs/52686041891",
-        "startedAt": "2026-12-30T05:21:15Z",
-        "updatedAt": "2026-12-30T05:22:21Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cortesdesignworks.com/actions/runs/52907902491",
+        "startedAt": "2026-12-31T05:21:24Z",
+        "updatedAt": "2026-12-31T05:22:09Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -850,11 +850,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-craftedraise.org/actions/runs/52686207366",
-        "startedAt": "2026-12-30T05:22:30Z",
-        "updatedAt": "2026-12-30T05:22:54Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-craftedraise.org/actions/runs/52917810723",
+        "startedAt": "2026-12-31T06:42:45Z",
+        "updatedAt": "2026-12-31T06:42:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -872,9 +872,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ctvip.org/actions/runs/52685867467",
-        "startedAt": "2026-12-30T05:20:00Z",
-        "updatedAt": "2026-12-30T05:20:50Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ctvip.org/actions/runs/52907719851",
+        "startedAt": "2026-12-31T05:19:58Z",
+        "updatedAt": "2026-12-31T05:20:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -889,9 +889,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cucu-il.org/actions/runs/52685660984",
-        "startedAt": "2026-12-30T05:18:24Z",
-        "updatedAt": "2026-12-30T05:19:24Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cucu-il.org/actions/runs/52907557849",
+        "startedAt": "2026-12-31T05:18:34Z",
+        "updatedAt": "2026-12-31T05:19:34Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -904,11 +904,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cuttherope.org/actions/runs/52686112013",
-        "startedAt": "2026-12-30T05:21:48Z",
-        "updatedAt": "2026-12-30T05:22:06Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cuttherope.org/actions/runs/52918518666",
+        "startedAt": "2026-12-31T06:48:24Z",
+        "updatedAt": "2026-12-31T06:48:30Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -926,9 +926,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cvrs-us.org/actions/runs/52686195866",
-        "startedAt": "2026-12-30T05:22:24Z",
-        "updatedAt": "2026-12-30T05:23:22Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-cvrs-us.org/actions/runs/52908038165",
+        "startedAt": "2026-12-31T05:22:31Z",
+        "updatedAt": "2026-12-31T05:24:21Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -943,9 +943,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dmgasatx.org/actions/runs/52685777071",
-        "startedAt": "2026-12-30T05:19:17Z",
-        "updatedAt": "2026-12-30T05:20:00Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dmgasatx.org/actions/runs/52907630928",
+        "startedAt": "2026-12-31T05:19:12Z",
+        "updatedAt": "2026-12-31T05:19:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -958,11 +958,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dpfoundation.org/actions/runs/52686146069",
-        "startedAt": "2026-12-30T05:22:03Z",
-        "updatedAt": "2026-12-30T05:22:27Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dpfoundation.org/actions/runs/52917786548",
+        "startedAt": "2026-12-31T06:42:33Z",
+        "updatedAt": "2026-12-31T06:42:34Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -980,9 +980,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dropletsoflove.org/actions/runs/52686200553",
-        "startedAt": "2026-12-30T05:22:26Z",
-        "updatedAt": "2026-12-30T05:23:10Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dropletsoflove.org/actions/runs/52908053749",
+        "startedAt": "2026-12-31T05:22:39Z",
+        "updatedAt": "2026-12-31T05:23:44Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -998,11 +998,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dunnwithsilencewi.org/actions/runs/52685814909",
-        "startedAt": "2026-12-30T05:19:35Z",
-        "updatedAt": "2026-12-30T05:19:59Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-dunnwithsilencewi.org/actions/runs/52910414743",
+        "startedAt": "2026-12-31T05:42:23Z",
+        "updatedAt": "2026-12-31T05:42:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1020,9 +1020,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-e2inc.org/actions/runs/52686195669",
-        "startedAt": "2026-12-30T05:22:24Z",
-        "updatedAt": "2026-12-30T05:23:04Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-e2inc.org/actions/runs/52908044524",
+        "startedAt": "2026-12-31T05:22:35Z",
+        "updatedAt": "2026-12-31T05:24:09Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1036,10 +1036,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-eastridgepto.org/actions/runs/52686341534",
-        "startedAt": "2026-12-30T05:23:31Z",
-        "updatedAt": "2026-12-30T05:24:14Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-eastridgepto.org/actions/runs/52915967852",
+        "startedAt": "2026-12-31T06:28:02Z",
+        "updatedAt": "2026-12-31T06:28:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1049,17 +1049,17 @@
       "repo": "FFC-EX-educationandempowerment.org",
       "domain": "educationandempowerment.org",
       "cnameFile": "educationandempowerment.org",
-      "state": "stale-monitor",
+      "state": "passing",
       "smoke": {
         "status": "completed",
         "conclusion": "success",
         "event": "workflow_run",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-educationandempowerment.org/actions/runs/51236942028",
-        "startedAt": "2026-12-23T03:22:14Z",
-        "updatedAt": "2026-12-23T03:28:00Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-educationandempowerment.org/actions/runs/52917895871",
+        "startedAt": "2026-12-31T06:43:26Z",
+        "updatedAt": "2026-12-31T06:44:26Z"
       },
       "smokeWorkflowState": "active",
-      "staleReason": "latest smoke run is 172h old (> 48h)",
+      "staleReason": null,
       "failureIssue": null
     },
     {
@@ -1071,9 +1071,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-emc-professional.com/actions/runs/52685922826",
-        "startedAt": "2026-12-30T05:20:23Z",
-        "updatedAt": "2026-12-30T05:21:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-emc-professional.com/actions/runs/52907778318",
+        "startedAt": "2026-12-31T05:20:24Z",
+        "updatedAt": "2026-12-31T05:22:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1086,11 +1086,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-empowerconnectfoundation.org/actions/runs/52686366723",
-        "startedAt": "2026-12-30T05:23:42Z",
-        "updatedAt": "2026-12-30T05:24:28Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-empowerconnectfoundation.org/actions/runs/52910395920",
+        "startedAt": "2026-12-31T05:42:14Z",
+        "updatedAt": "2026-12-31T05:42:15Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1108,9 +1108,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-escdcpac.org/actions/runs/52685847232",
-        "startedAt": "2026-12-30T05:19:50Z",
-        "updatedAt": "2026-12-30T05:20:37Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-escdcpac.org/actions/runs/52907728172",
+        "startedAt": "2026-12-31T05:20:02Z",
+        "updatedAt": "2026-12-31T05:20:49Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1124,10 +1124,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-everyvoicematters.org/actions/runs/52686364353",
-        "startedAt": "2026-12-30T05:23:41Z",
-        "updatedAt": "2026-12-30T05:24:32Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-everyvoicematters.org/actions/runs/52916819811",
+        "startedAt": "2026-12-31T06:34:50Z",
+        "updatedAt": "2026-12-31T06:35:25Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1142,9 +1142,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-exceptionalridersprogram.org/actions/runs/52686321843",
-        "startedAt": "2026-12-30T05:23:22Z",
-        "updatedAt": "2026-12-30T05:24:15Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-exceptionalridersprogram.org/actions/runs/52908127283",
+        "startedAt": "2026-12-31T05:23:15Z",
+        "updatedAt": "2026-12-31T05:24:26Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1158,10 +1158,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-facinggiantsnc.org/actions/runs/52686149782",
-        "startedAt": "2026-12-30T05:22:04Z",
-        "updatedAt": "2026-12-30T05:23:03Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-facinggiantsnc.org/actions/runs/52912279450",
+        "startedAt": "2026-12-31T05:58:20Z",
+        "updatedAt": "2026-12-31T05:59:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1176,9 +1176,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-falloutshelterecovillage.org/actions/runs/52685546837",
-        "startedAt": "2026-12-30T05:17:34Z",
-        "updatedAt": "2026-12-30T05:18:23Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-falloutshelterecovillage.org/actions/runs/52907453169",
+        "startedAt": "2026-12-31T05:17:42Z",
+        "updatedAt": "2026-12-31T05:18:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1192,10 +1192,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-focus-on-free.com/actions/runs/52686168342",
-        "startedAt": "2026-12-30T05:22:12Z",
-        "updatedAt": "2026-12-30T05:23:00Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-focus-on-free.com/actions/runs/52917134854",
+        "startedAt": "2026-12-31T06:37:21Z",
+        "updatedAt": "2026-12-31T06:38:11Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1210,9 +1210,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-foxtrotenterprises.com/actions/runs/52685558863",
-        "startedAt": "2026-12-30T05:17:39Z",
-        "updatedAt": "2026-12-30T05:18:30Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-foxtrotenterprises.com/actions/runs/52907462920",
+        "startedAt": "2026-12-31T05:17:46Z",
+        "updatedAt": "2026-12-31T05:18:39Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1227,9 +1227,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-freedomrisingusa.org/actions/runs/52686225973",
-        "startedAt": "2026-12-30T05:22:38Z",
-        "updatedAt": "2026-12-30T05:23:37Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-freedomrisingusa.org/actions/runs/52908050149",
+        "startedAt": "2026-12-31T05:22:37Z",
+        "updatedAt": "2026-12-31T05:23:30Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1244,9 +1244,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-freetoolsfornonprofits.org/actions/runs/52686167539",
-        "startedAt": "2026-12-30T05:22:12Z",
-        "updatedAt": "2026-12-30T05:22:33Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-freetoolsfornonprofits.org/actions/runs/52907992496",
+        "startedAt": "2026-12-31T05:22:09Z",
+        "updatedAt": "2026-12-31T05:22:48Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1264,9 +1264,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org/actions/runs/52686195113",
-        "startedAt": "2026-12-30T05:22:24Z",
-        "updatedAt": "2026-12-30T05:23:11Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-friendsof362.org/actions/runs/52908038375",
+        "startedAt": "2026-12-31T05:22:31Z",
+        "updatedAt": "2026-12-31T05:23:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1281,9 +1281,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ftnfcog.org/actions/runs/52686099528",
-        "startedAt": "2026-12-30T05:21:42Z",
-        "updatedAt": "2026-12-30T05:23:21Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ftnfcog.org/actions/runs/52907954569",
+        "startedAt": "2026-12-31T05:21:51Z",
+        "updatedAt": "2026-12-31T05:22:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1301,9 +1301,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-galatians62.com/actions/runs/52686210923",
-        "startedAt": "2026-12-30T05:22:31Z",
-        "updatedAt": "2026-12-30T05:23:16Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-galatians62.com/actions/runs/52908053551",
+        "startedAt": "2026-12-31T05:22:39Z",
+        "updatedAt": "2026-12-31T05:23:32Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1317,10 +1317,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-garrisonareacaregivers.org/actions/runs/52685806321",
-        "startedAt": "2026-12-30T05:19:31Z",
-        "updatedAt": "2026-12-30T05:21:09Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-garrisonareacaregivers.org/actions/runs/52911112165",
+        "startedAt": "2026-12-31T05:48:17Z",
+        "updatedAt": "2026-12-31T05:48:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1338,9 +1338,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-genesisbridgecharities.org/actions/runs/52685630282",
-        "startedAt": "2026-12-30T05:18:11Z",
-        "updatedAt": "2026-12-30T05:18:53Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-genesisbridgecharities.org/actions/runs/52907540280",
+        "startedAt": "2026-12-31T05:18:25Z",
+        "updatedAt": "2026-12-31T05:19:49Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1355,9 +1355,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-gooddayclub.org/actions/runs/52686238043",
-        "startedAt": "2026-12-30T05:22:44Z",
-        "updatedAt": "2026-12-30T05:23:05Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-gooddayclub.org/actions/runs/52908087491",
+        "startedAt": "2026-12-31T05:22:55Z",
+        "updatedAt": "2026-12-31T05:23:32Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1375,9 +1375,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-goodneighborga.org/actions/runs/52686078915",
-        "startedAt": "2026-12-30T05:21:32Z",
-        "updatedAt": "2026-12-30T05:21:53Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-goodneighborga.org/actions/runs/52907910143",
+        "startedAt": "2026-12-31T05:21:28Z",
+        "updatedAt": "2026-12-31T05:22:05Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1395,9 +1395,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-graftonareahistory.org/actions/runs/52685667890",
-        "startedAt": "2026-12-30T05:18:28Z",
-        "updatedAt": "2026-12-30T05:19:14Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-graftonareahistory.org/actions/runs/52907569338",
+        "startedAt": "2026-12-31T05:18:41Z",
+        "updatedAt": "2026-12-31T05:19:22Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1412,9 +1412,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-gratefulhearts-cdci.org/actions/runs/52686235424",
-        "startedAt": "2026-12-30T05:22:43Z",
-        "updatedAt": "2026-12-30T05:23:45Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-gratefulhearts-cdci.org/actions/runs/52908090575",
+        "startedAt": "2026-12-31T05:22:57Z",
+        "updatedAt": "2026-12-31T05:25:02Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1429,9 +1429,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-greenrecon.org/actions/runs/52686028526",
-        "startedAt": "2026-12-30T05:21:09Z",
-        "updatedAt": "2026-12-30T05:21:59Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-greenrecon.org/actions/runs/52907896727",
+        "startedAt": "2026-12-31T05:21:21Z",
+        "updatedAt": "2026-12-31T05:22:17Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1449,9 +1449,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-habitatconservancy.org/actions/runs/52685858665",
-        "startedAt": "2026-12-30T05:19:56Z",
-        "updatedAt": "2026-12-30T05:20:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-habitatconservancy.org/actions/runs/52907715511",
+        "startedAt": "2026-12-31T05:19:56Z",
+        "updatedAt": "2026-12-31T05:20:19Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1469,9 +1469,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hardpointconsulting.com/actions/runs/52686054592",
-        "startedAt": "2026-12-30T05:21:21Z",
-        "updatedAt": "2026-12-30T05:22:21Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hardpointconsulting.com/actions/runs/52907904458",
+        "startedAt": "2026-12-31T05:21:25Z",
+        "updatedAt": "2026-12-31T05:22:03Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1486,9 +1486,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-harmonycenterfoundation.org/actions/runs/52686162954",
-        "startedAt": "2026-12-30T05:22:10Z",
-        "updatedAt": "2026-12-30T05:23:03Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-harmonycenterfoundation.org/actions/runs/52907989399",
+        "startedAt": "2026-12-31T05:22:08Z",
+        "updatedAt": "2026-12-31T05:23:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1502,10 +1502,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hasbeensandgonnabees.org/actions/runs/52685624629",
-        "startedAt": "2026-12-30T05:18:08Z",
-        "updatedAt": "2026-12-30T05:18:36Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hasbeensandgonnabees.org/actions/runs/52917969222",
+        "startedAt": "2026-12-31T06:44:02Z",
+        "updatedAt": "2026-12-31T06:44:44Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1522,10 +1522,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hclwellness.org/actions/runs/52685717161",
-        "startedAt": "2026-12-30T05:18:50Z",
-        "updatedAt": "2026-12-30T05:19:45Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hclwellness.org/actions/runs/52911072185",
+        "startedAt": "2026-12-31T05:47:57Z",
+        "updatedAt": "2026-12-31T05:49:29Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1540,9 +1540,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-heightshelpinghands.org/actions/runs/52685957698",
-        "startedAt": "2026-12-30T05:20:38Z",
-        "updatedAt": "2026-12-30T05:21:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-heightshelpinghands.org/actions/runs/52907812016",
+        "startedAt": "2026-12-31T05:20:40Z",
+        "updatedAt": "2026-12-31T05:21:25Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1560,9 +1560,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-heroes2others.org/actions/runs/52686060330",
-        "startedAt": "2026-12-30T05:21:24Z",
-        "updatedAt": "2026-12-30T05:22:15Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-heroes2others.org/actions/runs/52907934163",
+        "startedAt": "2026-12-31T05:21:40Z",
+        "updatedAt": "2026-12-31T05:22:41Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1577,9 +1577,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-homesforchange.org/actions/runs/52686105495",
-        "startedAt": "2026-12-30T05:21:45Z",
-        "updatedAt": "2026-12-30T05:22:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-homesforchange.org/actions/runs/52907966756",
+        "startedAt": "2026-12-31T05:21:57Z",
+        "updatedAt": "2026-12-31T05:22:51Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1594,9 +1594,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hoosiereva.org/actions/runs/52686049689",
-        "startedAt": "2026-12-30T05:21:19Z",
-        "updatedAt": "2026-12-30T05:21:40Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hoosiereva.org/actions/runs/52907920456",
+        "startedAt": "2026-12-31T05:21:33Z",
+        "updatedAt": "2026-12-31T05:22:02Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1614,9 +1614,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hopechestfl.org/actions/runs/52686054544",
-        "startedAt": "2026-12-30T05:21:21Z",
-        "updatedAt": "2026-12-30T05:21:44Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hopechestfl.org/actions/runs/52907901383",
+        "startedAt": "2026-12-31T05:21:24Z",
+        "updatedAt": "2026-12-31T05:22:04Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1633,10 +1633,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hsfreeclinic.org/actions/runs/52686272501",
-        "startedAt": "2026-12-30T05:23:00Z",
-        "updatedAt": "2026-12-30T05:24:22Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hsfreeclinic.org/actions/runs/52916559529",
+        "startedAt": "2026-12-31T06:32:43Z",
+        "updatedAt": "2026-12-31T06:33:49Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1651,9 +1651,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hunnewellscottages.com/actions/runs/52685708711",
-        "startedAt": "2026-12-30T05:18:47Z",
-        "updatedAt": "2026-12-30T05:19:40Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-hunnewellscottages.com/actions/runs/52907588206",
+        "startedAt": "2026-12-31T05:18:51Z",
+        "updatedAt": "2026-12-31T05:19:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1667,10 +1667,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ieeeforthuachuca.org/actions/runs/52685976830",
-        "startedAt": "2026-12-30T05:20:46Z",
-        "updatedAt": "2026-12-30T05:21:37Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ieeeforthuachuca.org/actions/runs/52915770254",
+        "startedAt": "2026-12-31T06:26:22Z",
+        "updatedAt": "2026-12-31T06:27:10Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1685,9 +1685,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ihadrousa.org/actions/runs/52685899187",
-        "startedAt": "2026-12-30T05:20:13Z",
-        "updatedAt": "2026-12-30T05:21:06Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ihadrousa.org/actions/runs/52907771750",
+        "startedAt": "2026-12-31T05:20:21Z",
+        "updatedAt": "2026-12-31T05:21:13Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1702,9 +1702,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-instituteofforgiveness.org/actions/runs/52685701894",
-        "startedAt": "2026-12-30T05:18:44Z",
-        "updatedAt": "2026-12-30T05:20:07Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-instituteofforgiveness.org/actions/runs/52907582279",
+        "startedAt": "2026-12-31T05:18:48Z",
+        "updatedAt": "2026-12-31T05:19:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1719,9 +1719,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-iwilf.org/actions/runs/52685733346",
-        "startedAt": "2026-12-30T05:18:58Z",
-        "updatedAt": "2026-12-30T05:19:43Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-iwilf.org/actions/runs/52907620525",
+        "startedAt": "2026-12-31T05:19:07Z",
+        "updatedAt": "2026-12-31T05:19:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1735,10 +1735,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-james3atheart.org/actions/runs/52686289423",
-        "startedAt": "2026-12-30T05:23:08Z",
-        "updatedAt": "2026-12-30T05:23:43Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-james3atheart.org/actions/runs/52916877155",
+        "startedAt": "2026-12-31T06:35:16Z",
+        "updatedAt": "2026-12-31T06:35:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1752,10 +1752,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-jeansnsneaks.org/actions/runs/52685782563",
-        "startedAt": "2026-12-30T05:19:20Z",
-        "updatedAt": "2026-12-30T05:20:01Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-jeansnsneaks.org/actions/runs/52915859464",
+        "startedAt": "2026-12-31T06:27:07Z",
+        "updatedAt": "2026-12-31T06:27:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1770,9 +1770,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-jwvpost619.org/actions/runs/52685728808",
-        "startedAt": "2026-12-30T05:18:56Z",
-        "updatedAt": "2026-12-30T05:19:11Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-jwvpost619.org/actions/runs/52907609283",
+        "startedAt": "2026-12-31T05:19:01Z",
+        "updatedAt": "2026-12-31T05:19:20Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1790,9 +1790,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kainkaryasri.org/actions/runs/52686080088",
-        "startedAt": "2026-12-30T05:21:33Z",
-        "updatedAt": "2026-12-30T05:22:22Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kainkaryasri.org/actions/runs/52907907786",
+        "startedAt": "2026-12-31T05:21:27Z",
+        "updatedAt": "2026-12-31T05:29:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1807,9 +1807,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-karenzcreations.org/actions/runs/52686049962",
-        "startedAt": "2026-12-30T05:21:19Z",
-        "updatedAt": "2026-12-30T05:21:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-karenzcreations.org/actions/runs/52907906748",
+        "startedAt": "2026-12-31T05:21:26Z",
+        "updatedAt": "2026-12-31T05:21:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1827,9 +1827,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kieranrunnelsdev.org/actions/runs/52685892452",
-        "startedAt": "2026-12-30T05:20:10Z",
-        "updatedAt": "2026-12-30T05:20:55Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kieranrunnelsdev.org/actions/runs/52907767738",
+        "startedAt": "2026-12-31T05:20:19Z",
+        "updatedAt": "2026-12-31T05:21:07Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1844,9 +1844,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kingstoncommunitycenter.org/actions/runs/52685687163",
-        "startedAt": "2026-12-30T05:18:36Z",
-        "updatedAt": "2026-12-30T05:19:00Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kingstoncommunitycenter.org/actions/runs/52907601150",
+        "startedAt": "2026-12-31T05:18:57Z",
+        "updatedAt": "2026-12-31T05:19:14Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1864,9 +1864,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kittencoveinc.org/actions/runs/52686190573",
-        "startedAt": "2026-12-30T05:22:22Z",
-        "updatedAt": "2026-12-30T05:22:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-kittencoveinc.org/actions/runs/52908020843",
+        "startedAt": "2026-12-31T05:22:23Z",
+        "updatedAt": "2026-12-31T05:22:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1884,9 +1884,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ksgf.org/actions/runs/52686285491",
-        "startedAt": "2026-12-30T05:23:06Z",
-        "updatedAt": "2026-12-30T05:24:01Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ksgf.org/actions/runs/52908148794",
+        "startedAt": "2026-12-31T05:23:26Z",
+        "updatedAt": "2026-12-31T05:24:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1901,9 +1901,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lafayetteinsightmeditation.org/actions/runs/52685651955",
-        "startedAt": "2026-12-30T05:18:20Z",
-        "updatedAt": "2026-12-30T05:19:03Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lafayetteinsightmeditation.org/actions/runs/52907534486",
+        "startedAt": "2026-12-31T05:18:22Z",
+        "updatedAt": "2026-12-31T05:18:42Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1921,9 +1921,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-laramieseniorhealthinitiative.org/actions/runs/52686236696",
-        "startedAt": "2026-12-30T05:22:43Z",
-        "updatedAt": "2026-12-30T05:23:33Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-laramieseniorhealthinitiative.org/actions/runs/52908097098",
+        "startedAt": "2026-12-31T05:23:00Z",
+        "updatedAt": "2026-12-31T05:23:58Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1938,9 +1938,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-legalregalways.org/actions/runs/52686068511",
-        "startedAt": "2026-12-30T05:21:27Z",
-        "updatedAt": "2026-12-30T05:21:51Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-legalregalways.org/actions/runs/52907942865",
+        "startedAt": "2026-12-31T05:21:45Z",
+        "updatedAt": "2026-12-31T05:22:08Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1958,9 +1958,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-legioninthewoods.org/actions/runs/52686196934",
-        "startedAt": "2026-12-30T05:22:25Z",
-        "updatedAt": "2026-12-30T05:23:14Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-legioninthewoods.org/actions/runs/52908035303",
+        "startedAt": "2026-12-31T05:22:30Z",
+        "updatedAt": "2026-12-31T05:23:19Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1977,10 +1977,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letsdanceactivities.org/actions/runs/52686337504",
-        "startedAt": "2026-12-30T05:23:29Z",
-        "updatedAt": "2026-12-30T05:24:52Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letsdanceactivities.org/actions/runs/52913734154",
+        "startedAt": "2026-12-31T06:10:09Z",
+        "updatedAt": "2026-12-31T06:11:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -1995,9 +1995,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letsleadwise.org/actions/runs/52686105444",
-        "startedAt": "2026-12-30T05:21:45Z",
-        "updatedAt": "2026-12-30T05:22:06Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letsleadwise.org/actions/runs/52907949333",
+        "startedAt": "2026-12-31T05:21:48Z",
+        "updatedAt": "2026-12-31T05:22:27Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2015,9 +2015,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letspiritlead.org/actions/runs/52686026302",
-        "startedAt": "2026-12-30T05:21:08Z",
-        "updatedAt": "2026-12-30T05:21:54Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-letspiritlead.org/actions/runs/52907906965",
+        "startedAt": "2026-12-31T05:21:27Z",
+        "updatedAt": "2026-12-31T05:22:33Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2031,10 +2031,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lifelessonslearned.us.org/actions/runs/52686282538",
-        "startedAt": "2026-12-30T05:23:05Z",
-        "updatedAt": "2026-12-30T05:23:44Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lifelessonslearned.us.org/actions/runs/52917554903",
+        "startedAt": "2026-12-31T06:40:43Z",
+        "updatedAt": "2026-12-31T06:41:40Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2049,9 +2049,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lighthouseycs.org/actions/runs/52685650526",
-        "startedAt": "2026-12-30T05:18:20Z",
-        "updatedAt": "2026-12-30T05:19:11Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-lighthouseycs.org/actions/runs/52907513120",
+        "startedAt": "2026-12-31T05:18:12Z",
+        "updatedAt": "2026-12-31T05:19:08Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2066,9 +2066,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/actions/runs/52685796003",
-        "startedAt": "2026-12-30T05:19:26Z",
-        "updatedAt": "2026-12-30T05:21:08Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/actions/runs/52907667295",
+        "startedAt": "2026-12-31T05:19:31Z",
+        "updatedAt": "2026-12-31T05:21:03Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2083,9 +2083,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-meagansfoundation.org/actions/runs/52685930463",
-        "startedAt": "2026-12-30T05:20:27Z",
-        "updatedAt": "2026-12-30T05:20:56Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-meagansfoundation.org/actions/runs/52907808670",
+        "startedAt": "2026-12-31T05:20:39Z",
+        "updatedAt": "2026-12-31T05:20:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2103,9 +2103,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-mindfulmovesproject.org/actions/runs/52685556327",
-        "startedAt": "2026-12-30T05:17:38Z",
-        "updatedAt": "2026-12-30T05:18:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-mindfulmovesproject.org/actions/runs/52907454737",
+        "startedAt": "2026-12-31T05:17:42Z",
+        "updatedAt": "2026-12-31T05:18:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2119,10 +2119,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-minoritywealthgap.org/actions/runs/52686091174",
-        "startedAt": "2026-12-30T05:21:38Z",
-        "updatedAt": "2026-12-30T05:22:50Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-minoritywealthgap.org/actions/runs/52915526270",
+        "startedAt": "2026-12-31T06:24:25Z",
+        "updatedAt": "2026-12-31T06:25:16Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2137,9 +2137,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-mitchellnchistory.org/actions/runs/52686081383",
-        "startedAt": "2026-12-30T05:21:33Z",
-        "updatedAt": "2026-12-30T05:24:19Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-mitchellnchistory.org/actions/runs/52907932681",
+        "startedAt": "2026-12-31T05:21:39Z",
+        "updatedAt": "2026-12-31T05:23:12Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2154,9 +2154,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-movewithcompassion.org/actions/runs/52686095630",
-        "startedAt": "2026-12-30T05:21:40Z",
-        "updatedAt": "2026-12-30T05:22:29Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-movewithcompassion.org/actions/runs/52907953366",
+        "startedAt": "2026-12-31T05:21:50Z",
+        "updatedAt": "2026-12-31T05:22:45Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2171,9 +2171,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-muckfichiganfactory.org/actions/runs/52686047977",
-        "startedAt": "2026-12-30T05:21:18Z",
-        "updatedAt": "2026-12-30T05:22:07Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-muckfichiganfactory.org/actions/runs/52907887831",
+        "startedAt": "2026-12-31T05:21:17Z",
+        "updatedAt": "2026-12-31T05:22:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2187,10 +2187,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-my-missions.org/actions/runs/52685824096",
-        "startedAt": "2026-12-30T05:19:39Z",
-        "updatedAt": "2026-12-30T05:20:38Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-my-missions.org/actions/runs/52917779445",
+        "startedAt": "2026-12-31T06:42:30Z",
+        "updatedAt": "2026-12-31T06:43:30Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2204,10 +2204,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-myservicehours.org/actions/runs/52686300623",
-        "startedAt": "2026-12-30T05:23:12Z",
-        "updatedAt": "2026-12-30T05:23:53Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-myservicehours.org/actions/runs/52915220951",
+        "startedAt": "2026-12-31T06:21:59Z",
+        "updatedAt": "2026-12-31T06:22:36Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2221,10 +2221,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-naturaldividends.org/actions/runs/52686006299",
-        "startedAt": "2026-12-30T05:20:59Z",
-        "updatedAt": "2026-12-30T05:21:53Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-naturaldividends.org/actions/runs/52914863851",
+        "startedAt": "2026-12-31T06:19:09Z",
+        "updatedAt": "2026-12-31T06:20:29Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2239,9 +2239,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nestiva.org/actions/runs/52685823902",
-        "startedAt": "2026-12-30T05:19:39Z",
-        "updatedAt": "2026-12-30T05:20:58Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nestiva.org/actions/runs/52907713838",
+        "startedAt": "2026-12-31T05:19:55Z",
+        "updatedAt": "2026-12-31T05:20:35Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2256,9 +2256,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-neurospike.org/actions/runs/52685599166",
-        "startedAt": "2026-12-30T05:17:57Z",
-        "updatedAt": "2026-12-30T05:18:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-neurospike.org/actions/runs/52907503658",
+        "startedAt": "2026-12-31T05:18:07Z",
+        "updatedAt": "2026-12-31T05:19:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2273,9 +2273,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-newheightseducation.org/actions/runs/52686067204",
-        "startedAt": "2026-12-30T05:21:27Z",
-        "updatedAt": "2026-12-30T05:23:29Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-newheightseducation.org/actions/runs/52907917461",
+        "startedAt": "2026-12-31T05:21:32Z",
+        "updatedAt": "2026-12-31T05:24:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2290,9 +2290,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-newhopesar.com/actions/runs/52686252732",
-        "startedAt": "2026-12-30T05:22:51Z",
-        "updatedAt": "2026-12-30T05:23:12Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-newhopesar.com/actions/runs/52908098092",
+        "startedAt": "2026-12-31T05:23:01Z",
+        "updatedAt": "2026-12-31T05:23:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2310,9 +2310,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org/actions/runs/52685694021",
-        "startedAt": "2026-12-30T05:18:40Z",
-        "updatedAt": "2026-12-30T05:19:23Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nittanypost245.org/actions/runs/52907586044",
+        "startedAt": "2026-12-31T05:18:49Z",
+        "updatedAt": "2026-12-31T05:19:38Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2327,9 +2327,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nj4israel.org/actions/runs/52686291738",
-        "startedAt": "2026-12-30T05:23:09Z",
-        "updatedAt": "2026-12-30T05:24:02Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nj4israel.org/actions/runs/52908150565",
+        "startedAt": "2026-12-31T05:23:26Z",
+        "updatedAt": "2026-12-31T05:24:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2343,10 +2343,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nochaos.org/actions/runs/52685800887",
-        "startedAt": "2026-12-30T05:19:28Z",
-        "updatedAt": "2026-12-30T05:20:13Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nochaos.org/actions/runs/52911899998",
+        "startedAt": "2026-12-31T05:54:59Z",
+        "updatedAt": "2026-12-31T05:56:24Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2360,10 +2360,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nolefturns.org/actions/runs/52686054778",
-        "startedAt": "2026-12-30T05:21:21Z",
-        "updatedAt": "2026-12-30T05:22:05Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nolefturns.org/actions/runs/52917200218",
+        "startedAt": "2026-12-31T06:37:53Z",
+        "updatedAt": "2026-12-31T06:38:39Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2378,9 +2378,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-npbandparents.org/actions/runs/52685771492",
-        "startedAt": "2026-12-30T05:19:15Z",
-        "updatedAt": "2026-12-30T05:19:59Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-npbandparents.org/actions/runs/52907658701",
+        "startedAt": "2026-12-31T05:19:27Z",
+        "updatedAt": "2026-12-31T05:20:14Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2395,9 +2395,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-npfan.org/actions/runs/52686260286",
-        "startedAt": "2026-12-30T05:22:54Z",
-        "updatedAt": "2026-12-30T05:23:46Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-npfan.org/actions/runs/52908101401",
+        "startedAt": "2026-12-31T05:23:02Z",
+        "updatedAt": "2026-12-31T05:25:06Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2412,9 +2412,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nu4children.org/actions/runs/52686110314",
-        "startedAt": "2026-12-30T05:21:47Z",
-        "updatedAt": "2026-12-30T05:22:42Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-nu4children.org/actions/runs/52907980136",
+        "startedAt": "2026-12-31T05:22:03Z",
+        "updatedAt": "2026-12-31T05:23:04Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2429,9 +2429,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-oakgrovecommunitycloset.org/actions/runs/52686027822",
-        "startedAt": "2026-12-30T05:21:08Z",
-        "updatedAt": "2026-12-30T05:21:53Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-oakgrovecommunitycloset.org/actions/runs/52907902505",
+        "startedAt": "2026-12-31T05:21:24Z",
+        "updatedAt": "2026-12-31T05:22:39Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2445,10 +2445,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ohiomtawest.org/actions/runs/52685769755",
-        "startedAt": "2026-12-30T05:19:14Z",
-        "updatedAt": "2026-12-30T05:20:00Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ohiomtawest.org/actions/runs/52917466553",
+        "startedAt": "2026-12-31T06:40:03Z",
+        "updatedAt": "2026-12-31T06:40:52Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2463,9 +2463,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-onlineimpacts.org/actions/runs/52685568996",
-        "startedAt": "2026-12-30T05:17:43Z",
-        "updatedAt": "2026-12-30T05:19:40Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-onlineimpacts.org/actions/runs/52907455837",
+        "startedAt": "2026-12-31T05:17:43Z",
+        "updatedAt": "2026-12-31T05:19:01Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2480,9 +2480,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationarts.com/actions/runs/52685945824",
-        "startedAt": "2026-12-30T05:20:33Z",
-        "updatedAt": "2026-12-30T05:21:02Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationarts.com/actions/runs/52907809015",
+        "startedAt": "2026-12-31T05:20:39Z",
+        "updatedAt": "2026-12-31T05:20:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2500,9 +2500,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationfullcircle.org/actions/runs/52685807465",
-        "startedAt": "2026-12-30T05:19:31Z",
-        "updatedAt": "2026-12-30T05:22:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationfullcircle.org/actions/runs/52907688142",
+        "startedAt": "2026-12-31T05:19:42Z",
+        "updatedAt": "2026-12-31T05:21:00Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2517,9 +2517,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationhomesforheroes.org/actions/runs/52685991022",
-        "startedAt": "2026-12-30T05:20:53Z",
-        "updatedAt": "2026-12-30T05:21:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-operationhomesforheroes.org/actions/runs/52907839369",
+        "startedAt": "2026-12-31T05:20:54Z",
+        "updatedAt": "2026-12-31T05:21:19Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2537,9 +2537,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-paaboosterclub.org/actions/runs/52685862966",
-        "startedAt": "2026-12-30T05:19:58Z",
-        "updatedAt": "2026-12-30T05:20:55Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-paaboosterclub.org/actions/runs/52907718357",
+        "startedAt": "2026-12-31T05:19:57Z",
+        "updatedAt": "2026-12-31T05:20:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2554,9 +2554,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-PAGboosters.org/actions/runs/52686201511",
-        "startedAt": "2026-12-30T05:22:27Z",
-        "updatedAt": "2026-12-30T05:23:16Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-PAGboosters.org/actions/runs/52908038745",
+        "startedAt": "2026-12-31T05:22:32Z",
+        "updatedAt": "2026-12-31T05:23:31Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2574,9 +2574,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-pantryforadaircounty.org/actions/runs/52686043877",
-        "startedAt": "2026-12-30T05:21:16Z",
-        "updatedAt": "2026-12-30T05:22:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-pantryforadaircounty.org/actions/runs/52907880385",
+        "startedAt": "2026-12-31T05:21:13Z",
+        "updatedAt": "2026-12-31T05:22:12Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2591,9 +2591,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-phoenixartsandadvocacy.org/actions/runs/52686381927",
-        "startedAt": "2026-12-30T05:23:50Z",
-        "updatedAt": "2026-12-30T05:25:12Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-phoenixartsandadvocacy.org/actions/runs/52908225267",
+        "startedAt": "2026-12-31T05:24:04Z",
+        "updatedAt": "2026-12-31T05:25:00Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2607,10 +2607,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-projectherinc.org/actions/runs/52686266913",
-        "startedAt": "2026-12-30T05:22:58Z",
-        "updatedAt": "2026-12-30T05:23:41Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-projectherinc.org/actions/runs/52913480788",
+        "startedAt": "2026-12-31T06:08:08Z",
+        "updatedAt": "2026-12-31T06:08:48Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2625,9 +2625,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ptpnpo.org/actions/runs/52686200011",
-        "startedAt": "2026-12-30T05:22:26Z",
-        "updatedAt": "2026-12-30T05:23:14Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ptpnpo.org/actions/runs/52908059925",
+        "startedAt": "2026-12-31T05:22:42Z",
+        "updatedAt": "2026-12-31T05:23:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2642,9 +2642,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ptuganda.org/actions/runs/52686117786",
-        "startedAt": "2026-12-30T05:21:50Z",
-        "updatedAt": "2026-12-30T05:23:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ptuganda.org/actions/runs/52907976737",
+        "startedAt": "2026-12-31T05:22:02Z",
+        "updatedAt": "2026-12-31T05:24:55Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2659,9 +2659,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-qtbb.org/actions/runs/52685850640",
-        "startedAt": "2026-12-30T05:19:52Z",
-        "updatedAt": "2026-12-30T05:20:49Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-qtbb.org/actions/runs/52907709106",
+        "startedAt": "2026-12-31T05:19:52Z",
+        "updatedAt": "2026-12-31T05:20:52Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2676,9 +2676,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-rebirthsdc.org/actions/runs/52686100422",
-        "startedAt": "2026-12-30T05:21:43Z",
-        "updatedAt": "2026-12-30T05:22:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-rebirthsdc.org/actions/runs/52907960860",
+        "startedAt": "2026-12-31T05:21:54Z",
+        "updatedAt": "2026-12-31T05:22:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2696,9 +2696,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-restoredradiancefoundation.org/actions/runs/52686005738",
-        "startedAt": "2026-12-30T05:20:59Z",
-        "updatedAt": "2026-12-30T05:21:40Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-restoredradiancefoundation.org/actions/runs/52907848691",
+        "startedAt": "2026-12-31T05:20:58Z",
+        "updatedAt": "2026-12-31T05:22:06Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2716,9 +2716,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-restoreohioswild.org/actions/runs/52686052993",
-        "startedAt": "2026-12-30T05:21:20Z",
-        "updatedAt": "2026-12-30T05:22:38Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-restoreohioswild.org/actions/runs/52907898419",
+        "startedAt": "2026-12-31T05:21:22Z",
+        "updatedAt": "2026-12-31T05:21:59Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2733,9 +2733,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ritualaztecainc.org/actions/runs/52686025482",
-        "startedAt": "2026-12-30T05:21:08Z",
-        "updatedAt": "2026-12-30T05:22:03Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ritualaztecainc.org/actions/runs/52907902279",
+        "startedAt": "2026-12-31T05:21:24Z",
+        "updatedAt": "2026-12-31T05:22:09Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2750,9 +2750,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-roottostem.org/actions/runs/52685820952",
-        "startedAt": "2026-12-30T05:19:38Z",
-        "updatedAt": "2026-12-30T05:20:26Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-roottostem.org/actions/runs/52907695630",
+        "startedAt": "2026-12-31T05:19:45Z",
+        "updatedAt": "2026-12-31T05:20:37Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2765,11 +2765,11 @@
       "state": "not-deployed",
       "smoke": {
         "status": "completed",
-        "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sackz.org/actions/runs/52686356645",
-        "startedAt": "2026-12-30T05:23:38Z",
-        "updatedAt": "2026-12-30T05:23:54Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sackz.org/actions/runs/52918232753",
+        "startedAt": "2026-12-31T06:46:05Z",
+        "updatedAt": "2026-12-31T06:46:06Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2782,14 +2782,14 @@
       "repo": "FFC-EX-safemap.org",
       "domain": "safemap.org",
       "cnameFile": "safemap.org",
-      "state": "passing",
+      "state": "unknown",
       "smoke": {
         "status": "completed",
-        "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-safemap.org/actions/runs/52686066723",
-        "startedAt": "2026-12-30T05:21:27Z",
-        "updatedAt": "2026-12-30T05:22:15Z"
+        "conclusion": "skipped",
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-safemap.org/actions/runs/52918647058",
+        "startedAt": "2026-12-31T06:49:27Z",
+        "updatedAt": "2026-12-31T06:49:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2804,9 +2804,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-savewatersaveplanet.org/actions/runs/52685548763",
-        "startedAt": "2026-12-30T05:17:34Z",
-        "updatedAt": "2026-12-30T05:18:23Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-savewatersaveplanet.org/actions/runs/52907437825",
+        "startedAt": "2026-12-31T05:17:34Z",
+        "updatedAt": "2026-12-31T05:18:25Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2821,9 +2821,26 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-scwcinc.org/actions/runs/52685963979",
-        "startedAt": "2026-12-30T05:20:41Z",
-        "updatedAt": "2026-12-30T05:21:36Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-scwcinc.org/actions/runs/52907837781",
+        "startedAt": "2026-12-31T05:20:53Z",
+        "updatedAt": "2026-12-31T05:21:42Z"
+      },
+      "smokeWorkflowState": "active",
+      "staleReason": null,
+      "failureIssue": null
+    },
+    {
+      "repo": "FFC-EX-seaquaculture.org",
+      "domain": null,
+      "cnameFile": null,
+      "state": "not-cutover",
+      "smoke": {
+        "status": "completed",
+        "conclusion": "success",
+        "event": "schedule",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-seaquaculture.org/actions/runs/52907716637",
+        "startedAt": "2026-12-31T05:19:56Z",
+        "updatedAt": "2026-12-31T05:21:26Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2838,9 +2855,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-seniorassistancemission.org/actions/runs/52686367825",
-        "startedAt": "2026-12-30T05:23:43Z",
-        "updatedAt": "2026-12-30T05:24:31Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-seniorassistancemission.org/actions/runs/52908214827",
+        "startedAt": "2026-12-31T05:23:59Z",
+        "updatedAt": "2026-12-31T05:24:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2855,9 +2872,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-setfreerecovery.org/actions/runs/52686383416",
-        "startedAt": "2026-12-30T05:23:50Z",
-        "updatedAt": "2026-12-30T05:24:12Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-setfreerecovery.org/actions/runs/52908217330",
+        "startedAt": "2026-12-31T05:24:00Z",
+        "updatedAt": "2026-12-31T05:24:38Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2875,9 +2892,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sf-vanguard.org/actions/runs/52685850760",
-        "startedAt": "2026-12-30T05:19:52Z",
-        "updatedAt": "2026-12-30T05:20:34Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sf-vanguard.org/actions/runs/52907714180",
+        "startedAt": "2026-12-31T05:19:55Z",
+        "updatedAt": "2026-12-31T05:20:13Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2894,10 +2911,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "failure",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-shawspousesclub.org/actions/runs/52685971907",
-        "startedAt": "2026-12-30T05:20:44Z",
-        "updatedAt": "2026-12-30T05:21:41Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-shawspousesclub.org/actions/runs/52912110709",
+        "startedAt": "2026-12-31T05:56:48Z",
+        "updatedAt": "2026-12-31T05:57:45Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2915,9 +2932,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-slopestohope.org/actions/runs/52686238986",
-        "startedAt": "2026-12-30T05:22:44Z",
-        "updatedAt": "2026-12-30T05:24:01Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-slopestohope.org/actions/runs/52908072141",
+        "startedAt": "2026-12-31T05:22:48Z",
+        "updatedAt": "2026-12-31T05:23:33Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2932,9 +2949,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-smlf.org/actions/runs/52686041641",
-        "startedAt": "2026-12-30T05:21:15Z",
-        "updatedAt": "2026-12-30T05:21:35Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-smlf.org/actions/runs/52907900699",
+        "startedAt": "2026-12-31T05:21:23Z",
+        "updatedAt": "2026-12-31T05:21:43Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2952,9 +2969,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-soulcap.org/actions/runs/52685669201",
-        "startedAt": "2026-12-30T05:18:28Z",
-        "updatedAt": "2026-12-30T05:19:55Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-soulcap.org/actions/runs/52907547799",
+        "startedAt": "2026-12-31T05:18:29Z",
+        "updatedAt": "2026-12-31T05:19:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2969,9 +2986,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-soulfoodwhangarei.org/actions/runs/52686062681",
-        "startedAt": "2026-12-30T05:21:25Z",
-        "updatedAt": "2026-12-30T05:22:16Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-soulfoodwhangarei.org/actions/runs/52907911420",
+        "startedAt": "2026-12-31T05:21:29Z",
+        "updatedAt": "2026-12-31T05:22:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -2986,9 +3003,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-southamptonfriends.org/actions/runs/52685982265",
-        "startedAt": "2026-12-30T05:20:49Z",
-        "updatedAt": "2026-12-30T05:21:50Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-southamptonfriends.org/actions/runs/52907845725",
+        "startedAt": "2026-12-31T05:20:57Z",
+        "updatedAt": "2026-12-31T05:21:51Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3003,9 +3020,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-southbaynonprofit.org/actions/runs/52686100879",
-        "startedAt": "2026-12-30T05:21:43Z",
-        "updatedAt": "2026-12-30T05:22:08Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-southbaynonprofit.org/actions/runs/52907949968",
+        "startedAt": "2026-12-31T05:21:48Z",
+        "updatedAt": "2026-12-31T05:22:31Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3023,9 +3040,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sporting2Impact.org/actions/runs/52685949306",
-        "startedAt": "2026-12-30T05:20:35Z",
-        "updatedAt": "2026-12-30T05:21:56Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sporting2Impact.org/actions/runs/52907820983",
+        "startedAt": "2026-12-31T05:20:45Z",
+        "updatedAt": "2026-12-31T05:22:05Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3040,9 +3057,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-SRRN.net/actions/runs/52686099424",
-        "startedAt": "2026-12-30T05:21:42Z",
-        "updatedAt": "2026-12-30T05:22:30Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-SRRN.net/actions/runs/52907965600",
+        "startedAt": "2026-12-31T05:21:56Z",
+        "updatedAt": "2026-12-31T05:23:14Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3056,10 +3073,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stepeople.org/actions/runs/52686085402",
-        "startedAt": "2026-12-30T05:21:36Z",
-        "updatedAt": "2026-12-30T05:22:58Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stepeople.org/actions/runs/52914694085",
+        "startedAt": "2026-12-31T06:17:45Z",
+        "updatedAt": "2026-12-31T06:19:08Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3074,9 +3091,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stepsforsmilesusa.org/actions/runs/52685963933",
-        "startedAt": "2026-12-30T05:20:41Z",
-        "updatedAt": "2026-12-30T05:21:52Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stepsforsmilesusa.org/actions/runs/52907825623",
+        "startedAt": "2026-12-31T05:20:47Z",
+        "updatedAt": "2026-12-31T05:21:47Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3091,9 +3108,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stocktonbrainboosters.org/actions/runs/52685655760",
-        "startedAt": "2026-12-30T05:18:22Z",
-        "updatedAt": "2026-12-30T05:19:05Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stocktonbrainboosters.org/actions/runs/52907519244",
+        "startedAt": "2026-12-31T05:18:14Z",
+        "updatedAt": "2026-12-31T05:18:53Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3108,9 +3125,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stylesbysheba.com/actions/runs/52685735437",
-        "startedAt": "2026-12-30T05:18:59Z",
-        "updatedAt": "2026-12-30T05:21:07Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-stylesbysheba.com/actions/runs/52907624102",
+        "startedAt": "2026-12-31T05:19:09Z",
+        "updatedAt": "2026-12-31T05:19:58Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3125,9 +3142,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sunaurbana.org/actions/runs/52686153123",
-        "startedAt": "2026-12-30T05:22:06Z",
-        "updatedAt": "2026-12-30T05:22:24Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-sunaurbana.org/actions/runs/52907968578",
+        "startedAt": "2026-12-31T05:21:58Z",
+        "updatedAt": "2026-12-31T05:24:00Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3145,9 +3162,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tamkeensports.org/actions/runs/52685874561",
-        "startedAt": "2026-12-30T05:20:03Z",
-        "updatedAt": "2026-12-30T05:20:52Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tamkeensports.org/actions/runs/52907725228",
+        "startedAt": "2026-12-31T05:20:01Z",
+        "updatedAt": "2026-12-31T05:20:49Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3162,9 +3179,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-teamwrangell.com/actions/runs/52686367763",
-        "startedAt": "2026-12-30T05:23:43Z",
-        "updatedAt": "2026-12-30T05:24:32Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-teamwrangell.com/actions/runs/52908221416",
+        "startedAt": "2026-12-31T05:24:02Z",
+        "updatedAt": "2026-12-31T05:25:39Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3179,9 +3196,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-teamwrangler.org/actions/runs/52686150033",
-        "startedAt": "2026-12-30T05:22:05Z",
-        "updatedAt": "2026-12-30T05:23:06Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-teamwrangler.org/actions/runs/52908004647",
+        "startedAt": "2026-12-31T05:22:15Z",
+        "updatedAt": "2026-12-31T05:23:29Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3196,9 +3213,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-technologymonastery.org/actions/runs/52685764683",
-        "startedAt": "2026-12-30T05:19:12Z",
-        "updatedAt": "2026-12-30T05:20:11Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-technologymonastery.org/actions/runs/52907641406",
+        "startedAt": "2026-12-31T05:19:18Z",
+        "updatedAt": "2026-12-31T05:20:18Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3215,10 +3232,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-technomonasteries.org/actions/runs/52685655601",
-        "startedAt": "2026-12-30T05:18:22Z",
-        "updatedAt": "2026-12-30T05:19:14Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-technomonasteries.org/actions/runs/52915502289",
+        "startedAt": "2026-12-31T06:24:14Z",
+        "updatedAt": "2026-12-31T06:25:15Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3232,10 +3249,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-theafghanistanaffairs.org/actions/runs/52686238273",
-        "startedAt": "2026-12-30T05:22:44Z",
-        "updatedAt": "2026-12-30T05:23:38Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-theafghanistanaffairs.org/actions/runs/52912546376",
+        "startedAt": "2026-12-31T06:00:35Z",
+        "updatedAt": "2026-12-31T06:01:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3250,9 +3267,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thebirf.org/actions/runs/52686092712",
-        "startedAt": "2026-12-30T05:21:39Z",
-        "updatedAt": "2026-12-30T05:22:33Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thebirf.org/actions/runs/52907935986",
+        "startedAt": "2026-12-31T05:21:41Z",
+        "updatedAt": "2026-12-31T05:22:47Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3267,9 +3284,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thebloomproject.org/actions/runs/52686056797",
-        "startedAt": "2026-12-30T05:21:22Z",
-        "updatedAt": "2026-12-30T05:21:41Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thebloomproject.org/actions/runs/52907925488",
+        "startedAt": "2026-12-31T05:21:36Z",
+        "updatedAt": "2026-12-31T05:22:03Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3286,10 +3303,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thecoreyvmoorejrinitiative.org/actions/runs/52686246309",
-        "startedAt": "2026-12-30T05:22:48Z",
-        "updatedAt": "2026-12-30T05:23:34Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thecoreyvmoorejrinitiative.org/actions/runs/52913841455",
+        "startedAt": "2026-12-31T06:10:56Z",
+        "updatedAt": "2026-12-31T06:11:44Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3309,7 +3326,7 @@
         "updatedAt": "2026-11-04T05:24:13Z"
       },
       "smokeWorkflowState": "active",
-      "staleReason": "latest smoke run is 1346h old (> 48h)",
+      "staleReason": "latest smoke run is 1370h old (> 48h)",
       "failureIssue": {
         "number": 115,
         "url": "https://github.com/FreeForCharity/FFC-EX-thecrookedhouse.net/issues/115"
@@ -3323,10 +3340,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thedeviators.org/actions/runs/52685980932",
-        "startedAt": "2026-12-30T05:20:48Z",
-        "updatedAt": "2026-12-30T05:21:33Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thedeviators.org/actions/runs/52914916967",
+        "startedAt": "2026-12-31T06:19:36Z",
+        "updatedAt": "2026-12-31T06:20:29Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3341,9 +3358,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/actions/runs/52685724269",
-        "startedAt": "2026-12-30T05:18:54Z",
-        "updatedAt": "2026-12-30T05:19:47Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-theeverythingproject.org/actions/runs/52907613746",
+        "startedAt": "2026-12-31T05:19:04Z",
+        "updatedAt": "2026-12-31T05:20:10Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3358,9 +3375,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thelastchancesanctuary.com/actions/runs/52685816312",
-        "startedAt": "2026-12-30T05:19:36Z",
-        "updatedAt": "2026-12-30T05:20:16Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thelastchancesanctuary.com/actions/runs/52907681092",
+        "startedAt": "2026-12-31T05:19:38Z",
+        "updatedAt": "2026-12-31T05:20:23Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3375,9 +3392,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thestudiovisit.org/actions/runs/52685888922",
-        "startedAt": "2026-12-30T05:20:09Z",
-        "updatedAt": "2026-12-30T05:20:46Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thestudiovisit.org/actions/runs/52907766673",
+        "startedAt": "2026-12-31T05:20:19Z",
+        "updatedAt": "2026-12-31T05:20:43Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3395,9 +3412,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thewayofyeshuaministries.org/actions/runs/52686158717",
-        "startedAt": "2026-12-30T05:22:08Z",
-        "updatedAt": "2026-12-30T05:23:05Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thewayofyeshuaministries.org/actions/runs/52908002558",
+        "startedAt": "2026-12-31T05:22:14Z",
+        "updatedAt": "2026-12-31T05:23:43Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3415,9 +3432,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thrivecollectionagency.org/actions/runs/52686062843",
-        "startedAt": "2026-12-30T05:21:25Z",
-        "updatedAt": "2026-12-30T05:22:24Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-thrivecollectionagency.org/actions/runs/52907927989",
+        "startedAt": "2026-12-31T05:21:37Z",
+        "updatedAt": "2026-12-31T05:22:40Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3432,9 +3449,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tpainepta.org/actions/runs/52686251096",
-        "startedAt": "2026-12-30T05:22:50Z",
-        "updatedAt": "2026-12-30T05:23:40Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tpainepta.org/actions/runs/52908102402",
+        "startedAt": "2026-12-31T05:23:03Z",
+        "updatedAt": "2026-12-31T05:24:10Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3449,9 +3466,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-transferca.org/actions/runs/52685904639",
-        "startedAt": "2026-12-30T05:20:15Z",
-        "updatedAt": "2026-12-30T05:20:56Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-transferca.org/actions/runs/52907757879",
+        "startedAt": "2026-12-31T05:20:15Z",
+        "updatedAt": "2026-12-31T05:20:56Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3466,9 +3483,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tribute-aviation.com/actions/runs/52686358823",
-        "startedAt": "2026-12-30T05:23:39Z",
-        "updatedAt": "2026-12-30T05:24:19Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tribute-aviation.com/actions/runs/52908203596",
+        "startedAt": "2026-12-31T05:23:53Z",
+        "updatedAt": "2026-12-31T05:24:51Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3483,9 +3500,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tribute-aviation.org/actions/runs/52686244863",
-        "startedAt": "2026-12-30T05:22:47Z",
-        "updatedAt": "2026-12-30T05:23:24Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-tribute-aviation.org/actions/runs/52908069271",
+        "startedAt": "2026-12-31T05:22:46Z",
+        "updatedAt": "2026-12-31T05:23:37Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3500,9 +3517,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-trinityucclewistown.org/actions/runs/52686245337",
-        "startedAt": "2026-12-30T05:22:47Z",
-        "updatedAt": "2026-12-30T05:23:11Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-trinityucclewistown.org/actions/runs/52908104762",
+        "startedAt": "2026-12-31T05:23:04Z",
+        "updatedAt": "2026-12-31T05:23:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3520,9 +3537,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-turksotx.org/actions/runs/52685682477",
-        "startedAt": "2026-12-30T05:18:34Z",
-        "updatedAt": "2026-12-30T05:19:36Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-turksotx.org/actions/runs/52907560968",
+        "startedAt": "2026-12-31T05:18:36Z",
+        "updatedAt": "2026-12-31T05:19:23Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3537,9 +3554,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-unitedcarnalescc.org/actions/runs/52685847787",
-        "startedAt": "2026-12-30T05:19:51Z",
-        "updatedAt": "2026-12-30T05:20:10Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-unitedcarnalescc.org/actions/runs/52907729228",
+        "startedAt": "2026-12-31T05:20:02Z",
+        "updatedAt": "2026-12-31T05:20:36Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3557,9 +3574,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vcof.org/actions/runs/52685737166",
-        "startedAt": "2026-12-30T05:18:59Z",
-        "updatedAt": "2026-12-30T05:20:10Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vcof.org/actions/runs/52907618675",
+        "startedAt": "2026-12-31T05:19:06Z",
+        "updatedAt": "2026-12-31T05:19:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3574,9 +3591,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-veteranscarecharity.org/actions/runs/52685958677",
-        "startedAt": "2026-12-30T05:20:38Z",
-        "updatedAt": "2026-12-30T05:21:30Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-veteranscarecharity.org/actions/runs/52907802286",
+        "startedAt": "2026-12-31T05:20:35Z",
+        "updatedAt": "2026-12-31T05:21:58Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3593,10 +3610,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-viewpointnorth.org/actions/runs/52685869080",
-        "startedAt": "2026-12-30T05:20:01Z",
-        "updatedAt": "2026-12-30T05:20:41Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-viewpointnorth.org/actions/runs/52915060330",
+        "startedAt": "2026-12-31T06:20:42Z",
+        "updatedAt": "2026-12-31T06:21:33Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3610,10 +3627,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vpmin.org/actions/runs/52685958210",
-        "startedAt": "2026-12-30T05:20:38Z",
-        "updatedAt": "2026-12-30T05:21:45Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vpmin.org/actions/runs/52913273230",
+        "startedAt": "2026-12-31T06:06:28Z",
+        "updatedAt": "2026-12-31T06:07:28Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3627,10 +3644,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vtyouthchat.org/actions/runs/52685982318",
-        "startedAt": "2026-12-30T05:20:49Z",
-        "updatedAt": "2026-12-30T05:21:32Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-vtyouthchat.org/actions/runs/52907912407",
+        "startedAt": "2026-12-31T05:21:29Z",
+        "updatedAt": "2026-12-31T05:22:39Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3644,10 +3661,10 @@
       "smoke": {
         "status": "completed",
         "conclusion": "success",
-        "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-wamhelp.org/actions/runs/52685924642",
-        "startedAt": "2026-12-30T05:20:24Z",
-        "updatedAt": "2026-12-30T05:21:16Z"
+        "event": "workflow_run",
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-wamhelp.org/actions/runs/52916093705",
+        "startedAt": "2026-12-31T06:29:07Z",
+        "updatedAt": "2026-12-31T06:29:57Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3662,9 +3679,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-wonderseedstudios.org/actions/runs/52685795077",
-        "startedAt": "2026-12-30T05:19:26Z",
-        "updatedAt": "2026-12-30T05:20:09Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-wonderseedstudios.org/actions/runs/52907656836",
+        "startedAt": "2026-12-31T05:19:26Z",
+        "updatedAt": "2026-12-31T05:20:15Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3679,9 +3696,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-youngfatherscare.org/actions/runs/52685720706",
-        "startedAt": "2026-12-30T05:18:52Z",
-        "updatedAt": "2026-12-30T05:19:29Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-youngfatherscare.org/actions/runs/52907585487",
+        "startedAt": "2026-12-31T05:18:49Z",
+        "updatedAt": "2026-12-31T05:19:52Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3696,9 +3713,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-yourexpressivearts.org/actions/runs/52686270423",
-        "startedAt": "2026-12-30T05:22:59Z",
-        "updatedAt": "2026-12-30T05:24:20Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-yourexpressivearts.org/actions/runs/52908105999",
+        "startedAt": "2026-12-31T05:23:04Z",
+        "updatedAt": "2026-12-31T05:24:16Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3713,9 +3730,9 @@
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ywm2.org/actions/runs/52685845643",
-        "startedAt": "2026-12-30T05:19:50Z",
-        "updatedAt": "2026-12-30T05:20:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-EX-ywm2.org/actions/runs/52907717111",
+        "startedAt": "2026-12-31T05:19:56Z",
+        "updatedAt": "2026-12-31T05:20:36Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3733,9 +3750,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template/actions/runs/52685959153",
-        "startedAt": "2026-12-30T05:20:39Z",
-        "updatedAt": "2026-12-30T05:21:25Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template/actions/runs/52907818142",
+        "startedAt": "2026-12-31T05:20:43Z",
+        "updatedAt": "2026-12-31T05:21:50Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
@@ -3750,9 +3767,9 @@
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
-        "runUrl": "https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/runs/52685942126",
-        "startedAt": "2026-12-30T05:20:32Z",
-        "updatedAt": "2026-12-30T05:21:17Z"
+        "runUrl": "https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/runs/52907812582",
+        "startedAt": "2026-12-31T05:20:40Z",
+        "updatedAt": "2026-12-31T05:21:46Z"
       },
       "smokeWorkflowState": "active",
       "staleReason": null,
