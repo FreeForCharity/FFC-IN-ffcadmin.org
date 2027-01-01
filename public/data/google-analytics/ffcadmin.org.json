@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T07:23:24Z",
+  "updatedAt": "2027-01-01T07:24:01Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,46 +10,46 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "578",
-    "newUsers": "546",
-    "sessions": "680",
-    "screenPageViews": "785",
-    "engagementRate": "0.19264705882352942",
-    "eventCount": "2291",
+    "activeUsers": "597",
+    "newUsers": "562",
+    "sessions": "705",
+    "screenPageViews": "809",
+    "engagementRate": "0.19432624113475178",
+    "eventCount": "2366",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "163"
+      "views": "171"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "67"
+      "views": "68"
     },
     {
       "path": "/site-owner/",
-      "views": "61"
+      "views": "63"
     },
     {
       "path": "/site-owner/common-edits/",
-      "views": "36"
+      "views": "33"
     },
     {
       "path": "/site-owner/training/",
-      "views": "34"
+      "views": "32"
+    },
+    {
+      "path": "/agentic-os/board/",
+      "views": "24"
     },
     {
       "path": "/guides/github-account/",
-      "views": "21"
+      "views": "22"
     },
     {
       "path": "/volunteer/",
       "views": "19"
-    },
-    {
-      "path": "/agentic-os/board/",
-      "views": "16"
     },
     {
       "path": "/sites-list/",
@@ -63,37 +63,33 @@
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "533"
+      "sessions": "545"
     },
     {
       "channel": "Organic Search",
-      "sessions": "111"
+      "sessions": "114"
     },
     {
       "channel": "Referral",
-      "sessions": "21"
+      "sessions": "27"
     },
     {
       "channel": "AI Assistant",
-      "sessions": "9"
+      "sessions": "10"
     },
     {
       "channel": "Organic Social",
-      "sessions": "5"
-    },
-    {
-      "channel": "Unassigned",
-      "sessions": "2"
+      "sessions": "8"
     }
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
-    "activeUsers": "578",
-    "newUsers": "546",
-    "sessions": "680",
-    "screenPageViews": "785",
-    "engagementRate": "0.19264705882352942",
-    "eventCount": "2291",
+    "activeUsers": "597",
+    "newUsers": "562",
+    "sessions": "705",
+    "screenPageViews": "809",
+    "engagementRate": "0.19432624113475178",
+    "eventCount": "2366",
     "keyEvents": "1"
   }
 }
