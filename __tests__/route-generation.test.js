@@ -369,6 +369,24 @@ describe('Route Generation Tests', () => {
     })
   })
 
+  describe('Site Owner Meta Muse Page', () => {
+    const pagePath = path.join(outDir, 'site-owner', 'meta-muse', 'index.html')
+
+    it('generates index.html with a self-canonical URL', () => {
+      expect(fs.existsSync(pagePath)).toBe(true)
+      const content = fs.readFileSync(pagePath, 'utf-8')
+      expect(content).toContain(
+        '<link rel="canonical" href="https://ffcadmin.org/site-owner/meta-muse/"/>'
+      )
+    })
+
+    it('says whose product Muse is and carries no referral link', () => {
+      const content = fs.readFileSync(pagePath, 'utf-8')
+      expect(content).toContain('product, not ours')
+      expect(content).not.toMatch(/muse\.ai\/join/)
+    })
+  })
+
   describe('Roadmap & Intake-Help Route Generation', () => {
     const roadmapRoutes = ['roadmap', 'roadmap/submit', 'roadmap/sponsor', 'roadmap/methodology']
     // /intake-help/ is retired: each URL is a noindex redirect page to the

@@ -1141,7 +1141,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Add Claude for development work',
         body: [
-          'For building and maintaining the charity’s website with an AI agent, you’ll also use **Claude**. See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for how FFC uses Claude, Codex, Gemini, or Copilot for code.',
+          'For building and maintaining the charity’s website with an AI agent, you’ll also use **Claude**. See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for how FFC uses Claude, Codex, Gemini, Copilot, or Muse for code.',
+          'Want to start free? **Meta Muse** connects to GitHub on its free plan, with a usage limit. See the **Meta Muse** guide (https://ffcadmin.org/site-owner/meta-muse/).',
         ],
         tip: 'Stuck on any FFC step? Your assistant is the fastest first answer — paste the step and ask it to explain.',
       },
@@ -2569,6 +2570,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'First: confirm everyone has maxed out personal AI',
         body: [
           'Before spending a cent at the org level, make sure each person is **actively using their individual AI account** (Gemini, Copilot, ChatGPT, or Claude — see the personal AI assistant guide) and genuinely hitting its limits. Founders included: stay on your personal account as long as it serves you.',
+          'For website edits on a free personal plan, see the **Meta Muse** guide (https://ffcadmin.org/site-owner/meta-muse/).',
           'Only proceed when individual accounts can no longer keep up **and** the charity is large enough that per-seat org pricing is worth it. Until then, this guide is something to plan for, not act on.',
         ],
         tip: 'Waiting is the money-saving default. Most small charities never need organizational AI — personal accounts carry them a long way.',

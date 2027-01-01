@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/' },
   title: 'Developer Environment Setup',
   description:
-    'Start developing for Free For Charity with the AI agent of your choice — Claude, OpenAI Codex, Google Gemini, or GitHub Copilot. The easiest path is your AI’s native desktop app; advanced developers move into VS Code or Google Antigravity. New here? We recommend Claude Pro with Claude Desktop and Claude Mobile.',
+    'Start developing for Free For Charity with the AI agent of your choice — Claude, OpenAI Codex, Google Gemini, GitHub Copilot, or Meta Muse. The easiest path is your AI’s native desktop app; advanced developers move into VS Code or Google Antigravity. New here? We recommend Claude Pro with Claude Desktop and Claude Mobile.',
   keywords:
-    'developer environment, AI agents, Claude, OpenAI Codex, Google Gemini, GitHub Copilot, Claude Desktop, Antigravity, VS Code, MCP servers, Free For Charity',
+    'developer environment, AI agents, Claude, OpenAI Codex, Google Gemini, GitHub Copilot, Meta Muse, Claude Desktop, Antigravity, VS Code, MCP servers, Free For Charity',
 }
 
 interface Agent {
@@ -61,6 +61,15 @@ const agents: Agent[] = [
     easiestHref: '/developer-environment-setup/vscode',
     advanced: [VSCODE],
     ifYouPay: 'Have GitHub Copilot? Use Copilot in VS Code.',
+  },
+  {
+    name: 'Meta Muse',
+    vendor: 'Meta',
+    easiest: 'Muse app (phone or computer)',
+    easiestHref: '/site-owner/meta-muse',
+    advanced: [],
+    advancedNote: 'best for small edits, not an IDE',
+    ifYouPay: 'Not paying for an AI? Start free with Muse.',
   },
 ]
 
@@ -304,25 +313,35 @@ export default function DeveloperEnvironmentSetupPage() {
                 <strong>Claude Desktop</strong> on your computer and <strong>Claude Mobile</strong>{' '}
                 on your phone. It is the gentlest on-ramp to the FFC workflow.
               </p>
+              <p className="text-sm text-emerald-900 mt-2">
+                Want to start free?{' '}
+                <Link
+                  href="/site-owner/meta-muse"
+                  className="font-semibold underline hover:text-emerald-950"
+                >
+                  Meta Muse
+                </Link>{' '}
+                connects to GitHub on its free plan, with a usage limit.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* The four primary AI agents */}
+        {/* The five primary AI agents */}
         <section className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ⚖️
             </span>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">The four primary AI agents</h2>
+              <h2 className="text-2xl font-bold text-gray-900">The five primary AI agents</h2>
               <p className="text-gray-600">
-                All four can do the job — pick by what you already have or prefer
+                All five can do the job — pick by what you already have or prefer
               </p>
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            Free For Charity supports four primary AI coding agents. In practice they{' '}
+            Free For Charity supports five primary AI agents. In practice they{' '}
             <strong>work almost the same</strong> for our purposes: you describe a change in plain
             English, the agent edits the code, runs the checks, and opens a pull request. The main
             difference is which app you sign in to and where it runs.
@@ -376,7 +395,13 @@ export default function DeveloperEnvironmentSetupPage() {
                           </Link>
                         </span>
                       ))}
-                      {a.advancedNote && <span className="text-gray-500"> ({a.advancedNote})</span>}
+                      {a.advancedNote && (
+                        <span className="text-gray-500">
+                          {a.advanced.length > 0
+                            ? ` (${a.advancedNote})`
+                            : `None (${a.advancedNote})`}
+                        </span>
+                      )}
                     </td>
                     <td className="p-3 border border-gray-200 text-gray-700">{a.ifYouPay}</td>
                   </tr>
@@ -550,9 +575,9 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">2.</span>
                   <span>
-                    An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, or GitHub
-                    Copilot. Every one has a free tier that is enough to start; upgrade to a paid
-                    tier only if and when you hit usage limits.
+                    An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, GitHub
+                    Copilot, or Meta Muse. Every one has a free tier that is enough to start;
+                    upgrade to a paid tier only if and when you hit usage limits.
                   </span>
                 </li>
               </ul>
@@ -594,11 +619,11 @@ export default function DeveloperEnvironmentSetupPage() {
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            MCP (Model Context Protocol) servers are small connectors that all four AI agents
-            understand. At a minimum, enable <strong>GitHub</strong>. Add{' '}
-            <strong>Playwright</strong> once you are working in an IDE and running browser tests. In
-            most apps these come as ready-made plugins or connectors — you rarely install anything
-            by hand; just ask your agent to enable what it needs.
+            MCP (Model Context Protocol) servers are small connectors that all five AI agents can
+            use. At a minimum, enable <strong>GitHub</strong>. Add <strong>Playwright</strong> once
+            you are working in an IDE and running browser tests. In most apps these come as
+            ready-made plugins or connectors — you rarely install anything by hand; just ask your
+            agent to enable what it needs.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">

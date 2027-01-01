@@ -538,6 +538,16 @@ export default function SiteOwnerPage() {
                   </Link>
                   .
                 </p>
+                <p className="mt-2 text-sm text-gray-700">
+                  Want to start free?{' '}
+                  <Link
+                    href="/site-owner/meta-muse"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    Use Meta Muse instead
+                  </Link>
+                  . Its free plan connects to GitHub and works from your phone, with a usage limit.
+                </p>
               </div>
             </li>
             <li className="flex items-start">
@@ -912,6 +922,15 @@ export default function SiteOwnerPage() {
                 Claude Desktop setup guide
               </Link>
               <span className="text-gray-500"> &mdash; the connection details, step by step</span>
+            </li>
+            <li>
+              <Link
+                href="/site-owner/meta-muse"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Meta Muse setup guide
+              </Link>
+              <span className="text-gray-500"> &mdash; the free option, on phone or computer</span>
             </li>
             <li>
               <Link href="/get-involved" className="text-teal-700 underline hover:text-teal-900">

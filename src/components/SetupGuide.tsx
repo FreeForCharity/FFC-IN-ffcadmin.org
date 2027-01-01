@@ -3,6 +3,25 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
+const OWN_PAGE = /(https:\/\/ffcadmin\.org\/[a-z0-9/-]*)/
+
+/** Turn full addresses of our own pages into links. */
+function linkOwnPages(text: string) {
+  return text.split(OWN_PAGE).map((part, i) =>
+    i % 2 === 1 ? (
+      <Link
+        key={i}
+        href={part.replace('https://ffcadmin.org', '')}
+        className="text-blue-600 underline hover:text-blue-800 break-words"
+      >
+        {part.replace('https://', '')}
+      </Link>
+    ) : (
+      part
+    )
+  )
+}
+
 /** Render inline **bold** segments without dangerouslySetInnerHTML. */
 function emphasize(text: string, keyPrefix: string) {
   return text.split('**').map((part, i) =>
@@ -11,7 +30,7 @@ function emphasize(text: string, keyPrefix: string) {
         {part}
       </strong>
     ) : (
-      <span key={`${keyPrefix}-${i}`}>{part}</span>
+      <span key={`${keyPrefix}-${i}`}>{linkOwnPages(part)}</span>
     )
   )
 }
