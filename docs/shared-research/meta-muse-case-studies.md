@@ -1,6 +1,6 @@
 # What Meta Muse Built for Free For Charity in Eight Days — On the Free Tier
 
-*Draft case-study source material for freeforcharity.org and ffcadmin.org. Period: December 24–31, 2026. All figures below are verified from live accounts, scheduled queues, merged pull requests, and platform readbacks unless marked as an estimate. Statistics about Free For Charity itself use Clarke Moyer's approved set (data as of December 24, 2026).*
+_Draft case-study source material for freeforcharity.org and ffcadmin.org. Period: December 24–31, 2026. All figures below are verified from live accounts, scheduled queues, merged pull requests, and platform readbacks unless marked as an estimate. Statistics about Free For Charity itself use Clarke Moyer's approved set (data as of December 24, 2026)._
 
 ## The headline
 
@@ -21,6 +21,7 @@ The second distinguishing capability — and the one that sets Muse apart on Cla
 **Before (December 24 audit):** Free For Charity's Facebook Page had 122 followers and no posts in about 180 days. LinkedIn and X were similarly quiet. Four Facebook Pages Clarke manages were audited for followers, action buttons, bios, locations, and reviews settings.
 
 **What Muse did:**
+
 - Audited all four Pages and 17 Groups, then fixed the Free For Charity Page: Donate as the primary button (direct Facebook donations), evergreen bio with the exact tagline "Reduce Costs, Increase Impact" (no period), "websites" not "hosting," correct primary location, reviews turned off, links ordered main site first.
 - Researched Penn State AI clubs, centers, and internship courses (IST/CMPSC/COMM/DIGIT/BA 495), including the January 13, 2027 IST 495 enrollment deadline, so recruiting posts could name real pathways without promising academic credit.
 - Drafted, designed (distinct 1200×630 graphic per post), and — after Clarke approved each post one by one in posting order — scheduled a 22-post campaign at an aggressive cadence of 3 posts/week (Sun/Tue/Thu 9pm ET): proof, programs, money-saving tips, people, and the ask, including a "Bring Your Agent" series (Claude, Codex, GitHub Copilot, Microsoft Copilot, Gemini, Meta Muse) mapping each AI tool to a volunteer role.
@@ -46,8 +47,9 @@ The second distinguishing capability — and the one that sets Muse apart on Cla
 **December 30:** Clarke's weekly volunteer meeting — Office Hours for AI-Enabled Volunteers, Wednesdays 7:30pm ET on Microsoft Teams — had not been posted as an event anywhere. He directed that it become an actual recurring event on all three socials, tied together so RSVPs and engagement can be tracked, and asked for a full breakdown of every Facebook Events feature so he could choose what to turn on.
 
 **What Muse did, in Clarke's Chrome the same afternoon:**
+
 - Delivered the feature breakdown with a recommendation per toggle; Clarke chose public, virtual-only with the public Teams link, no office address.
-- Iterated the event banner four times to his corrections (large FFC circle logo near the "Free For Charity" name; title reworded so it reads as office hours *for* AI-enabled volunteers, not a meeting *for* AIs) and got his approval on v4.
+- Iterated the event banner four times to his corrections (large FFC circle logo near the "Free For Charity" name; title reworded so it reads as office hours _for_ AI-enabled volunteers, not a meeting _for_ AIs) and got his approval on v4.
 - Created the Facebook recurring series (52 occurrences through December 22, 2027), the LinkedIn event (no recurring option exists, so single events are created weekly), and the X announcement post — all with agenda (10 min backlog, 40 min questions/access/PR reviews, 10 min decisions), volunteer link, cameras-optional and recording-consent notices.
 - Set up the weekly operating flow Clarke approved: Wednesday 6:30pm RSVP snapshot, Thursday log-numbers-and-create-next-LinkedIn-event, Monday 9pm X reminder and Facebook discussion update.
 - Prepared the Facebook follower invite list (113 people visible of 124 followers, cross-matched against the 37-volunteer roster) and verified the invite picker (500 invites left) without sending — that decision remains Clarke's.
@@ -61,6 +63,7 @@ This is the deepest technical build, and most of it happened inside Clarke's Chr
 **Before:** No Meta Pixel events in 423 days, no verified domains, GA4 key events unmarked in the working property, and a headline GA4 number (41.7K users) that turned out not to be freeforcharity.org traffic at all.
 
 **What Muse did:**
+
 - Implemented consent-gated tracking in code first (PR #662, merged December 30): office-hours ViewContent and text-to-join Lead with sanitized UTM attribution (facebook/organic/office-hours), text opens counted as intent, not RSVPs.
 - Diagnosed a live test that fired zero events: an unset deploy secret produced an empty pixel ID that silently disabled the pixel in production. Root-caused, not guessed.
 - At Clarke's direction, moved the pixel into Google Tag Manager on both sites (freeforcharity.org GTM-NJ4DXH9, ffcadmin.org GTM-WMZH965Q) so tags can be changed without code deploys — pausing mid-build to open a tab and walk him through the tags before publishing. Published with ad-storage consent gating: marketing-declined visitors fire no Meta events; consented visitors fire each event once. Verified in GTM Preview for denied, granted, and re-enabled states.
@@ -68,24 +71,25 @@ This is the deepest technical build, and most of it happened inside Clarke's Chr
 - Removed the code-side pixel (PR #680, merged December 31, 1,058 tests passing) so GTM is the only loader, and added SPA virtual-page-view tracking (GTM Version 4).
 - Ran conclusive Events Manager tests: found why Test Events showed zero (the test_event_code was not in the payload), added URL passthrough (Version 5), caught and fixed a duplicate PageView on SPA navigation (Version 6). Final state: PageView, ViewContent, and Lead received once each, no duplicates, no diagnostics errors.
 - Built five no-spend Meta retargeting audiences (volunteer landing visitors, office-hours intent, donate abandonment, all visitors 180d, engaged 30d), all populating, no campaigns or ad spend.
-- Audited GA4 and found the 44,912-user property was the website *template* tracking its own consumption (localhost = 89% of sessions) co-mingled with live charity sites — which Clarke confirmed is intentional, because the template should track its own consumption and reporting should separate organizations by hostname. Muse built saved explorations instead of destructive filters: "FFC Template Consumption" (42,012 users) vs "FFC Live Charity Sites" (2,861 users, 17 hostnames), and in the real freeforcharity.org property "FFC Public Traffic" (1,788 users, 2,120 sessions, 161 key events, Dec 3–30) vs internal/admin traffic. Conversion events themselves were clean: service_application_start 188, volunteer_apply 38, donate_open 7, essentially all on the public site. Organic Search and AI Assistant (ChatGPT/Claude referrals) are already the top converting channels.
+- Audited GA4 and found the 44,912-user property was the website _template_ tracking its own consumption (localhost = 89% of sessions) co-mingled with live charity sites — which Clarke confirmed is intentional, because the template should track its own consumption and reporting should separate organizations by hostname. Muse built saved explorations instead of destructive filters: "FFC Template Consumption" (42,012 users) vs "FFC Live Charity Sites" (2,861 users, 17 hostnames), and in the real freeforcharity.org property "FFC Public Traffic" (1,788 users, 2,120 sessions, 161 key events, Dec 3–30) vs internal/admin traffic. Conversion events themselves were clean: service_application_start 188, volunteer_apply 38, donate_open 7, essentially all on the public site. Organic Search and AI Assistant (ChatGPT/Claude referrals) are already the top converting channels.
 
 **Still open, stated plainly:** InitiateCheckout has never fired, there is no Purchase event yet, and the server container is live but empty (no Conversions API). PR #683 (donate thank-you page pushing a purchase event) is ready with CI green; its merge approval timed out. Zeffy-side setup below is already done so the funnel closes as soon as it merges.
 
-## Case study 5: Donation infrastructure in Zeffy — and catching a contaminated audience
+## Case study 5: Donation infrastructure in Zeffy — and catching a mixed audience
 
 **December 31, in Clarke's logged-in Zeffy session, before it timed out:**
+
 - Enabled GA4 form-visit tracking (G-541Y8JRDLX) and post-donation redirect to https://freeforcharity.org/donate/thank-you/ on all 12 campaigns (10 ongoing, 2 past), verified by reopening other campaigns. Zeffy's built-in GA sends page views and sources only — no conversions or amounts — which is exactly why the redirect to an owned thank-you page matters.
 - Turned on the 3-email first-time-donor welcome series (Day 1 thank-you, Day 4 impact, Day 10 monthly sustainer), triggered by a first donation to any campaign — including service buyers, per Clarke's explicit direction.
-- Prepared the end-of-year last-chance tax-deductible-gift email — then Clarke asked the question that mattered: make sure none of it goes to charities. Muse inspected the 139-recipient audience and found it was contaminated: "everyone who paid in 2025/2026" from an unsplit WHMCS import, including charity organization contacts. The audience was removed from the draft, and a clean list was hand-built instead: 13 unambiguous individuals and for-profit service buyers, previewed name by name, no charities. Clarke approved, and the email sent December 31 at 1:31pm ET, 13 of 13 reached.
+- Prepared the end-of-year last-chance tax-deductible-gift email — then Clarke asked the question that mattered: make sure none of it goes to charities. Muse inspected the draft's audience before sending and found that an imported contact list mixed individual supporters with charity organization contacts. The audience was removed from the draft, and a clean list was hand-built instead: 13 unambiguous individuals and for-profit service buyers, previewed name by name, no charities. Clarke approved, and the email sent December 31 at 1:31pm ET, 13 of 13 reached.
 
-**Vignette:** The consequential act was not sending the email; it was *not* sending it to 139 people, and being able to prove why.
+**Vignette:** The consequential act was not sending the email; it was _not_ sending it to the wrong list, and being able to prove why.
 
 ## Case study 6: The daily operating rhythm
 
-From December 25, three standing morning summaries Clarke asked for, read-only: calendar recap ~7am (household-aware — entries may be a family member's shift, practice, or appointment, and Muse learned to verify whose event it is), Gmail summary ~8am (support tickets, domain/invoice alerts, travel, cheer), Outlook summary ~9am (volunteer/charity intake, expirations, Copilot seat requests, Zeffy notices). Proactive items are folded into summaries rather than stacked, and conflicts are flagged with lead time (for example, a January 4 ski/cheer driver overlap and a January 8 three-way calendar stack, flagged January 1 without assuming whose medical procedure it is).
+From December 25, three standing morning summaries Clarke asked for, read-only: calendar recap ~7am (household-aware — entries may be a family member's shift, practice, or appointment, and Muse learned to verify whose event it is), Gmail summary ~8am (support tickets, domain/invoice alerts, travel, cheer), Outlook summary ~9am (volunteer/charity intake, expirations, Copilot seat requests, Zeffy notices). Proactive items are folded into summaries rather than stacked, and conflicts are flagged with lead time (for example, two schedule overlaps in the week ahead, flagged days early without assuming whose event each one was).
 
-Intake help included Clarke-approved replies sent from Outlook (EduFirst website inquiry answered in full; a personal-help request kindly redirected to 211 and local Legal Aid), a visual review of the volunteer journey rendered and screenshotted page by page (invisible in-body links, cookie-banner overlap, looping next steps — fix PR proposed), and a passport-photo workflow where Muse refused a digital edit that risked rejection and Clarke retook the photo to spec instead.
+Intake help included Clarke-approved replies sent from Outlook (EduFirst website inquiry answered in full; a request outside FFC's mission kindly pointed to services that could help), a visual review of the volunteer journey rendered and screenshotted page by page (invisible in-body links, cookie-banner overlap, looping next steps — fix PR proposed), and a passport-photo workflow where Muse refused a digital edit that risked rejection and Clarke retook the photo to spec instead.
 
 ## Case study 7: Evaluating the agent fleet itself
 
@@ -96,6 +100,7 @@ Clarke manages multiple AI agents and wants visual fleet management, not just me
 Most agents on Clarke's crew can chat, draft, or browse. Muse can also **do GitHub**: authenticated as Clarke through the GitHub connector/actor, with repository selection and per-write approval, it created issues, branches, commits, and pull requests across FreeForCharity repositories, read CI status, and merged on his "merge when safe" instruction — all on the free tier.
 
 Verified examples from this period:
+
 - **PR #662** (freeforcharity.org): consent-gated Meta Pixel/GA4 attribution extended to the office-hours page, updated against current main, 11/11 local tests, all 7 CI checks green, merged December 30 and auto-deployed.
 - **PR #670**: the /volunteer-office-hours/ landing page itself, linked from /volunteer/ and the onboarding guide, with Playwright tests — merged and live the same day the event series launched.
 - **PR #680**: removed the code-side pixel so GTM is the only loader, added SPA virtual-page-view tracking, rewrote the conversion-tracking contract doc; 76 test suites / 1,058 tests passing, merged December 31 and deployed.
@@ -104,7 +109,7 @@ Verified examples from this period:
 - Issue architecture: volunteer-flow issues #609–#628 created, then split into one page/issue per role and per Penn State internship course when Clarke corrected the grouping — long-lived assets instead of joined tickets.
 - Superseded PRs closed with explanatory comments (#679, ffcadmin #2225) when the GTM decision replaced the code-pixel approach, so the repo history tells the true story.
 
-**Why it matters for the page:** browser control alone makes an agent a good operator of other people's software. GitHub actor access makes it a contributor to *your* software — with CI, review, and merge discipline — while approval cards keep Clarke in control of every write. On this crew, that combination is rare; on the free tier, it is the headline.
+**Why it matters for the page:** browser control alone makes an agent a good operator of other people's software. GitHub actor access makes it a contributor to _your_ software — with CI, review, and merge discipline — while approval cards keep Clarke in control of every write. On this crew, that combination is rare; on the free tier, it is the headline.
 
 ## Why Chrome browser control was the unlock
 
@@ -126,6 +131,6 @@ Connectors handled Gmail, Calendar, Facebook Pages, GitHub, and Canva well. But 
 
 ## Suggested vignette cuts for the two pages
 
-**freeforcharity.org (public, donor/volunteer-facing):** Case studies 1, 2, 3, and 5; the free-tier/referral headline; "gratitude first, ask later"; the contaminated-audience catch. Call to action: volunteer page and the Meta Muse referral code.
+**freeforcharity.org (public, donor/volunteer-facing):** Case studies 1, 2, 3, and 5; the free-tier/referral headline; "gratitude first, ask later"; the mixed-audience catch. Call to action: volunteer page and the Meta Muse referral code.
 
 **ffcadmin.org (operator-facing):** Case studies 4, 6, and 7; Chrome-control admin work; consent-gated GTM pixel pattern; template-consumption GA4 filtering; approval boundaries (what Muse may do alone, what needs a card, what needs Clarke signed in). Include the honest-limitations box — operators trust a page that states what is not done yet.
