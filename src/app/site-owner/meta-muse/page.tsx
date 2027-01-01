@@ -322,8 +322,8 @@ export default function MetaMuseGuidePage() {
                 pick repositories, pick only your charity&apos;s site.
               </p>
               <p>
-                Whatever Muse does on GitHub is done as you, under your name, so the next step
-                matters.
+                Whatever Muse does on GitHub is done as you, under your name, so read each request
+                before you allow it.
               </p>
             </Step>
             <Step n={5} title="Check that it can see your site">
