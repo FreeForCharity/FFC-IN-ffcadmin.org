@@ -5,13 +5,54 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
-  title: 'Edit Your Charity Website with Meta Muse (Free Plan)',
+  title: 'Use Meta Muse for Charity Website Work (Free Plan)',
   description:
-    'Meta Muse is a free AI agent that connects to GitHub and can use a web browser. See how Free For Charity uses it, where it falls short of Claude, and how to make your first safe website edit.',
+    'Meta Muse is a free AI agent that connects to GitHub and can use a web browser. See real work it did for Free For Charity, where Claude suits better, and how to make your first safe website edit.',
   keywords:
-    'Meta Muse, free AI agent, Muse GitHub connector, Muse browser, edit charity website, nonprofit AI, Free For Charity, site owner',
+    'Meta Muse, free AI agent, Muse GitHub connector, Muse browser, edit charity website, nonprofit AI, Free For Charity, site owner, volunteer',
   alternates: { canonical: 'https://ffcadmin.org/site-owner/meta-muse/' },
 }
+
+const MAIN_SITE = 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org'
+
+/** Muse's work on FFC's own sites. Each one was checked against the public GitHub record. */
+const stories = [
+  {
+    title: 'It turned a plan into a to-do list',
+    need: 'We wanted pages for each volunteer role and internship, and had only the idea.',
+    did: 'Muse wrote up about 20 tasks on GitHub on December 24. Claude built the volunteer pages from them the same day.',
+    proof: [
+      { label: 'One of the tasks', href: `${MAIN_SITE}/issues/619` },
+      { label: 'The pages Claude built', href: `${MAIN_SITE}/pull/639` },
+    ],
+  },
+  {
+    title: 'It measured what works, with permission',
+    need: 'We wanted to see which social posts lead people to volunteer or give.',
+    did: 'Muse added code that tells Meta when a visitor clicks to volunteer or donate, but only if that visitor agreed to it. When we moved that job to Google Tag Manager, Muse took out the old code so nobody was counted twice.',
+    proof: [
+      { label: 'The first change', href: `${MAIN_SITE}/pull/662` },
+      { label: 'The clean-up', href: `${MAIN_SITE}/pull/680` },
+    ],
+  },
+  {
+    title: 'It gave donors a proper thank-you',
+    need: 'Donations finish with Zeffy, our donation service, so our own site never saw a gift go through.',
+    did: 'Muse built a thank-you page for donors to land on. It can record a gift’s amount, but not who gave it.',
+    proof: [{ label: 'The thank-you page change', href: `${MAIN_SITE}/pull/683` }],
+  },
+  {
+    title: 'It dropped its own work when the plan changed',
+    need: 'Muse had already written a similar change for this site when we chose Google Tag Manager instead.',
+    did: 'Muse closed its change unpublished and left a note saying why, so the next person can follow what happened.',
+    proof: [
+      {
+        label: 'The closed change and its note',
+        href: 'https://github.com/FreeForCharity/FFC-IN-ffcadmin.org/pull/2225',
+      },
+    ],
+  },
+]
 
 /** The day the Meta and GitHub pages linked below were last read. */
 const CHECKED_ON = 'January 1, 2027'
@@ -26,13 +67,12 @@ const META = {
   githubApp: 'https://github.com/apps/meta-muse-ai',
 }
 
-const MAIN_SITE = 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org'
 const ANB_CHANGES =
   'https://github.com/FreeForCharity/FFC-EX-anbministries.org/pulls?q=is%3Apr+is%3Amerged+created%3A2026-12-30..2027-01-01'
 
 const sections = [
   { id: 'right-for-you', title: 'Is Muse right for you?' },
-  { id: 'how-we-use-it', title: 'How we have been using it' },
+  { id: 'how-we-use-it', title: 'What Muse has done for us' },
   { id: 'set-up', title: 'Set up Muse' },
   { id: 'first-edit', title: 'Make your first safe edit' },
   { id: 'browser', title: 'Let Muse use a browser, carefully' },
@@ -152,12 +192,12 @@ export default function MetaMuseGuidePage() {
       <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">
-            Edit your charity&apos;s website with Meta Muse
+            Use Meta Muse for charity website work
           </h1>
           <p className="text-blue-50 text-lg max-w-3xl">
-            Muse is Meta&apos;s AI agent. On its free plan it connects to GitHub, where your website
-            lives, and it can use a web browser. That makes it a main option we support alongside
-            Claude, and the one to try first if you don&apos;t want to pay for an AI plan.
+            Muse is Meta&apos;s AI agent. On its free plan it connects to GitHub, where our charity
+            websites live, and it can use a web browser. That makes it a main option we support
+            alongside Claude, and the one to try first if you don&apos;t want to pay for an AI plan.
           </p>
           <p className="mt-4 text-sm text-blue-100 max-w-3xl">
             Muse is Meta&apos;s product, not ours, and Meta didn&apos;t write or endorse this page.
@@ -184,6 +224,21 @@ export default function MetaMuseGuidePage() {
         </nav>
 
         <Section id="right-for-you" title="Is Muse right for you?">
+          <ul className="space-y-2 text-gray-700 mb-4 list-disc ml-5">
+            <li>
+              <strong>If you run a charity&apos;s site,</strong> you can follow this whole guide
+              with your own website.
+            </li>
+            <li>
+              <strong>If you volunteer with us,</strong> you can use Muse to draft social posts or
+              get to know GitHub. It isn&apos;t cleared yet for volunteer work on a charity&apos;s
+              website, as the{' '}
+              <a href="#questions" className="text-blue-700 underline hover:text-blue-900">
+                quick answers
+              </a>{' '}
+              explain.
+            </li>
+          </ul>
           <p className="text-gray-700 mb-4">
             <strong>Choose Muse</strong> if you want to start free and mostly make small changes,
             like new hours, a photo or a fixed typo. <strong>Choose Claude</strong> if you can pay
@@ -221,52 +276,61 @@ export default function MetaMuseGuidePage() {
           </p>
         </Section>
 
-        <Section id="how-we-use-it" title="How we have been using it">
+        <Section id="how-we-use-it" title="What Muse has done for us">
           <p className="text-gray-700 mb-4">
-            These are real changes, and you can open each one on GitHub.
+            These are real jobs from December 24 to January 1. Each one has a public record on
+            GitHub that you can open.
           </p>
-          <ul className="space-y-4 text-sm text-gray-700 list-disc ml-5">
-            <li>
-              <strong>A charity updating its own site.</strong> A.N.B. Ministries used Muse for{' '}
-              <ExternalLink href={ANB_CHANGES}>more than 40 published changes</ExternalLink> between
-              December 30 and January 1. They include clearer phone links, a filter for local help
-              listings and a tidier phone layout.
-            </li>
-            <li>
-              <strong>Turning a plan into a to-do list.</strong> On December 24, Muse wrote up about
-              20 tasks for freeforcharity.org, mostly new volunteer and internship pages. Here is{' '}
-              <ExternalLink href={`${MAIN_SITE}/issues/619`}>one of them</ExternalLink>. Claude then
-              built <ExternalLink href={`${MAIN_SITE}/pull/639`}>the volunteer pages</ExternalLink>{' '}
-              from those tasks the same day.
-            </li>
-            <li>
-              <strong>Measuring what works.</strong> Muse added the code that{' '}
-              <ExternalLink href={`${MAIN_SITE}/pull/662`}>
-                counts volunteer sign-ups and donation clicks
-              </ExternalLink>
-              , and only for visitors who agree to it.
-            </li>
-            <li>
-              <strong>Drafting social posts.</strong> Our{' '}
-              <ExternalLink href="https://freeforcharity.org/volunteer/social-media/">
-                social media volunteers
-              </ExternalLink>{' '}
-              can draft with Muse, then rewrite until it sounds like the charity.
-            </li>
-          </ul>
-          <div className="mt-5 bg-amber-50 border-l-4 border-amber-500 p-4 rounded text-sm text-amber-900">
-            <strong>It doesn&apos;t always get it right the first time.</strong> Hours after that
-            counting code went live, Muse needed{' '}
-            <a
-              href={`${MAIN_SITE}/pull/680`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-medium hover:text-amber-950"
-            >
-              a second change
-            </a>{' '}
-            so visits weren&apos;t counted twice. That is why a person reads every change.
+          <div className="space-y-4">
+            <article className="border border-gray-200 rounded-lg p-4 text-sm text-gray-700">
+              <h3 className="font-bold text-gray-900 text-base mb-2">
+                It helped a charity update its own site
+              </h3>
+              <p>
+                A.N.B. Ministries used Muse for{' '}
+                <ExternalLink href={ANB_CHANGES}>more than 40 published changes</ExternalLink>{' '}
+                between December 30 and January 1. They include clearer phone links, a filter for
+                local help listings and a tidier phone layout.
+              </p>
+            </article>
+            {stories.map((story) => (
+              <article
+                key={story.title}
+                className="border border-gray-200 rounded-lg p-4 text-sm text-gray-700"
+              >
+                <h3 className="font-bold text-gray-900 text-base mb-2">{story.title}</h3>
+                <p className="mb-2">
+                  <strong>What we needed:</strong> {story.need}
+                </p>
+                <p className="mb-2">
+                  <strong>What Muse did:</strong> {story.did}
+                </p>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                  {story.proof.map((link) => (
+                    <li key={link.href}>
+                      <ExternalLink href={link.href}>{link.label}</ExternalLink>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
+          <div className="mt-5 bg-amber-50 border-l-4 border-amber-500 p-4 rounded text-sm text-amber-900">
+            <h3 className="font-bold mb-2">How the work got done</h3>
+            <p>
+              Muse connects to GitHub through Meta&apos;s app and works under the name of the person
+              who connected it. It writes each change on a separate copy of the site, and GitHub
+              tests that copy. Nothing goes live until the change is merged, so a person should read
+              it first.
+            </p>
+          </div>
+          <p className="mt-4 text-sm text-gray-700">
+            Muse can help with words too. Our{' '}
+            <ExternalLink href="https://freeforcharity.org/volunteer/social-media/">
+              social media volunteers
+            </ExternalLink>{' '}
+            can draft posts with it, then rewrite until they sound like the charity.
+          </p>
         </Section>
 
         <Section id="set-up" title="Set up Muse">
