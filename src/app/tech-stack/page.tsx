@@ -5,9 +5,9 @@ import NonprofitCallout from '@/components/NonprofitCallout'
 import { SUPPORT_ESCALATION, SUPPORT_LINE } from '@/data/charity-messaging'
 
 export const metadata: Metadata = {
-  title: 'Technology Stack',
+  title: 'How FFC Runs Its Own Systems',
   description:
-    'Our full technology stack: Next.js, React, Tailwind CSS, GitHub Pages, Cloudflare, and Microsoft 365. Learn the tools FFC volunteers use to build nonprofit websites.',
+    'The systems Free For Charity itself runs on: Next.js, React, Tailwind CSS, GitHub Pages, Cloudflare, and Microsoft 365. Learn the tools FFC volunteers use to build nonprofit websites.',
   keywords:
     'nonprofit technology, charity websites, GitHub Pages, Next.js, React, Cloudflare, volunteer web development',
   alternates: { canonical: 'https://ffcadmin.org/tech-stack/' },
@@ -34,7 +34,7 @@ export default function TechStack() {
                 d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
               />
             </svg>
-            <h1 className="text-3xl md:text-4xl font-bold">Technology Stack Documentation</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">How FFC runs its own systems</h1>
           </div>
           <p className="text-blue-100 text-sm">
             <span className="font-semibold">Version:</span> 1.0 |{' '}
@@ -45,6 +45,16 @@ export default function TechStack() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <p className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-gray-900">
+          <strong>Looking for tools for your charity?</strong> See the{' '}
+          <a
+            href="https://freeforcharity.org/techstack/"
+            className="text-blue-700 underline hover:text-blue-900"
+          >
+            Free For Charity tech stack
+          </a>
+          . This page is the record of what FFC itself runs.
+        </p>
         <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
@@ -1107,7 +1117,7 @@ export default function TechStack() {
           <div className="mt-12 pt-6 border-t bg-blue-50 -mx-6 md:-mx-8 px-6 md:px-8 py-6 rounded-b-xl">
             <div className="text-center text-gray-700">
               <p className="font-semibold text-lg mb-2">
-                Free For Charity — Technology Stack Documentation
+                Free For Charity: how we run our own systems
               </p>
               <p className="text-sm">
                 For questions or support, please open a support ticket or contact Clarke Moyer at{' '}

@@ -804,7 +804,7 @@ export default function DeveloperEnvironmentSetupPage() {
             <ul className="space-y-2 text-sm text-gray-700">
               <li>
                 <Link href="/tech-stack" className="text-blue-600 underline hover:text-blue-800">
-                  FFC Tech Stack
+                  How FFC runs its own systems
                 </Link>
                 <span className="text-gray-500"> &mdash; what powers every FFC site</span>
               </li>

@@ -54,6 +54,14 @@ test.describe('Smoke Tests', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
+  test('the other spelling, /techstack/, lands on the same page', async ({ page }) => {
+    await page.goto('/techstack/')
+    await page.waitForURL('**/tech-stack/')
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'How FFC runs its own systems' })
+    ).toBeVisible()
+  })
+
   test('training plan page loads', async ({ page }) => {
     await page.goto('/training-plan/')
     await expect(page.getByRole('heading', { name: 'Operation Digital Sovereignty' })).toBeVisible()

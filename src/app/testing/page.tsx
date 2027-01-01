@@ -899,9 +899,9 @@ export default function Testing() {
               </Link>{' '}
               or explore our{' '}
               <Link href="/tech-stack" className="text-blue-600 hover:underline">
-                Tech Stack
-              </Link>
-              .
+                How FFC runs its own systems
+              </Link>{' '}
+              page.
             </p>
           </div>
         </div>

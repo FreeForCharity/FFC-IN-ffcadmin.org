@@ -356,7 +356,7 @@ export default function GetInvolved() {
                 href="/tech-stack"
                 className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm"
               >
-                View Tech Stack
+                How FFC Runs Its Systems
               </Link>
               <Link
                 href="/documentation"
