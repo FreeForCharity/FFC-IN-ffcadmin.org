@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/site-owner/meta-muse/' },
 }
 
+const ANTHROPIC = {
+  pricing: 'https://claude.com/pricing',
+  github: 'https://claude.com/docs/connectors/github',
+}
+
 const MAIN_SITE = 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org'
 
 /** Muse's work on FFC's own sites. Each one was checked against the public GitHub record. */
@@ -54,7 +59,7 @@ const stories = [
   },
 ]
 
-/** The day the Meta and GitHub pages linked below were last read. */
+/** The day the Meta, GitHub and Anthropic pages linked below were last read. */
 const CHECKED_ON = 'January 1, 2027'
 
 const META = {
@@ -89,12 +94,13 @@ const comparison = [
   {
     topic: 'Editing your site',
     muse: 'Connects to GitHub and proposes changes for you to read.',
-    claude: 'Does the same, and our guides were written for it.',
+    claude:
+      'Does the same on a paid plan, and our guides were written for it. On the free plan, its built-in GitHub connection only reads your files.',
   },
   {
     topic: 'Using a browser',
     muse: 'Has its own browser inside the chat. You can watch it or take over.',
-    claude: 'Can use your Chrome through an extension.',
+    claude: 'Can use your Chrome through an extension, on a paid plan.',
   },
   {
     topic: 'Big jobs',
@@ -264,8 +270,11 @@ export default function MetaMuseGuidePage() {
           <p className="mt-4 text-sm text-gray-700">
             Muse works in a phone app, on a computer and in WhatsApp. It isn&apos;t available in
             every country yet. Meta lists its{' '}
-            <ExternalLink href={META.plans}>plans and who can use them</ExternalLink>. For Claude,
-            see our{' '}
+            <ExternalLink href={META.plans}>plans and who can use them</ExternalLink>. Anthropic
+            lists{' '}
+            <ExternalLink href={ANTHROPIC.pricing}>what each Claude plan includes</ExternalLink> and{' '}
+            <ExternalLink href={ANTHROPIC.github}>what its GitHub connection can read</ExternalLink>
+            . To set Claude up, see our{' '}
             <Link
               href="/developer-environment-setup/claude-desktop"
               className="text-blue-700 underline hover:text-blue-900"

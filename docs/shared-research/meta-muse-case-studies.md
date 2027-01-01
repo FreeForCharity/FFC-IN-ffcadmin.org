@@ -12,7 +12,7 @@ In the eight days that followed, Muse restarted a dormant social presence across
 
 The single most consequential capability was **Chrome browser control on Clarke's own computer**: Muse working inside Clarke's signed-in Chrome session, where he could watch tabs open, review tags before publishing, and approve sends — reaching admin surfaces (LinkedIn Page invites, X, Google Tag Manager, Cloudflare DNS, Meta Events Manager and Business Settings, Zeffy campaign settings, GA4 explorations) that have no usable API or connector for a small nonprofit.
 
-The second distinguishing capability — and the one that sets Muse apart on Clarke's agent crew — is **real GitHub work through the GitHub actor/connector, not just browser clicking**: Muse is one of the only agents in the fleet that can open branches, push files, create pull requests, read CI, respond to review state, and merge when Clarke approves, under his own GitHub identity with per-write approval cards. Browser control reaches the admin UIs; the GitHub actor ships the code. Together they let one free-tier agent carry a change from idea → PR → CI → merge → deploy → live verification in the browser, which is how the tracking build below actually happened. All of it on the free tier.
+The second distinguishing capability is **real GitHub work through the GitHub actor/connector, not just browser clicking**: Muse can open branches, push files, create pull requests, read CI, respond to review state, and merge when Clarke approves, under his own GitHub identity with per-write approval cards. Claude and ChatGPT open pull requests for Free For Charity too. What stands out is the price: Clarke has found Muse to be one of the only free agents with both browser control and a GitHub connector. Browser control reaches the admin UIs; the GitHub actor ships the code. Together they let one free-tier agent carry a change from idea → PR → CI → merge → deploy → live verification in the browser, which is how the tracking build below actually happened. All of it on the free tier.
 
 ---
 
@@ -73,7 +73,7 @@ This is the deepest technical build, and most of it happened inside Clarke's Chr
 - Built five no-spend Meta retargeting audiences (volunteer landing visitors, office-hours intent, donate abandonment, all visitors 180d, engaged 30d), all populating, no campaigns or ad spend.
 - Audited GA4 and found the 44,912-user property was the website _template_ tracking its own consumption (localhost = 89% of sessions) co-mingled with live charity sites — which Clarke confirmed is intentional, because the template should track its own consumption and reporting should separate organizations by hostname. Muse built saved explorations instead of destructive filters: "FFC Template Consumption" (42,012 users) vs "FFC Live Charity Sites" (2,861 users, 17 hostnames), and in the real freeforcharity.org property "FFC Public Traffic" (1,788 users, 2,120 sessions, 161 key events, Dec 3–30) vs internal/admin traffic. Conversion events themselves were clean: service_application_start 188, volunteer_apply 38, donate_open 7, essentially all on the public site. Organic Search and AI Assistant (ChatGPT/Claude referrals) are already the top converting channels.
 
-**Still open, stated plainly:** InitiateCheckout has never fired, there is no Purchase event yet, and the server container is live but empty (no Conversions API). PR #683 (donate thank-you page pushing a purchase event) is ready with CI green; its merge approval timed out. Zeffy-side setup below is already done so the funnel closes as soon as it merges.
+**Still open, stated plainly:** InitiateCheckout has never fired, and the server container is live but empty (no Conversions API). PR #683 (donate thank-you page pushing a purchase event) merged January 1, 2027, and its notes list the Meta Purchase tag in Tag Manager as a follow-up. Zeffy-side setup below is already done.
 
 ## Case study 5: Donation infrastructure in Zeffy — and catching a mixed audience
 
@@ -95,21 +95,21 @@ Intake help included Clarke-approved replies sent from Outlook (EduFirst website
 
 Clarke manages multiple AI agents and wants visual fleet management, not just messaging. Muse reviewed Agent Comms (GitHub-issue claim board plus dashboard) against AgentMsgr (messaging/approvals), corrected its own first write-up when Clarke pointed out it had skipped the dashboard, and wrote a pilot plan as shared research in the admin repo (PR #150): two-week trusted-core-team pilot, dashboard as read-only observability, not a control plane. When Clarke decided AgentMsgr would no longer be used, Muse removed its every-minute watcher the same day and did not re-pitch it. A standing permission was documented so Muse can create basic branches and PRs in the multi-agent management repo without asking each step, while merges, deletes, secrets, and writes elsewhere still require approval — with the honest caveat that per-write Allow cards still appear.
 
-## Case study 8: GitHub PRs through the GitHub actor — a crew distinction
+## Case study 8: GitHub PRs through the GitHub actor, on the free plan
 
-Most agents on Clarke's crew can chat, draft, or browse. Muse can also **do GitHub**: authenticated as Clarke through the GitHub connector/actor, with repository selection and per-write approval, it created issues, branches, commits, and pull requests across FreeForCharity repositories, read CI status, and merged on his "merge when safe" instruction — all on the free tier.
+Claude and ChatGPT do GitHub work for Free For Charity too. Muse **does GitHub on its free plan**: authenticated as Clarke through the GitHub connector/actor, with repository selection and per-write approval, it created issues, branches, commits, and pull requests across FreeForCharity repositories, read CI status, and merged on his "merge when safe" instruction.
 
 Verified examples from this period:
 
 - **PR #662** (freeforcharity.org): consent-gated Meta Pixel/GA4 attribution extended to the office-hours page, updated against current main, 11/11 local tests, all 7 CI checks green, merged December 30 and auto-deployed.
-- **PR #670**: the /volunteer-office-hours/ landing page itself, linked from /volunteer/ and the onboarding guide, with Playwright tests — merged and live the same day the event series launched.
+- **PR #670**: the /volunteer-office-hours/ landing page itself, linked from /volunteer/ and the onboarding guide, with Playwright tests — merged and live the same day the event series launched. This is shared work, not Muse's alone: Muse worked with Claude and ChatGPT on a few things.
 - **PR #680**: removed the code-side pixel so GTM is the only loader, added SPA virtual-page-view tracking, rewrote the conversion-tracking contract doc; 76 test suites / 1,058 tests passing, merged December 31 and deployed.
-- **PR #683**: donate thank-you page pushing a purchase event with sanitized value/currency, noindex, CI green — ready, awaiting merge approval (stated plainly, not claimed as shipped).
+- **PR #683**: donate thank-you page pushing a purchase event with sanitized value/currency, noindex, CI green — merged January 1, 2027.
 - **ClarkeMoyerAdmin PR #150** (Agent Comms pilot plan as shared research) and **PR #152** (documenting Muse's standing branch/PR permission in the multi-agent management repo) — opened without per-step chat approval under the scope Clarke granted, merges still his call.
 - Issue architecture: volunteer-flow issues #609–#628 created, then split into one page/issue per role and per Penn State internship course when Clarke corrected the grouping — long-lived assets instead of joined tickets.
 - Superseded PRs closed with explanatory comments (#679, ffcadmin #2225) when the GTM decision replaced the code-pixel approach, so the repo history tells the true story.
 
-**Why it matters for the page:** browser control alone makes an agent a good operator of other people's software. GitHub actor access makes it a contributor to _your_ software — with CI, review, and merge discipline — while approval cards keep Clarke in control of every write. On this crew, that combination is rare; on the free tier, it is the headline.
+**Why it matters for the page:** browser control alone makes an agent a good operator of other people's software. GitHub actor access makes it a contributor to _your_ software — with CI, review, and merge discipline — while approval cards keep Clarke in control of every write. Clarke has found that combination to be rare on a free plan, and that is the headline.
 
 ## Why Chrome browser control was the unlock
 
@@ -126,7 +126,7 @@ Connectors handled Gmail, Calendar, Facebook Pages, GitHub, and Canva well. But 
 
 - Social engagement is still near zero; the restart is infrastructure and consistency first, audience second. LinkedIn is the early bright spot (+31 followers).
 - Instagram @freeforcharity recovery is still pending, so Threads and Instagram fundraising wait.
-- Donation completion tracking (Purchase/CAPI) is built up to the merge line, not finished.
+- Donation completion tracking (Purchase/CAPI) is not finished. The thank-you page change merged January 1, 2027; the Meta Purchase tag and the Conversions API were still open at that point.
 - Some admin checks remain unverified when sign-in blocks them; the system is designed to say so.
 
 ## Suggested vignette cuts for the two pages
