@@ -89,7 +89,7 @@ This is the deepest technical build, and most of it happened inside Clarke's Chr
 
 From December 25, three standing morning summaries Clarke asked for, read-only: calendar recap ~7am (the calendar is shared, so Muse learned to check whose event each entry is), Gmail summary ~8am (support tickets, domain/invoice alerts), Outlook summary ~9am (volunteer/charity intake, expirations, Copilot seat requests, Zeffy notices). Proactive items are folded into summaries rather than stacked, and conflicts are flagged with lead time (for example, two schedule overlaps in the week ahead, flagged days early without assuming whose event each one was).
 
-Intake help included Clarke-approved replies sent from Outlook (a website inquiry answered in full; a request outside FFC's mission kindly pointed to services that could help), a visual review of the volunteer journey rendered and screenshotted page by page (invisible in-body links, cookie-banner overlap, looping next steps — fix PR proposed), and a case where Muse declined a shortcut that could have led to a rejected submission, and suggested redoing the step properly instead.
+Intake help included Clarke-approved replies sent from Outlook (a website inquiry answered in full; a request outside FFC's mission kindly pointed to services that could help), a visual review of the volunteer journey rendered and screenshotted page by page (invisible in-body links, cookie-banner overlap, looping next steps — fix PR proposed), and a case where Muse declined a shortcut that could have led to a rejected submission, and Clarke redid the step properly instead.
 
 ## Case study 7: Evaluating the agent fleet itself
 
