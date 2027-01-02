@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { FFC_SMS_DISPLAY, FFC_SMS_HREF, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 export const metadata: Metadata = {
   title: 'MOVSM for Military Volunteers',
@@ -193,10 +194,13 @@ export default function MovsmPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Get started</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <a
-              href="sms:520-222-8104"
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-6 py-3 bg-slate-800 text-white rounded-lg font-semibold hover:bg-slate-700 transition-colors text-sm"
             >
-              Text FFC to get started
+              Sign up to volunteer
+              <span className="sr-only"> (opens our Zeffy form in a new tab)</span>
             </a>
             <Link
               href="/volunteer/military-volunteers"
@@ -206,8 +210,12 @@ export default function MovsmPage() {
             </Link>
           </div>
           <p className="text-sm text-gray-700">
-            New here? Text <strong>Clarke Moyer at (520) 222-8104</strong> to become a volunteer.
-            Already active? Collaborate with the team in <strong>Microsoft Teams</strong>. Many
+            New here? Sign up on the form above and choose{' '}
+            <strong>Military Volunteer (MOVSM)</strong>. Questions first? Text Clarke Moyer at{' '}
+            <a href={FFC_SMS_HREF} className="whitespace-nowrap text-blue-600 underline">
+              {FFC_SMS_DISPLAY}
+            </a>
+            . Already active? Collaborate with the team in <strong>Microsoft Teams</strong>. Many
             volunteers also find us through{' '}
             <a
               href="https://taprootfoundation.org/"

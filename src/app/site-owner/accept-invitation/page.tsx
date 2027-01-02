@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { FIRST_GROUP_SENTENCE, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
@@ -243,7 +244,7 @@ export default function AcceptInvitationPage() {
           <p className="text-sm text-gray-700 mb-3">
             Every volunteer joins, even if you never edit a website, because our shared task list is
             there. We also give volunteers access by group, and GitHub only lets members into a
-            group. It costs nothing.
+            group. {FIRST_GROUP_SENTENCE} It costs nothing.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
             <li>
@@ -269,7 +270,17 @@ export default function AcceptInvitationPage() {
             </li>
           </ol>
           <p className="text-sm text-gray-700 mt-3">
-            The invitation lasts 7 days. If yours has ended or never came, text Clarke at{' '}
+            Haven&apos;t signed up yet? Use our{' '}
+            <a
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              volunteer form
+            </a>
+            , and give us your GitHub username there. The invitation lasts 7 days. If you signed up
+            and yours has ended or never came, text Clarke at{' '}
             <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
               (520)&nbsp;222-8104
             </a>{' '}

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import NonprofitCallout from '@/components/NonprofitCallout'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 import { VOLUNTEER_ROLES } from '@/data/volunteer-roles'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/get-involved/' },
@@ -21,10 +22,10 @@ const steps = [
   },
   {
     number: '2',
-    title: 'Join Our GitHub Organization',
-    href: '/site-owner/accept-invitation/#organization',
+    title: 'Sign Up and Join Our GitHub',
+    href: VOLUNTEER_FORM_URL,
     description:
-      'Text us your name and GitHub username, then accept the invitation GitHub emails you. Every volunteer joins, even if you never edit a website, because our shared task list is there. It costs nothing.',
+      'Fill in our volunteer form with your GitHub username and the role you want, then accept the invitation GitHub emails you. Every volunteer joins our GitHub organization, even if you never edit a website, because our shared task list is there. It costs nothing.',
   },
   {
     number: '3',

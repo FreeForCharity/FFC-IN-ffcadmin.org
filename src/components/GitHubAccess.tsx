@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { TicketOrEmail } from '@/components/SupportOrder'
+import { FIRST_GROUP_SENTENCE, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 /**
  * GitHubAccess says how a reader gets access before their AI agent can send a
@@ -46,9 +47,9 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
           <Link href="/site-owner/accept-invitation#organization" className={link}>
             invitation to join
           </Link>
-          . Joining doesn&apos;t let you change every site. Until we add you to a group for a site,
-          your agent works in your own copy of it, called a fork, and sends the change back as a
-          pull request. Make that copy once, before you connect your agent: open{' '}
+          . Joining doesn&apos;t let you change every site. {FIRST_GROUP_SENTENCE} That copy is
+          called a fork, and your agent sends the change back from it as a pull request. Make that
+          copy once, before you connect your agent: open{' '}
           <a
             href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org"
             target="_blank"
@@ -69,13 +70,17 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
         </li>
       </ul>
       <p>
-        <strong>No invitation yet?</strong> Text your GitHub username to Clarke at{' '}
+        <strong>No invitation yet?</strong> If you volunteer, sign up on our{' '}
+        <a href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer" className={link}>
+          volunteer form
+        </a>{' '}
+        with your GitHub username. If you manage only your own charity&apos;s site, or you signed up
+        and nothing came, text your username to Clarke at{' '}
         <a href="sms:520-222-8104" className={link}>
           (520)&nbsp;222-8104
         </a>
-        , and say which path is yours. An invitation lasts 7 days. Sign in to GitHub as that
-        username before you open it. If you see a 404 page, you are signed out or in another
-        account.
+        . An invitation lasts 7 days. Sign in to GitHub as that username before you open it. If you
+        see a 404 page, you are signed out or in another account.
       </p>
       <p>
         An agent that runs in the cloud, not on your computer, also needs its company&apos;s GitHub

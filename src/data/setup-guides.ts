@@ -166,7 +166,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Tell FFC your username',
         body: [
-          'Send your **GitHub username** to FFC (text Clarke Moyer at (520) 222-8104) so we can invite you.',
+          'Give us your **GitHub username** so we can invite you. If you volunteer, enter it on the sign-up form on our [volunteer page](/volunteer). If you manage only your own charity’s site, text it to Clarke Moyer at (520) 222-8104.',
           '**If you manage only your own charity’s site**, we add you to your website’s repository as a maintainer, and you accept one invitation. You don’t need to join anything else.',
           '**If you volunteer**, even if you also manage a site or never edit one, you join our GitHub organization. Our shared task list is there, and we give volunteers access by group.',
           `Wherever we ask for it, including on the application: ${GITHUB_USERNAME_GUIDANCE}`,

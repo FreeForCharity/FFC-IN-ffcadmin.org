@@ -3,6 +3,7 @@ import {
   FFC_SMS_HREF,
   IDEALIST_BOARD,
   VOLUNTEER_FIRST_STEPS,
+  VOLUNTEER_FORM_URL,
   VOLUNTEER_NEXT_STEP,
 } from '@/data/volunteer-signup'
 import type { Metadata } from 'next'
@@ -571,21 +572,24 @@ export default function VolunteerPage() {
             Getting started &amp; getting help
           </h2>
           <p className="text-lg text-gray-600 text-center mb-10 max-w-2xl mx-auto">
-            Brand new? The fastest way in is to reach out — we&apos;ll help you find the right
-            track.
+            Brand new? The fastest way in is our volunteer form, and we&apos;ll help you find the
+            right track.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
               <h3 className="text-lg font-bold text-emerald-900 mb-2">
-                New here? Text FFC to get started
+                New here? Sign up on our volunteer form
               </h3>
               <p className="text-sm text-emerald-900/90 mb-3">{VOLUNTEER_NEXT_STEP}</p>
               <a
-                href={FFC_SMS_HREF}
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center px-5 py-2 bg-emerald-700 text-white rounded-lg text-sm font-semibold hover:bg-emerald-800"
               >
-                Text FFC: {FFC_SMS_DISPLAY}
+                Sign up to volunteer
+                <span className="sr-only"> (opens our Zeffy form in a new tab)</span>
               </a>
               <a
                 href={IDEALIST_BOARD}
@@ -595,6 +599,13 @@ export default function VolunteerPage() {
               >
                 Or apply on Idealist
               </a>
+              <p className="mt-2 text-sm text-emerald-900/90">
+                Have a question first? Text FFC at{' '}
+                <a href={FFC_SMS_HREF} className="whitespace-nowrap underline">
+                  {FFC_SMS_DISPLAY}
+                </a>
+                .
+              </p>
               <h4 className="text-sm font-bold text-emerald-900 mt-5 mb-2">Your first steps</h4>
               <ul className="space-y-2 text-sm">
                 {VOLUNTEER_FIRST_STEPS.map((step) => (
@@ -632,8 +643,8 @@ export default function VolunteerPage() {
             >
               Taproot Foundation
             </a>
-            . Wherever you found us, the next step is the same: text FFC, or apply on Idealist if
-            you prefer a formal application.
+            . Wherever you found us, the next step is the same: sign up on our volunteer form, or
+            apply on Idealist if you prefer a formal application.
           </p>
         </div>
       </section>

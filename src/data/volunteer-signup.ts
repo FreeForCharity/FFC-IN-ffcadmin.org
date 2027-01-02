@@ -1,15 +1,27 @@
 /**
  * The one volunteer sign-up action, shared with freeforcharity.org
- * (src/data/charity-terms.ts there): text FFC, then a coordinator follows up.
+ * (src/data/charity-terms.ts there): FFC's volunteer form on Zeffy, in place
+ * of texting. A coordinator then follows up.
  */
+export const VOLUNTEER_FORM_URL =
+  'https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity'
+
+/** Texting FFC is for questions, not for signing up. */
 export const FFC_SMS_HREF = 'sms:+15202228104'
 export const FFC_SMS_DISPLAY = '(520) 222-8104'
 
 export const VOLUNTEER_NEXT_STEP =
-  'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
+  'Set up GitHub and your AI assistant first, because the form asks for both. Once you sign up, a volunteer coordinator contacts you and sends your first-two-weeks onboarding guide.'
 
 /**
- * The secondary sign-up path: an Idealist application, shown after Text FFC.
+ * A new volunteer's first GitHub group (Clarke, 2027-01-02). The group isn't set
+ * up yet (FFC-Cloudflare-Automation issue #2190), so promise no access here.
+ */
+export const FIRST_GROUP_SENTENCE =
+  'We plan to start new volunteers in a group for charity websites that aren’t live yet. Until we tell you that you are in a group, work in your own copy of a site.'
+
+/**
+ * The secondary sign-up path: an Idealist application, shown after the volunteer form.
  * Specific postings where they exist, otherwise FFC's general board.
  */
 export const IDEALIST_BOARD =

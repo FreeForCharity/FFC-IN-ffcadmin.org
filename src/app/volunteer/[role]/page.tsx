@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 import TrackPrerequisites from '@/components/TrackPrerequisites'
-import { FFC_SMS_DISPLAY, FFC_SMS_HREF } from '@/data/volunteer-signup'
+import { FFC_SMS_DISPLAY, FFC_SMS_HREF, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { VOLUNTEER_ROLES, getVolunteerRole, recruitingUrl } from '@/data/volunteer-roles'
 
 export function generateStaticParams() {
@@ -101,8 +101,16 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
             </li>
             {role.pathId && (
               <li>
-                <strong>Join our GitHub organization.</strong> Text us your name and GitHub
-                username, then{' '}
+                <strong>Join our GitHub organization.</strong> Sign up on our{' '}
+                <a
+                  href={VOLUNTEER_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+                </a>{' '}
+                with your GitHub username, if you haven&apos;t yet. Then{' '}
                 <Link
                   href="/site-owner/accept-invitation#organization"
                   className="text-blue-700 underline hover:text-blue-900"

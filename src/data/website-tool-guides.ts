@@ -679,7 +679,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Volunteers give us their GitHub username on the sign-up form on our [volunteer page](/volunteer), and site managers text it to us.',
           'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },
@@ -757,7 +757,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Volunteers give us their GitHub username on the sign-up form on our [volunteer page](/volunteer), and site managers text it to us.',
           'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },

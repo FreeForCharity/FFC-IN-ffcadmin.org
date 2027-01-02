@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 export const metadata: Metadata = {
   title: 'Build a Charity Site from the Template',
@@ -99,8 +100,17 @@ export default function BuildFromTemplateGuide() {
             </li>
             <li>
               Membership of the FreeForCharity organization on GitHub, in a group that can create
-              and change repositories (we give volunteers access by group, so text Clarke to be
-              added).
+              and change repositories (we give volunteers access by group). Not a member yet? Sign
+              up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-700 underline"
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>
+              . A member without that access? Text Clarke.
             </li>
             <li>The charity&apos;s basic content on hand: name, mission, contact info, logo.</li>
           </ul>

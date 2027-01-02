@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import TrainingTrack from '@/components/TrainingTrack'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { getPath, TIER_LABELS, TIER_BLURB } from '@/data/training-modules'
 
 export const metadata: Metadata = {
@@ -111,8 +112,16 @@ export default function WebDeveloperTrainingPage() {
             </li>
             <li>
               <strong>Join our GitHub organization, then claim one issue.</strong> We give
-              volunteers access by group, and only members can be in one. Text your GitHub username
-              to Clarke at (520)&nbsp;222-8104 or ask at office hours, then{' '}
+              volunteers access by group, and only members can be in one. Sign up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-700 underline"
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>{' '}
+              with your GitHub username, or ask at office hours, then{' '}
               <Link
                 href="/site-owner/accept-invitation#organization"
                 className="text-blue-700 underline"
