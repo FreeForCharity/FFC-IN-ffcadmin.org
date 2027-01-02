@@ -189,8 +189,9 @@ export default function AcceptInvitationPage() {
               <a href="#repository" className="text-teal-700 underline hover:text-teal-900">
                 your website&apos;s repository
               </a>
-              . You don&apos;t need to join our organization. If GitHub sends you that invitation
-              too, you can accept it or leave it.
+              . You don&apos;t need to join our organization. Joining is optional, and it may help
+              if Claude on the web or a phone says GitHub refused it. If that invitation comes too,
+              you can accept it or leave it.
             </li>
             <li>
               <strong>You volunteer with us, on websites or anything else:</strong>{' '}

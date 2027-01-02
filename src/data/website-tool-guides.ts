@@ -715,7 +715,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Claude says “GitHub refused Claude’s check of your access”. What now?',
-        a: 'This has happened to site managers who use Claude on the web or a phone and aren’t in our GitHub organization. Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
+        a: 'This has happened to site managers who use Claude on the web or a phone and aren’t in our GitHub organization. You don’t need to join to manage your site, but joining may fix this, so you can ask us for an invitation. Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
       },
       {
         q: 'What can I ask for?',
