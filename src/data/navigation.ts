@@ -58,6 +58,11 @@ export const volunteerMenu: NavMenu = {
           description: 'Web dev, Microsoft 365 / Google Workspace admin, data, design, military.',
         },
         {
+          label: 'Bring Your Own Agent',
+          href: '/bring-your-own-agent',
+          description: 'Put your own AI agent to work for small charities.',
+        },
+        {
           label: 'Contributor Ladder',
           href: '/contributor-ladder',
           description: 'Progress from Contributor to Maintainer to Mentor.',
@@ -66,6 +71,11 @@ export const volunteerMenu: NavMenu = {
           label: 'Recognition',
           href: '/recognition',
           description: 'Volunteer badges that map 1:1 to GitHub access roles.',
+        },
+        {
+          label: 'Volunteer Roster',
+          href: '/volunteer-roster',
+          description: 'FFC volunteers and charity site managers, with their GitHub profiles.',
         },
         {
           label: 'Continuing Education',
@@ -116,6 +126,11 @@ export const volunteerMenu: NavMenu = {
           label: 'Canva Designer',
           href: '/canva-designer-path',
           description: 'Canva Designer certification path for nonprofits.',
+        },
+        {
+          label: 'Social Media',
+          href: '/training/social-media',
+          description: 'Three approved posts a week, with links you can measure.',
         },
       ],
     },
@@ -202,10 +217,10 @@ export const operateMenu: NavMenu = {
             'Start here if you run a charity: eligibility, accounts to set up, how to apply.',
         },
         {
-          label: 'Intake Help',
-          href: '/intake-help',
+          label: 'Help for Charities',
+          href: 'https://freeforcharity.org/help-for-charities/',
           description:
-            'Help for charities completing intake: board, contact info, mailing address, and more.',
+            'Application help on freeforcharity.org: board, contact info, mailing address, and more.',
         },
       ],
     },

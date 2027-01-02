@@ -46,6 +46,7 @@ test.describe('Smoke Tests', () => {
     const footer = page.locator('footer')
     await expect(footer).toBeVisible()
     await expect(footer.getByText('Free For Charity EIN')).toBeVisible()
+    await expect(footer.getByRole('link', { name: 'Powered by InterServer' })).toBeVisible()
   })
 
   test('tech stack page loads', async ({ page }) => {

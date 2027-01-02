@@ -10,16 +10,73 @@ metrics are tracked as follow-ups (see #187).
 
 ## Files
 
-| File                               | Produced by                            | Workflow                                       | Cadence                   |
-| ---------------------------------- | -------------------------------------- | ---------------------------------------------- | ------------------------- |
-| `public/data/ci-status.json`       | `scripts/generate-ci-status.mjs`       | `.github/workflows/update-ci-status.yml`       | After each CI run + daily |
-| `public/data/domain-expiry.json`   | `scripts/generate-domain-expiry.mjs`   | `.github/workflows/update-domain-expiry.yml`   | Weekly                    |
-| `public/data/volunteer-hours.json` | `scripts/generate-volunteer-hours.mjs` | `.github/workflows/update-volunteer-hours.yml` | On issue events + daily   |
+| File                               | Produced by                              | Workflow                                       | Cadence                     |
+| ---------------------------------- | ---------------------------------------- | ---------------------------------------------- | --------------------------- |
+| `public/data/ci-status.json`       | `scripts/generate-ci-status.mjs`         | `.github/workflows/update-ci-status.yml`       | After each CI run + daily   |
+| `public/data/domain-expiry.json`   | `scripts/generate-domain-expiry.mjs`     | `.github/workflows/update-domain-expiry.yml`   | Weekly                      |
+| `public/data/volunteer-hours.json` | `scripts/generate-volunteer-hours.mjs`   | `.github/workflows/update-volunteer-hours.yml` | On issue events + daily     |
+| `agent-board.json` (see below)     | `scripts/generate-agent-board.mjs`       | `.github/workflows/update-agent-board.yml`     | Every hour at minute 11 UTC |
+| `src/data/github-volunteers.json`  | `scripts/generate-github-volunteers.mjs` | None yet: run by hand and commit through a PR  | On demand                   |
 
 Each generator writes a committed JSON file; its workflow opens a rolling pull
 request with the refreshed data (same pattern as `update-sites-data.yml`). No
 secrets are hardcoded — workflows use `${{ secrets.* }}` / the default
 `GITHUB_TOKEN` only.
+
+## `agent-board.json` (agent work board)
+
+The data behind [/agentic-os/board](https://ffcadmin.org/agentic-os/board/). It is
+the one file here that does **not** come through a pull request. The workflow
+replaces a single commit on the `agent-board-live` branch, and the page reads the
+file from there in the visitor's browser. An hourly pull request would fill the
+merge queue, and the board would go stale whenever the queue did.
+
+`public/data/agent-board.json` is a committed copy that the page falls back to. The
+page shows the exact UTC snapshot timestamp and relative age, checks for new data every five
+minutes while visible, and says so in red once it is over three hours old.
+
+Rules for what a card is, its stage and its agent are in
+`scripts/agent-board-lib.mjs`. Only public repositories are read, and only people
+listed on the volunteer roster are named.
+
+## `github-volunteers.json` (volunteer roster)
+
+**The source of record for who FFC's volunteers are.** It feeds the public
+[Volunteer Roster](https://ffcadmin.org/volunteer-roster/) page and is the number
+to use anywhere FFC reports a volunteer count (annual reports, the impact metric
+on freeforcharity.org, grant applications).
+
+One record per GitHub account that has opened a pull request in a public
+FreeForCharity repository. A pull request opened by the Copilot coding agent
+counts for the person it was assigned to. The founder and bots are left out.
+Accounts placed as `outside` (developers with no other FFC tie) are counted as
+their own category, outside contributors, and kept apart from the volunteer total.
+
+```jsonc
+{
+  "generatedAt": "2026-12-18",
+  "volunteers": [
+    {
+      "login": "octocat",
+      "side": "charity", // 'ffc' | 'charity' | 'outside' | 'unplaced' (set by hand)
+      "listed": true, // named on the public page (set by hand; new accounts start false)
+      "prs": 12, // PRs the person opened
+      "merged": 11, // of all their PRs, how many merged
+      "agentPrs": 0, // Copilot coding-agent PRs assigned to them
+      "repos": ["FFC-EX-example.org"], // public repos, most active first
+      "firstPr": "2026-06",
+      "lastPr": "2026-12",
+    },
+  ],
+}
+```
+
+Refresh it with `GITHUB_TOKEN=$(gh auth token) node scripts/generate-github-volunteers.mjs`
+and commit the result through a PR. The script keeps `side` and `listed` from the
+existing file and adds new accounts as `unplaced` and unlisted, so a maintainer
+reviews every new name before it goes public. Volunteers are those placed as
+`ffc` or `charity`; outside contributors are reported next to them, for example
+"37 volunteers and 3 outside contributors". See `src/data/github-volunteers.ts`.
 
 ## `volunteer-hours.json`
 
@@ -56,7 +113,7 @@ GitHub REST API using the workflow's built-in `GITHUB_TOKEN` (no extra secret).
   "repo": "FreeForCharity/FFC-IN-ffcadmin.org",
   "workflows": [
     {
-      "name": "Build, Test, and Verify",
+      "name": "CI - Build and Test",
       "status": "completed", // queued | in_progress | completed
       "conclusion": "success", // success | failure | cancelled | null
       "headBranch": "main",
@@ -129,9 +186,18 @@ doesn't (no empty columns):
 | `Lighthouse`      | 0–100        | Badge (green ≥ 90, amber ≥ 50, red below)         |
 
 **Refresh diff:** `update-sites-data.yml` copies the outgoing snapshot to
-`docs/sites_list.prev.csv` before overwriting. At build time the page compares
+`docs/sites_list.prev.csv` before overwriting — only when the upstream CSV
+actually changed, so an unchanged (or JSON-only) week leaves the previous diff
+in place. At
+build time the page compares
 Health/Status/Tier/Server per domain and marks changed rows with a Δ badge.
 When no `.prev.csv` exists yet, diffing silently does nothing.
+
+**Refresh time:** on the same changed-data path the workflow writes
+`docs/sites_list.meta.json` (`{ "syncedAt": "<ISO-8601 UTC>" }`), which backs the
+"Site data refreshed …" line on every Sites List view. If the file is missing or
+unparsable the line is hidden — never derived from file mtimes, which on CI are
+the checkout time.
 
 **Owners:** `src/data/site-owners.ts` (this repo) maps lowercase domain →
 GitHub handle or display name; an Owner column appears in any tier table where

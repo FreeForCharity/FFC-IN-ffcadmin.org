@@ -17,6 +17,7 @@ describe('Navigation Coverage', () => {
     { path: '/get-involved', name: 'Get Involved' },
     { path: '/developer-environment-setup', name: 'Developer Environment Setup' },
     { path: '/tech-stack', name: 'Tech Stack' },
+    { path: '/bring-your-own-agent', name: 'Bring Your Own Agent' },
     { path: '/contributor-ladder', name: 'Contributor Ladder' },
     { path: '/documentation', name: 'Documentation' },
     { path: '/testing', name: 'Testing' },
@@ -28,6 +29,7 @@ describe('Navigation Coverage', () => {
     { path: '/blog', name: 'Blog' },
     { path: '/legacy-wordpress-administration', name: 'Legacy WordPress Administration' },
     { path: '/volunteer', name: 'Volunteer' },
+    { path: '/volunteer-roster', name: 'Volunteer Roster' },
     { path: '/privacy-policy', name: 'Privacy Policy' },
     { path: '/cookie-policy', name: 'Cookie Policy' },
     { path: '/terms-of-service', name: 'Terms of Service' },
@@ -123,7 +125,7 @@ describe('Navigation Coverage', () => {
     test('Social media links are present in footer', () => {
       expect(footerComponent).toContain('facebook.com/FreeForCharity')
       expect(footerComponent).toContain('youtube.com/@FreeForCharity')
-      expect(footerComponent).toContain('twitter.com/FreeForCharity')
+      expect(footerComponent).toContain('x.com/freeforcharity1')
       expect(footerComponent).toContain('linkedin.com/company/freeforcharity')
     })
   })

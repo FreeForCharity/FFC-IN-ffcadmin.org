@@ -98,6 +98,28 @@ describe('Footer Component', () => {
     })
   })
 
+  describe('Hosting credit', () => {
+    it('should show a plain, followable Powered by InterServer link', () => {
+      render(<Footer />)
+      const credit = screen.getByRole('link', { name: 'Powered by InterServer' })
+      expect(credit).toHaveAttribute('href', 'https://www.interserver.net/')
+      expect(credit.getAttribute('rel')).not.toContain('nofollow')
+    })
+  })
+
+  describe('Phone numbers', () => {
+    it('should label the State College office line and the direct number', () => {
+      render(<Footer />)
+      expect(screen.getByRole('link', { name: '(814) 699-8028' })).toHaveAttribute(
+        'href',
+        'tel:+18146998028'
+      )
+      expect(screen.getByText('State College office, calls only')).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: '(520) 222-8104' })).toBeInTheDocument()
+      expect(screen.getByText('Clarke Moyer, direct')).toBeInTheDocument()
+    })
+  })
+
   describe('Social Links', () => {
     it('should have GitHub icon link in social bar', () => {
       render(<Footer />)

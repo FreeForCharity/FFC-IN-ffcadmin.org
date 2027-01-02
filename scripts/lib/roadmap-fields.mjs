@@ -89,7 +89,10 @@ export function cleanCandidUrl(raw) {
     const u = new URL(candidate)
     if (
       (u.protocol === 'https:' || u.protocol === 'http:') &&
-      /(^|\.)(candid\.org|guidestar\.org)$/i.test(u.hostname)
+      /(^|\.)(candid\.org|guidestar\.org)$/i.test(u.hostname) &&
+      // The card labels this link "Candid / GuideStar profile", so a search
+      // page, the home page or the signed-in user's own page must not pass.
+      /^\/profile\/[^/]+/i.test(u.pathname)
     ) {
       return u.toString()
     }
@@ -97,6 +100,49 @@ export function cleanCandidUrl(raw) {
     /* not a URL */
   }
   return undefined
+}
+
+/** Lower-cased letters and digits only, for comparing a name to a domain label. */
+const compact = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+
+/**
+ * The charity's own domain behind a live URL. A site still on GitHub Pages
+ * (`freeforcharity.github.io/FFC-EX-<domain>/`) carries it in the repo name.
+ *
+ * @param {string | null | undefined} url
+ * @returns {string | undefined}
+ */
+export function siteDomainFrom(url) {
+  try {
+    const u = new URL(url ?? '')
+    const repo = /^\/FFC-EX-([^/]+)/i.exec(u.pathname)
+    const host = /\.github\.io$/i.test(u.hostname) && repo ? repo[1] : u.hostname
+    return host.toLowerCase().replace(/^www\./, '')
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * Drop portfolio rows for charities that already have an intake issue, so one
+ * charity never shows in two roadmap sections. Matches on the live URL's domain,
+ * or on the charity name when it spells the domain exactly.
+ *
+ * @template {{ charityName: string }} P
+ * @param {P[]} portfolio rows whose `charityName` is the domain
+ * @param {{ charityName: string, liveUrl?: string }[]} intake
+ * @returns {P[]}
+ */
+export function withoutIntakeDuplicates(portfolio, intake) {
+  const domains = new Set(intake.map((e) => siteDomainFrom(e.liveUrl)).filter(Boolean))
+  const names = new Set(intake.map((e) => compact(e.charityName)).filter(Boolean))
+  return portfolio.filter(({ charityName: domain }) => {
+    const label = compact(domain.split('.').slice(0, -1).join(''))
+    return !domains.has(domain) && !names.has(label)
+  })
 }
 
 /**

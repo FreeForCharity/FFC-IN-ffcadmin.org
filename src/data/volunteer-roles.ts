@@ -1,10 +1,14 @@
 /**
- * Volunteer recruitment landing pages (#189).
+ * Volunteer "start here" pages (#189).
  *
- * Each entry renders a keyword-tuned landing page at /volunteer/<slug> via the
- * dynamic route src/app/volunteer/[role]/page.tsx. Keep these focused on
- * recruitment intent; the deep curriculum lives in the training tracks.
+ * Each entry renders /volunteer/<slug> via src/app/volunteer/[role]/page.tsx,
+ * for volunteers who have already said yes. Recruiting, and every social post,
+ * goes to the page with the same slug on freeforcharity.org; the deep
+ * curriculum lives in the training tracks.
  */
+
+/** The matching recruiting page. Its slug must exist on freeforcharity.org. */
+export const recruitingUrl = (slug: string) => `https://freeforcharity.org/volunteer/${slug}/`
 
 export interface VolunteerRole {
   slug: string
@@ -127,6 +131,26 @@ export const VOLUNTEER_ROLES: VolunteerRole[] = [
     startLabel: 'Start the Designer path',
     gradient: 'from-orange-500 to-amber-500',
     icon: '🎨',
+  },
+  {
+    slug: 'social-media',
+    title: 'Social Media Volunteer',
+    tagline: 'Keep a charity visible with three good posts a week',
+    intro:
+      'Plan, draft, and schedule three posts a week for a charity. AI helps you draft, Canva handles the graphics, and a person at the charity approves every post before it goes out.',
+    keywords:
+      'social media volunteer, nonprofit social media, Facebook Page volunteer, charity posts, Canva social templates, UTM links',
+    responsibilities: [
+      'Keep a simple calendar of three posts a week',
+      'Draft posts and get each one approved by the charity',
+      'Make graphics from the charity’s own Canva templates',
+      'Tag links and report which posts worked',
+    ],
+    startHref: '/training/social-media',
+    pathId: 'social-media',
+    startLabel: 'Start the Social Media track',
+    gradient: 'from-blue-600 to-violet-700',
+    icon: '📣',
   },
   {
     slug: 'military-volunteers',

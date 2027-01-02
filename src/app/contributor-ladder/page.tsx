@@ -2,14 +2,15 @@ import type { Metadata } from 'next'
 import type { ReactElement } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { CALENDAR_TRAINING_ACCESS, INTERNSHIP_COURSES, ladderStep } from '@/data/contributor-ladder'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/contributor-ladder/' },
   title: 'Contributor Ladder',
   description:
-    'Progress from Contributor to Maintainer. Our structured contributor ladder shows you how to grow your skills and impact as a Free For Charity volunteer.',
+    'Progress from Contributor to Maintainer. See how volunteers who bring their own AI agent, and students on internship courses, earn more trust and access at Free For Charity.',
   keywords:
-    'contributor ladder, open source contribution, volunteer opportunities, nonprofit volunteer, Free For Charity',
+    'contributor ladder, bring your own agent, internship, open source contribution, volunteer opportunities, nonprofit volunteer, Free For Charity',
 }
 
 interface ContributorLevel {
@@ -21,6 +22,21 @@ interface ContributorLevel {
   timeframe?: string
   icon: ReactElement
   gradient: string
+}
+
+/** Shows who joins the ladder at this step, such as people bringing their own AI agent. */
+function EntryBadge({ title }: { title: string }) {
+  const entry = ladderStep(title)?.entry
+  if (!entry) return null
+
+  return (
+    <Link
+      href={entry.href}
+      className="inline-block mb-3 bg-emerald-100 rounded-full px-4 py-1 text-sm text-emerald-900 font-semibold underline hover:bg-emerald-200"
+    >
+      {entry.label}
+    </Link>
+  )
 }
 
 interface LevelCardProps {
@@ -44,6 +60,7 @@ function LevelCard({ level, isDesktop }: LevelCardProps) {
               {level.timeframe}
             </div>
           )}
+          <EntryBadge title={level.title} />
         </div>
       </div>
     )
@@ -62,6 +79,7 @@ function LevelCard({ level, isDesktop }: LevelCardProps) {
           {level.timeframe}
         </div>
       )}
+      <EntryBadge title={level.title} />
       <p className="text-gray-700 leading-relaxed">{level.description}</p>
     </div>
   )
@@ -75,6 +93,7 @@ interface LevelContentProps {
 
 function LevelContent({ level, index, totalLevels }: LevelContentProps) {
   const showNextLevel = index < totalLevels - 1
+  const access = ladderStep(level.title)?.access
 
   return (
     <>
@@ -89,6 +108,13 @@ function LevelContent({ level, index, totalLevels }: LevelContentProps) {
           ))}
         </ul>
       </div>
+
+      {access && (
+        <div className="mt-6 rounded-lg bg-blue-50 p-4">
+          <p className="text-sm font-semibold text-gray-900">What you can do at this step</p>
+          <p className="text-sm text-gray-700 leading-relaxed">{access}</p>
+        </div>
+      )}
 
       {showNextLevel && (
         <div className="mt-6 pt-4 border-t border-gray-200">
@@ -107,7 +133,7 @@ export default function ContributorLadder() {
       title: 'Contributor',
       nextLevel: 'Unpaid Intern',
       description:
-        'Anyone can contribute to Free For Charity. Your first contributions help you understand our processes and demonstrate your interest in supporting nonprofits through technology.',
+        'Anyone can contribute to Free For Charity, by hand or with your own AI agent on your own account. Your first contributions help you understand our processes and demonstrate your interest in supporting nonprofits through technology.',
       requirements: [
         'Make your first pull request to any repository',
         'Follow our code of conduct and contribution guidelines',
@@ -139,7 +165,7 @@ export default function ContributorLadder() {
       description:
         'Deepen your involvement with a structured learning path. Work on larger features, documentation, and testing while building expertise in our technology stack.',
       requirements: [
-        'Complete 5+ merged contributions as a Contributor',
+        'Complete 5+ merged contributions as a Contributor, or qualify for the proposed course-intern pathway once confirmed',
         'Participate in code reviews and provide constructive feedback',
         'Demonstrate understanding of our architecture and standards',
         'Complete training in either Global Admin or Canva Designer track',
@@ -202,7 +228,7 @@ export default function ContributorLadder() {
       description:
         'Guide the next generation of contributors. Share your expertise through code reviews, documentation, training, and active community leadership.',
       requirements: [
-        'Complete at least 6 months as Paid Intern',
+        'Complete at least 6 months as Paid Intern, or the same time doing similar work as a volunteer',
         'Mentor 2+ contributors through their growth journey',
         'Lead training sessions or create educational content',
         'Participate in governance and strategic planning',
@@ -233,7 +259,7 @@ export default function ContributorLadder() {
       requirements: [
         'Demonstrated excellence as Mentor for 1+ year',
         'Deep expertise in multiple areas of our technology stack',
-        'Trusted with repository write access and release management',
+        'Trusted with administrative access and release management',
         'Active leadership in community governance and strategic direction',
       ],
       icon: (
@@ -333,6 +359,33 @@ export default function ContributorLadder() {
                 , then you&apos;ll enter the ladder at Contributor as you start shipping changes.
               </span>
             </li>
+            <li className="flex items-start">
+              <span className="text-blue-600 mr-2 mt-0.5">&#8226;</span>
+              <span>
+                <strong>Already have an AI agent?</strong> Put it to work for small charities with{' '}
+                <Link
+                  href="/bring-your-own-agent"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  Bring Your Own Agent
+                </Link>
+                . It is the entry step, at Contributor.
+              </span>
+            </li>
+            <li className="flex items-start">
+              <span className="text-blue-600 mr-2 mt-0.5">&#8226;</span>
+              <span>
+                <strong>On an internship course?</strong> You may join{' '}
+                <a
+                  href="#internship-courses"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  one step up
+                </a>
+                , at Unpaid Intern, under the proposed course-intern pathway after Free For Charity
+                confirms your entry.
+              </span>
+            </li>
           </ul>
         </div>
       </section>
@@ -409,6 +462,119 @@ export default function ContributorLadder() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* How trust and access grow */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-200">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+            More contributions, more trust
+          </h2>
+          <p className="text-gray-700 text-center mb-8 max-w-2xl mx-auto">
+            Every step up gives you more to look after. Nothing is automatic: a person confirms each
+            change of access. The calendar training path is a separate exception, not promotion to a
+            ladder role.
+          </p>
+          <p className="text-gray-700 mb-6 max-w-2xl mx-auto">{CALENDAR_TRAINING_ACCESS}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-xl border border-gray-200 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">
+                Access that comes with a step
+              </h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                This lasts while you hold the step. Each step matches one GitHub role, shown on the{' '}
+                <Link href="/recognition" className="text-blue-600 underline hover:text-blue-800">
+                  recognition page
+                </Link>
+                .
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">
+                Access to a site being built (planned)
+              </h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Volunteers at any step may get temporary access to a charity&apos;s new site before
+                it goes live. It belongs to that one site and ends before launch, so it doesn&apos;t
+                change your step. This is{' '}
+                <a
+                  href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/blob/main/docs/volunteer-access-design.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  still being designed
+                </a>
+                , and nobody has it yet.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Becoming an approver</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Approvers decide which volunteer changes go in. Nobody approves their own work.
+                Today the named primary approvers are Clarke Moyer and Tyler Carlotto. The ladder
+                step that qualifies future approvers is still to be decided. Read{' '}
+                <a
+                  href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/blob/main/APPROVERS.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  what an approver does
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Internship courses */}
+      <section
+        id="internship-courses"
+        className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-gray-200 scroll-mt-20"
+      >
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+            Joining through an internship course
+          </h2>
+          <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
+            Under the proposed course-intern pathway, if your college approves your internship and
+            Free For Charity confirms your entry, you may start at Unpaid Intern instead of
+            Contributor. An internship course already comes with a structure that a new volunteer
+            doesn&apos;t have: an agreed project, set dates and hours, and coursework that the
+            college runs.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl border border-gray-200 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">What starts higher</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                With confirmed entry under this proposed path, you do not need five merged
+                contributions first. Organizing tasks still depends on confirmed permissions.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-200 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-2">What you still earn</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Outside the separately gated calendar pilot, Write access and approving changes come
+                from merged work and confirmed permissions. A person checks your changes too.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 mt-6">
+            We have a page for each of these Penn State courses:{' '}
+            {INTERNSHIP_COURSES.map(({ course, href }, i) => (
+              <span key={course}>
+                {i > 0 && ', '}
+                <a href={href} className="text-blue-600 underline hover:text-blue-800">
+                  {course}
+                </a>
+              </span>
+            ))}
+            . These internships are unpaid. The college, not Free For Charity, decides whether you
+            get credit, and Penn State doesn&apos;t run or endorse this ladder.
+          </p>
         </div>
       </section>
 

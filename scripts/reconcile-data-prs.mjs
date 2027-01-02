@@ -45,9 +45,74 @@
  * failure-alert layer (FFC-Cloudflare-Automation#843 / #832) already watches,
  * so this builds no second alerting path.
  *
+ *   4. unresolved review threads -> ESCALATE ONCE, then stop re-reporting (#1388)
+ *
+ * The fourth cause is the one the three remedies above cannot touch, and it is
+ * why this script needed changing rather than extending. The org-level ruleset
+ * `FFC Branch Protection - Default Branch` sets
+ * `required_review_thread_resolution: true` alongside `copilot_code_review`
+ * with `review_on_push: true`. So a data PR that does not merge within the few
+ * seconds before Copilot's first comment lands acquires an unresolved thread,
+ * and `mergeStateStatus` goes BLOCKED with every check green — a state visible
+ * only in `/rulesets/<id>`, never in the checks list a reader looks at first.
+ *
+ * Measured on #1379: open since 2026-10-05, 0 behind, auto-merge armed, 4/4
+ * checks green, 6 unresolved Copilot threads, and `Reconcile Data PRs` red on
+ * every ~30-minute sweep for 26 days — the last success was 2026-10-05T12:16Z.
+ * Each sweep printed one accurate line, `open 630h, now current and armed but
+ * not merged — check the required checks and review gate on it`, which names
+ * neither the cause nor an action, and which no human was subscribed to: the
+ * alert layer this script defers to above (740) watches four satellite
+ * workflows, all of them `Security Audit`, and not this one.
+ *
+ * Two consequences, and they are the whole of this change:
+ *
+ *  - **A push cannot clear a thread, and it re-arms the reviewer.** With
+ *    `review_on_push: true`, update-branching a thread-blocked PR produces a
+ *    fresh review, which can file fresh threads. So the remedy for cause 1 is
+ *    actively counter-productive here and is suppressed.
+ *  - **A red that means "working as intended" is not a signal.** The escalation
+ *    is delivered where a human reads it — a comment on the PR naming each
+ *    unresolved thread and what it asks for — exactly once per (PR, head), and
+ *    the run is then green. It goes red only if the escalation itself fails,
+ *    which is the one state the operator can act on by reading this job.
+ *
+ * Its waiting checks are still re-run (step 3): that pushes nothing, so it does
+ * not re-arm the reviewer, and it leaves the review as the only open item.
+ *
+ * Deliberately NOT done: resolving a thread, and disarming auto-merge. #1379's
+ * threads are substantive (a missing `domain-expiry.json` entry; a Tier 6
+ * reclassification that `scripts/generate-sites-alerts.mjs:35` drops from health
+ * alerts, tracked in #1460), and resolving the last thread on an armed PR merges
+ * it instantly. Both are human judgement; this script only makes the condition
+ * legible.
+ *
+ *   5. auto-merge armed by a bot -> re-arm with MERGE_TOKEN
+ *
+ * The fifth cause froze the public status pages from 2026-12-05. When auto-merge
+ * is armed with the ambient GITHUB_TOKEN, the PR is enqueued by
+ * `github-actions[bot]`, and GitHub starts no workflow for events that token
+ * causes, so the merge group never gets its required `Test and Build` run. The
+ * queue waits out its 60-minute limit, drops the entry, and holds up every PR
+ * behind it. #2082, #2086, #2088 and #2089 cycled that way from 2026-12-06.
+ *
+ * Dispatching the missing checks on the queue branch was tried (2026-12-22) and
+ * is not enough: on 2026-12-24 `Test and Build` and CodeQL passed on the queue
+ * commits of #2082, #2086 and #2089, and the queue dropped all three anyway. In
+ * the same days every PR queued by a user merged.
+ *
+ * So arming is done only with MERGE_TOKEN, a token that belongs to a user, and
+ * an existing bot arming is replaced (disable, then enable as that user). It is
+ * the data-sync token the hub's workflow 502 already uses to land its daily PR
+ * here, read from Key Vault at run time. With no MERGE_TOKEN the reconciler does
+ * not arm at all: a bot-armed PR does not merge either, and it holds up every PR
+ * queued behind it. That PR then shows up as stuck after STUCK_AFTER_HOURS,
+ * which is the alarm.
+ *
  * Auth: the workflow's built-in GITHUB_TOKEN (contents: write, pull-requests:
- * write). Unlike the data generators, this script does NOT degrade to exit 0 on
- * an API failure — silence is the failure mode it exists to remove.
+ * write, actions: write) for everything except arming, which uses MERGE_TOKEN.
+ * Unlike the data generators, this script does NOT degrade to exit 0 on an API
+ * failure — silence is the failure mode it exists to remove.
  */
 
 import { pathToFileURL } from 'url'
@@ -59,6 +124,81 @@ export const DATA_BRANCH_PREFIX = 'data/'
 
 /** A PR un-reconciled for longer than this is reported rather than left silent. */
 export const DEFAULT_STUCK_AFTER_MS = 3 * 60 * 60 * 1000
+
+/** Where the thread-block mechanism itself is tracked, for the escalation body. */
+export const THREAD_BLOCK_ISSUE = 1388
+
+/**
+ * Makes the thread-block escalation once-per-(PR, head).
+ *
+ * Keyed on the head SHA rather than the PR: a new head is a new state a human
+ * has not been told about, and its thread set can differ. Keyed on the PR alone,
+ * a push that added a thread would never be escalated; keyed on nothing, this
+ * would comment every 30 minutes, which is the loop in a louder costume.
+ */
+export function threadBlockMarker(headSha) {
+  return `<!-- reconcile-data-prs:thread-block:${headSha} -->`
+}
+
+/**
+ * The escalation comment. Pure, so its wording is testable.
+ *
+ * Every claim in here is threaded from the caller's measurement rather than
+ * written as prose. The first draft hard-coded "0 behind `main`, auto-merge
+ * armed, every check green" — true of #1379 and of nothing else, since the
+ * trigger is `unresolvedThreads > 0` alone. Copilot caught it on this PR:
+ * a thread-blocked PR that is 12 behind would have been told it was current, in
+ * the one artefact whose whole job is to be the thing a human trusts. An
+ * escalation that misstates the state is worse than the silence it replaces.
+ *
+ * `every check green` is gone rather than parameterised: this script never reads
+ * check conclusions, so it has no business asserting them either way.
+ */
+export function buildThreadBlockComment({
+  headSha,
+  hours,
+  threads,
+  behindBy = 0,
+  autoMergeEnabled = false,
+}) {
+  const lines = [
+    threadBlockMarker(headSha),
+    '## This data PR is blocked on review threads, not on anything this reconciler can fix',
+    '',
+    `Open ${hours}h, ${behindBy} behind \`main\`, auto-merge ` +
+      `${autoMergeEnabled ? 'armed' : '**not** armed'} — and not mergeable whatever the checks ` +
+      'say, because the org ruleset `FFC Branch Protection - Default Branch` sets ' +
+      '`required_review_thread_resolution: true`. That gate reports nowhere in the checks list, ' +
+      'which is why this can look healthy.',
+    '',
+    `**${threads.length} unresolved review thread${threads.length === 1 ? '' : 's'}:**`,
+    '',
+  ]
+  for (const t of threads) {
+    const where = t.line ? `${t.path}:${t.line}` : t.path
+    const who = t.author ? `@${t.author}` : 'reviewer'
+    const asks = (t.body || '').replace(/\s+/g, ' ').trim().slice(0, 220)
+    lines.push(`- \`${where}\` — ${who}: ${asks}${t.url ? ` ([thread](${t.url}))` : ''}`)
+  }
+  lines.push(
+    '',
+    'A human has to answer each one. Two things this reconciler deliberately does **not** do:',
+    '',
+    `- **It will not update-branch this PR**${behindBy > 0 ? `, though it is ${behindBy} behind` : ''}. ` +
+      'The same ruleset sets `review_on_push: true`, so a push re-triggers the reviewer and can ' +
+      'file fresh threads — the remedy would extend the block.',
+    autoMergeEnabled
+      ? '- **It will not resolve a thread or disarm auto-merge.** Auto-merge **is** armed, so ' +
+          'resolving the last thread merges this PR immediately. That sequencing is a human decision.'
+      : '- **It will not resolve a thread.** Auto-merge is not armed on this PR, so clearing the ' +
+          'threads will not merge it on its own — it still needs a merge after that.',
+    '',
+    `This comment is posted once per head (\`${headSha.slice(0, 8)}\`). Later sweeps will pass ` +
+      'green rather than re-reporting, so a recurring red no longer stands in for this message. ' +
+      `Mechanism: #${THREAD_BLOCK_ISSUE}.`
+  )
+  return lines.join('\n')
+}
 
 /** True for the long-lived data-refresh branches this reconciler owns. */
 export function isDataBranch(ref) {
@@ -75,8 +215,26 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
   const ageMs = Number.isFinite(pr.createdAtMs) ? nowMs - pr.createdAtMs : 0
   const behindBy = Number.isFinite(pr.behindBy) ? pr.behindBy : 0
   const unapprovedRuns = Number.isFinite(pr.unapprovedRuns) ? pr.unapprovedRuns : 0
-  const needsUpdate = !pr.draft && behindBy > 0
+  const unresolvedThreads = Number.isFinite(pr.unresolvedThreads) ? pr.unresolvedThreads : 0
+  // No remedy, by design (#1388): resolving a thread is human judgement, and on
+  // an armed PR resolving the last one merges it. So this is a DIAGNOSIS, not a
+  // `needs*` action -- its only effect on the plan is to suppress the push below.
+  const threadBlocked = !pr.draft && unresolvedThreads > 0
+  // `review_on_push: true` means an update-branch re-triggers the reviewer, so
+  // the cause-1 remedy extends the block instead of clearing it.
+  //
+  // `main()` also short-circuits a thread-blocked PR before reaching the remedy,
+  // so today this clause changes no behaviour and is pinned only by a unit test.
+  // It is here because this function's contract is to say what a PR needs on its
+  // own terms: a later refactor that drops the short-circuit must not silently
+  // get the push back.
+  const needsUpdate = !pr.draft && behindBy > 0 && !threadBlocked
   const needsAutoMerge = !pr.draft && !pr.autoMergeEnabled
+  // Cause 5: a bot arming enqueues the PR as the bot, and the merge group then
+  // never gets its required CI run. Only fixable with a user token.
+  const autoMergeByBot =
+    Boolean(pr.autoMergeEnabled) && /\[bot\]$/.test(pr.autoMergeEnabledBy || '')
+  const needsReArm = !pr.draft && autoMergeByBot && Boolean(pr.mergeTokenAvailable)
   // A required check stuck in `action_required` never reports, so auto-merge has
   // nothing to fire on however current and armed the PR is. Drafts are skipped
   // for the same reason as everything else here: a human is holding it.
@@ -88,9 +246,13 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
     behindBy,
     autoMergeEnabled: Boolean(pr.autoMergeEnabled),
     unapprovedRuns,
+    unresolvedThreads,
+    threadBlocked,
     ageMs,
     needsUpdate,
     needsAutoMerge,
+    autoMergeByBot,
+    needsReArm,
     needsApproval,
     // Age only. Whether it is actually stuck is decided from the state AFTER
     // this cycle's remedies — judging it from the plan would flag a PR the
@@ -118,23 +280,39 @@ export function planFor(pr, { nowMs, stuckAfterMs = DEFAULT_STUCK_AFTER_MS } = {
  */
 export function decideRunOutcome(results, { dryRun = false } = {}) {
   const blocked = results.filter((r) => r.outcome === 'blocked')
+  // `escalated` is a THIRD state beside reconciled and stuck: a human has been
+  // told, in a place they read, exactly once for this head. Re-reporting it each
+  // sweep is the defect (#1388) -- 26 days of red that meant "working as
+  // intended" is what made the one line it printed unreadable.
+  const escalated = results.filter((r) => r.outcome === 'escalated')
   const stuck = results.filter(
-    (r) => !blocked.includes(r) && r.old && !r.progressing && r.outcome !== 'skipped'
+    (r) =>
+      !blocked.includes(r) &&
+      !escalated.includes(r) &&
+      r.old &&
+      !r.progressing &&
+      r.outcome !== 'skipped'
   )
   const reasons = []
   for (const r of blocked) reasons.push(`#${r.number} (${r.headRef}): ${r.reason}`)
   for (const r of stuck) {
     const hours = Math.round(r.ageMs / 3600000)
     reasons.push(
-      r.behindBy > 0 || !r.autoMergeEnabled || r.unapprovedRuns > 0
+      r.behindBy > 0 || !r.autoMergeEnabled || r.unapprovedRuns > 0 || r.unresolvedThreads > 0
         ? `#${r.number} (${r.headRef}): still un-reconciled after ${hours}h ` +
             `(behind=${r.behindBy}, autoMerge=${r.autoMergeEnabled}, ` +
-            `unapprovedRuns=${r.unapprovedRuns || 0})`
+            `unapprovedRuns=${r.unapprovedRuns || 0}, ` +
+            `unresolvedThreads=${r.unresolvedThreads || 0})`
         : `#${r.number} (${r.headRef}): open ${hours}h, now current and armed but not merged — ` +
             `check the required checks and review gate on it`
     )
   }
-  return { failed: !dryRun && reasons.length > 0, reasons }
+  const escalations = escalated.map(
+    (r) =>
+      `#${r.number} (${r.headRef}): ${r.unresolvedThreads} unresolved review thread(s) — ` +
+      `${r.reason || 'escalated on the PR'}`
+  )
+  return { failed: !dryRun && reasons.length > 0, reasons, escalations }
 }
 
 /** Job-summary markdown. Pure. */
@@ -144,11 +322,12 @@ export function buildSummary(results, { dryRun = false, verdict } = {}) {
     lines.push('No open `data/*` PRs. Nothing to reconcile.')
     return lines.join('\n')
   }
-  lines.push('| PR | Branch | Behind | Auto-merge | Action | Outcome |')
-  lines.push('| --- | --- | --- | --- | --- | --- |')
+  lines.push('| PR | Branch | Behind | Auto-merge | Threads | Action | Outcome |')
+  lines.push('| --- | --- | --- | --- | --- | --- | --- |')
   for (const r of results) {
     lines.push(
       `| #${r.number} | \`${r.headRef}\` | ${r.behindBy} | ${r.autoMergeEnabled ? 'yes' : 'no'} | ` +
+        `${r.unresolvedThreads || 0} | ` +
         `${r.actions.length ? r.actions.join(', ') : '—'} | ${r.outcome}${r.reason ? ` (${r.reason})` : ''} |`
     )
   }
@@ -157,10 +336,19 @@ export function buildSummary(results, { dryRun = false, verdict } = {}) {
     for (const reason of verdict.reasons) lines.push(`- ${reason}`)
     if (dryRun) lines.push('', '_Dry-run: verdict reported, not enforced._')
   }
+  // Rendered even though the run passes: a green run that says nothing is how a
+  // thread-blocked PR would go quiet in the other direction (#1388).
+  if (verdict?.escalations?.length) {
+    lines.push('', '### Escalated to a human (run passes)', '')
+    for (const line of verdict.escalations) lines.push(`- ${line}`)
+  }
   return lines.join('\n')
 }
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+// A user's token, used ONLY to arm auto-merge (cause 5). Never the ambient one.
+// Read per call, not at import, so a test can run with and without it.
+const mergeTokenValue = () => process.env.MERGE_TOKEN || ''
 const repo = process.env.GITHUB_REPOSITORY || 'FreeForCharity/FFC-IN-ffcadmin.org'
 
 function headers() {
@@ -172,7 +360,10 @@ function headers() {
 }
 
 async function gh(path, init = {}) {
-  const res = await fetch(`${API}${path}`, { ...init, headers: headers() })
+  const res = await fetch(`${API}${path}`, {
+    ...init,
+    headers: { ...headers(), ...(init.headers || {}) },
+  })
   const text = await res.text()
   let body = null
   if (text) {
@@ -191,10 +382,31 @@ async function ghJson(path) {
   return body
 }
 
-/** Open PRs on `data/*` branches. One page: this repo never has 100 open PRs. */
+/** The only author whose data PRs this reconciler arms for merge. */
+export const DATA_PR_AUTHOR = 'github-actions[bot]'
+
+/**
+ * True only for a data PR this repo's own workflows opened. Pure.
+ *
+ * A branch name is not proof of origin: anyone can open a PR from a fork, or
+ * push a branch, called `data/...`. The reconciler arms auto-merge with a
+ * user's token, so a name-only match would merge an outside PR on its own.
+ * Two checks close that: the head branch lives in this repository (not a fork),
+ * and the PR was opened by `github-actions[bot]`, which is how every data
+ * workflow here opens its PR.
+ */
+export function isOwnDataPull(pr, ownRepo) {
+  if (!pr || !isDataBranch(pr.head?.ref)) return false
+  const headRepo = pr.head?.repo?.full_name
+  if (typeof headRepo !== 'string' || typeof ownRepo !== 'string') return false
+  if (headRepo.toLowerCase() !== ownRepo.toLowerCase()) return false
+  return pr.user?.login === DATA_PR_AUTHOR
+}
+
+/** Open data PRs opened here by our bot. One page: this repo never has 100 open PRs. */
 async function listDataPulls() {
   const pulls = await ghJson(`/repos/${repo}/pulls?state=open&per_page=100`)
-  return pulls.filter((p) => isDataBranch(p.head?.ref))
+  return pulls.filter((p) => isOwnDataPull(p, repo))
 }
 
 async function behindBy(pr) {
@@ -214,10 +426,137 @@ async function behindBy(pr) {
  * for, and the REST budget is shared org-wide (hub AGENTS.md).
  */
 async function unapprovedRunsFor(headSha) {
+  return (await runsFor(headSha)).filter(isUnapproved)
+}
+
+/** Pull request runs only: a review run starts by itself and says nothing about the checks. */
+async function runsFor(headSha) {
   const runs = await ghJson(
     `/repos/${repo}/actions/runs?head_sha=${encodeURIComponent(headSha)}&per_page=100`
   )
-  return (runs.workflow_runs || []).filter((r) => r.conclusion === 'action_required')
+  return (runs.workflow_runs || []).filter((r) => !r.event || r.event === 'pull_request')
+}
+
+const isUnapproved = (run) => run.conclusion === 'action_required'
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const NEW_HEAD_ATTEMPTS = 12
+// Read per call so tests can run without waiting.
+const newHeadPollMs = () => Number(process.env.NEW_HEAD_POLL_MS ?? 5000)
+
+/**
+ * Waiting runs on the commit an update-branch just created.
+ *
+ * update-branch answers 202 before the new commit exists, and its held runs
+ * appear a few seconds after that. Read at once, the PR still names the old
+ * commit, so the old commit's runs were re-run and the new ones stayed held
+ * (#2204, 2026-12-30). So wait for the head to move, then for its runs.
+ *
+ * Returns null when they do not show up in time; the caller says so.
+ */
+async function unapprovedRunsForNewHead(number, oldSha) {
+  for (let attempt = 1; attempt <= NEW_HEAD_ATTEMPTS; attempt += 1) {
+    const { head } = await ghJson(`/repos/${repo}/pulls/${number}`)
+    if (head.sha !== oldSha && (await runsFor(head.sha)).length) {
+      // CI and CodeQL are created a moment apart, so read once more for both.
+      await sleep(newHeadPollMs())
+      return unapprovedRunsFor(head.sha)
+    }
+    if (attempt < NEW_HEAD_ATTEMPTS) await sleep(newHeadPollMs())
+  }
+  return null
+}
+
+/**
+ * Unresolved review threads on a PR, with enough of each to name what it asks.
+ *
+ * GraphQL-only: REST exposes review *comments* but not thread resolution, which
+ * is the field the ruleset gates on (hub CLAUDE.md, "Review threads are
+ * GraphQL-only").
+ *
+ * Fails closed on a second page rather than paginating. An unresolved count
+ * taken from one page can only ever come out LOW, and a low count reads as
+ * "not thread-blocked" -- which routes the PR straight back into the catch-all
+ * this check exists to replace. A data PR with >100 threads is not a case this
+ * reconciler is for.
+ */
+async function unresolvedThreadsFor(number) {
+  const [owner, name] = repo.split('/')
+  const query =
+    'query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name)' +
+    '{pullRequest(number:$number){reviewThreads(first:100){totalCount pageInfo{hasNextPage}' +
+    'nodes{isResolved path line comments(first:1){nodes{author{login} body url}}}}}}}'
+  const res = await fetch(`${API}/graphql`, {
+    method: 'POST',
+    headers: { ...headers(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables: { owner, name, number } }),
+  })
+  const body = await res.json().catch(() => null)
+  const threads = body?.data?.repository?.pullRequest?.reviewThreads
+  if (!res.ok || body?.errors || !threads) {
+    const message = body?.errors?.map((e) => e.message).join('; ') || `HTTP ${res.status}`
+    throw new Error(`could not read review threads on #${number}: ${message}`)
+  }
+  if (threads.pageInfo?.hasNextPage) {
+    throw new Error(
+      `#${number} has more than 100 review threads (totalCount=${threads.totalCount}); ` +
+        'a count from one page can only under-report, and under-reporting hides the block'
+    )
+  }
+  return threads.nodes
+    .filter((t) => !t.isResolved)
+    .map((t) => {
+      const first = t.comments?.nodes?.[0] || {}
+      return {
+        path: t.path,
+        line: t.line,
+        author: first.author?.login || '',
+        body: first.body || '',
+        url: first.url || '',
+      }
+    })
+}
+
+/**
+ * Whether this exact head has already been escalated.
+ *
+ * Paginated, and the reason is not thoroughness. This endpoint serves comments
+ * **oldest first**, and the marker is on the newest one, so page 1 is the wrong
+ * page the moment a PR has more than 100 comments — and a missed marker reads as
+ * "not yet escalated", which re-escalates on every sweep. That is the 30-minute
+ * loop this whole change exists to remove, reintroduced by the check meant to
+ * prevent it. (Copilot, third review on #1659.)
+ *
+ * `sort`/`direction` are not supported here and are dropped in silence, so
+ * reading the newest page directly is not an option; walking them is.
+ *
+ * At the cap it throws rather than returning `false`: `main()` turns that into
+ * `blocked`, so an unreadable answer stops the run instead of guessing the
+ * answer that re-escalates.
+ */
+const MAX_COMMENT_PAGES = 20
+
+async function alreadyEscalated(number, marker) {
+  for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
+    const batch =
+      (await ghJson(`/repos/${repo}/issues/${number}/comments?per_page=100&page=${page}`)) || []
+    if (batch.some((c) => typeof c.body === 'string' && c.body.includes(marker))) return true
+    // A short page is the last page, so this is a complete read, not a guess.
+    if (batch.length < 100) return false
+  }
+  throw new Error(
+    `#${number} has more than ${MAX_COMMENT_PAGES * 100} comments; refusing to report ` +
+      '"not yet escalated" from a partial read, which would re-escalate every sweep'
+  )
+}
+
+async function postComment(number, text) {
+  const { ok, status, body } = await gh(`/repos/${repo}/issues/${number}/comments`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ body: text }),
+  })
+  return { ok, status, message: body?.message || '' }
 }
 
 /** Re-requesting a run is what clears `action_required`; there is no "approve" verb for it. */
@@ -228,13 +567,10 @@ async function rerunRun(runId) {
   return { ok, status, message: body?.message || '' }
 }
 
-async function enableAutoMerge(nodeId) {
-  const query =
-    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
-    '{pullRequest{number}}}'
+async function autoMergeMutation(query, nodeId) {
   const res = await fetch(`${API}/graphql`, {
     method: 'POST',
-    headers: headers(),
+    headers: { ...headers(), Authorization: `Bearer ${mergeTokenValue()}` },
     body: JSON.stringify({ query, variables: { id: nodeId } }),
   })
   const body = await res.json().catch(() => null)
@@ -242,9 +578,26 @@ async function enableAutoMerge(nodeId) {
   return { ok: res.ok && !body?.errors, message }
 }
 
+/** Arms as the MERGE_TOKEN user, so the merge group's checks actually run. */
+function enableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})' +
+      '{pullRequest{number}}}',
+    nodeId
+  )
+}
+
+function disableAutoMerge(nodeId) {
+  return autoMergeMutation(
+    'mutation($id:ID!){disablePullRequestAutoMerge(input:{pullRequestId:$id}){pullRequest{number}}}',
+    nodeId
+  )
+}
+
 export async function main() {
   if (!token) throw new Error('GITHUB_TOKEN is required — refusing to report a silent success.')
   const dryRun = /^(1|true)$/i.test(process.env.DRY_RUN || '')
+  const mergeToken = mergeTokenValue()
   const stuckAfterMs = process.env.STUCK_AFTER_HOURS
     ? Number(process.env.STUCK_AFTER_HOURS) * 3600000
     : DEFAULT_STUCK_AFTER_MS
@@ -259,6 +612,8 @@ export async function main() {
       headRef: pr.head.ref,
       draft: pr.draft,
       autoMergeEnabled: Boolean(pr.auto_merge),
+      autoMergeEnabledBy: pr.auto_merge?.enabled_by?.login || '',
+      mergeTokenAvailable: Boolean(mergeToken),
       createdAtMs: new Date(pr.created_at).getTime(),
     }
 
@@ -279,8 +634,14 @@ export async function main() {
     // re-read of the runs (and one PR fetch) in the single case where an
     // update-branch moved the head out from under the first one.
     const unapproved = await unapprovedRunsFor(pr.head.sha)
+    const threads = await unresolvedThreadsFor(pr.number)
     const plan = planFor(
-      { ...base, behindBy: await behindBy(pr), unapprovedRuns: unapproved.length },
+      {
+        ...base,
+        behindBy: await behindBy(pr),
+        unapprovedRuns: unapproved.length,
+        unresolvedThreads: threads.length,
+      },
       { nowMs, stuckAfterMs }
     )
     const result = { ...plan, actions: [], outcome: 'ok', reason: '', progressing: false }
@@ -316,15 +677,14 @@ export async function main() {
       // is the very mistake this branch exists to avoid. Ask the PR for its
       // current head first. (Caught in review on this PR: the first version used
       // `pr.head.sha`, and the test asserted only that two lookups happened, so
-      // it passed while approving nothing.)
+      // it passed while approving nothing.) That field also lags the update by a
+      // few seconds, so this waits for the new commit rather than asking once.
       const live = headMoved
-        ? await ghJson(`/repos/${repo}/pulls/${pr.number}`)
-            .then((fresh) => unapprovedRunsFor(fresh.head.sha))
-            .catch(() => null)
+        ? await unapprovedRunsForNewHead(pr.number, pr.head.sha).catch(() => null)
         : unapproved
       if (live === null) {
         result.outcome = 'blocked'
-        result.reason = 'could not re-read workflow runs after update-branch'
+        result.reason = 'the checks on the updated branch did not show up'
         return
       }
       if (!live.length) {
@@ -345,6 +705,57 @@ export async function main() {
         result.actions.push(`re-ran ${live.length} unapproved workflow run(s)`)
         result.unapprovedRuns = 0
       }
+    }
+
+    // Cause 4 (#1388). Handled before the other remedies, because the cause-1 remedy
+    // makes this worse: `review_on_push: true` turns an update-branch into a
+    // fresh review. Escalate once per head and let the run pass; go red only if
+    // the escalation itself could not be delivered, which is the one state an
+    // operator reading this job can act on.
+    if (plan.threadBlocked) {
+      const marker = threadBlockMarker(pr.head.sha)
+      const comment = buildThreadBlockComment({
+        headSha: pr.head.sha,
+        hours: Math.round(plan.ageMs / 3600000),
+        threads,
+        // From the plan, never assumed: the trigger is `unresolvedThreads > 0`,
+        // which says nothing about either of these.
+        behindBy: plan.behindBy,
+        autoMergeEnabled: plan.autoMergeEnabled,
+      })
+      if (dryRun) {
+        result.outcome = 'escalated'
+        result.actions.push(`would escalate ${threads.length} unresolved thread(s) on the PR`)
+        result.reason = 'dry-run: not posted'
+      } else {
+        const posted = await alreadyEscalated(pr.number, marker).catch(() => null)
+        if (posted === null) {
+          result.outcome = 'blocked'
+          result.reason = 'could not read PR comments to check for an existing escalation'
+        } else if (posted) {
+          result.outcome = 'escalated'
+          result.reason = 'already escalated on this head'
+        } else {
+          const { ok, status, message } = await postComment(pr.number, comment)
+          if (ok) {
+            result.outcome = 'escalated'
+            result.actions.push(`escalated ${threads.length} unresolved thread(s) on the PR`)
+            result.reason = 'escalation comment posted'
+          } else {
+            // Named, never swallowed: with no comment delivered, a green run
+            // would be the silence this whole script exists to remove.
+            result.outcome = 'blocked'
+            result.reason = `escalation comment ${status}: ${message.slice(0, 120)}`
+          }
+        }
+      }
+      // Its checks still have to run, and re-running them pushes nothing, so the
+      // reviewer is not re-triggered. Left waiting, the PR shows a person an
+      // "Approve and run" button that does not unblock it (#2088, #2175, #2177
+      // and #2191 were approved by hand on 2026-12-29 and stayed blocked).
+      await clearApprovals()
+      results.push(result)
+      continue
     }
 
     if (plan.needsUpdate) {
@@ -384,7 +795,28 @@ export async function main() {
 
     await clearApprovals()
 
-    if (plan.needsAutoMerge && result.outcome !== 'blocked') {
+    if (plan.needsReArm && result.outcome !== 'blocked') {
+      if (dryRun) {
+        result.actions.push('would re-arm auto-merge (armed by a bot)')
+      } else {
+        const off = await disableAutoMerge(pr.node_id)
+        const on = off.ok ? await enableAutoMerge(pr.node_id) : off
+        if (off.ok && on.ok) {
+          result.actions.push('re-armed auto-merge (was armed by a bot)')
+        } else {
+          result.outcome = 'blocked'
+          result.reason = `re-arm auto-merge: ${(on.message || off.message).slice(0, 120)}`
+        }
+      }
+    } else if (plan.autoMergeByBot && !mergeToken) {
+      result.actions.push('armed by a bot; needs MERGE_TOKEN so the merge queue runs its checks')
+    }
+
+    if (plan.needsAutoMerge && result.outcome !== 'blocked' && !mergeToken) {
+      // Arming with the ambient token is cause 5 itself: leave it unarmed and
+      // let the stuck threshold report it, rather than jam the queue.
+      result.actions.push('not armed: no MERGE_TOKEN (a bot arming jams the merge queue)')
+    } else if (plan.needsAutoMerge && result.outcome !== 'blocked') {
       if (dryRun) {
         result.actions.push('would enable auto-merge')
       } else {
@@ -399,7 +831,9 @@ export async function main() {
       }
     }
 
-    if (result.outcome === 'ok' && result.actions.length) result.outcome = 'reconciled'
+    // The two MERGE_TOKEN notes report a remedy that did NOT happen.
+    const done = result.actions.filter((a) => !/^(not armed|armed by a bot)/.test(a))
+    if (result.outcome === 'ok' && done.length) result.outcome = 'reconciled'
     results.push(result)
   }
 

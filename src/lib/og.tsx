@@ -65,7 +65,17 @@ export function renderOgImage({
       >
         {eyebrow}
       </div>
-      <div style={{ display: 'flex', fontSize: 70, fontWeight: 800, lineHeight: 1.1 }}>{title}</div>
+      <div
+        style={{
+          display: 'flex',
+          // Longer titles shrink so they never run into the footer.
+          fontSize: title.length > 90 ? 52 : title.length > 60 ? 60 : 70,
+          fontWeight: 800,
+          lineHeight: 1.1,
+        }}
+      >
+        {title}
+      </div>
       <div
         style={{
           display: 'flex',

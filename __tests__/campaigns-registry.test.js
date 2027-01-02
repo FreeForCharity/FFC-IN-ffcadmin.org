@@ -17,6 +17,7 @@ let normalizeZeffyUrl,
   siteUrls,
   loadFfcCampaignSet,
   stableKey,
+  isFleetFresh,
   FFC_CAMPAIGNS_FALLBACK
 
 beforeAll(async () => {
@@ -31,6 +32,7 @@ beforeAll(async () => {
     siteUrls,
     loadFfcCampaignSet,
     stableKey,
+    isFleetFresh,
     FFC_CAMPAIGNS_FALLBACK,
   } = mod)
 })
@@ -222,6 +224,27 @@ describe('mergeRegistries', () => {
     const carried = campaigns.find((c) => c.url.endsWith('old-campaign'))
     expect(carried).toBeTruthy()
     expect(carried.lastSeen).toBe('2026-06-06T00:00:00.000Z')
+  })
+})
+
+describe('isFleetFresh', () => {
+  const now = Date.parse('2026-12-28T09:15:00.000Z')
+
+  it('accepts the snapshot from the same morning', () => {
+    expect(isFleetFresh({ generatedAt: '2026-12-28T06:46:00.000Z' }, now)).toBe(true)
+  })
+
+  it("refuses yesterday's snapshot, so a stuck fleet refresh is not published as today", () => {
+    expect(isFleetFresh({ generatedAt: '2026-12-27T06:46:00.000Z' }, now)).toBe(false)
+  })
+
+  it('refuses the weeks-old snapshot behind #2175', () => {
+    expect(isFleetFresh({ generatedAt: '2026-12-05T06:48:59.377Z' }, now)).toBe(false)
+  })
+
+  it('refuses a snapshot with no readable date', () => {
+    expect(isFleetFresh({}, now)).toBe(false)
+    expect(isFleetFresh(null, now)).toBe(false)
   })
 })
 

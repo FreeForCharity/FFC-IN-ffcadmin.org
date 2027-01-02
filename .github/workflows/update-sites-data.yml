@@ -28,6 +28,19 @@ jobs:
         run: |
           set -uo pipefail
           tmp="$(mktemp -d)"
+          # The host shutdown tracker is hand-maintained upstream and changes
+          # independently of the weekly sites list, so sync it on its own and
+          # let a change to it open the PR even when the sites list is unchanged.
+          hs_changed=false
+          if curl -fsSL "$SRC/host_shutdown.json" -o "$tmp/host_shutdown.json"; then
+            if ! cmp -s "$tmp/host_shutdown.json" docs/host_shutdown.json; then
+              mv "$tmp/host_shutdown.json" docs/host_shutdown.json
+              hs_changed=true
+              echo "Host shutdown tracker updated."
+            fi
+          else
+            echo "::warning::Upstream host_shutdown.json not available; keeping the committed copy."
+          fi
           ok=true
           curl -fsSL "$SRC/sites_list.csv" -o "$tmp/sites_list.csv" || ok=false
           curl -fsSL "$SRC/sites_list.json" -o "$tmp/sites_list.json" || ok=false
@@ -35,16 +48,32 @@ jobs:
             # Upstream not published yet (or a transient error): skip without
             # failing the run, so scheduled runs don't go red with nothing to do.
             echo "::warning::Upstream sites list not available; nothing to sync."
-            echo "fetched=false" >> "$GITHUB_OUTPUT"
+            echo "fetched=$hs_changed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Upstream unchanged: stop here, before the snapshot rotation below.
+          # Rotating anyway overwrote sites_list.prev.csv with the current CSV,
+          # so prev == current and every "changed" marker on the page vanished
+          # -- and the rotation alone still opened a one-file PR each week.
+          if [ -f docs/sites_list.csv ] && [ -f docs/sites_list.json ] \
+            && cmp -s "$tmp/sites_list.csv" docs/sites_list.csv \
+            && cmp -s "$tmp/sites_list.json" docs/sites_list.json; then
+            echo "Upstream sites list unchanged; nothing to sync."
+            echo "fetched=$hs_changed" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Keep the outgoing snapshot so the Sites List can highlight rows
-          # that changed between refreshes (#425).
-          if [ -f docs/sites_list.csv ]; then
+          # that changed between refreshes (#425). The diff is computed from
+          # the CSV alone, so rotate only when the CSV itself changed: a
+          # JSON-only update must not erase the markers either.
+          if [ -f docs/sites_list.csv ] && ! cmp -s "$tmp/sites_list.csv" docs/sites_list.csv; then
             cp docs/sites_list.csv docs/sites_list.prev.csv
           fi
           mv "$tmp/sites_list.csv" docs/sites_list.csv
           mv "$tmp/sites_list.json" docs/sites_list.json
+          # The page's "Site data refreshed …" line reads this. Written only on
+          # this changed-data path, so it records when new data actually landed.
+          printf '{ "syncedAt": "%s" }\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/sites_list.meta.json
           echo "fetched=true" >> "$GITHUB_OUTPUT"
           echo "Fetched $(wc -l < docs/sites_list.csv) lines of CSV."
 
@@ -58,6 +87,6 @@ jobs:
           title: 'chore(data): sync sites list from FFC-Cloudflare-Automation'
           body: |
             Automated sync of the published sites list (`sites_list.csv` and
-            `sites_list.json`) from `FreeForCharity/FFC-Cloudflare-Automation`,
-            where the data is generated from the WHMCS / Cloudflare / WPMUDEV
+            `sites_list.json`, plus the host shutdown tracker `host_shutdown.json`)
+            from `FreeForCharity/FFC-Cloudflare-Automation`, where the data is generated from the WHMCS / Cloudflare / WPMUDEV
             exports. No secrets are used on this side.

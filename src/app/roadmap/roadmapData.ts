@@ -35,7 +35,8 @@ export interface RoadmapEntry {
   charityName: string
   missionExcerpt: string
   status: RoadmapStatus
-  charityStage: CharityStage
+  /** Null for live-portfolio entries: the sites list doesn't record a stage. */
+  charityStage: CharityStage | null
   missionCategory: MissionCategory
   /** Zeffy product / service tier the charity is seeking (display string). */
   serviceTier: string

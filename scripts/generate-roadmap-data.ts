@@ -31,7 +31,12 @@ import { parseIntakeIssue, parseIssueForm } from '../src/lib/readiness/parseInta
 import { parseValidationChecklist } from '../src/app/pipeline/pipelineData'
 // Shared with scripts/gate3-validate.mjs (one implementation, no drift) and
 // unit-tested in __tests__/roadmap-fields.test.js.
-import { liveUrlFrom, cleanCandidUrl, cleanEin } from './lib/roadmap-fields.mjs'
+import {
+  liveUrlFrom,
+  cleanCandidUrl,
+  cleanEin,
+  withoutIntakeDuplicates,
+} from './lib/roadmap-fields.mjs'
 import type {
   RoadmapData,
   RoadmapEntry,
@@ -238,6 +243,7 @@ function ffcSelfEntry(): ScoredEntry {
       policyPages: [
         'Donation Policy',
         'Privacy Policy',
+        'Cookie Policy',
         'Terms of Service',
         'Vulnerability Disclosure Policy',
         'Security Acknowledgement',
@@ -267,8 +273,9 @@ function ffcSelfEntry(): ScoredEntry {
 /**
  * Build the live portfolio from sites_list.csv. Readiness is null ("pending
  * intake") — the CSV lacks the fields to score a charity honestly; an entry
- * gains a real score once its intake is completed. charityStage/missionCategory
- * are placeholders the card hides for unscored entries.
+ * gains a real score once its intake is completed. charityStage is null because
+ * the CSV doesn't say; fleet-audit reads it as "unknown". missionCategory is a
+ * placeholder the card hides for unscored entries.
  */
 function buildPortfolio(): ScoredEntry[] {
   let rows: SiteRow[] = []
@@ -296,7 +303,7 @@ function buildPortfolio(): ScoredEntry[] {
       charityName: domain,
       missionExcerpt: '',
       status: 'live' as RoadmapStatus,
-      charityStage: '501c3' as const,
+      charityStage: null,
       missionCategory: 'general' as const,
       serviceTier: 'Live site',
       readinessScore: null,
@@ -335,12 +342,8 @@ async function fetchIntakeEntries(): Promise<ScoredEntry[]> {
 
 async function main() {
   const intake = await fetchIntakeEntries()
-  // Domains already represented by a (scored) intake issue shouldn't be
-  // duplicated by the portfolio.
-  const intakeDomains = new Set(
-    intake.map((e) => (e.liveUrl || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))
-  )
-  const portfolio = buildPortfolio().filter((e) => !intakeDomains.has(e.charityName))
+  // A charity with an intake issue is not repeated by the portfolio.
+  const portfolio = withoutIntakeDuplicates(buildPortfolio(), intake)
 
   // The numeric score stops here: everything downstream sees only the rank.
   const entries = withReadinessRank([ffcSelfEntry(), ...intake, ...portfolio])

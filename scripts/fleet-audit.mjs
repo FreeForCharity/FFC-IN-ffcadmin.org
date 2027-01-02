@@ -201,6 +201,11 @@ export function detectStatusClaim(body) {
   return false
 }
 
+// "A project of" followed (across inline tags, spaces or &nbsp;, and an optional
+// "the") by FFC's name or domain.
+const PROJECT_OF_FFC_RE =
+  /A(?:\s|&nbsp;)+project(?:\s|&nbsp;)+of(?:\s|&nbsp;|<[^>]*>)*(?:the(?:\s|&nbsp;)+)?(?:Free(?:\s|&nbsp;)*For(?:\s|&nbsp;)*Charity|(?:https?:\/\/)?(?:www\.)?freeforcharity\.org)/i
+
 /**
  * Check an HTML body against the FFC footer standard. `year` is the
  * current year for the copyright check (injectable for tests).
@@ -220,9 +225,14 @@ export function analyzeFooter(html, year = new Date().getFullYear()) {
     ein: /EIN[:\s]*\d{2}-?\d{7}/i.test(body),
     // Target attribution wording (the template standard).
     supportedBy: /Supported by/i.test(body),
-    // Legacy attribution wording still rendered by pre-standard templates
-    // ("A project of Free For Charity" / "A project of freeforcharity.org").
+    // Any "A project of …" clause. Fine on its own: a charity with a real
+    // fiscal sponsor may say "A project of <sponsor>".
     projectOf: /A project of/i.test(body),
+    // "A project of Free For Charity" / "A project of freeforcharity.org".
+    // WRONG on a charity site: FFC *supports* charity sites, they are not FFC
+    // projects (Clarke 2026-12-06, FFC-Cloudflare-Automation#1895). Pre-standard
+    // templates and forks that kept the template's parentOrg = FFC render it.
+    projectOfFFC: PROJECT_OF_FFC_RE.test(body),
     // Copyright line carrying the CURRENT year (never a hard-coded stale one).
     copyrightCurrentYear: copyrightRe.test(body),
     // Candid/GuideStar public-profile link (Level 2 requirement).
@@ -234,14 +244,14 @@ export function analyzeFooter(html, year = new Date().getFullYear()) {
 }
 
 /**
- * FFC attribution present in EITHER accepted wording: the target
- * "Supported by", or the legacy "A project of" as long as it is accompanied
- * by the freeforcharity.org link (deployed pre-attribution-standard
- * templates). Progress toward the target wording is tracked separately via
- * the `supportedBy` flag ("Supported by (target)" report column).
+ * FFC attribution present in the standard wording: "Supported by" Free For
+ * Charity, and NOT "A project of Free For Charity". The old "A project of
+ * FFC" wording no longer passes (FFC-Cloudflare-Automation#1895): a charity
+ * site is supported by FFC, not an FFC project. An "A project of <real
+ * fiscal sponsor>" clause next to "Supported by" still passes.
  */
 export function hasAttribution(footer) {
-  return Boolean(footer && (footer.supportedBy || (footer.projectOf && footer.ffcLink)))
+  return Boolean(footer && footer.supportedBy && !footer.projectOfFFC)
 }
 
 /**
@@ -253,7 +263,7 @@ export const LEVEL_CHECKS = [
   ['ffcLink', 'FFC link'],
   ['hubLink', 'hub link'],
   ['ein', 'EIN'],
-  ['attribution', 'attribution ("Supported by" / "A project of")'],
+  ['attribution', 'attribution ("Supported by", not "A project of" FFC)'],
   ['copyrightCurrentYear', 'current-year copyright'],
 ]
 
@@ -483,10 +493,10 @@ export function buildNotes(site) {
     if (site.stage === '501c3' && passesLevel1(f) && !passesLevel2(f)) {
       notes.push('passes L1 only; stage 501c3 expects L2 (add Candid/GuideStar link + status line)')
     }
-    // Attribution present but in legacy wording — accepted, yet flagged so
-    // the rollout of the target "Supported by" standard is visible per site.
-    if (hasAttribution(f) && !f.supportedBy) {
-      notes.push('legacy attribution wording (target: "Supported by")')
+    // "A project of Free For Charity" is wrong on a charity site; name it so
+    // the fix (change it to "Supported by") is obvious from the report.
+    if (f.projectOfFFC) {
+      notes.push('says "A project of Free For Charity" (must be "Supported by")')
     }
   }
   return notes.join('; ')

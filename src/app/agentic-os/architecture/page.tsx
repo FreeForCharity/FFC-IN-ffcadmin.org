@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'The target architecture of the FFC Agentic OS: six capability layers mapped across five repository planes, the current gaps, and the phased roadmap to close them.',
   keywords:
     'agentic OS architecture, agent orchestration layers, MCP, Claude Code skills, agent governance, nonprofit AI roadmap',
+  alternates: { canonical: 'https://ffcadmin.org/agentic-os/architecture/' },
 }
 
 const LAYERS: {

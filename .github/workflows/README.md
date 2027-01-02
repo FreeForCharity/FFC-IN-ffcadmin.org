@@ -17,7 +17,7 @@ Runs automated tests and build verification on all pull requests and pushes to m
 
 ### What it does:
 
-**Build, Test, and Verify Job:**
+**Test and Build Job:**
 
 1. Checks out the code
 2. Installs pnpm (version from the packageManager field, currently 10.34.5)
@@ -54,23 +54,31 @@ pnpm test              # Run tests
 
 **Why format comes before lint**: Prettier and ESLint can conflict on style rules. Running format first ensures code style is consistent before ESLint checks other rules. The `eslint-config-prettier` package disables conflicting ESLint style rules.
 
-## codeql-analysis.yml - Security Scanning
+## update-agent-board.yml - Agent work board data
 
-Performs automated security analysis using GitHub's CodeQL engine to detect security vulnerabilities in JavaScript/TypeScript code.
+Every hour at minute 11 UTC, reads issues and pull requests in the organization's public repositories and
+replaces the one file on the `agent-board-live` branch. The [agent work
+board](https://ffcadmin.org/agentic-os/board/) reads it from there. It opens no pull request and
+uses only the built-in `GITHUB_TOKEN`. If a run fails, the page keeps the last reading and shows its
+age.
+
+## codeql.yml - Security Scanning
+
+Runs GitHub's CodeQL engine to detect security vulnerabilities in the JavaScript/TypeScript code and the GitHub Actions workflows. It replaces CodeQL default setup, which must stay off in this repository because GitHub rejects this workflow's results while it is on.
 
 ### When it runs:
 
-- On pull requests targeting `main` branch
+- On pull requests, as soon as they open and on every push
+- In the merge queue
 - On pushes to `main` branch
-- Scheduled: Every Monday at 6:00 AM UTC
+- Scheduled: Every Monday at 6:20 AM UTC
 
 ### What it does:
 
 1. Checks out the code
-2. Initializes CodeQL for JavaScript/TypeScript analysis
-3. Automatically builds the project
-4. Performs security analysis
-5. Uploads results to GitHub Security tab
+2. Initializes CodeQL for each language (no build needed)
+3. Performs security analysis
+4. Uploads results to GitHub Security tab
 
 ### Required Permissions:
 
@@ -229,8 +237,13 @@ Syncs the Sites List into this repo from the canonical, machine-generated copy.
 1. Fetches the published `sites_list.csv` and `sites_list.json` from the
    `FFC-Cloudflare-Automation` `main` branch via public raw URL.
 2. If a file is unavailable, warns and exits cleanly (no empty/failed runs).
-3. Writes them to `docs/sites_list.csv` and `docs/sites_list.json`.
-4. Opens a pull request with the synced data (no PR if nothing changed).
+3. If both files match what is already committed, exits cleanly without
+   touching anything — in particular it does **not** rotate
+   `docs/sites_list.prev.csv`, which would erase the page's changed-row markers.
+4. Otherwise writes the new files. Only when the **CSV** changed does it first
+   copy the outgoing `docs/sites_list.csv` to `docs/sites_list.prev.csv` — a
+   JSON-only update keeps the existing diff.
+5. Opens a pull request with the synced data.
 
 ### Output:
 
@@ -248,7 +261,7 @@ Sites List page (`/sites-list`) and its volunteer views (Migration / Maintenance
 | Workflow              | Trigger                              | Purpose                         | Dependencies                |
 | --------------------- | ------------------------------------ | ------------------------------- | --------------------------- |
 | ci.yml                | PRs and pushes to main               | Run tests and verify builds     | None                        |
-| codeql-analysis.yml   | PRs, pushes to main, and weekly      | Security vulnerability scanning | None                        |
+| codeql.yml            | PRs, pushes to main, and weekly      | Security vulnerability scanning | None                        |
 | deploy.yml            | After CI and CodeQL complete on main | Deploy to GitHub Pages          | ci.yml, codeql-analysis.yml |
 | lighthouse.yml        | After successful deployment on main  | Performance and quality audits  | deploy.yml                  |
 | update-sites-data.yml | Manual trigger, weekly schedule      | Sync Sites List from upstream   | None (public raw fetch)     |

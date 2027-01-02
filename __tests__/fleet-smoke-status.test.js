@@ -30,8 +30,20 @@ const hoursAgo = (h) => new Date(NOW.getTime() - h * 3_600_000).toISOString()
 const run = (over = {}) => ({
   status: 'completed',
   conclusion: 'success',
-  updated_at: hoursAgo(1),
+  run_started_at: hoursAgo(1),
   ...over,
+})
+
+describe('run age', () => {
+  it('uses the run start, not a later metadata update (#2088)', () => {
+    const result = computeSiteState({
+      domain: 'x.org',
+      run: run({ run_started_at: hoursAgo(24 * 90), updated_at: hoursAgo(1) }),
+      workflowState: 'active',
+      now: NOW,
+    })
+    expect(result.state).toBe('stale-monitor')
+  })
 })
 
 describe('hoursSince', () => {
@@ -61,7 +73,7 @@ describe('computeSiteState', () => {
   it('Pages disabled -> not-deployed, even with a fresh passing run', () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: run({ updated_at: hoursAgo(1) }),
+      run: run({ run_started_at: hoursAgo(1) }),
       workflowState: 'active',
       pagesEnabled: false,
       now: NOW,
@@ -80,7 +92,7 @@ describe('computeSiteState', () => {
     expect(
       computeSiteState({
         domain: 'x.org',
-        run: run({ updated_at: hoursAgo(1) }),
+        run: run({ run_started_at: hoursAgo(1) }),
         pagesEnabled: null,
         now: NOW,
       }).state
@@ -113,7 +125,8 @@ describe('computeSiteState', () => {
 
   it('fresh success -> passing', () => {
     expect(
-      computeSiteState({ domain: 'x.org', run: run({ updated_at: hoursAgo(1) }), now: NOW }).state
+      computeSiteState({ domain: 'x.org', run: run({ run_started_at: hoursAgo(1) }), now: NOW })
+        .state
     ).toBe('passing')
   })
 
@@ -121,7 +134,7 @@ describe('computeSiteState', () => {
     expect(
       computeSiteState({
         domain: 'x.org',
-        run: run({ conclusion: 'failure', updated_at: hoursAgo(1) }),
+        run: run({ conclusion: 'failure', run_started_at: hoursAgo(1) }),
         now: NOW,
       }).state
     ).toBe('failing')
@@ -142,7 +155,7 @@ describe('computeSiteState', () => {
   it('latest run older than 48h -> stale-monitor with age reason', () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: run({ updated_at: hoursAgo(72) }),
+      run: run({ run_started_at: hoursAgo(72) }),
       now: NOW,
     })
     expect(res.state).toBe('stale-monitor')
@@ -153,7 +166,7 @@ describe('computeSiteState', () => {
     expect(
       computeSiteState({
         domain: 'x.org',
-        run: run({ conclusion: 'failure', updated_at: hoursAgo(96) }),
+        run: run({ conclusion: 'failure', run_started_at: hoursAgo(96) }),
         now: NOW,
       }).state
     ).toBe('stale-monitor')
@@ -163,7 +176,7 @@ describe('computeSiteState', () => {
     expect(
       computeSiteState({
         domain: 'x.org',
-        run: run({ updated_at: hoursAgo(STALE_HOURS) }),
+        run: run({ run_started_at: hoursAgo(STALE_HOURS) }),
         now: NOW,
       }).state
     ).toBe('passing')
@@ -172,7 +185,7 @@ describe('computeSiteState', () => {
   it('disabled workflow -> stale-monitor even with a fresh passing run', () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: run({ updated_at: hoursAgo(1) }),
+      run: run({ run_started_at: hoursAgo(1) }),
       workflowState: 'disabled_inactivity',
       now: NOW,
     })
@@ -184,7 +197,7 @@ describe('computeSiteState', () => {
     expect(
       computeSiteState({
         domain: 'x.org',
-        run: run({ updated_at: hoursAgo(1) }),
+        run: run({ run_started_at: hoursAgo(1) }),
         workflowState: 'active',
         now: NOW,
       }).state
@@ -194,7 +207,7 @@ describe('computeSiteState', () => {
   it("absent workflow ('missing' sentinel) -> stale-monitor immediately", () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: run({ updated_at: hoursAgo(1) }),
+      run: run({ run_started_at: hoursAgo(1) }),
       workflowState: 'missing',
       now: NOW,
     })
@@ -202,10 +215,10 @@ describe('computeSiteState', () => {
     expect(res.staleReason).toMatch(/no active smoke workflow/)
   })
 
-  it('run without a usable updated_at is not "Infinityh old" — falls through to conclusion', () => {
+  it('run without a usable run_started_at is not "Infinityh old" — falls through to conclusion', () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: { status: 'completed', conclusion: 'success', updated_at: null },
+      run: { status: 'completed', conclusion: 'success', run_started_at: null },
       workflowState: 'active',
       now: NOW,
     })
@@ -216,7 +229,7 @@ describe('computeSiteState', () => {
   it('rounds the age up so a just-stale run never reads "48h old (> 48h)"', () => {
     const res = computeSiteState({
       domain: 'x.org',
-      run: run({ updated_at: hoursAgo(48.1) }),
+      run: run({ run_started_at: hoursAgo(48.1) }),
       now: NOW,
     })
     expect(res.state).toBe('stale-monitor')

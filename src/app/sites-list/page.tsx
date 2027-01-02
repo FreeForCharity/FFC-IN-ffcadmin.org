@@ -5,6 +5,8 @@ import NonprofitCallout from '@/components/NonprofitCallout'
 import { loadDomainExpiry, relativeAge } from '@/lib/dashboardData'
 import { ViewNav } from './PersonaView'
 import SitesExplorer from './SitesExplorer'
+import ShutdownSpotlight from './ShutdownSpotlight'
+import { loadHostShutdown } from './hostShutdownData'
 import { loadSites, dataRefreshedAge, dataGeneratedAt, dataIsStale } from './sitesData'
 
 export const metadata: Metadata = {
@@ -18,6 +20,7 @@ export default function SitesListPage() {
   const sites = loadSites()
   const domainExpiry = loadDomainExpiry()
   const csvUpdated = dataRefreshedAge()
+  const hostShutdown = loadHostShutdown()
 
   const byTier = (num: string) => sites.filter((s) => s.workTier.startsWith(num)).length
 
@@ -81,7 +84,26 @@ export default function SitesListPage() {
             </a>{' '}
             first — it builds this snapshot upstream, and its runs wait on a manual{' '}
             <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-xs">github-prod</code>{' '}
-            approval that a scheduled run cannot give itself. Look for runs marked "Waiting". The{' '}
+            approval that a scheduled run cannot give itself. Look for runs marked "Waiting". A run
+            that succeeded opens a data PR upstream, and nothing reaches this page until{' '}
+            <a
+              href="https://github.com/FreeForCharity/FFC-Cloudflare-Automation/pulls?q=is%3Apr+is%3Aopen+head%3Adata%2Fsites-list-auto"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-amber-700"
+            >
+              that PR
+            </a>{' '}
+            and then the{' '}
+            <a
+              href="https://github.com/FreeForCharity/FFC-IN-ffcadmin.org/pulls?q=is%3Apr+is%3Aopen+head%3Adata%2Fsites-list-sync"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-amber-700"
+            >
+              sync PR here
+            </a>{' '}
+            are merged. The{' '}
             <a
               href="https://github.com/FreeForCharity/FFC-IN-ffcadmin.org/actions/workflows/update-sites-data.yml"
               target="_blank"
@@ -94,6 +116,11 @@ export default function SitesListPage() {
             is nothing new to copy.
           </div>
         )}
+
+        {/* Server closure tracker: Clarke tracks closing Hostinger and HostPapa
+            to completion here, so it sits above everything but the stale-data
+            warning (which qualifies these numbers too). */}
+        <ShutdownSpotlight data={hostShutdown} sites={sites} />
 
         {/* Volunteer guide */}
         <div className="bg-white p-6 rounded-lg shadow-md mb-8 border border-gray-200">

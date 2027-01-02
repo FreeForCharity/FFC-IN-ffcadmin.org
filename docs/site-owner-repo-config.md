@@ -23,7 +23,7 @@ friction, but never publish a broken build.
    (Settings → General → Pull Requests → _Allow auto-merge_).
 2. **Branch protection / ruleset on the default branch** (`main`):
    - **Require status checks to pass before merging** → select the existing
-     **Build, Test, and Verify** check. (Require branches to be up to date.)
+     **Test and Build** check. (Require branches to be up to date.)
    - **Require a pull request before merging** with **1 approving review** — the
      site owner's approval. For a true single-owner repo where the owner is the
      only maintainer, a repository **ruleset** that requires checks (and treats
@@ -52,7 +52,7 @@ gh api -X PATCH repos/<org>/<repo> -f allow_auto_merge=true
 
 ## Outcome
 
-After the owner approves, the PR auto-merges once **Build, Test, and Verify** is
+After the owner approves, the PR auto-merges once **Test and Build** is
 green and the site publishes — matching what `/site-owner` promises. No code
 change is required in this repository; this document is the source of truth for
 the policy that the charity/template repos and the Site Owner docs follow.

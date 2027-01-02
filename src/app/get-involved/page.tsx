@@ -8,38 +8,43 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/get-involved/' },
   title: 'Get Involved',
   description:
-    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, or Canva Designer — or just edit your own charity’s FFC website. Start building and make an impact.',
+    'Join Free For Charity as a volunteer. Choose your track: Web Developer, Microsoft 365 Administrator, Google Workspace Admin, Data & Analytics, Canva Designer, or Social Media — or just edit your own charity’s FFC website. Start building and make an impact.',
 }
 
 const steps = [
   {
     number: '1',
     title: 'Set Up Your Accounts',
+    href: '/guides/',
     description:
       'Create the personal accounts every role needs — GitHub, MFA, a password manager, and your AI assistant — with the Account & Tool Setup guides.',
   },
   {
     number: '2',
     title: 'Choose Your Track',
+    href: '#choose-your-track',
     description: 'Pick a role that matches your skills and interests from the tracks below.',
   },
   {
     number: '3',
-    title: 'Complete Training',
+    title: 'Learn While Contributing',
+    href: '/training/',
     description:
-      'Work through the self-paced training path with interactive checklists and progress tracking.',
+      'Meet the prerequisites for your role, then learn alongside safe, scoped contributions. No full course is required before a first developer task.',
   },
   {
     number: '4',
     title: 'Join the Contributor Ladder',
+    href: '/contributor-ladder/',
     description:
       'Start as a Contributor, level up through the ladder, and grow into a Maintainer or Mentor.',
   },
   {
     number: '5',
-    title: 'Make an Impact',
+    title: 'Find Your First Task',
+    href: '/agentic-os/board/',
     description:
-      'Build real websites for real nonprofits. Your work directly helps charities focus on their mission.',
+      'Choose Good for volunteers on the work board and follow the task’s eligibility and claiming instructions. Your work helps real nonprofits.',
   },
 ]
 
@@ -54,12 +59,12 @@ export default function GetInvolved() {
             Donate your skills, not just your dollars. Join a community of volunteers building free
             technology for nonprofits.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
             <Link
-              href="/contributor-ladder"
+              href="/bring-your-own-agent/"
               className="inline-flex items-center justify-center px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-50 transition-all shadow-lg"
             >
-              View Contributor Ladder
+              Bring Your Own Agent
               <svg
                 className="ml-2 w-5 h-5"
                 fill="none"
@@ -76,14 +81,22 @@ export default function GetInvolved() {
               </svg>
             </Link>
             <a
-              href="https://github.com/FreeForCharity"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="https://freeforcharity.org/volunteer-office-hours/"
               className="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all"
             >
-              Browse on GitHub
+              Join Wednesday AI Volunteer Office Hours
             </a>
+            <Link
+              href="/agentic-os/board/"
+              className="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all"
+            >
+              Find Volunteer Tasks
+            </Link>
           </div>
+          <p className="mt-4 text-sm text-blue-100">
+            Free For Charity.org AI Volunteer Office Hours: Wednesdays, 7:30–8:30 PM Eastern. Come
+            for help with setup, access, your first task or pull request. Preparation is optional.
+          </p>
         </div>
       </div>
 
@@ -219,7 +232,11 @@ export default function GetInvolved() {
                 <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   {step.number}
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
+                <h3 className="text-lg font-bold mb-2">
+                  <Link href={step.href} className="text-blue-700 underline hover:text-blue-900">
+                    {step.title}
+                  </Link>
+                </h3>
                 <p className="text-gray-600 text-sm">{step.description}</p>
               </div>
             ))}
@@ -288,7 +305,8 @@ export default function GetInvolved() {
                     href={`/volunteer/${role.slug}`}
                     className={`mt-auto block text-center w-full px-4 py-2.5 bg-gradient-to-r ${role.gradient} text-white rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm`}
                   >
-                    Explore the {role.title.replace(' Volunteer', '').replace(' (MOVSM)', '')} role
+                    Explore the {role.title.replace(' (MOVSM)', '').replace(/ Volunteers?$/, '')}{' '}
+                    role
                   </Link>
                 </div>
               </div>
@@ -305,9 +323,21 @@ export default function GetInvolved() {
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
               Maintainer. Already have development skills? Jump into the Conversion Guide to start
-              building charity websites. You can also browse our GitHub repos to find issues labeled{' '}
-              <code className="bg-gray-200 px-1.5 py-0.5 rounded text-sm">help-wanted</code> and
-              jump right in.
+              building charity websites. Find eligible volunteer tasks on the{' '}
+              <Link
+                href="/agentic-os/board/"
+                className="text-blue-700 underline hover:text-blue-900"
+              >
+                Agent Work Board
+              </Link>
+              , or{' '}
+              <a
+                href="https://freeforcharity.org/volunteer-office-hours/"
+                className="text-blue-700 underline hover:text-blue-900"
+              >
+                join Wednesday office hours
+              </a>{' '}
+              if you need help choosing a first task.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

@@ -77,7 +77,9 @@ export default function TrainingHubPage() {
 
         {/* Before any track — set up your accounts */}
         <section className="mb-10 bg-white rounded-xl shadow border border-gray-200 border-l-4 border-l-blue-500 p-5 md:p-6">
-          <h2 className="text-lg font-bold text-gray-900">New here? Set up your accounts first</h2>
+          <h2 className="text-lg font-bold text-gray-900">
+            New here? Set up your accounts and get help
+          </h2>
           <p className="text-sm text-gray-600 mt-1">
             Every track starts from the same personal accounts — your GitHub, multi-factor
             authentication, password manager, and AI assistant. Set them up once with the
@@ -85,7 +87,18 @@ export default function TrainingHubPage() {
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup guides
             </Link>
-            , then pick your role below. Each track also lists its exact prerequisites.
+            . Each track lists its exact prerequisites. Volunteers can learn alongside approved
+            contributions instead of finishing an entire course first.
+          </p>
+          <p className="mt-3 text-sm text-gray-700">
+            Need help getting started?{' '}
+            <a
+              href="https://freeforcharity.org/volunteer-office-hours/"
+              className="font-semibold text-blue-700 underline hover:text-blue-900"
+            >
+              Join Wednesday AI Volunteer Office Hours
+            </a>{' '}
+            (7:30–8:30 PM Eastern). Preparation is optional.
           </p>
         </section>
 

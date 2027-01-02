@@ -2,7 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
+import FocusStatement from '@/components/FocusStatement'
 import { getSetupGuide } from '@/data/setup-guides'
+import applicationPrerequisites from '@/data/application-prerequisites.json'
+import {
+  ACCEPT_INVITATION_PATH,
+  GITHUB_INVITE_GUIDANCE,
+  REVIEW_TIME,
+  SUPPORT_LINE,
+} from '@/data/charity-messaging'
 
 export const metadata: Metadata = {
   title: 'Charity Prerequisites — Start Here',
@@ -23,7 +31,7 @@ const VALUE = [
   {
     icon: '✉️',
     title: 'Professional email',
-    body: 'Microsoft 365 or Google Workspace mailboxes on your domain.',
+    body: 'Microsoft 365 or Google Workspace mailboxes on your domain, for 501(c)(3) charities. Pre-501(c)(3) groups get email once the IRS approves their 501(c)(3).',
   },
   {
     icon: '💻',
@@ -51,19 +59,35 @@ const VALUE = [
 const ELIGIBILITY = [
   {
     title: 'A 501(c)(3) — or on the pre-501(c)(3) track',
-    body: 'Recognized public charities qualify. Forming organizations can start on the pre-501(c)(3) track and grow into full eligibility.',
+    body: 'Recognized public charities qualify; FFC looks them up by EIN in the IRS database and on donor-research sites such as Candid. Forming organizations, including any still waiting on their IRS determination, start on the pre-501(c)(3) track.',
+  },
+  {
+    title: 'A lawful US resident, applying from the US',
+    body: 'The application is done by a lawful US resident who is in the US (citizenship isn’t required), from a US internet connection with any VPN switched off. FFC’s fraud screening holds applications from outside the US or behind a VPN.',
   },
   {
     title: 'Under $1M in annual revenue',
-    body: 'A hard gate, measured per year (e.g. your most recent Form 990). FFC focuses on the smaller charities that need the most help.',
+    body: 'A hard gate, measured per year. FFC focuses on the smaller charities that need the most help, and asks you for no financial information.',
   },
   {
-    title: 'Not primarily federally funded',
-    body: 'Priority goes to organizations that are not already federally funded.',
+    title: 'No federal grant funding',
+    body: 'A requirement, not just a priority: organizations with federal grant funding are not eligible.',
   },
   {
-    title: 'At least two accountable people',
-    body: 'A US mailing address, a public phone number, and two people who own the accounts and decisions.',
+    title: 'Three named officers',
+    body: 'A Chair or President, a Secretary and a Treasurer, each with a personal LinkedIn profile and their own phone number and email. The applicant adds them; FFC doesn’t ask each one separately.',
+  },
+  {
+    title: 'A full US address you’re comfortable making public',
+    body: 'The founder provides a full US mailing address that will be public. If you don’t have one you’re comfortable sharing, get an address from a registered agent service first.',
+  },
+  {
+    title: 'Fiscally sponsored? Your sponsor applies too',
+    body: 'Fiscally sponsored projects and chapters can apply, but the fiscal sponsor must also submit its own application.',
+  },
+  {
+    title: 'Candid Gold (501(c)(3) track)',
+    body: 'A Candid (GuideStar) Gold seal is required before service. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
   },
 ]
 
@@ -82,7 +106,116 @@ const PERSONAL_PREREQS = [
 ]
 
 /** Organizational prerequisites that come once the charity is recognized. */
-const ORG_PREREQS = ['techsoup', 'goodstack', 'microsoft-365-organization', 'canva-organization']
+const ORG_PREREQS = [
+  'zeffy-organization',
+  'idealist-organization',
+  'techsoup',
+  'goodstack',
+  'microsoft-365-organization',
+  'canva-organization',
+]
+
+type Requirement = 'required' | 'optional' | 'not-asked'
+type TrackKey = '501c3' | 'pre501c3'
+type TrackEntry = { requirement: string; fieldGuide: string }
+type PrerequisiteItem = {
+  key: string
+  label: string
+  what: string
+  guides: string[]
+} & Record<TrackKey, TrackEntry>
+
+/** Synced from freeforcharity.org by scripts/sync-application-prerequisites.mjs. */
+const APPLICATION_ITEMS = applicationPrerequisites.items as PrerequisiteItem[]
+const TRACKS: { key: TrackKey; name: string }[] = [
+  { key: '501c3', name: '501(c)(3)' },
+  { key: 'pre501c3', name: 'Pre-501(c)(3)' },
+]
+
+const REQUIREMENT_STYLE: Record<Requirement, { label: string; className: string }> = {
+  required: { label: 'Required', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  optional: { label: 'Optional', className: 'bg-gray-50 text-gray-700 border-gray-200' },
+  'not-asked': { label: 'Not asked', className: 'bg-white text-gray-500 border-gray-200' },
+}
+
+function RequirementCell({ entry, trackName }: { entry: TrackEntry; trackName: string }) {
+  const style = REQUIREMENT_STYLE[entry.requirement as Requirement] ?? REQUIREMENT_STYLE.optional
+  const badge = (
+    <span
+      className={`inline-block rounded-full border px-2 py-0.5 text-xs font-semibold ${style.className}`}
+    >
+      {style.label}
+    </span>
+  )
+  if (entry.requirement === 'not-asked') return badge
+  return (
+    <span className="flex flex-col items-start gap-1">
+      {badge}
+      <a
+        href={entry.fieldGuide}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs text-blue-700 underline hover:text-blue-900"
+      >
+        See the {trackName} field
+      </a>
+    </span>
+  )
+}
+
+function ApplicationChecklist() {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+      <table className="min-w-full text-left text-sm">
+        <caption className="sr-only">What the charity application asks for, by track</caption>
+        <thead className="bg-gray-50 text-gray-700">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-semibold">
+              What the application asks for
+            </th>
+            {TRACKS.map((t) => (
+              <th key={t.key} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+                {t.name}
+              </th>
+            ))}
+            <th scope="col" className="px-4 py-3 font-semibold">
+              How to set it up
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {APPLICATION_ITEMS.map((item) => (
+            <tr key={item.key} id={`prereq-${item.key}`}>
+              <th scope="row" className="px-4 py-3 align-top font-normal">
+                <span className="block font-semibold text-gray-900">{item.label}</span>
+                <span className="block text-gray-600">{item.what}</span>
+              </th>
+              {TRACKS.map((t) => (
+                <td key={t.key} className="px-4 py-3 align-top">
+                  <RequirementCell entry={item[t.key]} trackName={t.name} />
+                </td>
+              ))}
+              <td className="px-4 py-3 align-top">
+                {item.guides
+                  .map((slug) => getSetupGuide(slug))
+                  .filter((g): g is NonNullable<typeof g> => Boolean(g))
+                  .map((g) => (
+                    <Link
+                      key={g.slug}
+                      href={`/guides/${g.slug}`}
+                      className="block text-blue-700 underline hover:text-blue-900"
+                    >
+                      {g.shortTitle}
+                    </Link>
+                  ))}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 
 function GuideChips({ slugs }: { slugs: string[] }) {
   const guides = slugs
@@ -170,6 +303,10 @@ export default function CharityPrerequisitesPage() {
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
             FFC focuses on smaller US charities. The core gates:
           </p>
+          <div className="bg-emerald-50 rounded-xl border border-emerald-200 border-l-4 border-l-emerald-500 p-5 mb-4">
+            <h3 className="text-base font-bold text-gray-900">Every kind of charity is welcome</h3>
+            <FocusStatement className="text-sm text-gray-700 mt-1" />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {ELIGIBILITY.map((e) => (
               <div
@@ -198,6 +335,23 @@ export default function CharityPrerequisitesPage() {
             hub.
           </p>
           <GuideChips slugs={PERSONAL_PREREQS} />
+          <p className="text-gray-600 text-sm mt-4 max-w-3xl">
+            Your GitHub username goes on the application as the <strong>website maintainer</strong>.
+            Also create the organization&apos;s <strong>starting email address</strong> for its
+            email track — a Gmail address for Google Workspace, or an Outlook.com address for
+            Microsoft 365, not both — and make it recoverable. It&apos;s used to sign up for each
+            service and to recover accounts later.
+          </p>
+
+          <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
+            What the application asks for
+          </h3>
+          <p className="text-gray-600 text-sm mb-4 max-w-3xl">
+            This list comes straight from the application on freeforcharity.org, so it always
+            matches the form. Each row says whether your track requires it and links to the field
+            that asks for it.
+          </p>
+          <ApplicationChecklist />
         </section>
 
         {/* Step 3: Organizational prerequisites */}
@@ -206,9 +360,13 @@ export default function CharityPrerequisitesPage() {
             3. Organizational setup (once recognized)
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
-            After 501(c)(3) recognition, get your charity validated so donated software unlocks —{' '}
+            After 501(c)(3) recognition, set up the organization&apos;s <strong>Zeffy</strong>{' '}
+            (donations) and <strong>Idealist</strong> (volunteers) accounts — both are required for
+            501(c)(3)s, and pre-501(c)(3) applicants identify their donation and volunteer sources
+            now. Then get your charity validated so donated software unlocks —{' '}
             <strong>TechSoup</strong> (QuickBooks, Microsoft, Adobe) and <strong>Goodstack</strong>{' '}
-            (Canva, Google) — and stand up the organization-level accounts.
+            (Google for Nonprofits, Canva, and more — Google now relies on Goodstack as its
+            nonprofit validator) — and stand up the organization-level accounts.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>
@@ -242,7 +400,19 @@ export default function CharityPrerequisitesPage() {
               <ol className="list-decimal list-inside space-y-1 text-sm text-gray-700">
                 <li>
                   <strong>Your application is fully approved</strong> — with complete, validated
-                  data (including your organization&apos;s Facebook and LinkedIn Pages).
+                  data (including your organization&apos;s Facebook and LinkedIn Pages). Review
+                  happens {REVIEW_TIME}.
+                </li>
+                <li>
+                  <strong>You accept a GitHub invitation</strong> to your website&apos;s repository.{' '}
+                  {GITHUB_INVITE_GUIDANCE}{' '}
+                  <Link
+                    href={ACCEPT_INVITATION_PATH}
+                    className="text-blue-700 underline hover:text-blue-900"
+                  >
+                    How to accept it
+                  </Link>
+                  .
                 </li>
                 <li>
                   <strong>Your website application is approved</strong> — a separate step that
@@ -253,6 +423,10 @@ export default function CharityPrerequisitesPage() {
                   — no custom domain yet.
                 </li>
                 <li>
+                  <strong>We email you a preview link</strong> — review your site and send any
+                  changes through a ticket in your client area.
+                </li>
+                <li>
                   <strong>Only then is your domain registered</strong> (or transferred) and pointed
                   at the validated site — followed by professional email.
                 </li>
@@ -261,6 +435,7 @@ export default function CharityPrerequisitesPage() {
                 Each gate builds on the last — proving the site works before any money is spent on a
                 domain protects both your time and FFC&apos;s donor funds.
               </p>
+              <p className="text-sm text-gray-700 mt-3">{SUPPORT_LINE}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a

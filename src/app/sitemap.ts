@@ -5,7 +5,6 @@ import { LEGACY_WP_ADMIN_BASE, LEGACY_WP_ADMIN_PAGES } from '@/data/legacy-wordp
 import { VOLUNTEER_ROLES } from '@/data/volunteer-roles'
 import { CE_LANDING_BODIES } from '@/data/ce-bodies'
 import { SETUP_GUIDES } from '@/data/setup-guides'
-import { INTAKE_HELP_BASE, INTAKE_HELP_PAGES } from '@/data/intake-help'
 
 export const dynamic = 'force-static'
 
@@ -78,6 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/training/social-media/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/training-plan/`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -90,6 +95,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/bring-your-own-agent/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/contributor-ladder/`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -97,6 +108,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/recognition/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/volunteer-roster/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -180,6 +197,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/agentic-os/board/`,
+      lastModified: now,
+      changeFrequency: 'hourly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/agentic-os/session-inventory/`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -209,7 +232,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
-    ...['development', 'maintenance', 'migration', 'summary'].map((s) => ({
+    ...['development', 'maintenance', 'migration', 'summary', 'host-shutdown'].map((s) => ({
       url: `${SITE_URL}/sites-list/${s}/`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
@@ -238,12 +261,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}${INTAKE_HELP_BASE}/`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
     },
     {
       url: `${SITE_URL}${LEGACY_WP_ADMIN_BASE}/`,
@@ -330,14 +347,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  // Intake-help leaf pages (charity intake guidance)
-  const intakeHelpPages: MetadataRoute.Sitemap = INTAKE_HELP_PAGES.map((p) => ({
-    url: `${SITE_URL}${INTAKE_HELP_BASE}/${p.slug}/`,
-    lastModified: now,
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }))
-
   // Continuing-education per-body landing pages (#363)
   const ceLandingPages: MetadataRoute.Sitemap = CE_LANDING_BODIES.map((b) => ({
     url: `${SITE_URL}/continuing-education/${b.landing!.slug}/`,
@@ -353,7 +362,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPages,
     ...legacyWpAdminPages,
     ...volunteerRolePages,
-    ...intakeHelpPages,
     ...ceLandingPages,
   ]
 }

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     'Live status of the Free For Charity Agentic OS: the automation backlog worked by sandboxed AI agents, in-flight pull requests, pending deployment gates, and the latest Conductor log entries.',
   keywords:
     'Free For Charity automation, agentic OS, AI agents, automation backlog, conductor log, deployment gates',
+  alternates: { canonical: 'https://ffcadmin.org/agentic-os/' },
 }
 
 // Hoisted so the lint rule's Literal-in-JSX-href selector doesn't match (same
@@ -157,6 +158,26 @@ function LogEntry({ entry }: { entry: AgenticLogEntry }) {
   )
 }
 
+function WorkBoardLink() {
+  return (
+    <nav
+      aria-label="Related Agentic OS view"
+      className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4"
+    >
+      <Link href="/agentic-os/board/" className="font-semibold text-blue-700 underline">
+        Open the agent work board
+      </Link>
+      <p className="mt-1 text-sm text-gray-700">
+        The hourly work board tracks issue and pull request flow across public Free For Charity
+        repositories and helps volunteers find tasks. This daily status page focuses on the
+        agentic-os-labeled automation backlog, its labeled or referenced pull requests, deployment
+        gates and Conductor log. GitHub is authoritative for both views; they are not separate
+        queues.
+      </p>
+    </nav>
+  )
+}
+
 export default function AgenticOsStatus() {
   const data = loadAgenticOsStatus()
 
@@ -164,6 +185,7 @@ export default function AgenticOsStatus() {
     return (
       <main className="mx-auto max-w-5xl px-4 py-12">
         <h1 className="mb-4 text-3xl font-bold text-gray-900">Agentic OS Status</h1>
+        <WorkBoardLink />
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-6 text-gray-600">
           Agentic OS status data is unavailable —
           <code className="mx-1">agentic-os-status.json</code> is missing or malformed. The
@@ -212,6 +234,8 @@ export default function AgenticOsStatus() {
           raw JSON
         </a>
       </p>
+
+      <WorkBoardLink />
 
       {stale && (
         <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -325,6 +349,10 @@ export default function AgenticOsStatus() {
 
       <section className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
         More on the Agentic OS:{' '}
+        <Link href="/agentic-os/board" className="text-blue-700 hover:underline">
+          agent work board
+        </Link>{' '}
+        (every public repository) ·{' '}
         <Link href="/agentic-os/session-inventory" className="text-blue-700 hover:underline">
           historical session inventory
         </Link>{' '}

@@ -1093,7 +1093,7 @@ export default function WordPressToNextJSGuide() {
               </p>
               <div className="bg-gray-900 text-gray-100 p-3 rounded-lg text-sm font-mono">
                 &copy; {'{year}'} All Rights Are Reserved by {'{Charity Name}'} a US 501c3 Non
-                Profit | A project of https://freeforcharity.org
+                Profit | Supported by Free For Charity
               </div>
               <p className="text-xs text-gray-500 mt-2">
                 Why: The FFC attribution is required because FFC provides the hosting, domain, and

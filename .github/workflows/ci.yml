@@ -1,6 +1,10 @@
 name: CI - Build and Test
 
 on:
+  # Lets "Test and Build" be a required check: a merge queue waits for it on
+  # the merge group before landing a PR. Added by FFC-Cloudflare-Automation
+  # workflow 756 ahead of requiring the check in the org-wide ruleset.
+  merge_group:
   pull_request:
     branches: [main]
   push:
@@ -9,7 +13,7 @@ on:
 
 jobs:
   test:
-    name: Build, Test, and Verify
+    name: Test and Build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,6 +21,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Check for prohibited lockfiles
+        run: |
+          if [ -f package-lock.json ] || [ -f yarn.lock ]; then
+            echo "::error::Prohibited lockfile detected (package-lock.json or yarn.lock). Only pnpm-lock.yaml is permitted."
+            exit 1
+          fi
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
