@@ -1,3 +1,4 @@
+import LicensePriceTable from '@/components/LicensePriceTable'
 import Link from 'next/link'
 import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -198,6 +199,26 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             </a>
             <span className="mt-2 block text-xs text-gray-600">{guide.download.note}</span>
           </p>
+        )}
+
+        {guide.prices && <LicensePriceTable rows={guide.prices} />}
+
+        {/* Let an AI agent fill it in, on the reader's own computer */}
+        {guide.browserHelp && (
+          <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5">
+            <h2 className="text-lg font-bold text-blue-900 mb-2">
+              Let your AI agent do the typing
+            </h2>
+            <p className="text-sm text-blue-900/90">
+              {emphasize(
+                '**Do this on your computer, not only your phone.** This website wants your own sign-in, so we recommend that your agent works in your own browser there. Claude and Meta Muse use Chrome, and ChatGPT can also use Edge. [The three ways an agent works](/guides/ai-agent-ways) shows how to turn that on.',
+                'browser'
+              )}
+            </p>
+            <PromptBox accent="blue" label="Copy this to your AI agent">
+              {`Use the browser on this computer. Open ${guide.browserHelp.site} and help me ${guide.browserHelp.task}. Do only that. The steps are on ffcadmin.org/guides/${guide.slug}. Go one screen at a time, and tell me what you’re about to enter. Ask me before you send, publish, invite, delete, or change anyone’s access. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.`}
+            </PromptBox>
+          </section>
         )}
 
         {/* Steps */}

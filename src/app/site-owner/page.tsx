@@ -55,8 +55,8 @@ const tldr = [
   },
   {
     step: '4',
-    title: 'Approve — it’s live',
-    body: 'Read what the assistant changed, press Merge on GitHub, and your site updates in minutes.',
+    title: 'Say yes — it’s live',
+    body: 'Look at what the assistant made and say yes. It publishes the change and checks your live site.',
   },
 ]
 
@@ -74,11 +74,12 @@ const glossary = [
   {
     term: 'Pull request (“PR”)',
     plain:
-      'The “here’s what I changed — okay to publish?” page. It shows the change side-by-side so you can read it and approve.',
+      'The “here’s what I changed — okay to publish?” page. Your assistant makes one for every change, and GitHub tests the change there.',
   },
   {
     term: 'Merge',
-    plain: 'Clicking “yes, publish this.” Once merged, your change goes out to your live site.',
+    plain:
+      'Putting a finished change on your live site. Your assistant does this for you, after you say yes.',
   },
   {
     term: 'Checks',
@@ -390,9 +391,10 @@ export default function SiteOwnerPage() {
               </p>
             </div>
             <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
-              <h3 className="font-bold text-teal-800 mb-1 text-sm">You approve</h3>
+              <h3 className="font-bold text-teal-800 mb-1 text-sm">You say yes</h3>
               <p className="text-sm text-teal-900">
-                Read what changed, press Merge on GitHub, and your site updates a few minutes later.
+                Look at what changed and say yes. Your assistant publishes it and checks the live
+                page.
               </p>
             </div>
           </div>
@@ -608,8 +610,10 @@ export default function SiteOwnerPage() {
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
                   Your assistant needs a one-time connection to GitHub so it can see and change your
-                  repository. With Claude, that needs a paid plan: Pro at $20 a month, or the
-                  nonprofit Team plan at $8 a person each month for two people or more. The{' '}
+                  repository. With Claude, that needs a paid plan. We recommend a Claude Team
+                  standard seat: $25 a person each month, or $8 once the IRS approves you. At least
+                  two people at your charity need it, so one can carry on if the other is locked
+                  out. The{' '}
                   <Link
                     href="/guides/claude"
                     className="text-teal-700 underline hover:text-teal-900"
@@ -699,26 +703,24 @@ export default function SiteOwnerPage() {
               </p>
             </div>
             <div className="border-l-4 border-teal-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Then: approve it</h3>
+              <h3 className="font-bold text-gray-900 mb-1">Then: say yes</h3>
               <p className="text-sm text-gray-700">
-                When you&apos;re happy, paste the request below. On GitHub the change appears as a{' '}
-                <strong>pull request</strong>, a <em>“here&apos;s the change, okay to publish?”</em>{' '}
-                page. When its checks are green, press <strong>Merge when ready</strong> (or{' '}
-                <strong>Merge pull request</strong>) and confirm. That is your yes. Can&apos;t press
-                it? Someone, or an automatic reviewer, may have left a comment. Ask your assistant
-                to answer it and mark it resolved.
+                When you&apos;re happy, paste the line below. Your assistant puts the change in a{' '}
+                <strong>pull request</strong>, waits for GitHub&apos;s checks, publishes it, and
+                looks at your live site to make sure it worked. You don&apos;t press anything on
+                GitHub.
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
-                &ldquo;That looks good. Open this change for review (a pull request) with a clear
-                title. Don&apos;t merge it. Give me the link, and tell me when the checks are
-                green.&rdquo;
+                &ldquo;Yes, publish it. Open a pull request with a clear title, wait for the checks,
+                and fix anything that fails. If a fix changes what visitors see, show me first. Then
+                merge it, check the live page and tell me what you see.&rdquo;
               </PromptBox>
             </div>
           </div>
 
           <div className="mt-6 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              <strong>That&apos;s the whole loop.</strong> Describe → read → approve. You did not
+              <strong>That&apos;s the whole loop.</strong> Describe → look → say yes. You did not
               open a code editor, type a command, or learn what a “branch” is — the assistant took
               care of all of it.
             </p>
@@ -764,9 +766,9 @@ export default function SiteOwnerPage() {
               </p>
             </div>
             <div>
-              <h3 className="font-bold text-gray-900 mb-1">After you approve</h3>
+              <h3 className="font-bold text-gray-900 mb-1">After you say yes</h3>
               <p className="text-sm text-gray-700">
-                Once you press Merge and confirm, your live site updates in{' '}
+                Once your assistant merges the change, your live site updates in{' '}
                 <strong>a few minutes</strong>. Refresh your website in your browser to see it. (If
                 it doesn&apos;t show right away, wait a couple of minutes and refresh again —
                 browsers sometimes hold an old copy.)
@@ -782,6 +784,40 @@ export default function SiteOwnerPage() {
                 &ldquo;One of the checks failed. Please read the error, fix the problem, and let me
                 know what it was in plain language.&rdquo;
               </PromptBox>
+            </div>
+            <div id="merge-help" className="scroll-mt-24">
+              <h3 className="font-bold text-gray-900 mb-1">
+                If your assistant says it can&apos;t merge
+              </h3>
+              <p className="text-sm text-gray-700">
+                <strong>Merging</strong> is the step that puts the change on your live site. Try
+                these in order:
+              </p>
+              <ol className="mt-2 list-decimal pl-5 space-y-2 text-sm text-gray-700">
+                <li>
+                  Name the change. Some assistants wait for a yes that says exactly which one:
+                  &ldquo;Yes, merge pull request NUMBER.&rdquo;
+                </li>
+                <li>If it asks for permission to use GitHub, allow it.</li>
+                <li>
+                  Say: &ldquo;Fix or answer every open comment, then mark it resolved. Then turn on{' '}
+                  <em>merge when ready</em> for this pull request.&rdquo;
+                </li>
+                <li>
+                  If it still can&apos;t, its connection to GitHub may not include merging. Ask{' '}
+                  <a
+                    href="https://github.com/copilot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    GitHub&apos;s own chat, Copilot
+                  </a>
+                  : &ldquo;Merge pull request NUMBER in FreeForCharity/FFC-EX-your website&apos;s
+                  address.&rdquo; Press <strong>Allow</strong> when it asks. Or <TicketOrEmail />,
+                  and we&apos;ll look.
+                </li>
+              </ol>
             </div>
           </div>
         </section>
@@ -902,10 +938,10 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-200 pl-4">
               <dt className="font-bold text-gray-900 text-sm">I think I broke something — help!</dt>
               <dd className="text-sm text-gray-700">
-                Every past version is saved, so you can go back. If you haven&apos;t merged it,
+                Every past version is saved, so you can go back. If you haven&apos;t said yes yet,
                 nothing is live: ask your assistant to close the pull request. If you have, say
-                &ldquo;Open a pull request that undoes my last merged change, and give me the
-                link&rdquo;, then read it and merge it. Tell us if you&apos;re unsure.
+                &ldquo;Undo my last published change and nothing else. Show me first, and merge it
+                when I say yes.&rdquo; Tell us if you&apos;re unsure.
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">
@@ -923,7 +959,7 @@ export default function SiteOwnerPage() {
               </dt>
               <dd className="text-sm text-gray-700">
                 Just tell it in plain English — &ldquo;that&apos;s not what I meant, please change
-                it back&rdquo; — and review again. You only approve when it&apos;s right.
+                it back&rdquo; — and review again. You only say yes when it&apos;s right.
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">

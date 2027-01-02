@@ -18,6 +18,17 @@
  */
 
 import {
+  CANVA_PRO,
+  CLAUDE_TEAM,
+  GOOGLE_BUSINESS_STANDARD,
+  GOOGLE_NONPROFITS,
+  LASTPASS_BUSINESS,
+  MICROSOFT_BUSINESS_BASIC,
+  MICROSOFT_BUSINESS_STANDARD,
+  QUICKBOOKS_PLUS,
+  type LicensePrice,
+} from './license-prices'
+import {
   APPLICANT_INVITE_SKIP,
   GITHUB_INVITE_GUIDANCE,
   GITHUB_USERNAME_GUIDANCE,
@@ -86,6 +97,14 @@ export interface SetupGuide {
   intro: string[]
   /** The person-vs-entity (or other key) principle callout. Required on every guide. */
   principle: { title: string; body: string }
+  /**
+   * For accounts and forms an AI agent can fill in: the prompt reads “Open SITE
+   * and help me TASK”. The box says to let it use the reader’s own browser.
+   * Leave it out for banks, password managers and anything else an agent must not open.
+   */
+  browserHelp?: { site: string; task: string }
+  /** The same license before and after IRS approval. Drawn as a table under the intro. */
+  prices?: LicensePrice[]
   /** What to have at hand before step 1. */
   haveReady?: string[]
   /** A file the guide is about, served from /public. */
@@ -132,7 +151,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'New volunteers and charity site owners',
     estMinutes: 15,
     intro: [
-      'GitHub is where your charity’s website files live, and where you’ll approve changes. You need your own free GitHub account before you can be added to a repository.',
+      'GitHub is where your charity’s website files live. Your AI assistant makes its changes there, once you say yes. You need your own free GitHub account before you can be added to a repository.',
       'We’ll use a real example: the FFC founder’s account, **@ClarkeMoyer**. Notice it’s his name — not “FreeForCharity.” That’s the most important idea on this page.',
     ],
     principle: {
@@ -530,7 +549,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is Google Workspace free for nonprofits?',
-        a: 'Google offers Workspace for Nonprofits at no cost once your organization is verified through Google for Nonprofits. We recommend paying for one seat, $4.20 a month, for your main contact. Your FFC contact can help you confirm eligibility.',
+        a: 'Google offers Workspace for Nonprofits at no cost once your organization is verified through Google for Nonprofits. We recommend paying for two seats, $4.20 a person each month, for your main contact and a backup. Your FFC contact can help you confirm eligibility.',
       },
     ],
     related: ['multi-factor-authentication', 'microsoft-365-email', 'cloud-storage-scanning'],
@@ -564,7 +583,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your **phone**, use the one tied to your device: **Apple Passwords / iCloud Keychain** on iPhone, or **Google Password Manager** on Android (both are already built in — just turn on sync).',
           'On your **computer**, use the **browser-profile** manager — Chrome signed into Google, or Edge signed into Microsoft (see those guides).',
-          'To share logins across your charity, use **LastPass Teams**, which is paid. The free plan is for one person, on computers or on phones, not both. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
+          'To share logins across your charity, use **LastPass Business**, which is paid. At least two people need it, so that one can help if the other is locked out. See [LastPass for teams](/guides/lastpass-organization). The free plan is for one person, on computers or on phones, not both. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
         ],
       },
       {
@@ -1176,7 +1195,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Pick your website-editing assistant',
         body: [
-          'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on Claude Pro) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
+          'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on a paid plan) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
           'Want to start free? **Meta Muse** connects to GitHub on its free plan, with a usage limit, and works on your phone or computer. See the **Meta Muse** guide (https://ffcadmin.org/guides/meta-muse/).',
           'Another free choice: **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/guides/google-antigravity/).',
           'See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for all five options (Claude, Codex, Gemini/Antigravity, Copilot and Meta Muse).',
@@ -1187,11 +1206,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan for that, and ChatGPT needs its Plus plan to do it from the web or your phone. Each is $20 a month.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $25 a person each month, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
-        a: 'For the one or two people who do the most, yes. We recommend Claude’s Team plan, which costs a 501(c)(3) $8 a person each month with at least two people. Everyone else can stay on the free one. See [Choose an AI assistant for your charity](/guides/ai-assistant-organization).',
+        a: 'Yes, for at least two people, so that your work doesn’t stop when one is locked out. We recommend Claude’s Team plan, which costs a 501(c)(3) $8 a person each month. Everyone else can stay on the free one. See [Choose an AI assistant for your charity](/guides/ai-assistant-organization).',
       },
       {
         q: 'Why does the assistant have to match my email?',
@@ -1216,7 +1235,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 15,
     intro: [
       'The charity needs a **public phone number**, and **Google Voice** gives you one that rings the phone you already carry. It’s what the FFC founder uses.',
-      'Google offers a free number, but it says that plan is **for personal use**. Its plan for work is **Voice Starter**, at $10 a month for one person. Decide which fits before you print the number anywhere.',
+      'Google offers a free number, but it says that plan is **for personal use**. Its plan for work is **Voice Starter**, at $10 a month for one person. The whole charity needs only one line, so that is $120 a year. Decide which fits before you print the number anywhere.',
     ],
     principle: {
       title: 'A public number that protects your personal one',
@@ -1667,6 +1686,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Manage the Page through Business Suite, not personal posts',
       body: 'Meta Business Suite is the organization’s control room: it separates the charity’s Page from your personal timeline, lets several people manage it by role, and unlocks scheduling, insights, and donation tools.',
     },
+    browserHelp: { site: 'business.facebook.com', task: 'set up our charity’s Facebook Page' },
     steps: [
       {
         title: 'Open Meta Business Suite',
@@ -1734,10 +1754,12 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'The personal Canva guide gets you an account and into a team. This guide sets up the **charity’s** team: the free nonprofit plan, the Brand Kit, and inviting your designers.',
     ],
     estMinutes: 20,
+    prices: [CANVA_PRO],
     principle: {
       title: 'The brand lives in the team, not in one person’s account',
       body: 'A charity Canva team holds the Brand Kit (logos, colors, fonts) and shared templates so every volunteer designs from the same source of truth. People come and go; the brand stays in the team.',
     },
+    browserHelp: { site: 'canva.com/canva-for-nonprofits', task: 'apply for Canva for Nonprofits' },
     steps: [
       {
         title: 'Apply for Canva for Nonprofits',
@@ -1804,9 +1826,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'You send in the application yourself. We add the domain records and help with the settings.',
     ],
     estMinutes: 25,
+    prices: [MICROSOFT_BUSINESS_STANDARD, MICROSOFT_BUSINESS_BASIC],
     principle: {
       title: 'The tenant is the charity’s foundation — change it deliberately',
       body: 'The Microsoft 365 tenant holds every mailbox, identity, and security setting. It’s powerful and easy to misconfigure, so FFC partners with you on tenant-level changes rather than leaving them to guesswork.',
+    },
+    browserHelp: {
+      site: 'admin.microsoft.com',
+      task: 'add our people and turn on security defaults',
     },
     steps: [
       {
@@ -1830,31 +1857,32 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ],
       },
       {
-        title: 'Buy one paid seat for your main contact',
+        title: 'Buy two paid seats: your main contact and a backup',
         body: [
-          'We recommend at least one **Microsoft 365 Business Standard** seat, for the person we work with most. Everyone else can stay on the free plan. It costs a nonprofit **$3.50 a month**, paid yearly, so about $42 a year.',
-          'It adds Word, Excel and PowerPoint on the computer, and the Clipchamp video editor. A key volunteer can have one too, even if the free plan doesn’t cover them.',
-          'Your administrator finds the nonprofit price in the [Nonprofit Hub](https://nonprofit.microsoft.com/) and buys one. Then, in the admin center, open **Users**, then **Active users**, and tick the person. Choose **Manage product licenses**, then **Replace**, pick Business Standard, and press **Save changes**.',
+          '**Two people need the same plan and the same rights.** If only one person can run your account and that person is locked out, your charity loses its email, its files and everything tied to them. The second person can let the first one back in.',
+          'We recommend **Microsoft 365 Business Standard** for both. It costs a nonprofit **$3.50 a person each month**, paid yearly, so $84 a year for two. Everyone else can stay on the free plan. It adds Word, Excel and PowerPoint on the computer, and the Clipchamp video editor.',
+          'Your administrator finds the nonprofit price in the [Nonprofit Hub](https://nonprofit.microsoft.com/) and buys two. Then, in the admin center, open **Users**, then **Active users**, and tick both people. Choose **Manage product licenses**, then **Replace**, pick Business Standard, and press **Save changes**.',
+          'On the same page, open each person, choose **Manage roles**, and make both a **Global Administrator**. Each uses their own sign-in and their own authenticator app. Never share one.',
         ],
         tip: 'Before you pay, check that the name is “Microsoft 365 Business Standard (Nonprofit Staff Pricing)” and the price is $3.50. Anything called a trial is not it.',
       },
       {
         title: 'Set baseline security with FFC',
         body: [
-          'Check that **security defaults** are on. They make everyone use MFA, and they come with the free plan. Ask FFC before changing sharing, retention, or admin roles.',
+          'Check that **security defaults** are on. They make everyone use MFA, and they come with the free plan. Ask FFC before changing sharing, retention, or any other admin role.',
         ],
-        tip: 'Keep at least two global admins, each with MFA, so the tenant is never locked behind one account.',
+        tip: 'Once a year, have the backup person sign in and check that they can still open the admin center.',
       },
     ],
     phaseNote:
-      'Microsoft for Nonprofits grants require validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Before the IRS approves you, you pay the public price for the same **Microsoft 365 Business Standard** license: $14 a person each month, paid yearly, so $336 a year for two people. Microsoft for Nonprofits grants require validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'What’s the difference between this and the personal email guide?',
         a: 'The personal guide is one user signing into a mailbox. This guide creates and runs the tenant that all those mailboxes live in — the grant, the domain, the users, and security.',
       },
       {
-        q: 'Does the paid seat include signing documents?',
+        q: 'Do the paid seats include signing documents?',
         a: 'No. No Microsoft nonprofit plan does. Use BoldSign, which is free for one sender. See [signing documents](/guides/sign-documents).',
       },
       {
@@ -1893,9 +1921,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'For charities on Google rather than Microsoft, this is the **organization** side of the personal Google Workspace guide: the domain, the nonprofit grant, and user accounts.',
     ],
     estMinutes: 25,
+    prices: [GOOGLE_BUSINESS_STANDARD, GOOGLE_NONPROFITS],
     principle: {
       title: 'The Workspace is the charity’s foundation — change it deliberately',
       body: 'The admin console controls every account, identity, and sharing setting. Treat tenant-level changes carefully and lean on FFC, the same way you would for a Microsoft 365 tenant.',
+    },
+    browserHelp: {
+      site: 'admin.google.com',
+      task: 'add our people and require 2-Step Verification',
     },
     steps: [
       {
@@ -1918,18 +1951,19 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ],
       },
       {
-        title: 'Buy one paid seat for your main contact',
+        title: 'Buy two paid seats: your main contact and a backup',
         body: [
-          'We recommend at least one **Google Workspace Business Standard** seat, for the person we work with most. Everyone else can stay on the free plan. It costs a nonprofit **$4.20 a month** for one person, so about $50 a year.',
-          'It adds [signing documents](/guides/sign-documents), recording in [Google Meet](/guides/google-meet), and more use of Gemini, Google’s AI.',
+          '**Two people need the same plan and the same rights.** If only one person can run your account and that person is locked out, your charity loses its email, its files and everything tied to them. The second person can let the first one back in.',
+          'We recommend **Google Workspace Business Standard** for both. It costs a nonprofit **$4.20 a person each month**, so $8.40 a month, or about $101 a year for two. Everyone else can stay on the free plan. It adds [signing documents](/guides/sign-documents), recording in [Google Meet](/guides/google-meet), and more use of Gemini, Google’s AI.',
           'Wait until Google has approved you and **Billing** in the Admin console shows **Google Workspace for Nonprofits**, not a free trial.',
-          'Then open **Billing**, choose **Buy or upgrade**, and press **Upgrade** next to **Business Standard**. Choose **Some users**, never everyone, and pick your main contact. Press **Continue**, enter your charity’s card, check that the price is $4.20, and press **Upgrade now**. If it shows more, stop and ask us.',
+          'Then open **Billing**, choose **Buy or upgrade**, and press **Upgrade** next to **Business Standard**. Choose **Some users**, never everyone, and pick your two people. Press **Continue**, enter your charity’s card, check that the price is $4.20 a person, and press **Upgrade now**. If it shows more, stop and ask us.',
+          'Last, open **Directory**, then **Users**. Open each of the two, choose **Admin roles and privileges**, and make both a **Super Admin**. Each uses their own sign-in and their own 2-Step Verification. Never share one.',
         ],
-        tip: 'Give a second person an account before you do this. If everyone you have moves to the paid plan, Google cancels your free one.',
+        tip: 'Give a third person an account on the free plan before you do this. If everyone you have moves to the paid plan, Google cancels your free one.',
       },
     ],
     phaseNote:
-      'Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Before the IRS approves you, you pay the public price for the same **Business Standard** license: $16.80 a person each month, paid monthly, so about $403 a year for two people. Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'Should our charity use Google or Microsoft?',
@@ -1937,7 +1971,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is Google Workspace free for us?',
-        a: 'Google Workspace for Nonprofits is free for eligible verified organizations once you’re approved through Google for Nonprofits. We recommend paying for one seat, $4.20 a month, for your main contact.',
+        a: 'Google Workspace for Nonprofits is free for eligible verified organizations once you’re approved through Google for Nonprofits. We recommend paying for two seats, $4.20 a person each month, for your main contact and a backup.',
       },
     ],
     checked: { on: 'January 2, 2027', where: 'Google’s own help pages' },
@@ -2100,6 +2134,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Transparency you control becomes trust funders can see',
       body: 'Candid already lists your organization from public IRS data. Claiming the profile lets you tell your story and complete the fields that unlock the seal — the higher the seal, the more credible you look to grantmakers.',
     },
+    browserHelp: { site: 'candid.org', task: 'claim and fill in our charity’s profile' },
     steps: [
       {
         title: 'Claim the organization profile',
@@ -2162,6 +2197,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Recruit by being specific',
       body: 'The listings that work tell people exactly what they’ll do, the skills needed, the time commitment, and the impact. Vague asks get ignored; specific, mission-driven ones attract the right volunteers.',
     },
+    browserHelp: {
+      site: 'idealist.org',
+      task: 'register our charity and post a volunteer listing',
+    },
     steps: [
       {
         title: 'Register your organization',
@@ -2219,6 +2258,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Clear scope attracts skilled volunteers',
       body: 'Pro-bono professionals choose projects that respect their time. A tightly scoped request — defined deliverable, timeline, and what you’ll provide — gets matched fast; a vague one sits unanswered.',
     },
+    browserHelp: {
+      site: 'taprootplus.org',
+      task: 'register our charity and write a project request',
+    },
     steps: [
       {
         title: 'Register your organization',
@@ -2268,9 +2311,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners and admins managing shared accounts (organizational phase)',
     intro: [
       'Personal password managers (the personal guide) secure your own logins. When the charity has **shared accounts** several people must use, LastPass adds **credential sharing** done safely.',
-      'Most people won’t need this at first — it’s the **organizational-phase** tool for teams.',
+      '**Two people need it from the start:** your main contact and a backup, on the same plan with the same rights. If only one person can open the vault and that person is locked out, your charity loses every login in it.',
+      '**What it costs:** **LastPass Business** is $7 a person each month, billed yearly, so $168 a year for two people. Nonprofits can [ask LastPass for a lower price](https://www.lastpass.com/contact-sales-impact). Ours came to about 20% less, so ask before you buy.',
     ],
     estMinutes: 20,
+    prices: [LASTPASS_BUSINESS],
     principle: {
       title: 'Share access, not passwords',
       body: 'LastPass lets you share a login without sending the password, and you can take the access back when someone leaves. That’s far safer than emailing passwords or using one weak shared secret.',
@@ -2279,7 +2324,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Set up the LastPass account & MFA',
         body: [
-          'Shared folders need the paid **LastPass Teams** plan, $4.25 a person each month, billed yearly. One person buys it and invites the others.',
+          'Shared folders need a paid plan, and we use **LastPass Business**. One person asks LastPass for its nonprofit price, buys it, and invites the backup. Make the backup an administrator too, and share every folder with both of them, with full rights.',
           'Each team member installs the **LastPass** browser extension and phone app and secures it with a strong master password plus an authenticator app (see the MFA guide).',
         ],
       },
@@ -2300,7 +2345,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do all volunteers need LastPass?',
-        a: 'No. Most people are fine with the holistic personal setup (phone-tied manager plus their browser profile). LastPass is our pick for the charity’s shared logins.',
+        a: 'No. Two people do: your main contact and a backup. Most others are fine with the holistic personal setup (phone-tied manager plus their browser profile). LastPass is our pick for the charity’s shared logins.',
       },
       {
         q: 'Can I share a login without revealing the password?',
@@ -2331,6 +2376,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'One Meta workspace for Facebook and Instagram',
       body: 'Because the accounts are linked, Meta Business Suite manages both the Facebook Page and Instagram together — one place to schedule posts, reply to messages, see insights, and run fundraising. Treat them as one coordinated, on-brand presence.',
     },
+    browserHelp: { site: 'business.facebook.com', task: 'set up our charity’s Instagram account' },
     steps: [
       {
         title: 'Manage Instagram in Meta Business Suite',
@@ -2387,6 +2433,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Validate once, vendors trust it',
       body: 'Instead of proving your nonprofit status to every software company separately, you validate once on TechSoup. You can then order the products in TechSoup’s catalog, such as QuickBooks Online, at the nonprofit price. Do it before you apply to FFC, because your bookkeeping depends on it.',
     },
+    browserHelp: { site: 'techsoup.org', task: 'register our charity' },
     steps: [
       {
         title: 'Create the organization’s TechSoup account',
@@ -2448,13 +2495,15 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Start here, because this is how you get an **AI assistant** at the nonprofit price. Goodstack (formerly **Percent**) checks that your charity is real, and other companies trust its answer.',
-      '**What it costs:** nothing. What it opens: **Claude’s Team plan** for $8 a person each month, with at least two people, so $16 a month plus any sales tax. One person alone pays $20 a month for Claude Pro. ChatGPT Business has a nonprofit price through it too.',
+      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $25, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
       'Goodstack also checks charities for **Google** and **Microsoft**, our two equal picks for email and files, and for **Canva**, **monday.com**, Adobe, Zoom and others. It isn’t required to apply to Free For Charity.',
     ],
+    prices: [CLAUDE_TEAM],
     principle: {
       title: 'A second validator for a different set of vendors',
       body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks and its own catalog. Goodstack covers Microsoft, Google, Canva, Adobe and many other software companies. Each company still makes its own check.',
     },
+    browserHelp: { site: 'goodstack.org', task: 'apply to have our charity checked' },
     steps: [
       {
         title: 'Start verification with Goodstack',
@@ -2520,9 +2569,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners and treasurers/admins (after IRS recognition)',
     estMinutes: 30,
     intro: [
-      'QuickBooks Online is the charity’s **bookkeeping** home — and you get it **through TechSoup** for **$80 a year**. That is the Plus plan, for up to five people. It is why FFC requires TechSoup.',
+      'QuickBooks Online is the charity’s **bookkeeping** home — and you get it **through TechSoup** for **$80 a year**. That is **QuickBooks Online Plus**, for up to five people. The same plan costs the public $140 a month. It is why FFC requires TechSoup.',
       'Clean books from day one make your Form 990, board reporting, and Candid profile far easier later.',
     ],
+    prices: [QUICKBOOKS_PLUS],
     principle: {
       title: 'Clean books from day one',
       body: 'Set QuickBooks up for nonprofit accounting from the start — a sensible chart of accounts and fund/class tracking — so income and restricted funds are recorded correctly. Fixing messy books later is far harder than starting clean.',
@@ -2592,6 +2642,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'See what visitors actually do',
       body: 'Clarity records anonymized sessions and aggregates them into heatmaps, so you can see real behavior — the donate button no one finds, the page everyone abandons — and fix it. It’s free and lightweight, so there’s no reason not to run it.',
     },
+    browserHelp: { site: 'clarity.microsoft.com', task: 'create a project for our website' },
     steps: [
       {
         title: 'Create a Clarity project',
@@ -2647,6 +2698,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Measure what matters',
       body: 'Set up GA4 to track the actions that show impact — donations, sign-ups, contact clicks — not just raw page views. Clear, free measurement turns the charity’s website into evidence you can show funders.',
     },
+    browserHelp: { site: 'analytics.google.com', task: 'create a property for our website' },
     steps: [
       {
         title: 'Create a GA4 property',
@@ -2690,16 +2742,17 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🤖',
     gradient: 'from-violet-700 to-fuchsia-800',
     description:
-      'We recommend a paid AI assistant for every charity: Claude at $8 a person each month for a 501(c)(3), or $20 for one person. What it helps with, and what comes with Google or Microsoft.',
+      'We recommend a paid AI assistant for every charity: Claude for two people, at $8 a person each month for a 501(c)(3). What it helps with, and what comes with Google or Microsoft.',
     keywords:
       'organizational AI, Gemini Google Workspace, Microsoft 365 Copilot add-on, ChatGPT Business Enterprise nonprofit, Claude Team Enterprise, OpenAI for Nonprofits Goodstack, Free For Charity AI',
     audience: 'Charity owners and admins rolling out AI to the team',
     estMinutes: 25,
     intro: [
       '**We recommend a paid AI assistant for every charity.** No other tool helps with so much: your website, letters, grant drafts, posts, policies and plans. It can build something, keep it up to date, improve it and show you what changed.',
-      '**What it costs:** a verified 501(c)(3) pays **$8 a person each month** for Claude’s Team plan, with at least two people, so $16 a month. One person alone pays $20 a month for Claude Pro. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
-      'Start with one or two people, not the whole team. Everyone else can use the free assistant that matches their email.',
+      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $25, so $600 a year for two. Paying for a year at once brings that to $20. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
+      '**Start with two people**, your main contact and a backup, on the same plan. If one is locked out, the other can still look after your website. Everyone else can use the free assistant that matches their email.',
     ],
+    prices: [CLAUDE_TEAM],
     principle: {
       title: 'One good assistant, used for everything',
       body: 'Most of what we recommend works better with an assistant beside it. So learn one well before you buy a second. A person at your charity still reads and approves what it makes.',
@@ -2710,6 +2763,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Get the nonprofit price through [Goodstack](/guides/goodstack), then follow the [Claude guide](/guides/claude). The Team plan includes Claude Code, which makes website changes.',
           'No money for it yet? [Meta Muse](/guides/meta-muse) is free and can change a website too.',
+          'Then see [the three ways an agent can work](/guides/ai-agent-ways): on its own computer, in your browser, or on your whole computer.',
         ],
       },
       {
@@ -2733,7 +2787,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'The nonprofit prices need 501(c)(3) status. Until then, one person can use Claude Pro or the free Meta Muse.',
+      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $25 a person each month, or your two people can use the free Meta Muse.',
     faqs: [
       {
         q: 'Is it worth $16 a month?',
@@ -2753,6 +2807,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     related: [
+      'ai-agent-ways',
       'ai-assistant',
       'goodstack',
       'google-workspace-organization',
@@ -2782,6 +2837,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'One Zeffy organization, owned by the charity',
       body: 'Register Zeffy with the charity’s email and details — not a personal address — and connect it to the charity’s bank account. Then add people as individual team members with their own MFA-secured logins. One organization, one bank connection, many individual users: donor data and donations stay in one place with a clear owner.',
     },
+    browserHelp: {
+      site: 'zeffy.com',
+      task: 'build our first donation form, after I have connected the bank myself',
+    },
     steps: [
       {
         title: 'Create the organization account',
@@ -2802,10 +2861,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Create a simple **donation form**, brand it with the charity’s logo and colors (from your Canva brand kit), and test it with a small real donation before sharing it.',
           'To put it on your website, copy the form’s link and ask your AI assistant to add it.',
-          'Your assistant gives you a link to a pull request, the page on GitHub that shows the change. Read it, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm.',
+          'Your assistant tests the change and shows it to you. When it’s right, say yes, and your assistant merges it, which puts it on your website. If it says it can’t, see [what to say next](/site-owner#merge-help).',
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy donation form to our donate page, and point every Donate button to it. Here is the link: LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy donation form to our donate page, and point every Donate button to it. Here is the link: LINK. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Use it for your mailing list and volunteers too',
@@ -2814,7 +2873,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
           '**Volunteers:** its volunteer form takes roles, questions and shifts for an event, and keeps volunteers with your other supporters. It doesn’t track hours.',
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Turn on tax receipts',
@@ -2942,6 +3001,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Verify the domain — and let FFC place the DNS record',
       body: 'Choose the Domain property type so all versions of the site (www and not, http and https) are covered by one verification. The DNS TXT record it requires lives in Cloudflare, where FFC manages your domain — send the record value to FFC and never try to change nameservers or DNS yourself.',
     },
+    browserHelp: { site: 'search.google.com/search-console', task: 'add our website' },
     steps: [
       {
         title: 'Add a Domain property',
@@ -3005,6 +3065,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'One container, consent first',
       body: 'All tags go through the one GTM container, and every tag waits for cookie consent before firing — that’s both the law in many places and FFC’s standard. Changes are versioned and published from GTM, so there’s always a record of what changed and a one-click way back.',
     },
+    browserHelp: { site: 'tagmanager.google.com', task: 'set up a container for our website' },
     steps: [
       {
         title: 'Create the account and container',

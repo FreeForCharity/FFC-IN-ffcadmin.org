@@ -599,10 +599,11 @@ export default function DeveloperEnvironmentSetupPage() {
                   <span>
                     An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, GitHub
                     Copilot, or Meta Muse. Check what the plan can do before you start. Claude needs
-                    Pro ($20 a month) to change a website, and ChatGPT needs Plus ($20 a month) for
-                    Codex in the cloud. Meta Muse connects to GitHub on its free plan, with a usage
-                    limit. GitHub Copilot has a free plan that works in an editor on your own
-                    computer, with limits. Google Antigravity has a free plan with a weekly limit.
+                    a paid plan to change a website (Pro is $20 a month for one volunteer), and
+                    ChatGPT needs Plus ($20 a month) for Codex in the cloud. Meta Muse connects to
+                    GitHub on its free plan, with a usage limit. GitHub Copilot has a free plan that
+                    works in an editor on your own computer, with limits. Google Antigravity has a
+                    free plan with a weekly limit.
                   </span>
                 </li>
               </ul>
@@ -776,9 +777,9 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-blue-600 mr-1">4.</span>Review &amp; merge
               </h3>
               <p className="text-sm text-gray-700">
-                You read the change, and the agent fixes any CI failures. Once the checks pass, you
-                merge it on your own charity&apos;s site. On any other site, one of our approvers
-                does.
+                You read the change, and the agent fixes any CI failures. On your own charity&apos;s
+                site, you say yes and the agent merges it once the checks pass. On any other site,
+                one of our approvers merges it.
               </p>
             </div>
           </div>

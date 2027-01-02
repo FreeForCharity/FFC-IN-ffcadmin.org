@@ -114,6 +114,27 @@ describe('The guides form one connected set with the tech stack', () => {
     }
   })
 
+  it('lets the AI merge on a yes, and sends nobody to the merge button', () => {
+    for (const g of SETUP_GUIDES) {
+      const text = JSON.stringify(g)
+      expect({ slug: g.slug, press: /press \*\*Merge|Don’t merge it/.test(text) }).toEqual({
+        slug: g.slug,
+        press: false,
+      })
+    }
+  })
+
+  it('never sends an agent into a bank or a password manager', () => {
+    for (const slug of [
+      'bank-account',
+      'investment-account',
+      'lastpass-organization',
+      'quickbooks-online',
+    ]) {
+      expect(getSetupGuide(slug)?.browserHelp).toBeUndefined()
+    }
+  })
+
   it('links inside a guide lead to guides that exist', () => {
     for (const g of SETUP_GUIDES) {
       const text = JSON.stringify(g)

@@ -27,8 +27,8 @@ const quickEdits: QuickEdit[] = [
     title: 'Undo a change that went live',
     blurb: 'Every past version is saved, so you can go back.',
     prompt:
-      'find the last pull request that was merged and tell me what it changed. If I say yes, make a change that undoes exactly that one and nothing else.',
-    caution: 'Your live site changes back only when you merge the new pull request.',
+      'find the last pull request that was merged and tell me what it changed. Then undo exactly that one and nothing else.',
+    caution: 'Your live site changes back only after you say yes.',
   },
   {
     title: 'Update contact info',
@@ -169,9 +169,9 @@ export default function CommonEditsCookbookPage() {
                 <p className="text-sm text-gray-600 mt-0.5">{edit.blurb}</p>
                 <PromptBox accent="emerald" label="Paste this — fill in the blanks">
                   &ldquo;In my charity&apos;s website repository{' '}
-                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Show me what you
-                  changed. When I say yes, open a pull request and give me the link. Don&apos;t
-                  merge it.&rdquo;
+                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Put it in a pull
+                  request and test it. Show me what changed and how it looks. When I say yes, merge
+                  it, then check the live page.&rdquo;
                 </PromptBox>
                 {edit.link && (
                   <p className="mt-3 text-sm">
@@ -231,8 +231,9 @@ export default function CommonEditsCookbookPage() {
               just add this as the newest post. Follow the repository&apos;s <code>
                 AGENTS.md
               </code>{' '}
-              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Show me the result. When I
-              say yes, open a pull request and give me the link. Don&apos;t merge it.&rdquo;
+              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Put it in a pull request and
+              test it. Show me what changed and how it looks. When I say yes, merge it, then check
+              the live page.&rdquo;
             </PromptBox>
           </div>
 
@@ -249,8 +250,8 @@ export default function CommonEditsCookbookPage() {
               <strong>&lt;paste newsletter text&gt;</strong>&rsquo;. If there&apos;s no newsletter
               section yet, create one that matches the site&apos;s style and link to it from the
               main page; otherwise add this as the newest issue and keep past issues listed. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
-              give me the link. Don&apos;t merge it.&rdquo;
+              <code>AGENTS.md</code>. Put it in a pull request and test it. Show me what changed and
+              how it looks. When I say yes, merge it, then check the live page.&rdquo;
             </PromptBox>
           </div>
 
@@ -282,8 +283,8 @@ export default function CommonEditsCookbookPage() {
               &rsquo;. If there&apos;s no minutes section yet, create one that matches the
               site&apos;s style and link to it; otherwise add this as the newest entry and keep
               prior minutes listed by date. Remember this will be publicly visible. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
-              give me the link. Don&apos;t merge it.&rdquo;
+              <code>AGENTS.md</code>. Put it in a pull request and test it. Show me what changed and
+              how it looks. When I say yes, merge it, then check the live page.&rdquo;
             </PromptBox>
           </div>
         </section>

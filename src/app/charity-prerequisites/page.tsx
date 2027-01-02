@@ -31,7 +31,7 @@ const VALUE = [
   {
     icon: '✉️',
     title: 'Professional email',
-    body: 'Microsoft 365 or Google Workspace mailboxes on your domain, for 501(c)(3) charities. Pre-501(c)(3) groups get email once the IRS approves their 501(c)(3).',
+    body: 'Microsoft 365 or Google Workspace mailboxes on your domain, for 501(c)(3) charities. Free once the IRS approves your 501(c)(3). Before that, you pay the public price.',
   },
   {
     icon: '💻',
