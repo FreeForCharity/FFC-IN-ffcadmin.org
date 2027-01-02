@@ -72,7 +72,7 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
       <p>
         <strong>No invitation yet?</strong> If you volunteer, sign up on our{' '}
         <a href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer" className={link}>
-          volunteer form
+          volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
         </a>{' '}
         with your GitHub username. If you manage only your own charity&apos;s site, or you signed up
         and nothing came, text your username to Clarke at{' '}

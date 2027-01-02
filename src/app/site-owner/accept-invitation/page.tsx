@@ -278,7 +278,7 @@ export default function AcceptInvitationPage() {
               rel="noopener noreferrer"
               className="text-teal-700 underline hover:text-teal-900"
             >
-              volunteer form
+              volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
             </a>
             , and give us your GitHub username there. The invitation lasts 7 days. If you signed up
             and yours has ended or never came, text Clarke at{' '}
@@ -521,9 +521,10 @@ export default function AcceptInvitationPage() {
             <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">I never gave FFC my username</dt>
               <dd className="text-gray-700">
-                That&apos;s step 3 — no invitation can be sent until you do. Text Clarke your{' '}
-                <strong>GitHub username</strong> (the name under your top-right profile picture) and
-                your charity&apos;s name, and the invite will follow.
+                That&apos;s step 3 — no invitation can be sent until you do. If you volunteer, sign
+                up on the volunteer form above. If you manage a charity&apos;s site, text Clarke
+                your <strong>GitHub username</strong> (the name under your top-right profile
+                picture) and your charity&apos;s name, and the invite will follow.
               </dd>
             </div>
           </dl>

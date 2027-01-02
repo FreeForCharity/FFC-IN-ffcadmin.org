@@ -108,7 +108,7 @@ const faqs = [
   {
     question: 'How do I get started?',
     answer:
-      'Visit the Get Involved page, join our GitHub organization, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
+      'Sign up on our volunteer form, join our GitHub organization, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
   },
 ]
 
@@ -502,6 +502,15 @@ export default function VolunteerPage() {
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup guides
             </Link>
+            , sign up on our{' '}
+            <a
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+            </a>
             , then{' '}
             <Link
               href="/site-owner/accept-invitation#organization"

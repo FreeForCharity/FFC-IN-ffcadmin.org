@@ -521,7 +521,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     audience: 'Charities that need people at set times',
     estMinutes: 20,
     intro: [
-      'Two free tools do this. **SignUpGenius** is the one we suggest today. **Zeffy** has shifts too, for a specific event, and may suit you if you already use it.',
+      'Two free tools do this. **SignUpGenius** is our pick, and it covers meals and supplies as well. **Zeffy** has shifts too, for a specific event, and may suit you if you already use it.',
     ],
     principle: {
       title: 'Ask for shifts people can say yes to',

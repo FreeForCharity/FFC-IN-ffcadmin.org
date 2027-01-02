@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { FIRST_GROUP_SENTENCE, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { CALENDAR_TRAINING_ACCESS, LADDER_STEPS } from '@/data/contributor-ladder'
 
 export const metadata: Metadata = {
@@ -135,7 +136,7 @@ const faqs = [
   {
     question: 'Which AI agents can I use?',
     answer:
-      'Claude, ChatGPT and Codex, Google Gemini in Antigravity, GitHub Copilot, Grok and Meta Muse are all welcome, on a free or a paid plan. You can bring another agent if its own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change.',
+      'Claude, ChatGPT and Codex, Google Gemini in Antigravity, GitHub Copilot, Grok and Meta Muse are all welcome, on a free or a paid plan. You can bring another agent if its own terms allow it. Grok’s maker asks for a “Written with Grok” or “Created with Grok” label on text and pictures that visitors see, or you can have another agent make that part. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change.',
   },
   {
     question: 'I’m doing an internship course. Do I have to bring my own agent?',
@@ -383,15 +384,20 @@ export default function BringYourOwnAgentPage() {
             </li>
             <li>
               <strong>Join our GitHub organization.</strong> We give volunteers access by group, and
-              only members can be in one. Text your GitHub username to Clarke at{' '}
-              <a href="sms:520-222-8104" className={link}>
-                (520)&nbsp;222-8104
-              </a>
-              , or ask on Wednesday. Then{' '}
+              only members can be in one. Sign up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>{' '}
+              with your GitHub username, or ask on Wednesday. Then{' '}
               <Link href="/site-owner/accept-invitation#organization" className={link}>
                 accept the invitation
               </Link>{' '}
-              that GitHub emails you, signed in as that username.
+              that GitHub emails you, signed in as that username. {FIRST_GROUP_SENTENCE}
             </li>
             <li>
               <strong>Read the rules.</strong> There is{' '}

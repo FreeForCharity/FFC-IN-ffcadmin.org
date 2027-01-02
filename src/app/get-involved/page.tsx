@@ -330,8 +330,8 @@ export default function GetInvolved() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Not sure where to start?</h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
-              Maintainer. Every volunteer joins our GitHub organization. For website work, then
-              start with a small task on our practice site. After your first task there,{' '}
+              Maintainer. Every volunteer joins our GitHub organization. For website work, start
+              with a small task on our practice site. After your first task there,{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml"
                 className="text-blue-700 underline hover:text-blue-900"

@@ -234,7 +234,7 @@ export default function Page() {
       <p>
         The charity-facing curated list lives at{' '}
         <a href={page.publicSourceUrl} target="_blank" rel="noopener noreferrer">
-          freeforcharity.org/free-for-charitys-tools-for-success/
+          freeforcharity.org/techstack/
         </a>
         . This page adds the FFC stance (required / recommended / optional / deprecated) plus modern
         notes so a volunteer admin onboarding a charity knows what to push for, what to tolerate,

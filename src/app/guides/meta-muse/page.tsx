@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -426,7 +427,9 @@ export default function MetaMuseGuidePage() {
               <p>
                 <strong>You volunteer with us:</strong> join our GitHub organization, because we
                 give volunteers access by group and GitHub only lets members into a group. It costs
-                nothing. Text your GitHub username to Clarke at the same number, then accept{' '}
+                nothing. Sign up on our{' '}
+                <ExternalLink href={VOLUNTEER_FORM_URL}>volunteer form</ExternalLink>{' '}
+                with your GitHub username, then accept{' '}
                 <ExternalLink href="https://github.com/orgs/FreeForCharity/invitation">
                   the invitation to join
                 </ExternalLink>

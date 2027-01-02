@@ -23,7 +23,7 @@ The mentor must confirm required independent approvals from authorized maintaine
 
 ## First 30–60 minutes
 
-1. Open the role page and [contribution guidance](https://freeforcharity.org/contribute/). Join the office hours with your GitHub username and preferred AI tool.
+1. Open the role page and [contribution guidance](https://freeforcharity.org/contribute/). Sign up at [freeforcharity.org/volunteer](https://freeforcharity.org/volunteer/); the form asks for your GitHub username and AI assistant. Join the office hours with your GitHub username and preferred AI tool.
 2. Mentor confirms the security/access checklist. Use a same-repository branch only after the training exception is verified and the volunteer's individual access is approved and confirmed. Otherwise use a permitted fork for an eligible task or work locally with the mentor.
 3. Choose one unclaimed issue; confirm no existing assignment, agent claim, or open PR. Record the claim according to the repository's instructions.
 4. Read README.md, AGENTS.md and related code. Create a new feature branch from current main using the approved same-repository or permitted fork path. Ask the agent to restate the acceptance criteria and test plan. Keep changes small, with no unrelated edits.
