@@ -23,13 +23,13 @@ st.column_dimensions["A"].width=34; st.column_dimensions["B"].width=70
 st["A1"]="Charity bookkeeping template"; st["A1"].font=Font(bold=True,size=16)
 rows=[("Made by","Free For Charity. Free to copy and change."),
 ("Guide","ffcadmin.org/guides/bookkeeping-spreadsheet"),
-("1. Accounts tab","The list of names you sort money under. Change it to fit, and keep it short."),
-("2. Money tab","One line for every payment, in or out. The gray lines are examples: clear columns A to H on those lines and type over them. Leave columns I and J alone. Column J says what to fix."),
+("1. Accounts tab","The list of names you sort money under. Rename the ones you don’t need. Add a new one on the first empty line at the bottom, with the type Income or Expenses."),
+("2. Money tab","One line for every payment, in or out. The gray lines are examples: select columns A to H on them and press Delete. Never insert, delete, or cut and paste a whole row. Add a missed payment on the next empty line, because the order doesn’t matter. Leave columns I and J alone. Column J says what to fix."),
 ("3. Summary tab","What came in and went out this year. Type the year at the top of that tab."),
 ("4. QuickBooks tab","Turns your lines into journal entries for QuickBooks Online. Don’t type in it."),
-("Every month","The last balance in the Money tab should match your bank statement."),
+("Every month","“Balance now” below should match your bank, except for checks and deposits the bank hasn’t processed yet."),
 ("Started before today?","Make the first line “Opening balance”, account Opening Balance Equity, with what was in the bank that day as Money in."),
-("More than one bank account?","Keep a copy of this file for each, and change the bank account’s name below and in the Accounts tab."),
+("More than one bank account?","Keep a copy of this file for each. Change the bank account’s name below, and the first line of the Accounts tab."),
 ("Room","The Money tab holds 450 lines. Start a new copy when it is full."),
 ("Not legal or tax advice","Ask an accountant before you pay staff or if you take in more than $50,000 a year.")]
 for i,(a,b) in enumerate(rows,3):
@@ -38,8 +38,8 @@ r=3+len(rows)+1
 st.cell(r,1,"Your bank account’s name").font=Font(bold=True); st.cell(r,2,"Checking").fill=PatternFill("solid",fgColor="FEF9C3")
 BANK=f"'Start here'!$B${r}"
 st.cell(r+1,1,"Balance now").font=Font(bold=True); st.cell(r+1,2,f"=SUM(Money!D2:D{L})-SUM(Money!E2:E{L})").number_format='"$"#,##0.00'; st.cell(r+1,2).alignment=Alignment(horizontal="left")
-st.cell(r+2,1,"Lines that need fixing").font=Font(bold=True)
-st.cell(r+2,2,f'=COUNTIF(Money!J2:J{L},"Fix*")').alignment=Alignment(horizontal="left")
+st.cell(r+2,1,"Lines that need fixing (should be 0)").font=Font(bold=True)
+st.cell(r+2,2,f'=SUMPRODUCT(--(LEN(Money!A2:A2000&Money!B2:B2000&Money!C2:C2000&Money!D2:D2000&Money!E2:E2000)>0))-COUNTIF(Money!J2:J2000,"OK")').alignment=Alignment(horizontal="left")
 ac=wb.create_sheet("Accounts"); head(ac,["Account Name","Type","Detail Type"])
 A=[("Checking","Bank","Checking"),("Opening Balance Equity","Equity","Opening Balance Equity"),
 ("Donations","Income","Non-Profit Income"),("Grants","Income","Non-Profit Income"),("Event income","Income","Non-Profit Income"),("Membership dues","Income","Non-Profit Income"),("Other income","Income","Non-Profit Income"),
@@ -60,7 +60,7 @@ for r0 in range(2,L+1):
     mo.cell(r0,1).number_format="mm/dd/yyyy"
     for j in (4,5,9): mo.cell(r0,j).number_format='#,##0.00'
     mo.cell(r0,9,f'=IF(D{r0}+E{r0}=0,"",SUM(D$2:D{r0})-SUM(E$2:E{r0}))')
-    mo.cell(r0,10,f'=IF(AND(COUNTA(A{r0}:E{r0})=0),"",IF(NOT(ISNUMBER(A{r0})),"Fix the date",IF(COUNTIF(Accounts!$A$2:$A$60,C{r0})=0,"Fix the account",IF(COUNT(D{r0}:E{r0})<>1,"Fix the amount: in or out, not both",IF(MIN(D{r0}:E{r0})<=0,"Fix the amount: no minus sign","OK")))))')
+    mo.cell(r0,10,f'=IF(AND(COUNTA(A{r0}:E{r0})=0),"",IF(NOT(ISNUMBER(A{r0})),"Fix the date",IF(COUNTIF(INDEX(Accounts!$A:$A,2):INDEX(Accounts!$A:$A,60),C{r0})=0,"Fix the account",IF(C{r0}={BANK},"Fix the account: not the bank itself",IF(COUNT(D{r0}:E{r0})<>1,"Fix the amount: in or out, not both",IF(MIN(D{r0}:E{r0})<=0,"Fix the amount: no minus sign","OK"))))))')
 for c,w in zip("ABCDEFGHIJ",(13,34,26,12,12,24,18,11,13,34)): mo.column_dimensions[c].width=w
 mo.freeze_panes="C2"
 dv=DataValidation(type="list",formula1="Accounts!$A$3:$A$60",allow_blank=True); mo.add_data_validation(dv); dv.add(f"C2:C{L}")
@@ -68,34 +68,34 @@ d2=DataValidation(type="list",formula1='"Yes,No"',allow_blank=True); mo.add_data
 mo.conditional_formatting.add(f"J2:J{L}",FormulaRule(formula=['LEFT($J2,3)="Fix"'],fill=PatternFill("solid",bgColor="FECACA"),font=Font(bold=True,color="991B1B")))
 su=wb.create_sheet("Summary"); su["A1"]="Year"; su["A1"].font=Font(bold=True); su["B1"]=2027; su["B1"].fill=PatternFill("solid",fgColor="FEF9C3"); su["B1"].alignment=Alignment(horizontal="left")
 head(su,["Account","Type","In, less refunds","Out, less refunds"],3)
-K=40
+K=58
 yr=lambda col:f'SUMIFS(Money!${col}$2:${col}${L},Money!$C$2:$C${L},$A{{r}},Money!$A$2:$A${L},">="&DATE($B$1,1,1),Money!$A$2:$A${L},"<="&DATE($B$1,12,31))'
 for i in range(K):
-    r1=4+i; s=i+3
-    su.cell(r1,1,f'=IF(Accounts!A{s}="","",Accounts!A{s})'); su.cell(r1,2,f'=IF(Accounts!B{s}="","",Accounts!B{s})')
-    su.cell(r1,3,f'=IF(B{r1}="Income",{yr("D").format(r=r1)}-{yr("E").format(r=r1)},"")')
-    su.cell(r1,4,f'=IF(OR(B{r1}="Expenses",B{r1}="Expense"),{yr("E").format(r=r1)}-{yr("D").format(r=r1)},"")')
+    r1=4+i; s=i+3; AN=f"INDEX(Accounts!$A:$A,{s})"; AT=f"INDEX(Accounts!$B:$B,{s})"
+    su.cell(r1,1,f'=IF({AN}="","",{AN})'); su.cell(r1,2,f'=IF({AT}="","",{AT})')
+    su.cell(r1,3,f'=IF(ISNUMBER(SEARCH("income",B{r1})),{yr("D").format(r=r1)}-{yr("E").format(r=r1)},"")')
+    su.cell(r1,4,f'=IF(ISNUMBER(SEARCH("expense",B{r1})),{yr("E").format(r=r1)}-{yr("D").format(r=r1)},"")')
     for j in (3,4): su.cell(r1,j).number_format='#,##0.00'
 # totals at the side so they stay visible
 su["F3"]="This year"; su["F3"].font=H; su["F3"].fill=HF; su["G3"].fill=HF
-T=[("Came in",f"=SUM(C4:C{3+K})"),("Went out",f"=SUM(D4:D{3+K})"),("Left over","=G4-G5"),("Short IRS form, 990-N",'=IF(G4<=50000,"Under $50,000 this year","Over $50,000: ask about Form 990-EZ")')]
+T=[("Came in",f"=SUM(C4:C{3+K})"),("Went out",f"=SUM(D4:D{3+K})"),("Left over","=G4-G5"),("Other money, such as an opening balance",'=SUMIFS(Money!$D$2:$D$2000,Money!$A$2:$A$2000,">="&DATE($B$1,1,1),Money!$A$2:$A$2000,"<="&DATE($B$1,12,31))-SUMIFS(Money!$E$2:$E$2000,Money!$A$2:$A$2000,">="&DATE($B$1,1,1),Money!$A$2:$A$2000,"<="&DATE($B$1,12,31))-G6'),("Short IRS form, 990-N",'=IF(G4<=50000,"Under $50,000 this year","Over $50,000: check the rule on irs.gov")')]
 for i,(a,b) in enumerate(T,4):
     su.cell(i,6,a).font=Font(bold=True); su.cell(i,7,b).number_format='"$"#,##0.00'
-su["F9"]="The IRS looks at what you normally take in over a few years, so check the rule on irs.gov before you file."; su["F9"].alignment=wrap; su.merge_cells("F9:G12")
+su["F10"]="Almost every charity files something with the IRS each year, even with no income. It looks at what you normally take in over a few years, so check the rule on irs.gov. This tab counts January to December."; su["F10"].alignment=wrap; su.merge_cells("F10:G14")
 for c,w in zip("ABCDEFG",(28,12,17,17,3,26,36)): su.column_dimensions[c].width=w
 su.freeze_panes="A4"
 qb=wb.create_sheet("QuickBooks"); head(qb,["Journal No.","Journal Date","Account Name","Description","Debits","Credits"])
 for k in range(N):
-    m=k+2; ok=f'Money!$J{m}="OK"'
+    m=k+2; X=lambda c: f"INDEX(Money!${c}:${c},{m})"; ok=f'{X("J")}="OK"'
     for half in (0,1):
         q=2+2*k+half
-        qb.cell(q,1,f'=IF({ok},{k+1},"")'); qb.cell(q,2,f'=IF({ok},Money!$A{m},"")').number_format="mm/dd/yyyy"
-        acct=BANK if half==0 else f"Money!$C{m}"
+        qb.cell(q,1,f'=IF({ok},{k+1},"")'); qb.cell(q,2,f'=IF({ok},{X("A")},"")').number_format="mm/dd/yyyy"
+        acct=BANK if half==0 else X("C")
         qb.cell(q,3,f'=IF({ok},{acct},"")')
-        qb.cell(q,4,f'=IF({ok},Money!$B{m}&IF(Money!$F{m}="",""," ("&Money!$F{m}&")"),"")')
+        qb.cell(q,4,f'=IF({ok},{X("B")}&IF({X("F")}="",""," ("&{X("F")}&")"),"")')
         d,c=("D","E") if half==0 else ("E","D")
         for col,src in ((5,d),(6,c)):
-            qb.cell(q,col,f'=IF({ok},IF(Money!${src}{m}="","",Money!${src}{m}),"")').number_format="0.00"
+            qb.cell(q,col,f'=IF({ok},IF({X(src)}="","",{X(src)}),"")').number_format="0.00"
 for c,w in zip("ABCDEF",(12,14,28,48,12,12)): qb.column_dimensions[c].width=w
 qb.freeze_panes="A2"
 wb.save(OUT)

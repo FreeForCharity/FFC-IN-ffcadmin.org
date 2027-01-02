@@ -2,7 +2,7 @@ import type { SetupGuide } from './setup-guides'
 
 /** The website step assumes a connected assistant, so it says how to get one. */
 export const FIRST_TIME =
-  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer.'
+  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer. In the request, change the words in capitals and keep **FFC-EX-**, so it reads like FreeForCharity/FFC-EX-yourcharity.org.'
 
 export const PUBLISH =
   'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
@@ -63,11 +63,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: [
-          'Copy this and change the parts in capitals, but keep **FFC-EX-**. The first part ends up like FreeForCharity/FFC-EX-yourcharity.org. Read the change before you approve it.',
-          FIRST_TIME,
-          PUBLISH,
-        ],
+        body: ['Copy this, and read the change before you approve it.', FIRST_TIME, PUBLISH],
         prompt:
           'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
@@ -128,7 +124,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Open it to the public',
         body: [
           'Choose **Collect responses**, then **Anyone can respond**. People then need no account.',
-          'People outside your charity **can’t attach files**. If you need documents, ask them to email those to you.',
+          'People outside your charity **can’t attach files**. If you need documents, use [monday.com](/guides/monday-com), our pick for that.',
         ],
       },
       {
@@ -237,7 +233,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can people send us files?',
-        a: 'Only after they sign in to Google. If that would stop some people, ask them to email the files instead.',
+        a: 'Only after they sign in to Google. For applications with documents, use [monday.com](/guides/monday-com), our pick for that.',
       },
     ],
     related: ['email-form', 'microsoft-forms', 'google-workspace-organization', 'monday-com'],
@@ -394,8 +390,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
-      '**If your email is with Microsoft:** you can make the video with Microsoft’s **Clipchamp** and keep it in OneDrive, and then put it on YouTube too. Microsoft’s own player asks visitors to sign in, so it can’t show a video on a public website.',
-      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in the free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
+      '**To make the video,** use the tool that comes with your email. With Google, that is **Google Vids**, which is in the free nonprofit plan. With Microsoft, it is **Clipchamp**. Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
+      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
     ],
     principle: {
       title: 'Think about who is in it, and where it points',
@@ -403,16 +399,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     },
     steps: [
       {
-        title: 'Made it with Clipchamp? Save it as a file',
-        body: [
-          'In Clipchamp, choose **Export** and save the video. Then upload the file in YouTube Studio, because the work version can’t send it there itself.',
-          'For a video only your own team should see, leave it in OneDrive or SharePoint and press **Share**.',
-        ],
-      },
-      {
         title: 'For a video: get the link and check the captions',
         body: [
-          'Put the video on your charity’s own YouTube channel. Open it, choose **Share** and copy the link.',
+          'Save your finished video as a file, and upload it to your charity’s own YouTube channel. Open it, choose **Share** and copy the link.',
           'In YouTube Studio, open **Subtitles** and correct the automatic ones. People who are deaf, and people with the sound off, rely on them.',
         ],
       },
@@ -581,7 +570,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'We need to track hours and screen people. Will this do?',
-        a: 'No. These only fill shifts. Ask us about a volunteer management tool.',
+        a: 'These only fill shifts. For background checks, see [Sterling Volunteers](/guides/sterling-volunteers). To track hours, ask us.',
       },
     ],
     related: ['zeffy-organization', 'idealist-organization', 'email-form', 'sterling-volunteers'],

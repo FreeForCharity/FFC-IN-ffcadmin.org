@@ -25,11 +25,10 @@ export default function GuideTechStack({ slug }: { slug: string }) {
 
   return (
     <section className="mt-10 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-bold text-gray-900 mb-1">On our tech stack</h2>
+      <h2 className="text-lg font-bold text-gray-900 mb-1">Where this fits in our tech stack</h2>
       <p className="text-sm text-gray-600 mb-4">
-        {sections.length > 1
-          ? 'This one tool helps in more than one place.'
-          : 'This is where it fits.'}{' '}
+        The tech stack is the list of tools we recommend.
+        {sections.length > 1 && ' This one helps in more than one place.'}{' '}
         <a href={TECH_STACK} className="text-blue-600 underline hover:text-blue-800">
           See the whole tech stack
         </a>
@@ -49,7 +48,7 @@ export default function GuideTechStack({ slug }: { slug: string }) {
               <p className="text-gray-700">{use}</p>
               {others.length > 0 && (
                 <p className="mt-1 leading-6 text-gray-600">
-                  Guides beside it:{' '}
+                  Other guides for this:{' '}
                   {others.map((other, i) => (
                     <span key={other}>
                       {i > 0 && ', '}

@@ -9,7 +9,9 @@ test.describe('Guides for the tech stack picks', () => {
       await page.setViewportSize({ width: 375, height: 812 })
       await page.goto(`/guides/${slug}/`)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      await expect(page.getByRole('heading', { name: 'On our tech stack' })).toBeVisible()
+      await expect(
+        page.getByRole('heading', { name: 'Where this fits in our tech stack' })
+      ).toBeVisible()
       await expect(
         page.locator('main a[href^="https://freeforcharity.org/techstack/#"]').first()
       ).toBeVisible()

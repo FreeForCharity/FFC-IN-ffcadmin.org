@@ -31,14 +31,15 @@ export type StackSectionId = keyof typeof STACK_SECTIONS
 export const GUIDE_STACK: Record<string, Partial<Record<StackSectionId, string>>> = {
   // AI assistants
   claude: {
-    ai: 'Changes your website when you ask, and drafts almost everything else on this list.',
+    ai: 'Changes your website when you ask, and drafts letters, posts, policies and plans.',
     legal: 'Helps you write your mission plan.',
     website: 'Makes the changes you approve.',
   },
   'meta-muse': {
-    ai: 'Does the same for free.',
+    ai: 'Changes your website when you ask, for free.',
     social: 'Writes your posts.',
   },
+  'ai-assistant-organization': { ai: 'Helps you choose, and says what it costs.' },
   // Money in
   'zeffy-organization': {
     donations: 'Takes gifts, sells tickets, collects dues and emails receipts.',

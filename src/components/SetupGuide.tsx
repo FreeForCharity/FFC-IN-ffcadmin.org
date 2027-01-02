@@ -26,13 +26,18 @@ function linkOwnPages(text: string) {
   )
 }
 
+/** The same text without its marks, for search engines. */
+function plain(text: string) {
+  return text.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
+}
+
 /** Render inline **bold** segments and [links](/path) without dangerouslySetInnerHTML. */
 function emphasize(text: string, keyPrefix: string) {
   return text
-    .split(/(\*\*.+?\*\*|\[[^\]]+\]\((?:https:\/\/freeforcharity\.org)?\/[^)\s]*\))/)
+    .split(/(\*\*.+?\*\*|\[[^\]]+\]\((?:https:\/\/[a-z0-9.-]+)?\/[^)\s]*\))/)
     .map((part, i) => {
       const key = `${keyPrefix}-${i}`
-      const link = /^\[([^\]]+)\]\(((?:https:\/\/freeforcharity\.org)?\/[^)\s]*)\)$/.exec(part)
+      const link = /^\[([^\]]+)\]\(((?:https:\/\/[a-z0-9.-]+)?\/[^)\s]*)\)$/.exec(part)
       if (link) {
         return (
           <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
@@ -59,7 +64,7 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
         mainEntity: guide.faqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
+          acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
         })),
       }
     : null
@@ -101,7 +106,8 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             <span className="inline-block rounded-full bg-white/20 px-2 py-0.5 font-semibold uppercase tracking-wide text-xs mr-2">
               {isOrg ? 'Organizational' : 'Personal'} setup
             </span>
-            {guide.category} · about {guide.estMinutes} min · {guide.audience}
+            {guide.category} · about {guide.estMinutes} min{guide.plusWaiting && ', plus waiting'} ·{' '}
+            {guide.audience}
           </p>
         </div>
       </div>
@@ -151,6 +157,12 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             </p>
           ))}
         </div>
+
+        {guide.checked?.tried === false && (
+          <p className="mb-8 text-sm text-gray-600">
+            We haven’t been through these steps ourselves yet. If something looks different, ask us.
+          </p>
+        )}
 
         {/* Principle callout */}
         {guide.principle && (
@@ -346,7 +358,6 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             We read the prices and steps on {guide.checked.where} on {guide.checked.on}. They
             change, so check before you sign up.
             {guide.checked.note && ` ${guide.checked.note}`}
-            {guide.checked.tried === false && ' We haven’t been through these steps ourselves yet.'}
           </p>
         )}
 
