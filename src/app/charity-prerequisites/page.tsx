@@ -341,7 +341,8 @@ export default function CharityPrerequisitesPage() {
             Microsoft 365, not both — and make it recoverable. It&apos;s used to sign up for each
             service and to recover accounts later. The application itself asks for your GitHub
             username and each officer&apos;s LinkedIn profile, and you need a Facebook login to make
-            your charity&apos;s Page. The other accounts can wait.
+            your charity&apos;s Page. You&apos;ll use the other accounts as we set up your website
+            and email.
           </p>
 
           <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
@@ -364,11 +365,11 @@ export default function CharityPrerequisitesPage() {
             You can set up the organization&apos;s <strong>Zeffy</strong> (donations) account as
             soon as you have an EIN and a bank account in its name. After 501(c)(3) recognition, set
             up <strong>Idealist</strong> (volunteers) and earn a <strong>Candid Gold</strong> seal.
-            All three are required for 501(c)(3)s and optional for pre-501(c)(3) groups. The rest
-            isn&apos;t required to apply, so you can do it later: <strong>TechSoup</strong>{' '}
-            (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google for Nonprofits, Canva and
-            more) and <strong>Canva</strong>. Charity email comes later, once your website and
-            domain are live.
+            All three are required for 501(c)(3)s and optional for pre-501(c)(3) groups. You
+            don&apos;t need these to apply, but your charity will want them too:{' '}
+            <strong>TechSoup</strong> (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google
+            for Nonprofits, Canva and more) and <strong>Canva</strong>. Charity email comes later,
+            once your website and domain are live.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>
