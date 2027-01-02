@@ -428,8 +428,8 @@ export default function MetaMuseGuidePage() {
                 <strong>You volunteer with us:</strong> join our GitHub organization, because we
                 give volunteers access by group and GitHub only lets members into a group. It costs
                 nothing. Sign up on our{' '}
-                <ExternalLink href={VOLUNTEER_FORM_URL}>volunteer form</ExternalLink>{' '}
-                with your GitHub username, then accept{' '}
+                <ExternalLink href={VOLUNTEER_FORM_URL}>volunteer form</ExternalLink> with your
+                GitHub username, then accept{' '}
                 <ExternalLink href="https://github.com/orgs/FreeForCharity/invitation">
                   the invitation to join
                 </ExternalLink>
