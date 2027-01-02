@@ -57,7 +57,7 @@
 
 ## 1. Executive summary
 
-Free For Charity provides infrastructure and operational know-how to small US-based 501(c)(3) charities (and pre-501(c)(3) organizations actively pursuing approval). FFC's preferred service population is charities with revenue under $1 million that are not federally grant-funded — those for whom FFC's free volunteer-driven service creates the most marginal value.
+Free For Charity provides infrastructure and operational know-how to small US-based 501(c)(3) charities (and pre-501(c)(3) organizations actively pursuing approval). FFC's preferred service population is charities with revenue under $1 million that are not primarily funded by federal grants — those for whom FFC's free volunteer-driven service creates the most marginal value.
 
 FFC's service is not "we build websites." FFC operates a **graduated capability platform** that grows charities through stages of digital and operational maturity, transferring the same toolkit FFC uses for itself (Microsoft 365, GitHub Pages, Cloudflare, Zeffy, GuideStar, TechSoup) so charities develop in-house competence rather than vendor dependence. Charities enter at the stage they're ready for, advance as they grow, and eventually graduate to financial self-sustainability — at which point the relationship shifts from active service to consulting.
 
@@ -191,7 +191,7 @@ Most of what we've discussed across this planning conversation is FFC policy and
 ### Already documented; reused or migrated, not redesigned
 
 - The "filter out, not filter in" prioritization philosophy
-- Preference for charities under $1M revenue, non-grant-funded
+- Preference for charities under $1M revenue, not primarily funded by federal grants
 - US-based-only constraint
 - Maximum capacity around 100 concurrent organizations
 - The GuideStar Gold Seal of Transparency minimum requirement

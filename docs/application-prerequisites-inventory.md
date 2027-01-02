@@ -168,7 +168,9 @@ these generally results in a polite decline rather than a fix-and-retry.
 6. **Annual revenue under $1 million — a HARD gate.** Measured **per year**.
    Organizations at or above $1M/year are declined. FFC checks this itself from
    public records; it asks the charity for **no financial information**.
-7. **No federal grant funding — a requirement**, not just a priority.
+7. **Not primarily funded by federal grants — a requirement**, not just a
+   priority. An organization that gets most of its funding from federal grants or
+   contracts is declined; having some federal grant funding doesn't rule it out.
 8. **Fiscally sponsored projects and chapters** can apply, but the **fiscal
    sponsor must apply too**, in addition to the chapter or fiscally sponsored
    entity.
@@ -773,7 +775,8 @@ If you get stuck on any item, use **Contact us for help**.
 - [ ] I'll submit from a **US internet connection** with **any VPN switched off**.
 - [ ] A **full US mailing address** I accept will be public (PO box or home is
       fine; otherwise a registered agent service address).
-- [ ] Annual revenue **under $1 million**, and **no federal grant funding**.
+- [ ] Annual revenue **under $1 million**, and we're **not primarily funded by
+      federal grants**.
 - [ ] Three **officers** (Chair or President, Secretary, Treasurer) with their
       LinkedIn profiles and their own phone numbers and email addresses.
 - [ ] The **website maintainer's GitHub username** ready for the application.
@@ -1241,10 +1244,11 @@ All policy questions for this document are **resolved** (founder-approved,
 - **Requirements confirmed by the founder (2026-12-17).** The application is done
   by a lawful US resident in the US (no citizenship required), from a US IP
   address with no VPN, with a full US mailing address the founder accepts will
-  be public (or a registered agent service address). Revenue under $1M and **no
-  federal grant funding** are both requirements. Fiscally sponsored projects and
-  chapters can apply if the fiscal sponsor applies too. Candid Gold stays
-  required on the 501(c)(3) track. An organization not yet findable by EIN in the
+  be public (or a registered agent service address). Revenue under $1M and **not
+  primarily funded by federal grants** are both requirements. (The founder
+  changed the second one from "no federal grant funding" on 2027-01-01.) Fiscally
+  sponsored projects and chapters can apply if the fiscal sponsor applies too.
+  Candid Gold stays required on the 501(c)(3) track. An organization not yet findable by EIN in the
   IRS lookups is on the pre-501(c)(3) track. The organization needs one
   recoverable starting address for its email track (Gmail for Google Workspace,
   Outlook.com for Microsoft 365). Zeffy and Idealist organization accounts are
