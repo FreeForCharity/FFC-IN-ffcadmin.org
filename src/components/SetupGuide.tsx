@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
@@ -144,6 +145,11 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
                       </p>
                     ))}
                   </div>
+                  {step.prompt && (
+                    <PromptBox accent="blue" label="Copy this to your AI assistant">
+                      {step.prompt}
+                    </PromptBox>
+                  )}
                   {step.tip && (
                     <p className="mt-3 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded p-3">
                       <span aria-hidden="true">💡 </span>
@@ -188,6 +194,19 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
               ))}
             </div>
           </section>
+        )}
+
+        {/* Longer guide */}
+        {guide.longerGuide && (
+          <p className="mt-10 text-sm text-gray-700">
+            Want more detail?{' '}
+            <Link
+              href={guide.longerGuide.href}
+              className="text-blue-600 underline hover:text-blue-800"
+            >
+              {guide.longerGuide.label}
+            </Link>
+          </p>
         )}
 
         {/* Related */}

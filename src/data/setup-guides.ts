@@ -22,6 +22,7 @@ import {
   GITHUB_INVITE_GUIDANCE,
   GITHUB_USERNAME_GUIDANCE,
 } from './charity-messaging'
+import { WEBSITE_TOOL_GUIDES } from './website-tool-guides'
 
 export interface SetupStep {
   title: string
@@ -29,6 +30,11 @@ export interface SetupStep {
   body: string[]
   /** Optional highlighted tip/callout under the step. */
   tip?: string
+  /**
+   * Optional request to copy into an AI assistant. Every step that changes a
+   * website uses one, because nobody edits website files by hand.
+   */
+  prompt?: string
 }
 
 export interface SetupFaq {
@@ -41,7 +47,14 @@ export interface SetupGuide {
   title: string
   shortTitle: string
   /** Grouping label on the hub. */
-  category: 'Identity & Code' | 'Security' | 'Social Presence' | 'Email & Workspace' | 'Tools'
+  category:
+    | 'Identity & Code'
+    | 'Security'
+    | 'Social Presence'
+    | 'Email & Workspace'
+    | 'Website Tools'
+    | 'AI Assistants'
+    | 'Tools'
   icon: string
   gradient: string
   description: string
@@ -71,6 +84,8 @@ export interface SetupGuide {
   newPhone?: string[]
   /** Common questions. Required on every guide (at least one). */
   faqs: SetupFaq[]
+  /** A longer guide to the same tool, here or on freeforcharity.org. */
+  longerGuide?: { label: string; href: string }
   /** Slugs of related setup guides. */
   related: string[]
 }
@@ -1149,7 +1164,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan ($20 a month) for that, and so does ChatGPT’s Codex on its Plus plan ($20 a month).',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan for that, and ChatGPT needs its Plus plan. Each is $20 a month.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -2672,8 +2687,19 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Build your first donation form',
         body: [
           'Create a simple **donation form**, brand it with the charity’s logo and colors (from your Canva brand kit), and test it with a small real donation before sharing it.',
-          'FFC can help you embed the form on the charity’s website once it works.',
+          'To put it on your website, copy the form’s link and ask your AI assistant to add it.',
         ],
+        prompt:
+          'Add our Zeffy donation form to our donate page, and point every Donate button to it. Here is the link: LINK.',
+      },
+      {
+        title: 'Use it for your mailing list and volunteers too',
+        body: [
+          '**Mailing list:** Zeffy has a sign-up form that adds people to a list you choose, and sends newsletters to up to 5,000 contacts at a time. Link your bank account and verify your email first, because it may not send without them.',
+          '**Volunteers:** its volunteer form takes roles and questions, and keeps volunteers with your other supporters. It doesn’t track hours.',
+        ],
+        prompt:
+          'Add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS.',
       },
       {
         title: 'Invite your team',
@@ -2685,6 +2711,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     phaseNote:
       'Zeffy itself is free to set up, but bank verification and donation processing require the charity to legally exist with its own bank account; donation receipts require 501(c)(3) recognition.',
+    longerGuide: {
+      label: 'Full donations guide',
+      href: 'https://freeforcharity.org/zeffy-donations-guide/',
+    },
     faqs: [
       {
         q: 'How can Zeffy be free — what’s the catch?',
@@ -2882,6 +2912,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     related: ['google-analytics', 'microsoft-clarity', 'google-search-console'],
   },
+  ...WEBSITE_TOOL_GUIDES,
 ]
 
 export function getSetupGuide(slug: string): SetupGuide | undefined {

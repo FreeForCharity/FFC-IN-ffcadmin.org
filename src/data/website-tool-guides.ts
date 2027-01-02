@@ -1,0 +1,750 @@
+import type { SetupGuide } from './setup-guides'
+
+/**
+ * Simple guides for the tools a charity adds to its website, and for the AI
+ * assistants that make the change. They are spread into SETUP_GUIDES, so each
+ * one gets its /guides/<slug>/ page, its card and its search entry.
+ *
+ * Free For Charity is AI agent first: nobody edits website files by hand. So
+ * the step that changes the website is always a request to copy (`prompt`).
+ *
+ * Steps and limits were read on each company's own help pages on January 1,
+ * 2027. Button names change, so correct them here when they do.
+ */
+export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
+  {
+    slug: 'email-form',
+    track: 'organizational',
+    title: 'Add an email form to your website',
+    shortTitle: 'Email form',
+    category: 'Website Tools',
+    icon: '✉️',
+    gradient: 'from-teal-600 to-cyan-700',
+    description:
+      'Add a contact form that opens the visitor’s own email app with the message filled in. No account, no cost, and nothing stored on your website.',
+    keywords:
+      'charity contact form, email form, mailto form, contact us page, no form service, Free For Charity website form',
+    audience: 'Charities that want visitors to be able to write to them',
+    estMinutes: 10,
+    intro: [
+      'This is the contact form we recommend. The visitor picks a reason, writes a message and presses a button. Their own email app opens with everything filled in, and they press send there.',
+      'The message goes straight from their email to yours. There is no form company in between, and no list of messages for anyone to look after.',
+    ],
+    principle: {
+      title: 'Every form needs a purpose',
+      body: 'A bare “send us a message” box doesn’t tell people what you can help with. Decide the three or four reasons people write to you, and let them choose one. Each reason becomes the subject of the email, so you can sort your inbox by it.',
+    },
+    steps: [
+      {
+        title: 'Choose the address',
+        body: [
+          'Use an address at your own domain that more than one person reads, such as info@yourcharity.org. It will be shown on the page for anyone to see.',
+        ],
+      },
+      {
+        title: 'List the reasons people write',
+        body: [
+          'Three or four is enough, in your visitors’ words: “Ask about adopting a dog”, “Offer to volunteer”, “Ask about a donation”, “Something else”.',
+        ],
+        tip: 'If you need to keep the answers, such as an application, use a Microsoft Form or a Google Form for that. If someone asks you for help with something private, give them a phone number too.',
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: [
+          'Copy this, change the parts in capitals, and read the change before you approve it.',
+        ],
+        prompt:
+          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form. If this website already has Free For Charity’s email form, use that one.',
+      },
+      {
+        title: 'Test it on a phone and a computer',
+        body: [
+          'Send yourself one message from each. Then press the copy button and check that it works, because some computers have no email app set up.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What if the visitor has no email app?',
+        a: 'The form also has a button that copies the message, and your address is always shown as text. They can paste the message into Gmail or any other email website.',
+      },
+      {
+        q: 'Will it bring us spam?',
+        a: 'Your address is visible on the page, so some junk may find it. Your email’s spam filter handles that. No form company gets a copy of anything.',
+      },
+      {
+        q: 'Can people attach a file?',
+        a: 'Yes, in their own email app before they press send.',
+      },
+    ],
+    related: ['microsoft-forms', 'google-forms', 'claude'],
+  },
+  {
+    slug: 'microsoft-forms',
+    track: 'organizational',
+    title: 'Put a Microsoft Form on your website',
+    shortTitle: 'Microsoft Forms',
+    category: 'Website Tools',
+    icon: '📋',
+    gradient: 'from-teal-700 to-emerald-800',
+    description:
+      'Make a form that keeps every answer in one list, open it to the public, and add it to your website. Comes with the free nonprofit Microsoft 365 plan.',
+    keywords:
+      'Microsoft Forms nonprofit, grant application form, request form, embed Microsoft Form, charity application form, Free For Charity forms',
+    audience: 'Charities whose email is with Microsoft 365',
+    estMinutes: 20,
+    intro: [
+      'Use this when you need to **keep and sort the answers**, such as a grant application, a request for help or a permission form.',
+      'It comes with **Microsoft 365 Business Basic**, the free plan for eligible nonprofits. If your email is with Google, use Google Forms.',
+    ],
+    principle: {
+      title: 'The charity owns the form, not one person',
+      body: 'Make it in your charity’s Microsoft account, never a personal one. If it has to outlive the person who made it, make it a group form, so the group keeps the answers when someone leaves.',
+    },
+    steps: [
+      {
+        title: 'Make the form',
+        body: [
+          'Go to **forms.office.com**, sign in with your charity account and choose **New Form**. Give it a title that says what it is for.',
+          'Use **Add new** for each question. Ask only for what you need, and never for Social Security or bank account numbers.',
+        ],
+      },
+      {
+        title: 'Open it to the public',
+        body: [
+          'Choose **Collect responses**, then **Anyone can respond**. People then need no account.',
+          'People outside your charity **can’t attach files**. If you need documents, ask them to email those to you.',
+        ],
+      },
+      {
+        title: 'Get told when someone answers',
+        body: [
+          'In the form’s settings, turn on the email notification for each response. Microsoft says the first one can take until the next day.',
+          'To see the answers, open **View responses**. You can open them in Excel from there.',
+        ],
+        tip: 'Never put a “summary link” on your website. It shows everyone’s answers.',
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: ['In the form choose **Collect responses**, copy the link, and paste it into this.'],
+        prompt:
+          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK.',
+      },
+      {
+        title: 'Test it as a stranger',
+        body: [
+          'Open your website in a private window and send one answer. If it asks you to sign in, go back to step 2.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should the form sit inside the page?',
+        a: 'A button is simpler and works better on a phone. If you want it inside the page, copy the form’s embed code and ask your assistant to add that, with the button under it as a backup.',
+      },
+      {
+        q: 'How do we close it after a deadline?',
+        a: 'In the form’s settings, set an end date or turn off Accept responses.',
+      },
+      {
+        q: 'What happens if we delete a question?',
+        a: 'The answers already given to it go too. Save a copy in Excel first.',
+      },
+    ],
+    related: ['email-form', 'google-forms', 'microsoft-365-organization'],
+  },
+  {
+    slug: 'google-forms',
+    track: 'organizational',
+    title: 'Put a Google Form on your website',
+    shortTitle: 'Google Forms',
+    category: 'Website Tools',
+    icon: '📝',
+    gradient: 'from-purple-600 to-indigo-700',
+    description:
+      'Make a form that keeps every answer in one list, open it to the public, and add it to your website. Comes with a Google account.',
+    keywords:
+      'Google Forms nonprofit, charity application form, request form, embed Google Form, Free For Charity forms',
+    audience: 'Charities whose email is with Google',
+    estMinutes: 20,
+    intro: [
+      'Use this when you need to **keep and sort the answers**, such as a grant application, a request for help or a permission form.',
+      'If your email is with Microsoft 365, use Microsoft Forms.',
+    ],
+    principle: {
+      title: 'The charity owns the form, not one person',
+      body: 'Make it in your charity’s Google Workspace account, never a personal one. Then the answers stay with the charity when someone leaves.',
+    },
+    steps: [
+      {
+        title: 'Make the form',
+        body: [
+          'On a computer go to **forms.google.com** and start a blank form. Give it a title that says what it is for, and add your questions.',
+          'Ask only for what you need, and never for Social Security or bank account numbers.',
+        ],
+      },
+      {
+        title: 'Check the settings that force a sign-in',
+        body: [
+          'Three settings make people sign in to Google first: **Limit to 1 response**, a **File upload** question, and email collection set to **Verified**. For a public form, leave all three off.',
+          'To collect email addresses without a sign-in, choose **Responder input**.',
+        ],
+      },
+      {
+        title: 'Publish it',
+        body: [
+          'Choose **Publish**. Under **General access**, pick anyone with the link.',
+          'In **Responses**, turn on email notifications, and link a Google Sheet if you want the answers in one.',
+        ],
+        tip: 'Anyone you share the form with may also be able to see the Sheet. Check both.',
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: ['Copy the link that responders use, and paste it into this.'],
+        prompt:
+          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK.',
+      },
+      {
+        title: 'Test it as a stranger',
+        body: [
+          'Open your website in a private window and send one answer. If it asks you to sign in, go back to steps 2 and 3.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should the form sit inside the page?',
+        a: 'A button is simpler and works better on a phone. If you want it inside the page, copy the form’s embed code and ask your assistant to add that, with the button under it as a backup.',
+      },
+      {
+        q: 'Can people send us files?',
+        a: 'Only after they sign in to Google. If that would stop some people, ask them to email the files instead.',
+      },
+    ],
+    related: ['email-form', 'microsoft-forms', 'google-workspace-organization'],
+  },
+  {
+    slug: 'google-calendar',
+    track: 'organizational',
+    title: 'Show your events calendar on your website',
+    shortTitle: 'Events calendar',
+    category: 'Website Tools',
+    icon: '📅',
+    gradient: 'from-blue-600 to-sky-700',
+    description:
+      'Make a separate public Google Calendar for your events and show it on your website. You change the calendar, and the website follows.',
+    keywords:
+      'public Google Calendar, charity events calendar, embed calendar website, nonprofit events page, Free For Charity calendar',
+    audience: 'Charities with regular events',
+    estMinutes: 15,
+    intro: [
+      'You keep one calendar, and your website always shows the latest version. There is nothing to update twice.',
+    ],
+    principle: {
+      title: 'A public calendar is public',
+      body: 'Anyone can read the names, times, places and notes on it, and it can appear in search results. So make a new calendar just for public events. Never open up your own calendar or the staff one.',
+    },
+    steps: [
+      {
+        title: 'Make a new calendar',
+        body: [
+          'On a computer, open Google Calendar with your charity account. Beside **Other calendars** choose **+**, then **Create new calendar**. Call it “Public events”.',
+        ],
+      },
+      {
+        title: 'Make it public',
+        body: [
+          'Open the new calendar’s settings. Under **Access permissions for events**, tick **Make available to public**, and leave it on event details.',
+          'If the box can’t be ticked, your Google Workspace administrator has to allow it first.',
+        ],
+      },
+      {
+        title: 'Add your events',
+        body: [
+          'For each event, choose “Public events” as the calendar. Put the place and what to bring in the notes.',
+        ],
+        tip: 'Leave out home addresses, private phone numbers, children’s names and private meeting links.',
+      },
+      {
+        title: 'Ask your AI assistant to show it',
+        body: [
+          'In the same settings, open **Integrate calendar**, copy the embed code, and paste it into this.',
+        ],
+        prompt:
+          'Show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Our email is with Microsoft. Can we still use this?',
+        a: 'Yes. You need a Google account for the calendar only. Make one for the charity, not for one person.',
+      },
+      {
+        q: 'Our events are already on Facebook. Do we have to enter them twice?',
+        a: 'Ask us. There are tools that show a Facebook Page’s events on a website, with limits on the free plan.',
+      },
+      {
+        q: 'How do we take an event down quickly?',
+        a: 'Delete the event itself. Making the whole calendar private again can take up to four hours.',
+      },
+    ],
+    related: ['appointments', 'claude', 'google-workspace-organization'],
+  },
+  {
+    slug: 'appointments',
+    track: 'organizational',
+    title: 'Let people book a time with you',
+    shortTitle: 'Appointments',
+    category: 'Website Tools',
+    icon: '🗓️',
+    gradient: 'from-sky-700 to-indigo-800',
+    description:
+      'Set up a booking page with Microsoft Bookings or Google Calendar, and add a button for it to your website. Both come with the free nonprofit plans.',
+    keywords:
+      'Microsoft Bookings nonprofit, Google appointment schedule, book a visit, charity appointments, booking page website, Free For Charity bookings',
+    audience: 'Charities that meet people by appointment',
+    estMinutes: 25,
+    intro: [
+      'People choose a free time themselves, and it lands in your calendar. Use the tool that comes with your email: **Microsoft Bookings** with Microsoft 365, or **appointment schedules** with Google Workspace.',
+    ],
+    principle: {
+      title: 'Use a charity account',
+      body: 'The booking page shows the name on the account that made it, and a Google one shows its photo too. Make it with the charity’s account, and ask for no more than a name, a way to reach the person and what the visit is about.',
+    },
+    steps: [
+      {
+        title: 'With Microsoft 365: make the booking page',
+        body: [
+          'Open **Bookings** from your Microsoft 365 apps. Choose **Create booking page**, and enter your charity’s name and hours.',
+          'Under **Services**, set how long a visit is and how much time you need between them. Turn on the online meeting if you meet by Teams.',
+          'On the **Booking page**, leave “Require a Microsoft 365 account from my organization to book” unticked. Then **Save and publish**, and copy the link.',
+        ],
+      },
+      {
+        title: 'With Google Workspace: make the schedule',
+        body: [
+          'On a computer, open Google Calendar and choose **Create**, then **Appointment schedule**.',
+          'Set the length, the hours and how far ahead people can book. Choose where you meet: in person, by phone or on Google Meet.',
+          'Save it, then copy the link from **Booking pages**.',
+        ],
+      },
+      {
+        title: 'Ask your AI assistant to add a button',
+        body: ['A button works better on a phone than a booking page squeezed into your own page.'],
+        prompt:
+          'Add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call.',
+      },
+      {
+        title: 'Book one yourself',
+        body: [
+          'Use a private window and a different email address. Check that the time is right, that you got the confirmation, and that you can cancel it.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can we charge for appointments?',
+        a: 'Microsoft Bookings can’t take payments. Google’s can, if you connect a Stripe account. Square is another choice if you charge for most visits.',
+      },
+      {
+        q: 'Can volunteers without a mailbox take bookings?',
+        a: 'In Microsoft Bookings you can add them by email address, but their own calendar won’t block the times when they are busy.',
+      },
+    ],
+    related: ['google-calendar', 'microsoft-365-organization', 'google-workspace-organization'],
+  },
+  {
+    slug: 'video-and-maps',
+    track: 'organizational',
+    title: 'Show a video or a map on your website',
+    shortTitle: 'Video and maps',
+    category: 'Website Tools',
+    icon: '🎬',
+    gradient: 'from-red-600 to-orange-700',
+    description:
+      'Put a YouTube video or a Google Map on a page, with captions and a plain link for everyone.',
+    keywords:
+      'embed YouTube video charity website, Google Map contact page, video captions, nonprofit website video, Free For Charity',
+    audience: 'Charities adding a video or their location to a page',
+    estMinutes: 10,
+    intro: [
+      'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
+    ],
+    principle: {
+      title: 'Think about who is in it, and where it points',
+      body: 'Get permission from the people in the video before it goes up, and from a parent for any child. Never map a home address or a shelter whose location has to stay private.',
+    },
+    steps: [
+      {
+        title: 'For a video: get the link and check the captions',
+        body: [
+          'Put the video on your charity’s own YouTube channel. Open it, choose **Share** and copy the link.',
+          'In YouTube Studio, open **Subtitles** and correct the automatic ones. People who are deaf, and people with the sound off, rely on them.',
+        ],
+      },
+      {
+        title: 'For a map: get the code',
+        body: [
+          'On a computer, find your place in Google Maps. Open the menu, choose **Share or embed map**, then **Embed a map**, and copy the code.',
+        ],
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: ['Use the part you need.'],
+        prompt:
+          'Show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE.',
+      },
+      {
+        title: 'Look at it on a phone',
+        body: [
+          'Play the video and open the map. If the video shows an error, tell your assistant the error number.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can we put the video file on the website itself?',
+        a: 'Please don’t. Video files are large and make the page slow. Keep them on YouTube.',
+      },
+      {
+        q: 'Do we need a Google account to show a map?',
+        a: 'Google’s steps for a simple map don’t ask for an account or a payment card.',
+      },
+    ],
+    related: ['google-calendar', 'claude', 'canva-organization'],
+  },
+  {
+    slug: 'google-for-nonprofits',
+    track: 'organizational',
+    title: 'Join Google for Nonprofits',
+    shortTitle: 'Google for Nonprofits',
+    category: 'Tools',
+    icon: '🌱',
+    gradient: 'from-green-600 to-lime-700',
+    description:
+      'Apply for Google’s free nonprofit program, then turn on email, search ads and the other offers one at a time.',
+    keywords:
+      'Google for Nonprofits application, Google Ad Grants, free Google Workspace nonprofit, Goodstack verification, Free For Charity Google',
+    audience: 'Charities the IRS has recognized as a 501(c)(3)',
+    estMinutes: 30,
+    intro: [
+      'One free application opens Google’s offers for charities: email and files with **Google Workspace**, up to **$10,000 a month in search ads**, and extras for YouTube and Maps.',
+    ],
+    principle: {
+      title: 'Approval turns nothing on',
+      body: 'Getting approved only opens the door. Each offer has its own activation step afterwards. If you get the approval email and nothing happens, that is why.',
+    },
+    steps: [
+      {
+        title: 'Get your details ready',
+        body: [
+          'You need your charity’s exact legal name, address and **EIN**, as the IRS has them. Have your IRS letter ready as a PDF.',
+          'Hospitals, schools and government bodies can’t join. A group under a fiscal sponsor needs its own 501(c)(3) status.',
+        ],
+      },
+      {
+        title: 'Apply',
+        body: [
+          'Go to **google.com/nonprofits**, choose **Get started**, and sign in with a charity account. A personal address may lead to a request for a signed letter.',
+          'Google’s partner **Goodstack** checks your status. Watch your inbox and spam folder for its emails, and send what it asks for.',
+        ],
+        tip: 'Google says most answers take 2 to 14 days.',
+      },
+      {
+        title: 'Turn on what you need',
+        body: [
+          'Back in Google for Nonprofits, activate each offer on its own. Start with **Google Workspace** if you need email.',
+          'For the ads, wait for the **Ad Grants** invitation. Don’t open an ordinary Google Ads account, because that one charges you.',
+        ],
+      },
+      {
+        title: 'Tell us before you change your email',
+        body: [
+          'Workspace asks for records on your domain. We look after those, so send us what Google shows you and we’ll add them.',
+        ],
+      },
+    ],
+    phaseNote: 'Needs IRS 501(c)(3) recognition. Until then, use ordinary free accounts.',
+    faqs: [
+      {
+        q: 'We already use Microsoft 365. Should we still join?',
+        a: 'Yes, if you want the search ads. Don’t move your email as well: running both splits your mail and files between two places.',
+      },
+      {
+        q: 'Are the ads really free?',
+        a: 'Yes, as a monthly credit for text ads on Google Search. Someone has to look after them every month to keep the grant.',
+      },
+    ],
+    longerGuide: {
+      label: 'Full Google for Nonprofits guide',
+      href: 'https://freeforcharity.org/google-for-nonprofits-guide/',
+    },
+    related: ['goodstack', 'google-workspace-organization', 'google-calendar'],
+  },
+  {
+    slug: 'volunteer-shifts',
+    track: 'organizational',
+    title: 'Fill volunteer shifts',
+    shortTitle: 'Volunteer shifts',
+    category: 'Website Tools',
+    icon: '🙋',
+    gradient: 'from-amber-600 to-orange-700',
+    description:
+      'Let volunteers choose their own shift from a shared list, and add the list to your website.',
+    keywords:
+      'volunteer shift sign up, SignUpGenius charity, Zeffy volunteer form, event volunteers, Free For Charity volunteers',
+    audience: 'Charities that need people at set times',
+    estMinutes: 20,
+    intro: [
+      'Two free tools do this. **SignUpGenius** is the one we suggest today. **Zeffy** has shifts too, for a specific event, and may suit you if you already use it. We haven’t tested its shifts with a charity yet.',
+    ],
+    principle: {
+      title: 'Ask for shifts people can say yes to',
+      body: 'Short shifts with a clear job fill first. Say what the person will do, where to go, who meets them and what to wear.',
+    },
+    steps: [
+      {
+        title: 'With SignUpGenius: make the list',
+        body: [
+          'Create a free account with your charity’s email address, and start a new sign-up. Add each date, time and job, and how many people you need.',
+          'The free plan shows advertisements to your volunteers, sends email reminders, and has no text reminders.',
+        ],
+      },
+      {
+        title: 'Or with Zeffy: make a volunteer form',
+        body: [
+          'In Zeffy choose **New campaign**, then **Volunteer form**, and pick a **specific event**. Shifts appear only for an event.',
+          'Add each role, then its shifts and the number of places. Finish the form, and copy its link from **Share**.',
+        ],
+      },
+      {
+        title: 'Ask your AI assistant to add a button',
+        body: ['Paste the link from either tool.'],
+        prompt:
+          'Add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do.',
+      },
+      {
+        title: 'Try it, then remind people yourself',
+        body: [
+          'Sign up for one shift from a private window and cancel it. The day before the event, message your volunteers yourself as well.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do volunteers need an account?',
+        a: 'Not on SignUpGenius. Only the person who makes the list does.',
+      },
+      {
+        q: 'We need to track hours and screen people. Will this do?',
+        a: 'No. These only fill shifts. Ask us about a volunteer management tool.',
+      },
+    ],
+    related: ['zeffy-organization', 'idealist-organization', 'email-form'],
+  },
+  {
+    slug: 'claude',
+    title: 'Change your website with Claude',
+    shortTitle: 'Claude',
+    category: 'AI Assistants',
+    icon: '🟠',
+    gradient: 'from-amber-500 to-orange-600',
+    description:
+      'Set up Claude once, then ask for website changes in plain words from your computer or phone. Needs a paid plan.',
+    keywords:
+      'Claude for nonprofits, edit website with AI, Claude Code web, charity website changes, Free For Charity Claude',
+    audience: 'Site owners and volunteers who make website changes',
+    estMinutes: 20,
+    intro: [
+      'You describe the change, Claude makes it, and you read it before it goes live. Our website guides are written for Claude, so start here if you don’t pay for another assistant.',
+      '**What it costs:** changing a website needs **Claude Pro** at $20 a month. A verified 501(c)(3) can get the **Team** plan for $8 a person each month, for two people or more. The free plan can read your website’s files and help you write, but it can’t change them.',
+    ],
+    principle: {
+      title: 'You stay the approver',
+      body: 'Claude proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+    },
+    steps: [
+      {
+        title: 'Check your access',
+        body: [
+          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. Our invitation walkthrough shows both.',
+          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as Bring Your Own Agent explains.',
+        ],
+      },
+      {
+        title: 'Connect Claude to GitHub, once',
+        body: [
+          'On a computer go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks.',
+          'Choose your charity’s repository. If Claude can read it but can’t send a change, text us: we may have to switch Claude on for that repository.',
+        ],
+      },
+      {
+        title: 'Ask for your first change',
+        body: ['Start small, so you learn how it works.'],
+        prompt:
+          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request.',
+      },
+      {
+        title: 'Read it, then approve it',
+        body: [
+          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, approve the pull request on GitHub.',
+          'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
+        ],
+        tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is there a free way?',
+        a: 'Yes, with limits. Ask us which free assistant fits you, or see the setup page for every assistant.',
+      },
+      {
+        q: 'What can I ask for?',
+        a: 'Words, pictures, new pages, a donation button, a form or a calendar. The common edits page has requests you can copy.',
+      },
+      {
+        q: 'How do we get the nonprofit price?',
+        a: 'Goodstack checks your 501(c)(3) status first. Use the same email address for Goodstack and Claude.',
+      },
+    ],
+    longerGuide: {
+      label: 'Full Claude setup guide',
+      href: '/developer-environment-setup/claude-desktop',
+    },
+    related: ['github-account', 'codex', 'email-form'],
+  },
+  {
+    slug: 'codex',
+    title: 'Change your website with ChatGPT’s Codex',
+    shortTitle: 'ChatGPT and Codex',
+    category: 'AI Assistants',
+    icon: '⚫',
+    gradient: 'from-slate-700 to-slate-900',
+    description:
+      'Already pay for ChatGPT? Connect its coding agent, Codex, and ask for website changes in plain words.',
+    keywords:
+      'ChatGPT Codex nonprofit website, edit website with ChatGPT, Codex cloud GitHub, Free For Charity Codex',
+    audience: 'Site owners and volunteers who already pay for ChatGPT',
+    estMinutes: 20,
+    intro: [
+      'Codex is the part of ChatGPT that changes websites. Use it if you **already pay for ChatGPT**. If you have no assistant yet, start with Claude.',
+      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. OpenAI lists the free plan’s Codex only in the desktop app, with limits.',
+    ],
+    principle: {
+      title: 'You stay the approver',
+      body: 'Codex proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+    },
+    steps: [
+      {
+        title: 'Check your access',
+        body: [
+          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. Our invitation walkthrough shows both.',
+          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as Bring Your Own Agent explains.',
+        ],
+      },
+      {
+        title: 'Connect Codex to GitHub, once',
+        body: [
+          'On a computer, start a new task in ChatGPT and choose **Work in**, then **Cloud**. Create an environment, connect GitHub when it asks, and pick your charity’s repository.',
+          'If your repository isn’t in the list, text us: we may have to switch Codex on for it.',
+        ],
+      },
+      {
+        title: 'Ask for your first change',
+        body: ['Start small, so you learn how it works.'],
+        prompt:
+          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
+      },
+      {
+        title: 'Read it, then approve it',
+        body: [
+          'Look through the changed lines, and ask for fixes in the same chat. When it is right, approve the pull request on GitHub.',
+          'On your phone, open the ChatGPT app, choose **Codex** and then **New task**.',
+        ],
+        tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is there a nonprofit price?',
+        a: 'OpenAI offers nonprofits a discount on its Business plan. Its own pages disagree on the amount and on whether religious groups qualify, so check at the checkout before you count on it.',
+      },
+      {
+        q: 'Can I use the free plan?',
+        a: 'Only in the desktop app, as far as OpenAI’s pages say, and with limits. It won’t work from your phone.',
+      },
+    ],
+    longerGuide: {
+      label: 'Full Codex setup guide',
+      href: '/developer-environment-setup/codex',
+    },
+    related: ['github-account', 'claude', 'github-copilot'],
+  },
+  {
+    slug: 'github-copilot',
+    title: 'Change your website with GitHub Copilot',
+    shortTitle: 'GitHub Copilot',
+    category: 'AI Assistants',
+    icon: '🤝',
+    gradient: 'from-gray-700 to-gray-900',
+    description:
+      'Ask GitHub’s own assistant for a website change, straight from your charity’s repository. Needs a paid plan for web and phone.',
+    keywords:
+      'GitHub Copilot nonprofit, Copilot coding agent website, assign issue to Copilot, Free For Charity Copilot',
+    audience: 'Site owners and volunteers who already use GitHub Copilot',
+    estMinutes: 15,
+    intro: [
+      'Copilot is built into GitHub, so there is nothing to connect. You write the change as an issue, give it to Copilot, and it sends back a pull request.',
+      '**What it costs:** GitHub’s price page puts this under the paid plans, from **Copilot Pro** at $10 a month. The free plan works inside a code editor on your computer. There is no nonprofit price.',
+    ],
+    principle: {
+      title: 'You stay the approver',
+      body: 'Copilot proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+    },
+    steps: [
+      {
+        title: 'Check your access',
+        body: [
+          'Join our GitHub organization, because we give access by group, and accept the second invitation, to your charity’s repository. Copilot works only where you are allowed to make changes.',
+          'Helping with someone else’s website? Until you are in a group for it, use Copilot in your own copy, as Bring Your Own Agent explains.',
+        ],
+      },
+      {
+        title: 'Write the change as an issue',
+        body: [
+          'On GitHub, open your repository, choose **Issues** and start a new one. Say which page, and give the exact words.',
+        ],
+        prompt:
+          'On the volunteer page, change the Saturday start time to 9 AM. Change nothing else.',
+      },
+      {
+        title: 'Give it to Copilot',
+        body: [
+          'Under **Assignees**, choose **Copilot**. It works by itself and asks you to review when it is done.',
+          'If Copilot isn’t in the list, your plan or the repository doesn’t allow it yet. Text us and we’ll look.',
+        ],
+      },
+      {
+        title: 'Read it, then approve it',
+        body: [
+          'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue. Then approve it.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'We get GitHub free as a nonprofit. Is Copilot included?',
+        a: 'No. GitHub’s nonprofit offer covers its Team plan. Copilot is separate and isn’t discounted.',
+      },
+      {
+        q: 'Can I do this from my phone?',
+        a: 'Yes, in the GitHub app, on a paid Copilot plan.',
+      },
+    ],
+    longerGuide: {
+      label: 'Use Copilot’s free plan in VS Code',
+      href: '/developer-environment-setup/vscode',
+    },
+    related: ['github-account', 'claude', 'codex'],
+  },
+]
