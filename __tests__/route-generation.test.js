@@ -385,7 +385,9 @@ describe('Route Generation Tests', () => {
       expect(content).toContain('product, not ours')
       expect(content).not.toMatch(/muse\.ai\/join/)
       // Minified markup can split text, so check the two rules readers must see.
-      expect(content).toContain('joins our GitHub organization first')
+      // Only volunteers join the organization; site managers accept one invitation.
+      expect(content).toContain('accept one invitation')
+      expect(content).toContain('You volunteer with us:')
       expect(content).toContain('Before you sign up')
     })
   })

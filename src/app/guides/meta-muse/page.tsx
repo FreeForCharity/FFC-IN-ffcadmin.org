@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     q: 'Muse can’t see my website’s repository. What now?',
-    a: 'First check that you accepted both GitHub invitations, to our organization and to your website’s repository, and connected the same GitHub account. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
+    a: 'First check that you accepted the invitation to your website’s repository and connected the same GitHub account. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
   },
   {
     q: 'Can I use Muse and Claude together?',
@@ -132,7 +132,7 @@ const faqs = [
   },
   {
     q: 'Can I use Muse for volunteer tasks on other charities’ sites?',
-    a: 'Not yet. You can join our GitHub organization now, but our Bring Your Own Agent pilot leaves Muse out until we have read its terms. You can use it on your own charity’s site.',
+    a: 'Not yet. Volunteers join our GitHub organization, but our Bring Your Own Agent pilot leaves Muse out until we have read its terms. You can use it on your own charity’s site.',
   },
 ]
 
@@ -366,58 +366,54 @@ export default function MetaMuseGuidePage() {
         <Section id="set-up" title="Set up Muse">
           <p className="text-gray-700 mb-5">You do this once. It works from your phone.</p>
           <ol className="space-y-6">
-            <Step n={1} title="Join our GitHub organization">
+            <Step n={1} title="Get your GitHub access">
               <p>
-                Everyone who works on our sites joins our GitHub organization first, site owners and
-                volunteers alike. We give access by group, and GitHub only lets members into a
-                group. It costs nothing.
+                First create{' '}
+                <Link
+                  href="/guides/github-account"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  a free GitHub account
+                </Link>{' '}
+                and turn on{' '}
+                <Link
+                  href="/guides/multi-factor-authentication"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  a second sign-in step
+                </Link>
+                . What comes next depends on what you do with us.
               </p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>
-                  Create{' '}
-                  <Link
-                    href="/guides/github-account"
-                    className="text-blue-700 underline hover:text-blue-900"
-                  >
-                    a free GitHub account
-                  </Link>{' '}
-                  and turn on{' '}
-                  <Link
-                    href="/guides/multi-factor-authentication"
-                    className="text-blue-700 underline hover:text-blue-900"
-                  >
-                    a second sign-in step
-                  </Link>
-                  .
-                </li>
-                <li>
-                  Text your GitHub username to Clarke at{' '}
-                  <a
-                    href="sms:520-222-8104"
-                    className="text-blue-700 underline hover:text-blue-900"
-                  >
-                    (520)&nbsp;222-8104
-                  </a>
-                  . Site owners, add your charity&apos;s name. If your username was on your
-                  application, you can skip this.
-                </li>
-                <li>
-                  Accept the invitation that GitHub emails you. It lasts 7 days. Sign in to GitHub
-                  as that username before you open it. If you see a 404 page, you are signed out or
-                  in another account. The{' '}
-                  <Link
-                    href="/site-owner/accept-invitation#organization"
-                    className="text-blue-700 underline hover:text-blue-900"
-                  >
-                    invitation walkthrough
-                  </Link>{' '}
-                  shows every click.
-                </li>
-                <li>
-                  Site owners, accept the second invitation too. It is for your website&apos;s
-                  repository, the place on GitHub where your site is kept.
-                </li>
-              </ul>
+              <p>
+                <strong>You only manage your own charity&apos;s site:</strong> text your GitHub
+                username and your charity&apos;s name to Clarke at{' '}
+                <a href="sms:520-222-8104" className="text-blue-700 underline hover:text-blue-900">
+                  (520)&nbsp;222-8104
+                </a>
+                . If your username was on your application, you can skip that. Then{' '}
+                <Link
+                  href="/site-owner/accept-invitation"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  accept one invitation
+                </Link>
+                , to your website&apos;s repository, which is the place on GitHub where your site is
+                kept. You don&apos;t need to join our organization.
+              </p>
+              <p>
+                <strong>You volunteer with us:</strong> join our GitHub organization, because we
+                give volunteers access by group and GitHub only lets members into a group. It costs
+                nothing. Text your GitHub username to Clarke at the same number, then accept{' '}
+                <ExternalLink href="https://github.com/orgs/FreeForCharity/invitation">
+                  the invitation to join
+                </ExternalLink>
+                .
+              </p>
+              <p>
+                GitHub emails the invitation, and it lasts 7 days. Sign in to GitHub as that
+                username before you open it. If you see a 404 page, you are signed out or in another
+                account.
+              </p>
             </Step>
             <Step n={2} title="Sign up for Muse">
               <p>
