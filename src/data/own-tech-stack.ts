@@ -51,7 +51,7 @@ const toolList = {
   tagManager: { name: 'Google Tag Manager', guide: '/guides/google-tag-manager' },
   searchConsole: { name: 'Google Search Console', guide: '/guides/google-search-console' },
   clarity: { name: 'Microsoft Clarity', guide: '/guides/microsoft-clarity' },
-  metaPixel: { name: 'Meta Pixel' },
+  metaPixel: { name: 'Meta Pixel', guide: '/guides/meta-pixel' },
   sentry: { name: 'Sentry' },
   socialPages: { name: 'Facebook, LinkedIn and X' },
   quickbooks: { name: 'QuickBooks Online', guide: '/guides/quickbooks-online' },
