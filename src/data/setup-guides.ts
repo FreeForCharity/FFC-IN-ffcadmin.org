@@ -492,7 +492,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'First sign-in to a Google Workspace charity account, turning on 2-Step Verification, and getting Gmail on your devices. For charities already standardized on Google.',
     keywords:
       'Google Workspace nonprofit, first sign in Google Workspace, Google 2-step verification, charity Gmail setup, Free For Charity Google Workspace',
-    audience: 'Charity owners/admins on a Google-based charity (FFC default is Microsoft 365)',
+    audience: 'People whose charity email is with Google',
     estMinutes: 15,
     intro: [
       'Use this guide if your charity’s email is on **Google Workspace**. Your admin issues you a you@yourcharity.org Google account.',
@@ -526,7 +526,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Should my charity use Google Workspace or Microsoft 365?',
-        a: 'Will volunteers who aren’t on your board need their own mailbox? If so, choose Google, which is free for them too. Microsoft’s free plan covers paid staff and unpaid leaders, and charges for other volunteers. If not, pick the one your people already know, and we suggest Microsoft 365. Don’t run both.',
+        a: 'Will volunteers who aren’t on your board need their own mailbox? If so, choose Google, which is free for them too. Microsoft’s free plan covers paid staff and unpaid leaders, and charges for other volunteers. If not, pick the one your people already know. They are equal picks. Don’t run both.',
       },
       {
         q: 'Is Google Workspace free for nonprofits?',
@@ -2668,7 +2668,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       '**We recommend a paid AI assistant for every charity.** No other tool helps with so much: your website, letters, grant drafts, posts, policies and plans. It can build something, keep it up to date, improve it and show you what changed.',
-      '**What it costs:** a verified 501(c)(3) pays **$8 a person each month** for Claude’s Team plan, with at least two people, so $16 a month. One person alone pays $20 a month for Claude Pro. You can wait for your website before you pay, because changing a website is what needs the paid plan.',
+      '**What it costs:** a verified 501(c)(3) pays **$8 a person each month** for Claude’s Team plan, with at least two people, so $16 a month. One person alone pays $20 a month for Claude Pro. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
       'Start with one or two people, not the whole team. Everyone else can use the free assistant that matches their email.',
     ],
     principle: {
@@ -2984,9 +2984,9 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ],
       },
       {
-        title: 'Have FFC wire the container into the site',
+        title: 'Add the container to your website',
         body: [
-          'Send the **GTM container ID** to FFC in a support ticket. FFC installs the snippet consent-gated behind the site’s cookie banner, so nothing fires before a visitor agrees.',
+          'Ask your AI assistant to add the container ID to your website, behind the cookie banner, so that nothing runs before a visitor agrees. Or send us the **GTM container ID** in a support ticket.',
         ],
       },
       {

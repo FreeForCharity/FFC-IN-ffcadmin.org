@@ -390,7 +390,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
-      '**To make the video,** use the tool that comes with your email. With Google, that is **Google Vids**, which is in the free nonprofit plan. With Microsoft, it is **Clipchamp**. Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
+      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which costs extra. Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
       '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
     ],
     principle: {

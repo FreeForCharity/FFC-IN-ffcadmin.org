@@ -295,8 +295,8 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Or with Google Business Standard',
         body: [
-          'Open the document in Google Docs and choose **Tools**, then **eSignature**. Add the signers and their boxes, and press **Request signature**. You can add up to 10 signers.',
-          'Your administrator can move one person to Business Standard under **Billing** in the Admin console. Choose **Some users**, never everyone, because moving everyone ends your free plan. If your charity has only one Google account, ask us before you change anything.',
+          'Your administrator first moves one person to Business Standard, under **Billing** in the Admin console. Choose **Some users**, never everyone, because moving everyone ends your free plan. If your charity has only one Google account, ask us before you change anything.',
+          'That person then opens the document in Google Docs and chooses **Tools**, then **eSignature**. They add the signers and their boxes, and press **Request signature**. A document can have up to 10 signers.',
         ],
       },
       {
@@ -631,7 +631,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Decide who files the yearly report',
         body: [
-          'Northwest charges your card for the yearly report about 90 days before it is due. To file it yourself, cancel that part in your account well before then, and put the date on your calendar.',
+          'Northwest charges your card for the yearly report about 90 days before it is due. To file it yourself, cancel that part in your account well before then, and put the date on your calendar. If you’re under our account, tell us which you want.',
           'Some states charge nonprofits nothing for the report, so you’d pay only for Northwest’s work.',
         ],
       },
@@ -768,8 +768,8 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       body: 'Investments can lose money. Keep what you need for the next year or so in the bank. We can’t give investment advice.',
     },
     haveReady: [
-      'A short investment policy that your board has approved.',
-      'Minutes that name who may open and use the account.',
+      'The date of your next board meeting, because the board has to vote first.',
+      'The names of the two people who could act for the charity.',
       'Your articles of incorporation, EIN letter and IRS letter.',
     ],
     steps: [
@@ -790,7 +790,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Meet an advisor',
         body: [
-          'Edward Jones works through local offices, so choose an advisor on [edwardjones.com](https://www.edwardjones.com/) and call. Its website doesn’t say how it opens accounts for nonprofits or what to bring, so ask both before you go.',
+          'Edward Jones works through local offices, so choose an advisor on [edwardjones.com](https://www.edwardjones.com/) and call. Its website doesn’t say how it opens accounts for nonprofits or what to bring, so ask both before you go. Take the policy and the minutes with you.',
           'Ask for every fee in writing, including yearly fees and what it costs to sell a small gift of stock.',
         ],
       },
@@ -878,6 +878,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     checked: {
       on: READ_ON,
       where: 'Candid’s list of free legal help',
+      note: 'TrustLaw’s own website wouldn’t open for us, so we couldn’t read its steps or its rules on who can join.',
 
       tried: false,
     },
@@ -932,7 +933,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Check the list of accounts',
         body: [
-          'The **Accounts** tab has a short list that suits most small charities. Rename the ones you don’t need. Add a new one on the first empty line at the bottom, with the type Income or Expenses. Every line you enter uses a name from this list.',
+          'The **Accounts** tab has a short list that suits most small charities. Leave the first three lines as they are. You can rename the others, but keep income names on Income lines and cost names on Expenses lines. Add a new one on the first empty line at the bottom, with the type Income or Expenses. Every line you enter uses a name from this list.',
         ],
       },
       {
@@ -940,7 +941,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         body: [
           'In the **Money** tab, use one line for each payment: the date, what it was, the account, and the amount in or out. Add the donor or shop, and the program if the money is for just one. The **Check** column says what to fix.',
           'Missed one? Add it on the next empty line, because the order doesn’t matter. Don’t insert, delete, or cut and paste rows.',
-          'Starting partway through? Make your first line “Opening balance”, with what was in the bank that day as money in, and the account **Opening Balance Equity**.',
+          'Starting partway through? Make your first line “Opening balance”, with what was in the bank that day as money in, and the account **Opening Balance Equity**. Two bank accounts? Keep a file for each, and use the account **Transfers between our accounts** in both when you move money.',
           'Save a photo of each receipt in your shared files. [Scanning guide](/guides/cloud-storage-scanning).',
         ],
       },
@@ -957,8 +958,9 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         body: [
           'Get [QuickBooks through TechSoup](/guides/quickbooks-online) for $80 a year, but don’t set up accounts or connect your bank there yet.',
           'First fix every line that needs it, so that Start here says 0. Download the **Accounts** tab on its own, and import it in QuickBooks under **Settings**, **Import data**, **Chart of accounts**.',
-          'The **QuickBooks** tab has already turned your lines into journal entries, the two-sided lines that QuickBooks reads. Download that tab on its own as a CSV, which is a plain file of rows. Delete the empty rows, and import it under **Settings**, **Import data**, **Journal entries**. In QuickBooks’ settings, account numbers have to be off, and so does the warning about duplicate journal numbers.',
-          'Connect your bank to QuickBooks only from the day after your last line. Otherwise everything is counted twice. If you kept a file for each of two bank accounts, delete one side of every transfer between them first.',
+          'The **QuickBooks** tab has already turned your lines into journal entries, the two-sided lines that QuickBooks reads. Download that tab on its own as a CSV, which is a plain file of rows, and delete the empty rows.',
+          'In QuickBooks’ settings, turn off account numbers and the warning about duplicate journal numbers. Then import the file under **Settings**, **Import data**, **Journal entries**.',
+          'Connect your bank to QuickBooks only from the day after your last line. Otherwise everything is counted twice. ',
         ],
         tip: 'QuickBooks connects to Claude, which can check the import with you. Or ask your bookkeeper to look before you throw anything away.',
       },
@@ -1005,7 +1007,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     audience: 'Charities that post or advertise on Facebook or Instagram',
     estMinutes: 30,
     intro: [
-      'Google Analytics counts everyone who visits. The Meta Pixel is a small piece of code that adds Meta’s side: how many visitors from Facebook and Instagram pressed Donate, signed up to volunteer or wrote to you. Meta can use that to aim your ads.',
+      'Google Analytics counts your visitors, wherever they come from. The Meta Pixel is a small piece of code that adds Meta’s side: how many visitors from Facebook and Instagram pressed Donate, signed up to volunteer or wrote to you. Meta can use that to aim your ads.',
       'Set up [Tag Manager](/guides/google-tag-manager), [Analytics](/guides/google-analytics), [Search Console](/guides/google-search-console) and [Clarity](/guides/microsoft-clarity) first. This one goes on top of them.',
       '**What it costs:** we know of no charge for the pixel itself. Ads are separate, and you choose what to spend.',
     ],
