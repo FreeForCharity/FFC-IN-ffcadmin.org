@@ -6,7 +6,7 @@ import PromptBox from '@/components/PromptBox'
 export const metadata: Metadata = {
   title: 'Google Antigravity for Charity Site Owners (Free Plan)',
   description:
-    'Set up Google Antigravity on the $0 Free Plan to manage your charity’s FFC-built website in plain English from your computer. Best only for site managers trying to stay 100% free — Antigravity is desktop-only and does not support editing from a mobile phone like Claude or ChatGPT.',
+    'Set up Google Antigravity on the $0 Free Plan to manage your charity’s FFC-built website in plain English from your computer. Best only for site managers trying to stay 100% free — Antigravity is desktop-only and does not support editing from a mobile phone like Claude, ChatGPT or Meta Muse.',
   keywords:
     'Google Antigravity free plan, charity website free AI, edit nonprofit website free, site owner Antigravity setup, Antigravity desktop only, Free For Charity, no-code website edit',
   alternates: {
@@ -100,8 +100,9 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 <strong>
                   you cannot manage or edit your charity&apos;s website from your mobile phone
                 </strong>{' '}
-                the way you can with <strong>Claude Mobile</strong> or{' '}
-                <strong>ChatGPT / Codex</strong>.
+                the way you can with <strong>Claude Mobile</strong>,{' '}
+                <strong>ChatGPT / Codex</strong> or <strong>Meta Muse</strong>, which also has a
+                free plan.
               </p>
               <p className="text-sm text-amber-900 mt-2">
                 If you already pay for Claude or ChatGPT — or if you want to approve changes and
@@ -204,6 +205,20 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 </tr>
                 <tr>
                   <td className="p-3 border border-gray-200 font-semibold text-gray-900">
+                    Meta Muse
+                  </td>
+                  <td className="p-3 border border-gray-200 font-semibold text-emerald-700">
+                    Free, with a usage limit
+                  </td>
+                  <td className="p-3 border border-gray-200 font-semibold text-emerald-700">
+                    Yes — Muse app
+                  </td>
+                  <td className="p-3 border border-gray-200 text-gray-700">
+                    You want to stay free and use your phone
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-gray-200 font-semibold text-gray-900">
                     <Link
                       href="/developer-environment-setup/claude-desktop"
                       className="text-teal-700 underline hover:text-teal-900"
@@ -212,7 +227,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     </Link>
                   </td>
                   <td className="p-3 border border-gray-200 text-gray-700">
-                    Claude Pro recommended (paid)
+                    Claude Pro, $20 a month (needed to change a website)
                   </td>
                   <td className="p-3 border border-gray-200 font-semibold text-emerald-700">
                     Yes — Claude Mobile app
@@ -400,11 +415,11 @@ export default function SiteOwnerGoogleAntigravityPage() {
           <PromptBox accent="emerald" label="Paste this into Antigravity — fill in your repo">
             &ldquo;I manage my charity&apos;s website on GitHub at{' '}
             <strong>github.com/FreeForCharity/FFC-EX-&lt;your-domain.org&gt;</strong>. I can change
-            this repository and I&apos;m using Antigravity on the free plan. Please help me connect
-            to GitHub and walk me through any browser sign-in. Keep setup lightweight — do not
-            install Node.js, pnpm, or Playwright, because GitHub Actions runs our checks. When
-            you&apos;re connected, confirm you can see my repository and tell me in plain English
-            what website is inside it.&rdquo;
+            this repository and I&apos;m using Antigravity on the free plan. Please connect to
+            GitHub with GitHub&apos;s own command line tool, so I sign in through my browser and
+            never need a token. Keep setup lightweight — do not install Node.js, pnpm, or
+            Playwright, because GitHub Actions runs our checks. When you&apos;re connected, confirm
+            you can see my repository and tell me in plain English what website is inside it.&rdquo;
           </PromptBox>
 
           <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900">
@@ -477,14 +492,15 @@ export default function SiteOwnerGoogleAntigravityPage() {
               </p>
               <PromptBox accent="emerald" label="Paste this to open for approval">
                 &ldquo;That looks good. Commit this on the new branch with a clear Conventional
-                Commit message, push it, and open a pull request with a clear title. Let GitHub
-                Actions run the automatic checks and give me the pull request link so I can review
-                and approve it.&rdquo;
+                Commit message, push it, and open a pull request with a clear title. Don&apos;t
+                merge it. Give me the pull request link, and tell me when the checks are
+                green.&rdquo;
               </PromptBox>
               <p className="text-sm text-gray-700 mt-3">
-                Once the automatic checks on GitHub turn{' '}
-                <strong className="text-green-700">green</strong> and you click approve, your live
-                website updates automatically within a few minutes.
+                When the checks on GitHub are <strong className="text-green-700">green</strong>,
+                open the pull request, press <strong>Merge when ready</strong> (or{' '}
+                <strong>Merge pull request</strong>) and confirm. That is your yes. Your website
+                updates a few minutes later.
               </p>
             </div>
           </div>
@@ -652,15 +668,15 @@ export default function SiteOwnerGoogleAntigravityPage() {
                       className="text-teal-700 underline"
                     >
                       Claude Desktop + Mobile
-                    </Link>{' '}
-                    or{' '}
+                    </Link>
+                    ,{' '}
                     <Link
                       href="/developer-environment-setup/codex"
                       className="text-teal-700 underline"
                     >
                       OpenAI Codex
-                    </Link>
-                    .
+                    </Link>{' '}
+                    or Meta Muse, which is free.
                   </td>
                 </tr>
                 <tr>
