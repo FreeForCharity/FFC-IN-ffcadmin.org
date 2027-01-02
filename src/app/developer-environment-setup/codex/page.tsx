@@ -199,7 +199,7 @@ export default function CodexSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">4.1 — Join our GitHub organization</h3>
+              <h3 className="font-bold text-gray-900 mb-2">4.1 — Get your GitHub access</h3>
               <GitHubAccess accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
@@ -456,9 +456,10 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Check that you accepted both invitations: to our organization, and to your
-                    charity&apos;s repository. On any other site, work from your own fork. Then
-                    check that the repository is connected at chatgpt.com/codex.
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, work from your own fork. Then check that the repository is
+                    connected at chatgpt.com/codex.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

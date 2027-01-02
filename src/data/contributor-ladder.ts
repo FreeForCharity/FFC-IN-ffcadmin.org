@@ -33,7 +33,7 @@ export const LADDER_STEPS: LadderStep[] = [
     title: 'Contributor',
     role: 'none',
     access:
-      'Join our GitHub organization, because access is given by group. Then use a fork for eligible public tasks outside the separately gated calendar training path. A person at Free For Charity decides what goes in.',
+      'Join our GitHub organization, because volunteers get access by group. Then use a fork for eligible public tasks outside the separately gated calendar training path. A person at Free For Charity decides what goes in.',
     entry: { label: 'Bring your own agent starts here', href: '/bring-your-own-agent' },
   },
   {

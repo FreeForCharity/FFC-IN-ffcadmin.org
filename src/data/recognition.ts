@@ -51,7 +51,7 @@ export const RECOGNITION_TIERS: RecognitionTier[] = [
     blurb:
       'You joined our GitHub organization and made your first contributions from public forks.',
     grants: [
-      'Be added to groups, which is how we give access',
+      'Be added to groups, which is how volunteers get access',
       'Fork public repositories and open pull requests',
       'Comment on issues and pull requests',
       'No write access to FFC repositories',

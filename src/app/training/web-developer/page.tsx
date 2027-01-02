@@ -110,9 +110,9 @@ export default function WebDeveloperTrainingPage() {
               .
             </li>
             <li>
-              <strong>Join our GitHub organization, then claim one issue.</strong> We give access by
-              group, and only members can be in one. Text your GitHub username to Clarke at
-              (520)&nbsp;222-8104 or ask at office hours, then{' '}
+              <strong>Join our GitHub organization, then claim one issue.</strong> We give
+              volunteers access by group, and only members can be in one. Text your GitHub username
+              to Clarke at (520)&nbsp;222-8104 or ask at office hours, then{' '}
               <Link
                 href="/site-owner/accept-invitation#organization"
                 className="text-blue-700 underline"

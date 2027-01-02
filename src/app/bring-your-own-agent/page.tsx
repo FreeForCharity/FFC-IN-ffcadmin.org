@@ -378,8 +378,8 @@ export default function BringYourOwnAgentPage() {
               covers both.
             </li>
             <li>
-              <strong>Join our GitHub organization.</strong> We give access by group, and only
-              members can be in one. Text your GitHub username to Clarke at{' '}
+              <strong>Join our GitHub organization.</strong> We give volunteers access by group, and
+              only members can be in one. Text your GitHub username to Clarke at{' '}
               <a href="sms:520-222-8104" className={link}>
                 (520)&nbsp;222-8104
               </a>

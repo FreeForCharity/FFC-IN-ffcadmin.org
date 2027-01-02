@@ -40,7 +40,7 @@ const tldr = [
   {
     step: '1',
     title: 'Get access',
-    body: 'Text FFC to be added to our GitHub organization and your repo, then accept both invites. Gave your GitHub username on the application? Just accept them.',
+    body: 'Text FFC to be added to your repo as a maintainer, then accept the GitHub invite. Gave your GitHub username on the application? Just accept the invite.',
   },
   {
     step: '2',
@@ -55,7 +55,7 @@ const tldr = [
   {
     step: '4',
     title: 'Approve — it’s live',
-    body: 'Read what the assistant changed, click approve, and your site updates in minutes.',
+    body: 'Read what the assistant changed, press Merge on GitHub, and your site updates in minutes.',
   },
 ]
 
@@ -181,8 +181,8 @@ export default function SiteOwnerPage() {
               },
               {
                 n: '4',
-                title: 'Accept your two GitHub invitations',
-                body: 'One to join our organization, one to your repository. Most people get stuck here, so we show what the email looks like and how to accept.',
+                title: 'Accept your repository invitation',
+                body: 'The step most people get stuck on — what the email looks like, who it’s from, and three ways to accept.',
                 href: '/site-owner/accept-invitation',
                 cta: 'Open the accept-invitation walkthrough',
                 highlight: true,
@@ -256,8 +256,9 @@ export default function SiteOwnerPage() {
               <span className="text-teal-600 mr-2 mt-0.5">&#10003;</span>
               <span>
                 <strong>After you request access</strong> (you&apos;ll text FFC in step&nbsp;2
-                below), expect two GitHub invitations within a day or so. Gave your GitHub username
-                on the application? They arrive after we approve your application.
+                below), expect your repository invitation within a day or so. Gave your GitHub
+                username on the application? Your invitation arrives after we approve your
+                application.
               </span>
             </li>
             <li className="flex items-start">
@@ -361,7 +362,7 @@ export default function SiteOwnerPage() {
             <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
               <h3 className="font-bold text-teal-800 mb-1 text-sm">You approve</h3>
               <p className="text-sm text-teal-900">
-                Read what changed, click approve, and your site updates a few minutes later.
+                Read what changed, press Merge on GitHub, and your site updates a few minutes later.
               </p>
             </div>
           </div>
@@ -437,8 +438,8 @@ export default function SiteOwnerPage() {
                   >
                     github.com/signup
                   </a>
-                  . Use an email you check — your invitations come here. Make a note of your{' '}
-                  <strong>GitHub username</strong>; you&apos;ll share it in the next step.
+                  . Use an email you check — your repository invitation comes here. Make a note of
+                  your <strong>GitHub username</strong>; you&apos;ll share it in the next step.
                 </p>
                 <p className="mt-2 text-sm text-gray-700">
                   When you give us your username: {GITHUB_USERNAME_GUIDANCE}
@@ -465,16 +466,15 @@ export default function SiteOwnerPage() {
                   >
                     github.com/clarkemoyer
                   </a>
-                  ) and ask to join our GitHub organization and be added to your charity&apos;s
-                  repository as a <strong>maintainer</strong> (maintain access). Include your
-                  charity&apos;s name, your <strong>GitHub username</strong> from step&nbsp;1, and
-                  that you&apos;re the site owner who&apos;ll be editing the site.
+                  ) and ask to be added to your charity&apos;s repository as a{' '}
+                  <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
+                  your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
+                  site owner who&apos;ll be editing the site.
                 </p>
                 <div className="mt-2 bg-teal-50 border-l-4 border-teal-400 p-3 rounded text-xs text-teal-900">
                   <strong>Copy &amp; send:</strong> “Hi Clarke — this is &lt;your name&gt; from
-                  &lt;charity name&gt;. Please invite my GitHub username &lt;username&gt; to your
-                  organization and add me as a maintainer on our website repository so I can edit
-                  our site. Thank you!”
+                  &lt;charity name&gt;. Please add my GitHub username &lt;username&gt; as a
+                  maintainer on our website repository so I can edit our site. Thank you!”
                 </div>
               </div>
             </li>
@@ -483,13 +483,17 @@ export default function SiteOwnerPage() {
                 3
               </span>
               <div>
-                <h3 className="font-bold text-gray-900">Accept both invitations</h3>
+                <h3 className="font-bold text-gray-900">
+                  Accept the invitation to your repository
+                </h3>
                 <p className="text-sm text-gray-700">
-                  Once you accept, you are a member of our organization and can change your
-                  charity&apos;s repository — just your one repo. {GITHUB_INVITE_GUIDANCE} This is
+                  Once FFC adds you, you become a <strong>collaborator</strong> on your
+                  charity&apos;s repository — just your one repo. You don&apos;t need to join our
+                  GitHub organization for that; only people who also volunteer do. The invitation
+                  arrives as an email from GitHub <em>and</em> in your GitHub notifications. This is
                   the step people get stuck on, so we wrote a separate, every-click walkthrough —
                   what the email looks like, who it&apos;s from, where to find it if it&apos;s not
-                  in your inbox, and the direct links to accept.
+                  in your inbox, and the direct link to accept. {GITHUB_INVITE_GUIDANCE}
                 </p>
                 <Link
                   href="/site-owner/accept-invitation"
@@ -502,7 +506,8 @@ export default function SiteOwnerPage() {
                 </Link>
                 <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-xs text-amber-900">
                   Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at
-                  (520)&nbsp;222-8104 and ask to re-send both invitations to your GitHub username.
+                  (520)&nbsp;222-8104 and ask to re-send the maintainer invitation to your GitHub
+                  username.
                 </div>
               </div>
             </li>
@@ -544,7 +549,8 @@ export default function SiteOwnerPage() {
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
                   Your assistant needs a one-time connection to GitHub so it can see and change your
-                  repository. With Claude, that needs its Pro plan ($20 a month). The{' '}
+                  repository. With Claude, that needs a paid plan: Pro at $20 a month, or the
+                  nonprofit Team plan at $8 a person each month for two people or more. The{' '}
                   <Link
                     href="/developer-environment-setup/claude-desktop"
                     className="text-teal-700 underline hover:text-teal-900"
@@ -557,14 +563,14 @@ export default function SiteOwnerPage() {
                 </p>
                 <PromptBox accent="emerald" label="Paste this into your AI assistant">
                   &ldquo;I want to edit my charity&apos;s website, which lives in a GitHub
-                  repository I was just added to. Set yourself up to work with GitHub: connect to it
-                  and walk me through any sign-in. When you&apos;re ready, confirm you can see my
-                  repository{' '}
+                  repository I was just added to. Don&apos;t change anything yet. Confirm you can
+                  see my repository{' '}
                   <strong>
                     &lt;paste your repository address here, e.g. github.com/FreeForCharity/
                     your-charity&gt;
                   </strong>{' '}
-                  and tell me what website is inside it.&rdquo;
+                  and tell me what website is inside it, and whether you can open a pull request
+                  there.&rdquo;
                 </PromptBox>
               </div>
             </li>
@@ -621,15 +627,15 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Then: approve it</h3>
               <p className="text-sm text-gray-700">
-                When you&apos;re happy, tell the assistant to open it for review and approve it. On
-                GitHub this appears as a <strong>pull request</strong> — but you can think of it
-                simply as a <em>“here&apos;s the change, okay to publish?”</em> page. You read it
-                and click approve.
+                When you&apos;re happy, paste the request below. On GitHub the change appears as a{' '}
+                <strong>pull request</strong>, a <em>“here&apos;s the change, okay to publish?”</em>{' '}
+                page. When its checks are green, press <strong>Merge when ready</strong> (or{' '}
+                <strong>Merge pull request</strong>) and confirm. That is your yes.
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;That looks good. Open this change for review (a pull request) with a clear
-                title, then once the automatic checks pass, go ahead and publish it. Tell me when
-                it&apos;s live.&rdquo;
+                title. Don&apos;t merge it. Give me the link, and tell me when the checks are
+                green.&rdquo;
               </PromptBox>
             </div>
           </div>
@@ -681,10 +687,10 @@ export default function SiteOwnerPage() {
             <div>
               <h3 className="font-bold text-gray-900 mb-1">After you approve</h3>
               <p className="text-sm text-gray-700">
-                Once you approve and the checks are green, your change publishes automatically and
-                your live site updates in <strong>a few minutes</strong>. Refresh your website in
-                your browser to see it. (If it doesn&apos;t show right away, wait a couple of
-                minutes and refresh again — browsers sometimes hold an old copy.)
+                Once you press Merge and confirm, your live site updates in{' '}
+                <strong>a few minutes</strong>. Refresh your website in your browser to see it. (If
+                it doesn&apos;t show right away, wait a couple of minutes and refresh again —
+                browsers sometimes hold an old copy.)
               </p>
             </div>
             <div>
@@ -866,7 +872,7 @@ export default function SiteOwnerPage() {
                 href="/site-owner/accept-invitation"
                 className="text-teal-700 underline hover:text-teal-900"
               >
-                Accept your GitHub invitations
+                Accept your repository invitation
               </Link>
               <span className="text-gray-500">
                 {' '}

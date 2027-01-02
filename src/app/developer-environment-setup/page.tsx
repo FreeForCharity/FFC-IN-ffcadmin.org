@@ -535,16 +535,16 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">1.</span>
                   <span>
-                    A <strong>GitHub account</strong> that has joined our GitHub organization. We
-                    give access by group, and only members can be in one. Text your GitHub username
-                    to Clarke at (520)&nbsp;222-8104, then{' '}
+                    A <strong>GitHub account</strong> with access. If you manage only your own
+                    charity&apos;s site, accept the invitation to its repository. If you volunteer,
+                    join our GitHub organization, because we give volunteers access by group. The{' '}
                     <Link
-                      href="/site-owner/accept-invitation#organization"
+                      href="/site-owner/accept-invitation"
                       className="text-blue-600 underline hover:text-blue-800"
                     >
-                      accept the invitation
-                    </Link>
-                    .
+                      invitation walkthrough
+                    </Link>{' '}
+                    shows both.
                   </span>
                 </li>
                 <li className="flex items-start">

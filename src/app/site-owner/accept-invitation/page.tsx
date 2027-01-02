@@ -3,9 +3,9 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Accept Your GitHub Invitations',
+  title: 'Accept Your GitHub Invitation',
   description:
-    'The exact, every-click walkthrough for joining Free For Charity’s GitHub organization and accepting the invitation to your charity’s website repository: what the email looks like, who it’s from, where to find it if it’s not in your inbox, and the two other ways to accept it if the email never arrives.',
+    'The exact, every-click walkthrough for accepting your GitHub invitation, to your charity’s website repository or to our organization if you volunteer: what the email looks like, who it’s from, where to find it if it’s not in your inbox, and the two other ways to accept it if the email never arrives.',
   keywords:
     'accept GitHub invitation, join GitHub organization, GitHub invitation 404, GitHub repository invite, collaborate invitation, github.com/notifications, accept invite GitHub charity, FreeForCharity onboarding',
   alternates: { canonical: 'https://ffcadmin.org/site-owner/accept-invitation/' },
@@ -153,7 +153,7 @@ export default function AcceptInvitationPage() {
         items={[
           { label: 'Home', href: '/' },
           { label: 'Edit My Charity Website', href: '/site-owner' },
-          { label: 'Accept your GitHub invitations' },
+          { label: 'Accept your GitHub invitation' },
         ]}
       />
 
@@ -164,13 +164,13 @@ export default function AcceptInvitationPage() {
             <span className="text-5xl" aria-hidden="true">
               📨
             </span>
-            <h1 className="text-3xl md:text-4xl font-bold">Accept your GitHub invitations</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">Accept your GitHub invitation</h1>
           </div>
           <p className="text-white/90">
             This is the step that trips everyone up, so we&apos;re going to be extremely precise.
-            After you send FFC your GitHub username, GitHub invites you to join our organization.
-            Site owners also get an invitation to their charity&apos;s repository. Accept each one
-            once, and you can start. Volunteers need only the first.
+            After you send FFC your GitHub username, GitHub sends you an invitation. You have to
+            accept it once before you can start. Here is exactly what it looks like, who it&apos;s
+            from, and how to accept it.
           </p>
         </div>
       </div>
@@ -178,14 +178,37 @@ export default function AcceptInvitationPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         {/* Where you are */}
         <p className="text-sm text-gray-500">
-          You are on <strong className="text-gray-700">step 4</strong> of the{' '}
+          Site managers, you are on <strong className="text-gray-700">step 4</strong> of the{' '}
           <Link href="/site-owner" className="text-teal-700 underline hover:text-teal-900">
             complete site-owner path
           </Link>
           : ① GitHub account → ② turn on MFA → ③ send FFC your username →{' '}
-          <strong className="text-gray-700">④ accept both invitations</strong> → ⑤ set up your
+          <strong className="text-gray-700">④ accept the invitation</strong> → ⑤ set up your
           assistant.
         </p>
+
+        {/* Two paths */}
+        <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-bold text-gray-900 mb-2">Which invitation is yours?</h2>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700">
+            <li>
+              <strong>You manage only your own charity&apos;s site:</strong> accept the invitation
+              to{' '}
+              <a href="#repository" className="text-teal-700 underline hover:text-teal-900">
+                your website&apos;s repository
+              </a>
+              . You don&apos;t need to join our organization. If GitHub sends you that invitation
+              too, you can leave it.
+            </li>
+            <li>
+              <strong>You volunteer on our sites:</strong>{' '}
+              <a href="#organization" className="text-teal-700 underline hover:text-teal-900">
+                join our organization
+              </a>
+              . If you also manage a site, accept its repository invitation as well.
+            </li>
+          </ul>
+        </section>
 
         {/* Step 0: right account */}
         <section className="bg-amber-50 border border-amber-200 rounded-xl p-6">
@@ -216,15 +239,17 @@ export default function AcceptInvitationPage() {
           </p>
         </section>
 
-        {/* First invitation: the organization */}
+        {/* Volunteers: the organization */}
         <section
           id="organization"
           className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 scroll-mt-20"
         >
-          <h2 className="text-lg font-bold text-gray-900 mb-2">First: join our organization</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-2">
+            Volunteers: join our organization
+          </h2>
           <p className="text-sm text-gray-700 mb-3">
-            Everyone who works on our sites joins, site owners and volunteers alike. We give access
-            by group, and GitHub only lets members into a group. It costs nothing.
+            We give volunteers access by group, and GitHub only lets members into a group. It costs
+            nothing.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
             <li>
@@ -250,11 +275,11 @@ export default function AcceptInvitationPage() {
             </li>
           </ol>
           <p className="text-sm text-gray-700 mt-3">
-            Invitations last 7 days. If yours has ended or never came, text Clarke at{' '}
+            The invitation lasts 7 days. If yours has ended or never came, text Clarke at{' '}
             <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
               (520)&nbsp;222-8104
             </a>{' '}
-            with your GitHub username. Volunteers, that is all you need here. Go on with{' '}
+            with your GitHub username. Then go on with{' '}
             <Link
               href="/bring-your-own-agent#start"
               className="text-teal-700 underline hover:text-teal-900"
@@ -266,13 +291,14 @@ export default function AcceptInvitationPage() {
         </section>
 
         {/* The big idea */}
-        <section className="bg-blue-50 border-l-4 border-blue-500 rounded p-5">
-          <h2 className="text-base font-bold text-blue-900 mb-2">
-            Then, for site owners: your repository
-          </h2>
+        <section
+          id="repository"
+          className="bg-blue-50 border-l-4 border-blue-500 rounded p-5 scroll-mt-20"
+        >
+          <h2 className="text-base font-bold text-blue-900 mb-2">Site managers: your repository</h2>
           <p className="text-sm text-blue-900/90 mb-2">
-            The second invitation is for your charity&apos;s website. It shows up in more than one
-            place, and you only need to use <em>one</em> of them to accept:
+            The same invitation shows up in more than one place, and you only need to use{' '}
+            <em>one</em> of them to accept:
           </p>
           <ul className="text-sm text-blue-900/90 list-disc pl-5 space-y-1">
             <li>An email from GitHub, and</li>
@@ -441,8 +467,8 @@ export default function AcceptInvitationPage() {
           <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
             (520)&nbsp;222-8104
           </a>{' '}
-          and say you&apos;re ready to accept your invitations. He can re-send them and stay on the
-          phone while you click <strong>Accept</strong>.
+          and say you&apos;re ready to accept your repository invitation. He can re-send it and stay
+          on the phone while you click <strong>Accept</strong>.
         </div>
 
         {/* What success looks like */}
@@ -451,7 +477,8 @@ export default function AcceptInvitationPage() {
           <p className="text-sm text-green-900/90">
             After you click <strong>Accept invitation</strong>, you land on your repository&apos;s
             normal page — a list of files and folders, with no invitation prompt left. That&apos;s
-            it: you (and your AI assistant) can make changes. You never have to accept again.
+            it: you&apos;re now a <strong>collaborator</strong> and you (and your AI assistant) can
+            make changes. You never have to accept again.
           </p>
         </section>
 
@@ -471,12 +498,13 @@ export default function AcceptInvitationPage() {
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
-              <dt className="font-bold text-gray-900">I joined, but no second invitation came</dt>
+              <dt className="font-bold text-gray-900">
+                I&apos;m in your organization, and no repository invitation came
+              </dt>
               <dd className="text-gray-700">
-                If you joined our organization before we added you to your repository, GitHub may
-                give you access straight away and send nothing. Open your repository&apos;s address.
-                If you see your website&apos;s files and can edit them, there is nothing to accept.
-                If not, text Clarke.
+                GitHub gives members access straight away and sends nothing. Seeing your
+                website&apos;s files doesn&apos;t prove it, because anyone can see them. Text Clarke
+                and ask whether you already have access.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">

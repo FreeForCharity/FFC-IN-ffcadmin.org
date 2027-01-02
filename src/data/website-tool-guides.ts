@@ -315,8 +315,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'With Microsoft 365: make the booking page',
         body: [
-          'Open **Bookings** from your Microsoft 365 apps. Choose **Create booking page**, and enter your charity’s name and hours.',
-          'Under **Services**, set how long a visit is and how much time you need between them. Turn on the online meeting if you meet by Teams. Finish with **Create**, or your work is lost.',
+          'Open **Bookings** from your Microsoft 365 apps. Choose **Create booking page**, then **Create from scratch**. Enter your charity’s name and hours, answer the other questions and finish with **Create**. If you leave before that, your work is lost.',
+          'Then open **Services** and choose your service. Set how long a visit is and how much time you need between visits. Turn on the online meeting if you meet by Teams, and press **Save changes**.',
           'On the **Booking page**, leave “Require a Microsoft 365 account from my organization to book” unticked. Then **Save and publish**, and copy the link.',
         ],
       },
@@ -567,7 +567,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
           'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },
@@ -588,7 +588,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Read it, then approve it',
         body: [
-          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your website.',
+          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
+          'If GitHub says a conversation must be resolved first, ask Claude to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
           'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -639,7 +640,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'You need a GitHub account and your invitation from us. **If you manage only your own charity’s site**, accept the one to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
           'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },
@@ -660,7 +661,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Read it, then approve it',
         body: [
-          'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your website.',
+          'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
+          'If GitHub says a conversation must be resolved first, ask Codex to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
           'On your phone, open the ChatGPT app and choose **Codex**, **New task**, then **Cloud** and the environment you made.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -707,7 +709,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'Join our GitHub organization, because we give access by group, and accept the second invitation, to your charity’s repository. Copilot works only where you are allowed to make changes.',
+          '**If you manage only your own charity’s site**, accept our invitation to its repository. **If you volunteer**, join our GitHub organization, because we give volunteers access by group. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Copilot works only where you are allowed to make changes.',
           'Helping with someone else’s website? Until you are in a group for it, use Copilot in your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains. If your copy has no Issues tab, use the **Agents** tab instead.',
         ],
       },
@@ -731,7 +733,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Read it, then approve it',
         body: [
           'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue.',
-          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub wants another person’s approval first, text us.',
+          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask Copilot to fix or answer each comment, and press **Resolve conversation** under it. Still stuck? Text us.',
         ],
       },
     ],
