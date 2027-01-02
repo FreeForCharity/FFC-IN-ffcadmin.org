@@ -99,7 +99,6 @@ const PERSONAL_PREREQS = [
   'ai-assistant',
   'linkedin',
   'facebook',
-  'microsoft-365-email',
   'cloud-storage-scanning',
   'canva',
   'candid',

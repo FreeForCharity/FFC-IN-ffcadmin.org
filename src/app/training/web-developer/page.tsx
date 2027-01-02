@@ -154,10 +154,11 @@ export default function WebDeveloperTrainingPage() {
           </ol>
           <div className="mt-6 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">
             <strong>Donate unused AI capacity:</strong> after your mentor confirms readiness, your
-            own scheduled agent may claim an approved task, work in a separate branch and open a
-            reviewable pull request. Stop at the agreed time or included usage limit, whichever
-            comes first. No shared credentials, paid overages, unattended merges or deployment. If
-            an issue is claimed or blocked, choose another approved task or stop.
+            own scheduled agent may claim an approved task, work in a separate branch and prepare a
+            change. You read it before it opens a pull request. Stop at the agreed time or included
+            usage limit, whichever comes first. No shared credentials, paid overages, unattended
+            merges or deployment. If an issue is claimed or blocked, choose another approved task or
+            stop.
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <a

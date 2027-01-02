@@ -40,7 +40,7 @@ const agents: Agent[] = [
   {
     name: 'OpenAI Codex',
     vendor: 'OpenAI',
-    easiest: 'Codex app (desktop)',
+    easiest: 'ChatGPT desktop app, with Codex in it',
     easiestHref: '/developer-environment-setup/codex',
     advanced: [VSCODE, ANTIGRAVITY],
     advancedNote: 'run Codex as a CLI or extension',
@@ -49,11 +49,11 @@ const agents: Agent[] = [
   {
     name: 'Google Gemini',
     vendor: 'Google',
-    easiest: 'Google Antigravity App ($0 free plan, desktop only)',
+    easiest: 'Google Antigravity app ($0 free plan)',
     easiestHref: '/guides/google-antigravity',
     advanced: [ANTIGRAVITY],
     advancedNote: 'full Antigravity IDE + local builds',
-    ifYouPay: 'Trying to stay 100% free (computer only) or have a Google AI plan? Use Antigravity.',
+    ifYouPay: 'Have a Google AI plan, or want a second free choice? Use Antigravity.',
   },
   {
     name: 'GitHub Copilot',
@@ -104,15 +104,29 @@ const guideCards: GuideCard[] = [
   {
     href: '/developer-environment-setup/codex',
     name: 'OpenAI Codex',
-    tagline: 'Codex app, signed in with ChatGPT',
+    tagline: 'In the ChatGPT desktop app',
     level: 'Beginner',
     gradient: 'from-slate-600 to-slate-800',
     emoji: '⚫',
     bullets: [
       'Best if you already pay for ChatGPT Plus or Pro',
-      'Codex desktop app (and CLI) with MCP + GitHub',
+      'Codex in the ChatGPT desktop app (and CLI) with MCP + GitHub',
       'Reads our AGENTS.md instructions automatically',
       'Same issue → PR → merge loop as every FFC repo',
+    ],
+  },
+  {
+    href: '/guides/meta-muse',
+    name: 'Meta Muse',
+    tagline: 'Free, on your phone or computer',
+    level: 'Beginner',
+    gradient: 'from-sky-500 to-blue-700',
+    emoji: '🔵',
+    bullets: [
+      'Our free pick. Connects to GitHub on its free plan',
+      'Works in its phone app or a web browser',
+      'Best for small edits, one at a time',
+      'Nothing to install on your computer',
     ],
   },
   {
@@ -140,7 +154,7 @@ const guideCards: GuideCard[] = [
       'Gemini agents built in; add Claude or Codex too',
       'Standalone Antigravity App plus full VS Code-style IDE',
       'Local builds, tests, Playwright, and bigger refactors',
-      '$0 Free Plan with weekly quota (desktop only — no mobile app)',
+      '$0 free plan with a weekly quota',
     ],
   },
 ]
@@ -183,7 +197,7 @@ export default function DeveloperEnvironmentSetupPage() {
               Beginner-friendly first
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Last updated: June 2026
+              Last updated: January 2027
             </span>
           </div>
         </div>
@@ -312,15 +326,7 @@ export default function DeveloperEnvironmentSetupPage() {
                 Our recommendation for new developers is{' '}
                 <strong>Claude at the personal Pro level</strong>, using{' '}
                 <strong>Claude Desktop</strong> on your computer and <strong>Claude Mobile</strong>{' '}
-                on your phone. It is the gentlest on-ramp to the FFC workflow. Trying to stay{' '}
-                <strong>100% free ($0)</strong> and only edit from a computer? See our{' '}
-                <Link
-                  href="/guides/google-antigravity"
-                  className="underline font-semibold text-emerald-950 hover:text-emerald-700"
-                >
-                  free Google Antigravity guide
-                </Link>{' '}
-                (major limitation: no mobile phone editing).
+                on your phone. It is the gentlest on-ramp to the FFC workflow.
               </p>
               <p className="text-sm text-emerald-900 mt-2">
                 Want to start free?{' '}
@@ -330,7 +336,14 @@ export default function DeveloperEnvironmentSetupPage() {
                 >
                   Meta Muse
                 </Link>{' '}
-                connects to GitHub on its free plan, with a usage limit.
+                connects to GitHub on its free plan, with a usage limit.{' '}
+                <Link
+                  href="/guides/google-antigravity"
+                  className="font-semibold underline hover:text-emerald-950"
+                >
+                  Google Antigravity
+                </Link>{' '}
+                is free too, with a weekly limit.
               </p>
             </div>
           </div>
@@ -601,10 +614,10 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-indigo-600 mr-2 font-bold">+</span>
                   <span>
-                    <strong>Git</strong>, <strong>Node.js 20+</strong>, and <strong>pnpm 9</strong>{' '}
-                    (our repos pin pnpm 9 via{' '}
-                    <code className="bg-gray-200 px-1 rounded">package.json</code>). Your AI can
-                    install these for you.
+                    <strong>Git</strong>, <strong>Node.js 24 or newer</strong>, and{' '}
+                    <strong>pnpm</strong>, in the version each repo&apos;s{' '}
+                    <code className="bg-gray-200 px-1 rounded">package.json</code> names. Your AI
+                    can install these for you.
                   </span>
                 </li>
                 <li className="flex items-start">

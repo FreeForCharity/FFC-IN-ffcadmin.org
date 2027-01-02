@@ -45,7 +45,7 @@ const tldr = [
   {
     step: '2',
     title: 'Install your AI assistant',
-    body: 'Download Claude Desktop, sign in, and connect it to GitHub once.',
+    body: 'Use Claude, or Meta Muse for free. Sign in, and connect it to GitHub once.',
   },
   {
     step: '3',
@@ -82,7 +82,7 @@ const glossary = [
   {
     term: 'Checks',
     plain:
-      'Quick automatic tests that confirm your site still builds correctly. A green check means it’s safe.',
+      'Quick automatic tests that confirm your site still builds correctly. They don’t check your words, so read those yourself.',
   },
 ]
 
@@ -126,6 +126,21 @@ export default function SiteOwnerPage() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* For readers we haven't built a website for yet */}
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded mb-6">
+          <p className="text-amber-900 text-sm">
+            <strong>Don&apos;t have a website from us yet?</strong>{' '}
+            <a
+              href="https://freeforcharity.org/help-for-charities/"
+              className="underline font-semibold hover:text-amber-700"
+            >
+              Apply for one first
+            </a>
+            . This page is for charities whose website we already built, so don&apos;t pay for an AI
+            assistant before then.
+          </p>
+        </div>
+
         {/* Reassurance banner */}
         <div className="bg-emerald-50 border-l-4 border-emerald-500 p-5 rounded mb-8">
           <p className="text-emerald-900 text-sm">
@@ -143,7 +158,7 @@ export default function SiteOwnerPage() {
             >
               Google Antigravity
             </Link>{' '}
-            (computer only). The longer{' '}
+            (personal Google account). The longer{' '}
             <Link
               href="/developer-environment-setup"
               className="text-emerald-900 underline font-medium"
@@ -187,7 +202,7 @@ export default function SiteOwnerPage() {
                 n: '3',
                 title: 'Send FFC your GitHub username',
                 body: `Text Clarke your username + charity name so we can invite you. (Copy-paste message in step 2 below.) ${APPLICANT_INVITE_SKIP}`,
-                href: '#before-you-start',
+                href: '#request-access',
                 cta: 'See the message to send',
               },
               {
@@ -201,8 +216,8 @@ export default function SiteOwnerPage() {
               {
                 n: '5',
                 title: 'Install your AI assistant & connect it once',
-                body: 'Download Claude (desktop + mobile) — or Google Antigravity if you want a 100% free desktop-only option — sign in, and connect it to GitHub once.',
-                href: '#before-you-start',
+                body: 'Download Claude (desktop + mobile) — or Meta Muse if you want a free one — sign in, and connect it to GitHub once.',
+                href: '#set-up-assistant',
                 cta: 'Jump to setup',
               },
               {
@@ -268,8 +283,8 @@ export default function SiteOwnerPage() {
               <span>
                 <strong>After you request access</strong> (you&apos;ll text FFC in step&nbsp;2
                 below), expect your repository invitation within a day or so. Gave your GitHub
-                username on the application? Your invitation arrives after we approve your
-                application.
+                username on the application? Your invitation comes once we approve it and start your
+                website.
               </span>
             </li>
             <li className="flex items-start">
@@ -457,14 +472,15 @@ export default function SiteOwnerPage() {
                 </p>
               </div>
             </li>
-            <li className="flex items-start">
+            <li id="request-access" className="flex items-start scroll-mt-20">
               <span className="flex-shrink-0 w-8 h-8 bg-teal-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
                 2
               </span>
               <div>
                 <h3 className="font-bold text-gray-900">Request access to your repository</h3>
                 <p className="mb-2 rounded bg-emerald-50 p-3 text-sm text-emerald-900">
-                  {APPLICANT_INVITE_SKIP}
+                  {APPLICANT_INVITE_SKIP} Is your website already live, and you have no invitation?
+                  It may have ended, so ask for a new one.
                 </p>
                 <p className="text-sm text-gray-700">
                   FFC has to grant you access before you can edit anything. Text{' '}
@@ -513,7 +529,7 @@ export default function SiteOwnerPage() {
                 </div>
               </div>
             </li>
-            <li className="flex items-start">
+            <li id="set-up-assistant" className="flex items-start scroll-mt-20">
               <span className="flex-shrink-0 w-8 h-8 bg-teal-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
                 4
               </span>
@@ -558,7 +574,7 @@ export default function SiteOwnerPage() {
                   . Its free plan connects to GitHub and works from your phone, with a usage limit.
                 </p>
                 <p className="mt-2 text-sm text-gray-700">
-                  Working only from a computer?{' '}
+                  Have a personal Google account?{' '}
                   <Link
                     href="/guides/google-antigravity"
                     className="text-teal-700 underline hover:text-teal-900"
@@ -580,33 +596,44 @@ export default function SiteOwnerPage() {
                   repository. With Claude, that needs a paid plan: Pro at $20 a month, or the
                   nonprofit Team plan at $8 a person each month for two people or more. The{' '}
                   <Link
-                    href="/developer-environment-setup/claude-desktop"
+                    href="/guides/claude"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
-                    Claude Desktop guide
+                    Claude guide
                   </Link>{' '}
-                  walks you through it. In Claude, open the <strong>Code</strong> tab first, because
-                  the Chat tab can&apos;t change your website. Once GitHub is connected, paste this
-                  to check it:
+                  walks you through it, and the{' '}
+                  <Link
+                    href="/guides/meta-muse"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    Meta Muse guide
+                  </Link>{' '}
+                  does the same for free. In Claude, open the <strong>Code</strong> tab first,
+                  because the Chat tab can&apos;t change your website. Once GitHub is connected,
+                  paste this to check it:
                 </p>
                 <PromptBox accent="emerald" label="Paste this into your AI assistant">
                   &ldquo;I want to edit my charity&apos;s website, which lives in a GitHub
                   repository I was just added to. Don&apos;t change anything yet. Confirm you can
                   see my repository{' '}
                   <strong>
-                    &lt;paste your repository address here, e.g. github.com/FreeForCharity/
-                    your-charity&gt;
+                    FreeForCharity/FFC-EX-&lt;your website&apos;s address, such as
+                    yourcharity.org&gt;
                   </strong>{' '}
-                  and tell me what website is inside it, and whether you can open a pull request
-                  there.&rdquo;
+                  and tell me what website is inside it. Then check my permission on that
+                  repository: do I have write, maintain or admin access, and can you create a branch
+                  and open a pull request there? Anyone can read it, so reading it doesn&apos;t
+                  prove access.&rdquo;
                 </PromptBox>
               </div>
             </li>
           </ol>
 
           <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-900">
-            <strong>You&apos;re set up when</strong> your assistant can tell you what&apos;s in your
-            repository. From here on, you just describe changes — the rest of this page shows how.
+            <strong>You&apos;re set up when</strong> your assistant says you have write or maintain
+            access and it can open a pull request. If it can only read, accept your invitation
+            first, then connect GitHub again. From here on, you just describe changes — the rest of
+            this page shows how.
           </div>
         </section>
 
@@ -631,7 +658,7 @@ export default function SiteOwnerPage() {
 
           <PromptBox accent="emerald" label="Paste this — fill in the blanks">
             &ldquo;In my charity&apos;s website repository{' '}
-            <strong>&lt;your repository address&gt;</strong>, please{' '}
+            <strong>FreeForCharity/FFC-EX-&lt;your website&apos;s address&gt;</strong>, please{' '}
             <strong>
               &lt;describe the change, e.g. update the phone number on the home page to
               (555)&nbsp;123-4567&gt;
@@ -658,7 +685,9 @@ export default function SiteOwnerPage() {
                 When you&apos;re happy, paste the request below. On GitHub the change appears as a{' '}
                 <strong>pull request</strong>, a <em>“here&apos;s the change, okay to publish?”</em>{' '}
                 page. When its checks are green, press <strong>Merge when ready</strong> (or{' '}
-                <strong>Merge pull request</strong>) and confirm. That is your yes.
+                <strong>Merge pull request</strong>) and confirm. That is your yes. Can&apos;t press
+                it? Someone, or an automatic reviewer, may have left a comment. Ask your assistant
+                to answer it and mark it resolved.
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;That looks good. Open this change for review (a pull request) with a clear
@@ -697,8 +726,8 @@ export default function SiteOwnerPage() {
               <p className="text-sm text-gray-700">
                 When your change is ready to publish, a few automatic checks run for a minute or two
                 to make sure the site still builds correctly. You&apos;ll see them turn into a{' '}
-                <strong className="text-green-700">green check</strong> when all is well — that
-                means your change is safe to go live.
+                <strong className="text-green-700">green check</strong> when the site still works.
+                They don&apos;t check your words or facts, so read those yourself.
               </p>
             </div>
             <div>
@@ -846,9 +875,10 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-200 pl-4">
               <dt className="font-bold text-gray-900 text-sm">I think I broke something — help!</dt>
               <dd className="text-sm text-gray-700">
-                Don&apos;t worry: nothing is live until you approve it, and every past version is
-                saved. Ask your assistant to &ldquo;undo the last change&rdquo; or revert to how the
-                site looked before, then tell FFC if you&apos;re unsure.
+                Every past version is saved, so you can go back. If you haven&apos;t merged it,
+                nothing is live: ask your assistant to close the pull request. If you have, say
+                &ldquo;Open a pull request that undoes my last merged change, and give me the
+                link&rdquo;, then read it and merge it. Tell us if you&apos;re unsure.
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">
@@ -949,8 +979,7 @@ export default function SiteOwnerPage() {
               </Link>
               <span className="text-gray-500">
                 {' '}
-                &mdash; $0 option if you don&apos;t pay for AI (computer only, no mobile phone
-                editing)
+                &mdash; another $0 option, with a personal Google account
               </span>
             </li>
             <li>

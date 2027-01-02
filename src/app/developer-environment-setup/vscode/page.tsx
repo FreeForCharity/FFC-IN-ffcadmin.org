@@ -150,9 +150,8 @@ export default function VSCodeSetupGuide() {
           </p>
           <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              <strong>Agent mode is the key.</strong> Copilot&apos;s Ask and Edit modes cannot use
-              MCP tools. You must select <em>Agent</em> in the Copilot Chat mode dropdown for the
-              Playwright and GitHub servers to be usable.
+              <strong>Choose Agent.</strong> In the Chat view, pick <em>Agent</em> in the agent
+              picker. The other choices can&apos;t use the Playwright and GitHub servers.
             </p>
           </div>
         </section>
@@ -197,16 +196,17 @@ export default function VSCodeSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">3. Install Git, Node, and pnpm</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            FFC sites are Next.js projects, so you need Git, Node.js 20+ and pnpm 9 (our repos pin
-            pnpm 9). <strong>Do not look up install commands — let Copilot do it for you.</strong>{' '}
-            Do step 4 first, so that Copilot is installed and signed in. Then open Copilot Chat in{' '}
-            <em>Agent</em> mode and ask:
+            FFC sites are Next.js projects, so you need Git, Node.js 24 or newer, and pnpm, in the
+            version each repo&apos;s <code>package.json</code> names.{' '}
+            <strong>Do not look up install commands — let Copilot do it for you.</strong> Do step 4
+            first, so that Copilot is signed in. Then open the Chat view, pick <em>Agent</em> and
+            ask:
           </p>
           <PromptBox accent="blue">
             &ldquo;Set up my machine for Free For Charity Next.js development. Check whether Git,
-            Node.js 20 LTS or newer, and pnpm 9 are installed, install anything missing using the
-            right method for my operating system, and confirm the versions when you are done. Our
-            repositories pin pnpm 9, so match that.&rdquo;
+            Node.js 24 or newer, and pnpm are installed, install anything missing using the right
+            method for my operating system, and confirm the versions when you are done. Match the
+            pnpm version in the repository&apos;s package.json.&rdquo;
           </PromptBox>
         </section>
 
@@ -222,23 +222,22 @@ export default function VSCodeSetupGuide() {
           </div>
           <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5">
             <li>
-              In the Extensions view (
-              <code className="bg-gray-200 px-1 rounded">Ctrl/Cmd+Shift+X</code>
-              ), install <strong>GitHub Copilot</strong> and <strong>GitHub Copilot Chat</strong>.
+              GitHub Copilot is built in to current versions of VS Code, so there is nothing to
+              install. If you don&apos;t see it, update VS Code.
             </li>
             <li>
               Click the Copilot icon and sign in with your GitHub account. The{' '}
               <strong>Copilot free tier</strong> is enough to get started.
             </li>
             <li>
-              Open Copilot Chat, click the <strong>mode dropdown</strong>, and choose{' '}
-              <strong>Agent</strong>. This is required for MCP tools to be visible.
+              Open the Chat view, click the <strong>agent picker</strong>, and choose{' '}
+              <strong>Agent</strong>. MCP tools need it.
             </li>
           </ol>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              The <strong>Configure Tools</strong> button in the chat input lets you see and toggle
-              which tools (including MCP servers) the agent may use.
+              The <strong>Tools</strong> button in the chat box shows which tools (including MCP
+              servers) the agent may use.
             </p>
           </div>
         </section>
@@ -318,7 +317,7 @@ export default function VSCodeSetupGuide() {
             <li className="flex items-start">
               <span className="text-blue-600 mr-2">&bull;</span>
               <span>
-                <strong>GitHub Copilot</strong> + <strong>Copilot Chat</strong> &mdash; the AI agent
+                <strong>GitHub Copilot</strong> &mdash; the AI agent, already built in
               </span>
             </li>
           </ul>
@@ -349,15 +348,14 @@ export default function VSCodeSetupGuide() {
             &ldquo;Configure the MCP servers I need for this workspace so you can work on Free For
             Charity repositories: a GitHub server (issues and pull requests) and a Playwright server
             (for our end-to-end tests). Add them however the current version of VS Code expects,
-            start them, and confirm both appear in <strong>Configure Tools</strong>. I&apos;ll
-            approve any sign-in.&rdquo;
+            start them, and confirm both appear in the chat&apos;s <strong>Tools</strong> list.
+            I&apos;ll approve any sign-in.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              <strong>Verify:</strong> make sure Copilot Chat is in <em>Agent</em> mode (Ask/Edit
-              cannot use MCP tools), open <strong>Configure Tools</strong>, and check the GitHub and
-              Playwright tools are listed and enabled. The first Playwright run downloads a browser
-              — that is expected.
+              <strong>Verify:</strong> make sure <em>Agent</em> is picked in the Chat view, open{' '}
+              <strong>Tools</strong>, and check the GitHub and Playwright tools are listed and
+              enabled. The first Playwright run downloads a browser — that is expected.
             </p>
           </div>
         </section>
@@ -429,10 +427,11 @@ export default function VSCodeSetupGuide() {
                 &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
                 #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
                 to <code>main</code>) and make the change it describes. If I can&apos;t push to that
-                repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
-                conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
-                example of how a finished site is built. When you are done, show me the full diff so
-                I can review it before we go further.&rdquo;
+                repository, stop and tell me. Use my own fork only if I say I am a volunteer. Follow
+                the repo&apos;s <code>AGENTS.md</code> conventions, and use{' '}
+                <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
+                site is built. When you are done, show me the full diff so I can review it before we
+                go further.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
@@ -468,9 +467,11 @@ export default function VSCodeSetupGuide() {
               </p>
               <PromptBox accent="blue">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
-                open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.
-                Don&apos;t merge it.&rdquo;
+                open a pull request to <code>main</code> of{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> that links the issue with
+                &lsquo;Fixes #&lt;number&gt;&rsquo; and says which AI agent made the change. Then
+                watch the CI checks and fix anything that fails until they are green. Don&apos;t
+                merge it.&rdquo;
               </PromptBox>
               <div className="mt-3">
                 <ReadAndMerge />
@@ -556,8 +557,7 @@ export default function VSCodeSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">MCP tools are invisible in chat</td>
                   <td className="p-3 border border-gray-200">
-                    Switch Copilot Chat to <strong>Agent</strong> mode — Ask/Edit cannot use MCP
-                    tools.
+                    Pick <strong>Agent</strong> in the Chat view&apos;s agent picker.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

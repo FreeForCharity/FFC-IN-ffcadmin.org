@@ -319,7 +319,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-sec-t1-3',
-            text: 'Understand the checks: a green check means a change is safe to publish; a red one means it did not go live — ask your assistant to fix it.',
+            text: 'Understand the checks: a green check means the site still works, so read the words yourself before you publish; a red one means something broke — ask your assistant to fix it.',
           },
           {
             id: 'm-sec-t1-4',
@@ -683,10 +683,10 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-ai-t1-4',
-            text: 'Trying to stay 100% free ($0) on a computer? Google Antigravity’s free plan works for routine edits (start a fresh chat per edit so your weekly quota lasts) — just know it is desktop-only and cannot manage your site from your phone like Claude or ChatGPT.',
+            text: 'Trying to stay 100% free ($0)? Meta Muse connects to GitHub on its free plan, on a phone or a computer. Google Antigravity’s free plan works too (start a fresh chat per edit so your weekly quota lasts).',
             link: {
-              url: '/guides/google-antigravity',
-              label: 'Google Antigravity free-plan guide',
+              url: '/guides/meta-muse',
+              label: 'Meta Muse guide',
             },
           },
         ],

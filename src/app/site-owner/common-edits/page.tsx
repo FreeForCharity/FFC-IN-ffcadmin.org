@@ -24,6 +24,13 @@ interface QuickEdit {
 
 const quickEdits: QuickEdit[] = [
   {
+    title: 'Undo a change that went live',
+    blurb: 'Every past version is saved, so you can go back.',
+    prompt:
+      'find the last pull request that was merged and tell me what it changed. If I say yes, make a change that undoes exactly that one and nothing else.',
+    caution: 'Your live site changes back only when you merge the new pull request.',
+  },
+  {
     title: 'Update contact info',
     blurb: 'Phone number, email address, or mailing address.',
     prompt:
@@ -123,9 +130,11 @@ export default function CommonEditsCookbookPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* How to use */}
         <div className="bg-teal-50 border-l-4 border-teal-500 p-5 rounded mb-8 text-sm text-teal-900">
-          <strong>How to use a prompt:</strong> copy it, replace anything in{' '}
-          <strong>&lt;angle brackets&gt;</strong> with your details, and paste it to your assistant.
-          Every prompt assumes the assistant is already connected to your repository (set up on the{' '}
+          <strong>How to use a prompt:</strong> your repository is{' '}
+          <strong>FreeForCharity/FFC-EX-</strong> followed by your website&apos;s address. Copy the
+          prompt, replace anything in <strong>&lt;angle brackets&gt;</strong> with your details, and
+          paste it to your assistant. Every prompt assumes the assistant is already connected to
+          your repository (set up on the{' '}
           <Link href="/site-owner" className="underline font-medium">
             main Site Owner page
           </Link>
@@ -279,6 +288,37 @@ export default function CommonEditsCookbookPage() {
           </div>
         </section>
 
+        {/* Add something new */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Add something new</h2>
+          <p className="text-gray-600 mb-4">
+            Each of these has a short guide: set up the tool, then copy one request to your
+            assistant.
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            {[
+              { href: '/guides/email-form', label: 'A contact form that uses email' },
+              { href: '/guides/microsoft-forms', label: 'A Microsoft Form' },
+              { href: '/guides/google-forms', label: 'A Google Form' },
+              { href: '/guides/google-calendar', label: 'An events calendar' },
+              { href: '/guides/appointments', label: 'A button to book a time' },
+              { href: '/guides/video-and-maps', label: 'A video or a map' },
+              { href: '/guides/volunteer-shifts', label: 'Volunteer shifts' },
+              { href: '/guides/zeffy-organization', label: 'Donations and a mailing list' },
+              { href: '/guides/task-list', label: 'A shared task list' },
+            ].map((g) => (
+              <li key={g.href}>
+                <Link
+                  href={g.href}
+                  className="block rounded-lg border border-gray-200 bg-white p-4 font-semibold text-teal-700 hover:bg-teal-50"
+                >
+                  {g.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Footer nav */}
         <div className="bg-gradient-to-br from-gray-50 to-teal-50 rounded-xl shadow-lg p-6 md:p-8 border border-gray-200">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Related</h2>
@@ -302,6 +342,18 @@ export default function CommonEditsCookbookPage() {
             </li>
             <li>
               <Link
+                href="/guides/meta-muse"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Meta Muse setup
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; free, on your phone or computer, with a usage limit
+              </span>
+            </li>
+            <li>
+              <Link
                 href="/guides/google-antigravity"
                 className="text-teal-700 underline hover:text-teal-900"
               >
@@ -309,7 +361,7 @@ export default function CommonEditsCookbookPage() {
               </Link>
               <span className="text-gray-500">
                 {' '}
-                &mdash; $0 option for charity managers on a computer (no mobile editing)
+                &mdash; another $0 option, with a personal Google account
               </span>
             </li>
           </ul>

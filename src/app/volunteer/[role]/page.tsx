@@ -99,6 +99,19 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
                 </>
               )}
             </li>
+            {role.pathId && (
+              <li>
+                <strong>Join our GitHub organization.</strong> Text us your name and GitHub
+                username, then{' '}
+                <Link
+                  href="/site-owner/accept-invitation#organization"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  accept the invitation
+                </Link>{' '}
+                GitHub emails you. It is how we give volunteers access.
+              </li>
+            )}
             <li>
               <strong>{role.pathId ? 'Work through the training.' : 'Learn how it counts.'}</strong>{' '}
               {role.pathId

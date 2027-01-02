@@ -14,18 +14,9 @@ export const metadata: Metadata = {
 // The repo name is always FFC-EX- + the domain, inside the FreeForCharity org.
 const repoForDomain = (domain: string) => `FreeForCharity/FFC-EX-${domain}`
 
-// A real, live FFC charity site used as the running example so the repo name is
-// recognizable and clickable.
-const EXAMPLE_DOMAIN = 'mitchellnchistory.org'
+// Our practice site is the running example, so no charity is singled out.
+const EXAMPLE_DOMAIN = 'makeacalendarinvite.org'
 const EXAMPLE_REPO = repoForDomain(EXAMPLE_DOMAIN)
-
-// Three deliberately different kinds of charity, to show the same pattern holds.
-// Repos are derived from the domain so they can never drift out of sync.
-const PATTERN_EXAMPLES = [
-  { kind: 'History museum', domain: EXAMPLE_DOMAIN },
-  { kind: 'Veterans post', domain: 'americanlegionpost64.org' },
-  { kind: 'Environmental nonprofit', domain: 'savewatersaveplanet.org' },
-]
 
 /** A faithful, illustration-only reproduction of the GitHub invitation email. */
 function EmailMock() {
@@ -71,8 +62,8 @@ function EmailMock() {
         </div>
       </div>
       <figcaption className="text-center text-xs text-gray-400 mt-2">
-        Real example: the Mitchell County NC history museum at <strong>{EXAMPLE_DOMAIN}</strong>.
-        Yours will show your charity&apos;s own domain.
+        This one is for our practice site, <strong>{EXAMPLE_DOMAIN}</strong>. Yours will show your
+        charity&apos;s own domain.
       </figcaption>
     </figure>
   )
@@ -324,7 +315,7 @@ export default function AcceptInvitationPage() {
           </p>
         </section>
 
-        {/* The naming pattern, shown with real charities */}
+        {/* The naming pattern, shown with our practice site */}
         <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           <h2 className="text-lg font-bold text-gray-900 mb-1">
             What your repository is called (the pattern)
@@ -333,39 +324,26 @@ export default function AcceptInvitationPage() {
             Every FFC charity site lives in a repository named{' '}
             <span className="font-mono">FFC-EX-</span>
             <em>your-domain</em> inside the <strong>FreeForCharity</strong> organization. Once you
-            know your charity&apos;s website address, you know your repository address. These are
-            three real, live FFC charities — open any one to see a finished site and the repository
-            behind it:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {PATTERN_EXAMPLES.map((ex) => (
-              <div key={ex.domain} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">
-                  {ex.kind}
-                </p>
-                <a
-                  href={`https://${ex.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-sm font-semibold text-blue-600 hover:underline break-all"
-                >
-                  {ex.domain}
-                </a>
-                <a
-                  href={`https://github.com/${repoForDomain(ex.domain)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 block text-xs font-mono text-indigo-600 hover:underline break-all"
-                >
-                  github.com/{repoForDomain(ex.domain)}
-                </a>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-gray-500 mt-3">
-            See how each repository name is just <span className="font-mono">FFC-EX-</span> followed
-            by that charity&apos;s domain? Yours follows the same rule. (These are real examples —
-            you&apos;ll only ever be invited to your own.)
+            know your charity&apos;s website address, you know your repository address. For example,
+            our practice site is at{' '}
+            <a
+              href={`https://${EXAMPLE_DOMAIN}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              {EXAMPLE_DOMAIN}
+            </a>
+            , so its repository is{' '}
+            <a
+              href={`https://github.com/${EXAMPLE_REPO}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900 break-all"
+            >
+              github.com/{EXAMPLE_REPO}
+            </a>
+            . Yours follows the same rule.
           </p>
         </section>
 
@@ -446,9 +424,9 @@ export default function AcceptInvitationPage() {
           subtitle="The surest way — a link that goes straight to the accept button"
         >
           <p className="text-sm text-gray-700 mb-2">
-            FFC will give you your repository&apos;s web address. Signed in, open it with{' '}
-            <strong>/invitations</strong> on the end — this goes straight to the accept button
-            (yours will have your charity&apos;s name):
+            Signed in to GitHub, open your repository&apos;s address with{' '}
+            <strong>/invitations</strong> on the end. It goes straight to the accept button. Put
+            your own website&apos;s address in place of {EXAMPLE_DOMAIN}:
           </p>
           <p className="text-sm font-mono bg-gray-100 rounded p-2 mb-3 break-all">
             https://github.com/{EXAMPLE_REPO}/invitations
@@ -469,8 +447,8 @@ export default function AcceptInvitationPage() {
           <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
             (520)&nbsp;222-8104
           </a>{' '}
-          and say you&apos;re ready to accept your repository invitation. He can re-send it and stay
-          on the phone while you click <strong>Accept</strong>.
+          and say you&apos;re ready to accept your repository invitation. Clarke can send it again
+          and stay on the phone while you click <strong>Accept</strong>.
         </div>
 
         {/* What success looks like */}
@@ -495,8 +473,8 @@ export default function AcceptInvitationPage() {
                 &ldquo;This invitation has expired&rdquo; or the link does nothing
               </dt>
               <dd className="text-gray-700">
-                Invitations expire after 7 days. Text Clarke at (520)&nbsp;222-8104 and ask him to
-                re-send the invitation to your GitHub username — it arrives again within minutes.
+                Invitations expire after 7 days. Text Clarke at (520)&nbsp;222-8104 and ask for a
+                new invitation to your GitHub username — it arrives again within minutes.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
@@ -513,17 +491,18 @@ export default function AcceptInvitationPage() {
               <dt className="font-bold text-gray-900">I clicked Decline by accident</dt>
               <dd className="text-gray-700">
                 No problem and nothing is broken — the invitation just needs to be sent again. Text
-                Clarke and he&apos;ll re-send it.
+                Clarke to ask for a new one.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">
-                The repository page says &ldquo;404&rdquo; / &ldquo;not found&rdquo;
+                The invitation page says &ldquo;404&rdquo; / &ldquo;not found&rdquo;
               </dt>
               <dd className="text-gray-700">
                 That almost always means you&apos;re signed out or signed in as the wrong account
-                (the invitation shows only to you). Re-check the top-right profile picture, then
-                reload the page.
+                (the invitation shows only to you), or the invitation has ended. Check the top-right
+                profile picture, then reload the page. If the account is right, text Clarke for a
+                new one.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
@@ -547,7 +526,7 @@ export default function AcceptInvitationPage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/site-owner#before-you-start"
+              href="/site-owner#set-up-assistant"
               className="inline-flex items-center justify-center px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm"
             >
               Next: set up your assistant →

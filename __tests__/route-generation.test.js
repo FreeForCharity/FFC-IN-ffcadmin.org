@@ -420,11 +420,12 @@ describe('Route Generation Tests', () => {
       }
     })
 
-    it('clearly explains the 100% free positioning and desktop-only mobile limitation', () => {
+    it('says it is free, and what we have not tested on a phone', () => {
       if (fs.existsSync(pagePath)) {
         const content = fs.readFileSync(pagePath, 'utf-8')
         expect(content).toMatch(/100% free/i)
-        expect(content).toMatch(/mobile phone/i)
+        expect(content).toMatch(/phone app/i)
+        expect(content).toMatch(/tested/i)
         expect(content).toMatch(/Claude/i)
         expect(content).toMatch(/ChatGPT/i)
       }

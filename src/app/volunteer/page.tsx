@@ -97,7 +97,7 @@ const faqs = [
   {
     question: 'What technologies will I learn?',
     answer:
-      'Web Developers learn Next.js/React static sites and the AI-agent (Claude/Codex) GitHub workflow. Global Admins learn Microsoft 365, GitHub, Cloudflare, DNS, and CI/CD pipelines. Canva Designers learn Canva Pro, brand design, and digital marketing materials.',
+      'Web Developers learn Next.js/React static sites and the GitHub workflow with an AI agent, such as Claude, Codex or Meta Muse. Global Admins learn Microsoft 365, GitHub, Cloudflare, DNS, and CI/CD pipelines. Canva Designers learn Canva Pro, brand design, and digital marketing materials.',
   },
   {
     question: 'Is this an internship or paid position?',
@@ -107,7 +107,7 @@ const faqs = [
   {
     question: 'How do I get started?',
     answer:
-      'Visit the Get Involved page, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
+      'Visit the Get Involved page, join our GitHub organization, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
   },
 ]
 
@@ -268,7 +268,7 @@ export default function VolunteerPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  AI-agent development (Claude / Codex)
+                  Development with an AI agent (Claude, Codex, Copilot, Antigravity or Muse)
                 </li>
                 <li className="flex items-center">
                   <svg
@@ -501,7 +501,14 @@ export default function VolunteerPage() {
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup guides
             </Link>
-            , then pick a role above.
+            , then{' '}
+            <Link
+              href="/site-owner/accept-invitation#organization"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              join our GitHub organization
+            </Link>{' '}
+            and pick a role above.
           </div>
         </div>
       </section>

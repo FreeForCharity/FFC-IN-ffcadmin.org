@@ -147,19 +147,19 @@ export default function CodexSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">2. Install the Codex App</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            The <strong>Codex app</strong> is available on macOS and Windows and is the easiest
-            place to start.
+            Codex is now part of the <strong>ChatGPT desktop app</strong>, for Mac and Windows. It
+            is the easiest place to start.
           </p>
           <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5">
             <li>
-              Download the Codex app from the{' '}
+              Download the ChatGPT desktop app from the{' '}
               <a
-                href="https://developers.openai.com/codex/app"
+                href="https://learn.chatgpt.com/docs/app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-700 underline hover:text-slate-900"
               >
-                Codex app page
+                ChatGPT desktop app page{' '}
               </a>{' '}
               and install it.
             </li>
@@ -301,8 +301,9 @@ export default function CodexSetupGuide() {
               <PromptBox accent="slate">
                 &ldquo;Create a branch for issue #&lt;number&gt; in{' '}
                 <strong>FreeForCharity/&lt;repository&gt;</strong> (never <code>main</code>) and
-                make the change. If I can&apos;t push to that repository, use my own fork. Follow
-                the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
+                make the change. If I can&apos;t push to that repository, stop and tell me. Use my
+                own fork only if I say I am a volunteer. Follow the repo&apos;s{' '}
+                <code>AGENTS.md</code>; our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
@@ -311,9 +312,11 @@ export default function CodexSetupGuide() {
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 3 — Open a PR and watch CI</h3>
               <PromptBox accent="slate">
-                &ldquo;Open a pull request with a Conventional Commit title, link the issue with
-                &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build,
-                tests, Playwright) and fix anything that fails. Don&apos;t merge it.&rdquo;
+                &ldquo;Open a pull request to <code>main</code> of{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> with a Conventional Commit title,
+                say in it which AI agent made the change, link the issue with &lsquo;Fixes
+                #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build, tests,
+                Playwright) and fix anything that fails. Don&apos;t merge it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-slate-500 pl-4">

@@ -1,5 +1,12 @@
 import type { SetupGuide } from './setup-guides'
 
+/** The website step assumes a connected assistant, so it says how to get one. */
+const FIRST_TIME =
+  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and [Claude](/guides/claude) is our pick if you can pay.'
+
+const PUBLISH =
+  'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
+
 /**
  * Simple guides for the tools a charity adds to its website, and for the AI
  * assistants that make the change. They are spread into SETUP_GUIDES, so each
@@ -52,10 +59,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: [
           'Copy this, change the parts in capitals, and read the change before you approve it.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+          FIRST_TIME,
+          PUBLISH,
         ],
         prompt:
-          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it on a phone and a computer',
@@ -123,16 +131,17 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'In the form’s settings, turn on the email notification for each response. Microsoft says the first one can take until the next day.',
           'To see the answers, open **View responses**. You can open them in Excel from there.',
         ],
-        tip: 'Never put a “summary link” on your website. It shows everyone’s answers.',
+        tip: 'Copy the link from **Collect responses**, never the “summary link”. That one shows everyone’s answers.',
       },
       {
         title: 'Ask your AI assistant to add it',
         body: [
           'In the form choose **Collect responses**, copy the link, and paste it into this.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+          FIRST_TIME,
+          PUBLISH,
         ],
         prompt:
-          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it as a stranger',
@@ -200,16 +209,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Choose **Publish**. Under **General access**, pick anyone with the link.',
           'In **Responses**, turn on email notifications, and link a Google Sheet if you want the answers in one.',
         ],
-        tip: 'Anyone you add as an editor of the form may also be able to see the Sheet. Check both.',
+        tip: 'To keep the form when someone leaves, move it to a **shared drive** and add two people. Anyone who can edit the form may also see the Sheet, so check both.',
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: [
-          'Copy the link that responders use, and paste it into this.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
-        ],
+        body: ['Copy the link that responders use, and paste it into this.', FIRST_TIME, PUBLISH],
         prompt:
-          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it as a stranger',
@@ -276,10 +282,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to show it',
         body: [
           'In the same settings, open **Integrate calendar**, copy the embed code, and paste it into this.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+          FIRST_TIME,
+          PUBLISH,
         ],
         prompt:
-          'Show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
     ],
     faqs: [
@@ -340,10 +347,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add a button',
         body: [
           'A button works better on a phone than a booking page squeezed into your own page.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+          FIRST_TIME,
+          PUBLISH,
         ],
         prompt:
-          'Add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Book one yourself',
@@ -401,12 +409,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: [
-          'Use the part you need.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
-        ],
+        body: ['Use the part you need.', FIRST_TIME, PUBLISH],
         prompt:
-          'Show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Look at it on a phone',
@@ -462,13 +467,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Go to **google.com/nonprofits**, choose **Get started**, and sign in with a charity account. A personal address may lead to a request for a signed letter.',
           'Google’s partner **Goodstack** checks your status. Watch your inbox and spam folder for its emails, and send what it asks for.',
         ],
-        tip: 'Google says most answers take 2 to 14 days.',
+        tip: 'Google says most answers take 2 to 14 days. Allow longer if Goodstack asks for more proof.',
       },
       {
         title: 'Turn on what you need',
         body: [
           'Back in Google for Nonprofits, activate each offer on its own. Start with **Google Workspace** if you need email.',
-          'For the ads, wait for the **Ad Grants** invitation. Don’t open an ordinary Google Ads account, because that one charges you.',
+          'For the ads, wait for the **Ad Grants** invitation. Use the account that invitation sets up. An ordinary Google Ads account charges you.',
         ],
       },
       {
@@ -533,12 +538,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add a button',
-        body: [
-          'Paste the link from either tool.',
-          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
-        ],
+        body: ['Paste the link from either tool.', FIRST_TIME, PUBLISH],
         prompt:
-          'Add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Try it, then remind people yourself',
@@ -600,7 +602,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Say what you want and how you will know it is done. One task for each job works best.',
         ],
         prompt:
-          'Add an issue to that repository. The task: WHAT WE NEED. It is done when: HOW WE WILL KNOW. Check first that it isn’t there already. Leave out anything private about a person, and show me the words before you post it.',
+          'Add an issue to that repository. The task: WHAT WE NEED. It is done when: HOW WE WILL KNOW. Check first that it isn’t there already. Leave out anything private about a person, in the title too, and show me the words before you post it.',
       },
       {
         title: 'Ask it to sort and close tasks',
@@ -622,7 +624,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Look at the list yourself',
         body: [
-          'Open your repository on GitHub and choose **Issues**. To get an email when something changes, choose **Watch**, then **Custom**, then **Issues**.',
+          'Open your repository on GitHub and choose **Issues**. To hear when something changes, choose **Watch**, then **Custom**, then **Issues**. For email, turn it on in your GitHub notification settings.',
         ],
       },
     ],
@@ -691,7 +693,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
       },
       {
         title: 'Read it, then approve it',
@@ -743,7 +745,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Codex is the part of ChatGPT that changes websites. Use it if you **already pay for ChatGPT**. If you have no assistant yet, start with Claude.',
-      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. OpenAI lists the free plan’s Codex only in the desktop app, with limits.',
+      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. On the free plan, Codex works in the ChatGPT app on your computer, with limits. Your phone can steer it while that computer is on.',
     ],
     principle: {
       title: 'You stay the approver',
@@ -769,7 +771,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
       },
       {
         title: 'Read it, then approve it',
@@ -789,7 +791,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can I use the free plan?',
-        a: 'Only in the desktop app, as far as OpenAI’s pages say, and with limits. It won’t work from your phone.',
+        a: 'Yes, with limits, in the ChatGPT app on your computer. Your phone can steer it while that computer is on. Working in the cloud needs Plus.',
       },
     ],
     longerGuide: {
@@ -806,14 +808,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     icon: '🤝',
     gradient: 'from-gray-700 to-gray-900',
     description:
-      'Ask GitHub’s own assistant for a website change, straight from your charity’s repository. Needs a paid plan for web and phone.',
+      'Ask GitHub’s own assistant for a website change, straight from your charity’s repository. Plan on a paid plan for web and phone.',
     keywords:
       'GitHub Copilot nonprofit, Copilot coding agent website, assign issue to Copilot, Free For Charity Copilot',
     audience: 'Site owners and volunteers who already use GitHub Copilot',
     estMinutes: 15,
     intro: [
       'Copilot is built into GitHub, so there is nothing to connect. You write the change as an issue, give it to Copilot, and it sends back a pull request.',
-      '**What it costs:** GitHub’s price page puts this under the paid plans, from **Copilot Pro** at $10 a month. The free plan works inside a code editor on your computer. There is no nonprofit price.',
+      '**What it costs:** plan on **Copilot Pro**, from $10 a month. GitHub’s pages disagree on whether the free plan can do this, so you can try it first. The free plan works inside a code editor on your computer. There is no nonprofit price.',
     ],
     principle: {
       title: 'You stay the approver',
@@ -859,7 +861,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can I do this from my phone?',
-        a: 'Yes, in the GitHub app, on a paid Copilot plan.',
+        a: 'Yes, in the GitHub app. Plan on a paid Copilot plan.',
       },
     ],
     longerGuide: {

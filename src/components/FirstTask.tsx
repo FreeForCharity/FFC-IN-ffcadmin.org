@@ -26,8 +26,13 @@ export function PickTask({ accent = 'blue' }: FirstTaskProps) {
       <PromptBox accent={accent}>
         &ldquo;List the open &lsquo;good first issue&rsquo; tasks on{' '}
         <strong>FreeForCharity/FFC-EX-makeacalendarinvite.org</strong> that nobody has claimed. Help
-        me pick one, and write the claim comment for me to post before we start.&rdquo;
+        me pick one, and write the claim comment for me to post before we start. I can&apos;t push
+        to that repository, so work in my own fork.&rdquo;
       </PromptBox>
+      <p className="text-sm text-gray-700">
+        Everyone can read these tasks. Leave out private details, like a person&apos;s name, phone
+        number or email address.
+      </p>
     </div>
   )
 }
@@ -38,8 +43,9 @@ export function ReadAndMerge() {
     <p className="text-sm text-gray-700">
       Read the change on GitHub. <strong>On your own charity&apos;s site</strong>, wait for the
       green checks, press <strong>Merge when ready</strong> (or <strong>Merge pull request</strong>)
-      and confirm. <strong>On any other site</strong>, one of our approvers reads it and merges it.
-      You don&apos;t merge your own.
+      and confirm. Can&apos;t press it? Ask your agent to answer any open comment and mark it
+      resolved. <strong>On any other site</strong>, one of our approvers reads it and merges it. You
+      don&apos;t merge your own. Your first checks may wait until one of us starts them.
     </p>
   )
 }

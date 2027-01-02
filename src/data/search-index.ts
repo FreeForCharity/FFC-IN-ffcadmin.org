@@ -94,7 +94,7 @@ const STANDALONE_PAGES: SearchDoc[] = [
   {
     title: 'Google Antigravity for charity site owners (Free Plan)',
     description:
-      'Set up Google Antigravity on the $0 Free Plan to manage your charity website from a computer (desktop-only, no mobile editing).',
+      'Set up Google Antigravity on the $0 Free Plan to manage your charity website from your computer.',
     href: '/guides/google-antigravity',
     category: 'Site owners',
     keywords: 'google antigravity free plan charity site owner desktop gemini neon zero cost',

@@ -217,7 +217,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your phone’s app store, install **both Google Authenticator and Microsoft Authenticator**. Use Google’s app for your Google accounts and Microsoft’s for Microsoft 365.',
           'An authenticator app simply shows 6-digit codes that change every 30 seconds. It works offline and is far safer than text-message codes.',
-          'Turn on each app’s built-in **cloud backup** (in its settings) so a new phone restores your codes.',
+          'Turn on each app’s built-in **cloud backup** (in its settings) so a new phone restores your codes. Microsoft’s backup doesn’t bring back work accounts, such as your charity’s Microsoft 365. Set those up again on the new phone.',
         ],
       },
       {
@@ -245,7 +245,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     newPhone: [
       'Getting a new phone is the #1 way people get locked out — plan for it BEFORE you switch.',
-      'If you use **Microsoft Authenticator** or **Google Authenticator**, turn on the app’s built-in **cloud backup** first (in the app’s settings), then restore it on the new phone and your codes come with you.',
+      'If you use **Microsoft Authenticator** or **Google Authenticator**, turn on the app’s built-in **cloud backup** first (in the app’s settings), then restore it on the new phone. Microsoft’s backup leaves out work accounts, so keep the old phone until you have added your charity’s Microsoft 365 to the new one.',
       'If there’s no backup, you must re-add each account on the new phone: sign in to each site (using a recovery code if needed), turn MFA off and back on, and scan a fresh QR code.',
       'Keep your **recovery codes** in your password manager so a new phone — or a lost one — is never a lockout.',
       'Do this for every account: GitHub, charity email, LinkedIn, Facebook, your bank.',
@@ -418,7 +418,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Sign in for the first time',
         body: [
-          'Go to **office.com** (or **outlook.com/yourcharity.org**) and sign in with your new address and the temporary password FFC gave you.',
+          'Go to **microsoft365.com** and sign in with your new address and the temporary password FFC gave you.',
           'You’ll be asked to set a new, strong password. Save it in your password manager.',
         ],
       },
@@ -433,7 +433,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Get Outlook on your devices',
         body: [
-          'On your phone, install the **Outlook** app and sign in with your charity address. On your computer you can use **outlook.com** in a browser or the desktop Outlook app.',
+          'On your phone, install the **Outlook** app and sign in with your charity address. On your computer you can use **outlook.office365.com** in a browser or the desktop Outlook app.',
           'Send yourself a test email to confirm it’s working.',
         ],
       },
@@ -477,7 +477,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners/admins on a Google-based charity (FFC default is Microsoft 365)',
     estMinutes: 15,
     intro: [
-      'FFC’s default is Microsoft 365, but charities already deeply embedded in Google can stay on **Google Workspace**. If that’s you, your admin issues you a you@yourcharity.org Google account.',
+      'Use this guide if your charity’s email is on **Google Workspace**. Your admin issues you a you@yourcharity.org Google account.',
     ],
     principle: {
       title: 'Your charity email is a persona, not a new identity',
@@ -508,7 +508,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Should my charity use Google Workspace or Microsoft 365?',
-        a: 'FFC’s default is Microsoft 365. Stay on Google Workspace only if your charity is already deeply embedded in Google (Gmail, Drive, shared docs) and switching would be disruptive. If you’re starting fresh, go with Microsoft 365.',
+        a: 'Will volunteers who aren’t on your board need their own mailbox? If so, choose Google, which is free for them too. Microsoft’s free plan covers paid staff and unpaid leaders, and charges for other volunteers. If not, pick the one your people already know, and we suggest Microsoft 365. Don’t run both.',
       },
       {
         q: 'Is Google Workspace free for nonprofits?',
@@ -534,7 +534,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     intro: [
       'A password manager remembers a unique strong password for every account so you don’t have to — and it’s the safest place to store your **MFA recovery codes**. Take a **holistic** approach: have one **tied to the mobile device you carry**, plus the one in your computer’s browser.',
       'Tied to your phone: **Apple Passwords / iCloud Keychain** on **iPhone & Mac**, or **Google Password Manager**, which is **built into Android**. On your computer, the **browser-profile** manager — **Chrome** signed into Google, or **Edge** signed into Microsoft — saves passwords and backs up bookmarks (see the Chrome and Edge guides).',
-      '**LastPass** is a third-party manager that works **universally across every browser and device**. Being third-party, it has some native-support limitations, and most people won’t need it at first — but it becomes valuable at the **organizational phase** because it supports **credential sharing** across a team. Advanced users adopt it then.',
+      '**LastPass** is a third-party manager that works **universally across every browser and device**. It is our pick for a charity, because it can **share a login** with your team. For your own passwords, the one built into your phone or browser is fine.',
     ],
     principle: {
       title: 'One secured vault, a unique password everywhere',
@@ -594,7 +594,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Built-in browser manager or LastPass — which?',
-        a: 'Start with the built-in manager in your Chrome or Edge profile; it’s free and automatic. Add (or move to) LastPass when you need the same logins to work across many browsers/devices, or to share credentials with your team at the organizational phase.',
+        a: 'For your charity, LastPass: it works in every browser and can share a login with your team. For yourself, the built-in manager in Chrome or Edge is free and fine.',
       },
       {
         q: 'What happens to my passwords if I lose my phone?',
@@ -1146,7 +1146,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           '**Gmail or iCloud →** use **Google Gemini** (gemini.google.com), signed in with your Google account.',
           '**Outlook.com →** use **Microsoft Copilot** (copilot.microsoft.com), signed in with your Microsoft account.',
-          'Either one is free to start and works in your browser and as a phone app.',
+          'Either one is free to start and works in your browser and as a phone app. Use it for questions and writing. Neither one can change your website, so see step 3 for that.',
         ],
       },
       {
@@ -1160,7 +1160,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on Claude Pro) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
           'Want to start free? **Meta Muse** connects to GitHub on its free plan, with a usage limit, and works on your phone or computer. See the **Meta Muse** guide (https://ffcadmin.org/guides/meta-muse/).',
-          'Free and only from a computer? Use **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/guides/google-antigravity/).',
+          'Another free choice: **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/guides/google-antigravity/).',
           'See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for all five options (Claude, Codex, Gemini/Antigravity, Copilot and Meta Muse).',
         ],
         tip: 'Stuck on any FFC step? Your assistant is the fastest first answer — paste the step and ask it to explain.',
@@ -1207,7 +1207,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Get your Google Voice number',
         body: [
-          'On a computer, go to **voice.google.com**, sign in with your Google account, and choose a **US number** (search by area code). It’s tied to your account, so secure that account with MFA (see the MFA guide).',
+          'On a computer, go to **voice.google.com**, sign in with your **personal Google account**, and choose a **US number** (search by area code). Use the plan for a charity’s line, **Voice Starter**, $10 a month for one person. It’s tied to your account, so secure that account with MFA (see the MFA guide).',
         ],
       },
       {
@@ -1221,7 +1221,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Use it as the charity’s public line',
         body: [
           'Put the Google Voice number — not your personal cell — on the website, Google/social profiles, and anywhere the charity is listed publicly.',
-          'When others need to answer too, move to a paid Voice plan, so each person signs in as themselves. Don’t share the login.',
+          'When others need to answer too, get a seat for each person, so everyone signs in as themselves. Don’t share the login.',
         ],
         tip: 'Using a separate public number now means you never have to change “the charity’s number” later just because your personal situation changes.',
       },
@@ -1233,7 +1233,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can the team share this number later?',
-        a: 'Not by sharing the login. As the charity grows, move to a paid Google Voice plan with a seat for each person who answers.',
+        a: 'Not by sharing the login. As the charity grows, get a seat for each person who answers. That needs a business Google Voice plan.',
       },
     ],
     related: ['microsoft-teams', 'password-manager', 'multi-factor-authentication'],
@@ -1419,7 +1419,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ...MFA_STEP_SHARED,
         title: 'Turn on two-factor authentication',
         body: [
-          'In Zeffy, open your account/security settings and turn on **two-factor authentication**. Zeffy guards the charity’s donor data and its connection to the bank — FFC expects MFA here just like everywhere else.',
+          'In Zeffy, open your account settings and turn on **two-factor authentication** if you see it. Zeffy guards the charity’s donor data and its connection to the bank — FFC expects MFA here just like everywhere else.',
           ...MFA_STEP_SHARED.body.slice(1),
         ],
       },
@@ -1769,7 +1769,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Get the Microsoft for Nonprofits grant',
         body: [
           'Once the IRS recognizes you, apply at Microsoft’s own **nonprofit hub** (https://www.microsoft.com/nonprofits), with FFC’s help. You don’t apply through TechSoup: it stopped checking charities for Microsoft in August 2025.',
-          'Microsoft’s partner **Goodstack** checks your status. Microsoft says to allow up to three business days, or longer if it asks for more proof.',
+          'Microsoft’s partner **Goodstack** checks your status. Allow 3 to 7 business days, or longer if it asks for more proof.',
           'The free plan is **Microsoft 365 Business Basic**, for up to 300 people. It covers paid staff and unpaid leaders, such as your board. Other volunteers can join as free guests without a mailbox, or need a paid plan.',
           'Business Premium is no longer free for nonprofits. It costs $5.50 a person each month, paid yearly, so buy it only if you need its security features.',
         ],
@@ -1790,7 +1790,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Set baseline security with FFC',
         body: [
-          'Turn on security defaults / conditional access and MFA enforcement. Ask FFC before changing sharing, retention, or admin roles.',
+          'Check that **security defaults** are on. They make everyone use MFA, and they come with the free plan. Ask FFC before changing sharing, retention, or admin roles.',
         ],
         tip: 'Keep at least two global admins, each with MFA, so the tenant is never locked behind one account.',
       },
@@ -1857,7 +1857,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Should our charity use Google or Microsoft?',
-        a: 'FFC’s default is Microsoft 365. Choose Google Workspace only if the charity is already deeply embedded in Google. Don’t run both — pick one home for email and files.',
+        a: 'Will volunteers who aren’t on your board need their own mailbox? If so, choose Google, which is free for them too. Microsoft’s free plan covers paid staff and unpaid leaders, and charges for other volunteers. If not, pick the one your people already know, and we suggest Microsoft 365. Don’t run both.',
       },
       {
         q: 'Is Google Workspace free for us?',
@@ -2292,14 +2292,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Submit for validation',
         body: [
-          'Provide the charity’s **EIN** and supporting documents — your **IRS determination letter** (scan it from your shared drive; see the cloud-storage guides). TechSoup independently confirms you’re a legitimate 501(c)(3), usually within a couple of business days.',
-          'Note the difference TechSoup makes between **“Validated”** (your organization is legitimate) and **“Eligible”** (you meet a specific vendor’s rules, e.g. budget caps).',
+          'Provide the charity’s **EIN** and supporting documents. TechSoup asks for an IRS letter **dated within the last 12 months**. If yours is older, call the IRS at 877-829-5500 and ask for an **affirmation letter**. TechSoup independently confirms you’re a legitimate 501(c)(3), usually within a couple of business days.',
+          'Note the difference TechSoup makes between **“Qualified”** (your organization is legitimate) and **“Eligible”** (you meet a specific vendor’s rules, e.g. budget caps).',
         ],
       },
       {
         title: 'Claim your software',
         body: [
-          'Once “Validated”, order products through TechSoup. The main one for FFC charities is **QuickBooks Online** (see the QuickBooks guide).',
+          'Once “Qualified”, order products through TechSoup. The main one for FFC charities is **QuickBooks Online** (see the QuickBooks guide).',
           'For **Microsoft**, **Google for Nonprofits**, **Canva** and **Adobe’s own offers**, the check is done by the other validator, **Goodstack** (see that guide). Apply to each company itself.',
         ],
         tip: 'Keep your TechSoup validation handy — many vendor nonprofit programs ask for it to confirm eligibility.',
@@ -2318,7 +2318,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'How long does validation take?',
-        a: 'Usually a couple of business days while TechSoup independently confirms your legal status. Have your EIN and IRS determination letter ready (scanned in your shared drive) to avoid delays.',
+        a: 'Usually a couple of business days while TechSoup independently confirms your legal status. Have your EIN and a recent IRS letter ready. If yours is more than 12 months old, ask the IRS for an affirmation letter first.',
       },
       {
         q: 'Why is there no personal version of this guide?',
@@ -2354,7 +2354,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Start verification with Goodstack',
         body: [
-          'FFC recommends registering **directly at goodstack.io** as soon as you have IRS recognition, rather than waiting to be routed there. Partner programs — e.g. **Google for Nonprofits** or **Canva for Nonprofits** — send you to **Goodstack** to verify anyway, and an organization that is already verified moves straight through.',
+          'FFC recommends registering **directly at goodstack.org** as soon as you have IRS recognition, rather than waiting to be routed there. Partner programs — e.g. **Google for Nonprofits** or **Canva for Nonprofits** — send you to **Goodstack** to verify anyway, and an organization that is already verified moves straight through.',
           'You sign in as a real person representing the charity, the same person-not-entity pattern as everywhere else.',
         ],
       },
@@ -2385,7 +2385,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Do I have to go to Goodstack first?',
-        a: 'You don’t have to — partners like Google for Nonprofits and Canva route you into Goodstack’s verification automatically — but FFC recommends it. Registering at goodstack.io up front, like Candid and TechSoup, means your charity is already verified when Google checks, instead of stalling the Google for Nonprofits application while Goodstack reviews your documents.',
+        a: 'You don’t have to — partners like Google for Nonprofits and Canva route you into Goodstack’s verification automatically — but FFC recommends it. Registering at goodstack.org up front, like Candid and TechSoup, means your charity is already verified when Google checks, instead of stalling the Google for Nonprofits application while Goodstack reviews your documents.',
       },
       {
         q: 'Why is there no personal version of this guide?',
@@ -2685,7 +2685,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Connect the charity’s bank account',
         body: [
-          'In Zeffy’s payout/banking settings, connect the **charity’s bank account** (never a personal one) and complete the identity verification Zeffy requires so donations can be paid out.',
+          'In Zeffy’s payout/banking settings, connect the **charity’s bank account** (never a personal one) and complete the identity check so donations can be paid out. One leader shows a photo ID, takes a selfie and gives the last four digits of their Social Security number. It usually takes 1 to 3 days.',
         ],
         tip: 'Have your EIN, formation details, and bank information ready — verification is the step that takes the longest.',
       },
@@ -2694,18 +2694,19 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Create a simple **donation form**, brand it with the charity’s logo and colors (from your Canva brand kit), and test it with a small real donation before sharing it.',
           'To put it on your website, copy the form’s link and ask your AI assistant to add it.',
+          'Your assistant gives you a link to a pull request, the page on GitHub that shows the change. Read it, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm.',
         ],
         prompt:
-          'Add our Zeffy donation form to our donate page, and point every Donate button to it. Here is the link: LINK.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy donation form to our donate page, and point every Donate button to it. Here is the link: LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Use it for your mailing list and volunteers too',
         body: [
           '**Mailing list:** Zeffy has a sign-up form that adds people to a list you choose, and sends newsletters to up to 5,000 contacts at a time. Link your bank account and verify your email first, because it may not send without them.',
-          '**Volunteers:** its volunteer form takes roles and questions, and keeps volunteers with your other supporters. It doesn’t track hours.',
+          '**Volunteers:** its volunteer form takes roles, questions and shifts for an event, and keeps volunteers with your other supporters. It doesn’t track hours.',
         ],
         prompt:
-          'Add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Invite your team',
@@ -2724,7 +2725,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'How can Zeffy be free — what’s the catch?',
-        a: 'Zeffy is funded by optional tips donors can add on top of their gift at checkout. The charity pays nothing, and 100% of the donation amount goes to the charity. There’s no platform fee and no per-transaction cut.',
+        a: 'Zeffy is funded by optional contributions from donors. Its checkout fills one in, and a donor can set it to zero. The charity pays nothing, and 100% of the donation amount goes to the charity. There’s no platform fee and no per-transaction cut.',
       },
       {
         q: 'Can we use Zeffy before we have 501(c)(3) status?',

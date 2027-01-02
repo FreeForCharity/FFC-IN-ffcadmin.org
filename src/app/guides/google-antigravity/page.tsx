@@ -6,9 +6,9 @@ import PromptBox from '@/components/PromptBox'
 export const metadata: Metadata = {
   title: 'Google Antigravity for Charity Site Owners (Free Plan)',
   description:
-    'Set up Google Antigravity on the $0 Free Plan to manage your charity’s FFC-built website in plain English from your computer. Best only for site managers trying to stay 100% free — Antigravity is desktop-only and does not support editing from a mobile phone like Claude, ChatGPT or Meta Muse.',
+    'Set up Google Antigravity on the $0 Free Plan to manage your charity’s FFC-built website in plain English. This guide uses the computer app. Antigravity also has a phone app and a web version on the free plan.',
   keywords:
-    'Google Antigravity free plan, charity website free AI, edit nonprofit website free, site owner Antigravity setup, Antigravity desktop only, Free For Charity, no-code website edit',
+    'Google Antigravity free plan, charity website free AI, edit nonprofit website free, site owner Antigravity setup, Antigravity phone app, Free For Charity, no-code website edit',
   alternates: {
     canonical: 'https://ffcadmin.org/guides/google-antigravity/',
   },
@@ -22,7 +22,7 @@ interface PageSection {
 }
 
 const sections: PageSection[] = [
-  { id: 'trade-off', number: '1', title: 'Who this is for (and the mobile limit)', icon: '⚖️' },
+  { id: 'trade-off', number: '1', title: 'Who this is for (and your phone)', icon: '⚖️' },
   { id: 'before-you-start', number: '2', title: 'Before you start', icon: '✅' },
   { id: 'install', number: '3', title: 'Download and sign in ($0 Free Plan)', icon: '⬇️' },
   { id: 'connect-github', number: '4', title: 'Connect to your charity repo (once)', icon: '🐙' },
@@ -55,22 +55,21 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 Manage Your Site Free with Google Antigravity
               </h1>
               <p className="text-teal-100 text-sm mt-1">
-                The $0 desktop-only path for charity site managers who don&apos;t pay for AI
+                A $0 path for charity site managers who don&apos;t pay for AI
               </p>
             </div>
           </div>
           <p className="text-teal-50 text-lg max-w-3xl">
             Want to keep your charity&apos;s website updated without paying for an AI subscription?
-            Google Antigravity&apos;s free plan gives you a friendly desktop app where you describe
-            website changes in plain English, review them, and publish — with no credit card and no
-            coding.
+            Google Antigravity&apos;s free plan gives you a friendly app where you describe website
+            changes in plain English, review them, and publish — with no credit card and no coding.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
               100% Free ($0 plan)
             </span>
             <span className="bg-amber-400/25 border border-amber-200/50 px-3 py-1 rounded-full text-sm font-medium">
-              Desktop only — no mobile app
+              This guide uses a computer
             </span>
             <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
               Personal Google account
@@ -83,39 +82,43 @@ export default function SiteOwnerGoogleAntigravityPage() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Major limitation callout — upfront so no one picks this expecting phone editing */}
+        {/* What we have and have not tested, upfront */}
         <div className="bg-amber-50 border-2 border-amber-400 rounded-xl p-5 md:p-6 mb-8">
           <div className="flex items-start gap-4">
             <span className="text-3xl flex-shrink-0" aria-hidden="true">
-              📵
+              📱
             </span>
             <div>
               <h2 className="text-lg font-bold text-amber-950">
-                Read this first: best only if you want to stay 100% free — no mobile phone editing
+                Read this first: this guide uses the computer app
               </h2>
               <p className="text-sm text-amber-900 mt-1">
-                Google Antigravity is a great choice <strong>only</strong> if your top priority is
-                staying completely free ($0/month). Its <strong>major limitation</strong> is that it
-                only runs on a computer (Windows, Mac, or Linux) —{' '}
-                <strong>
-                  you cannot manage or edit your charity&apos;s website from your mobile phone
-                </strong>{' '}
-                the way you can with <strong>Claude Mobile</strong>,{' '}
-                <strong>ChatGPT / Codex</strong> or <strong>Meta Muse</strong>, which also has a
-                free plan.
+                Since December 2026, Google Antigravity also has a phone app (Android 14 or newer,
+                iOS 26 or newer) and a web version, both on the free plan. We haven&apos;t tested
+                them on our websites yet, so the steps below are for the app on a Windows, Mac or
+                Linux computer.
               </p>
               <p className="text-sm text-amber-900 mt-2">
-                If you already pay for Claude or ChatGPT — or if you want to approve changes and
-                make quick website updates from your phone on the go — use{' '}
+                Want a free assistant we&apos;ve used on our websites from a phone?{' '}
                 <Link
-                  href="/developer-environment-setup/claude-desktop"
+                  href="/guides/meta-muse"
                   className="underline font-semibold text-amber-950 hover:text-amber-700"
                 >
-                  Claude Desktop + Claude Mobile
+                  See the Meta Muse guide
+                </Link>
+                .
+              </p>
+              <p className="text-sm text-amber-900 mt-2">
+                Already pay for Claude or ChatGPT? Use{' '}
+                <Link
+                  href="/guides/claude"
+                  className="underline font-semibold text-amber-950 hover:text-amber-700"
+                >
+                  Claude
                 </Link>{' '}
                 (our overall recommendation) or{' '}
                 <Link
-                  href="/developer-environment-setup/codex"
+                  href="/guides/codex"
                   className="underline font-semibold text-amber-950 hover:text-amber-700"
                 >
                   OpenAI Codex
@@ -196,10 +199,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     $0 Free Plan (weekly quota)
                   </td>
                   <td className="p-3 border border-gray-200 font-semibold text-amber-800">
-                    No — computer only
+                    Yes, but we haven’t tested it
                   </td>
                   <td className="p-3 border border-gray-200 text-gray-700">
-                    Charity managers who want to stay <strong>100% free</strong> and always edit
+                    Charity managers who want to stay <strong>100% free</strong> and mostly edit
                     from a laptop or desktop
                   </td>
                 </tr>
@@ -329,8 +332,8 @@ export default function SiteOwnerGoogleAntigravityPage() {
               <div>
                 <h3 className="font-bold text-gray-900">A Windows, Mac, or Linux computer</h3>
                 <p>
-                  Antigravity runs as a desktop app on Windows 10/11, macOS 13+, or Linux (with
-                  Chrome or Edge installed). You do <strong>not</strong> need to install Node.js,{' '}
+                  The steps here use the desktop app. It runs on Windows, Mac and Linux, with Chrome
+                  installed. You do <strong>not</strong> need to install Node.js,{' '}
                   <code className="bg-gray-100 px-1 rounded">pnpm</code>, Playwright, or a code
                   editor to follow this guide.
                 </p>
@@ -376,8 +379,8 @@ export default function SiteOwnerGoogleAntigravityPage() {
             </li>
             <li>
               Click <strong>Sign in with Google</strong> and sign in with your{' '}
-              <strong>personal Google account</strong> in Chrome or Edge. No credit card is asked
-              for; you automatically start on the <strong>Free Individual plan ($0)</strong>.
+              <strong>personal Google account</strong> in Chrome. No credit card is asked for; you
+              automatically start on the <strong>Free Individual plan ($0)</strong>.
             </li>
           </ol>
 
@@ -568,7 +571,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 <strong>Check the quota meter before big updates.</strong> The model selector in
                 Antigravity shows how much weekly quota you have left. If you hit the cap mid-week,
                 your live website is untouched — just wait for the weekly reset, or switch to a paid
-                plan like Claude Pro if your charity edits heavily or wants mobile access.
+                plan like Claude Pro if your charity edits heavily.
               </span>
             </li>
           </ul>
@@ -587,9 +590,9 @@ export default function SiteOwnerGoogleAntigravityPage() {
           </div>
 
           <p className="text-gray-700 text-sm mb-4">
-            Antigravity runs commands inside a built-in <strong>Terminal Sandbox</strong> by default
-            so it cannot touch files outside your project folder or reach the internet without
-            asking. That&apos;s a safety feature — keep it on.
+            Antigravity asks before it runs commands that could touch files outside your project
+            folder or reach the internet. Keep those prompts on. If your version shows a{' '}
+            <strong>Terminal Sandbox</strong> setting, keep that on too.
           </p>
 
           <ul className="space-y-2 text-sm text-gray-700">
@@ -661,22 +664,13 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     Can I use this on my iPhone or Android?
                   </td>
                   <td className="p-3 border border-gray-200">
-                    No — Antigravity is desktop-only. If you want to manage your charity site from
-                    your phone, use{' '}
-                    <Link
-                      href="/developer-environment-setup/claude-desktop"
-                      className="text-teal-700 underline"
-                    >
-                      Claude Desktop + Mobile
-                    </Link>
-                    ,{' '}
-                    <Link
-                      href="/developer-environment-setup/codex"
-                      className="text-teal-700 underline"
-                    >
-                      OpenAI Codex
+                    Yes. Google released a phone app and a web version in December 2026, and both
+                    are on the free plan. We haven&apos;t tested them on our websites yet, so ask it
+                    to open a pull request on something small first. We have used{' '}
+                    <Link href="/guides/meta-muse" className="text-teal-700 underline">
+                      Meta Muse
                     </Link>{' '}
-                    or Meta Muse, which is free.
+                    this way, and it&apos;s free.
                   </td>
                 </tr>
                 <tr>
@@ -754,7 +748,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 href="/developer-environment-setup/claude-desktop"
                 className="text-teal-700 underline hover:text-teal-900"
               >
-                Want to edit from your phone too? Claude Desktop + Mobile guide
+                Want the assistant we recommend? Claude on your computer and phone
               </Link>
             </li>
             <li>

@@ -21,30 +21,37 @@ const steps = [
   },
   {
     number: '2',
+    title: 'Join Our GitHub Organization',
+    href: '/site-owner/accept-invitation/#organization',
+    description:
+      'Text us your name and GitHub username, then accept the invitation GitHub emails you. It costs nothing, and it is how we give volunteers access.',
+  },
+  {
+    number: '3',
     title: 'Choose Your Track',
     href: '#choose-your-track',
     description: 'Pick a role that matches your skills and interests from the tracks below.',
   },
   {
-    number: '3',
+    number: '4',
     title: 'Learn While Contributing',
     href: '/training/',
     description:
       'Meet the prerequisites for your role, then learn alongside safe, scoped contributions. No full course is required before a first developer task.',
   },
   {
-    number: '4',
+    number: '5',
     title: 'Join the Contributor Ladder',
     href: '/contributor-ladder/',
     description:
       'Start as a Contributor, level up through the ladder, and grow into a Maintainer or Mentor.',
   },
   {
-    number: '5',
+    number: '6',
     title: 'Find Your First Task',
-    href: '/agentic-os/board/',
+    href: '/bring-your-own-agent/#start',
     description:
-      'Choose Good for volunteers on the work board and follow the task’s eligibility and claiming instructions. Your work helps real nonprofits.',
+      'For website work, start with a small task on our practice site. After your first change there, choose Good for volunteers on the work board.',
   },
 ]
 
