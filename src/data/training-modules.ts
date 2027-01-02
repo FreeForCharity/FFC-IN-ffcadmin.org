@@ -838,7 +838,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-spost-t2-3',
-            text: 'Schedule approved posts in Meta Business Suite.',
+            text: 'Schedule approved posts in the charity’s Canva Content Planner, or in Meta Business Suite if it doesn’t have Canva for Nonprofits yet.',
             link: { url: 'https://business.facebook.com/', label: 'Meta Business Suite' },
           },
           {

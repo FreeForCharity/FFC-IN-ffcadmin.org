@@ -1282,7 +1282,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Create the charity’s account and make it Professional',
         body: [
-          'Create a separate account for the charity (a clean handle in the charity’s name), then switch it to a **Professional account** (Settings → Account type) and choose a category like **Nonprofit Organization**.',
+          'Create a separate account for the charity (a clean handle in the charity’s name), then switch it to a **Professional account** (Settings → Account type) and choose a category like **Nonprofit Organization**. If it offers Business or Creator, choose **Business**, because Canva can’t schedule to a Creator account.',
           'Link it to the charity’s **Facebook Page** so you can manage both from Meta Business Suite and cross-post. Add the logo and a clear bio with your website.',
         ],
       },
@@ -1608,6 +1608,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Post on a steady cadence',
         body: [
           'Aim for a regular rhythm (e.g. weekly): impact stories, volunteer spotlights, and milestones. Consistency, not volume, builds an audience.',
+          'Once you have **Canva for Nonprofits**, schedule the Page’s posts in its Content Planner. The [Canva team guide](/guides/canva-organization) shows how.',
         ],
       },
       {
@@ -1677,6 +1678,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Schedule consistent posts',
         body: [
           'Use Business Suite’s **scheduler** to keep a steady stream of on-brand updates (built from your Canva templates), and review **Insights** to see what resonates.',
+          'Once you have **Canva for Nonprofits**, you can schedule Facebook, LinkedIn and Instagram posts together in its Content Planner instead. The [Canva team guide](/guides/canva-organization) shows how.',
         ],
       },
     ],
@@ -1733,7 +1735,20 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Invite your designers',
         body: [
           'Invite volunteers by email into the team with the right role. They’ll design from the shared Brand Kit so everything stays consistent.',
+          'Make anyone who will schedule posts an **administrator** or a **brand designer**. Other roles can’t schedule.',
         ],
+      },
+      {
+        title: 'Schedule your social posts',
+        body: [
+          'Canva’s **Content Planner** posts for you on the day and time you pick. It comes with Canva for Nonprofits, not with the ordinary free plan. Until the IRS approves you, use **Meta Business Suite** for Facebook and Instagram.',
+          'Open **Content Planner**, go to the date, select **Create**, then **Create post**. Choose your design and where to post. The first time, connect the charity’s **Facebook Page**, **LinkedIn Page** or **Instagram Business** account. Write the caption, check the date and time, and select **Schedule**.',
+          'You need full or partial control of the Facebook Page. Instagram needs a **Business** account, not a Creator one, and you have to schedule it from a computer.',
+          'Look at the post once it’s up. If it didn’t go out, connect the account again in Canva.',
+        ],
+        prompt:
+          'Write three short posts for our charity’s Facebook and LinkedIn Pages about OUR NEWS. Ask me for any fact you need, and don’t make anything up. Keep each one under 80 words.',
+        tip: 'Meta Muse can write the first draft from this prompt. Read every post before you schedule it, and get a yes from anyone you name or show.',
       },
     ],
     phaseNote: 'Canva for Nonprofits (free Pro) requires eligibility verification as a 501(c)(3).',
@@ -2254,6 +2269,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Post on a steady cadence from your brand kit',
         body: [
           'Use the charity’s **Canva** templates (see the Canva guides) for on-brand posts and stories, and schedule a regular rhythm. Review **Insights** to see what resonates.',
+          'Canva for Nonprofits can schedule the posts too, from a computer, if this is an Instagram **Business** account. The [Canva team guide](/guides/canva-organization) shows how.',
         ],
       },
       {
