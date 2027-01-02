@@ -251,7 +251,7 @@ export default function VSCodeSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">5.1 — Join our GitHub organization</h3>
+              <h3 className="font-bold text-gray-900 mb-2">5.1 — Get your GitHub access</h3>
               <GitHubAccess accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
@@ -577,9 +577,9 @@ export default function VSCodeSetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Check that you accepted both invitations: to our organization, and to your
-                    charity&apos;s repository. On any other site, push to your own fork. Then check
-                    that you are on a branch, not{' '}
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, push to your own fork. Then check that you are on a branch, not{' '}
                     <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>

@@ -51,7 +51,7 @@ export const GITHUB_USERNAME_GUIDANCE =
   'Enter only the username, for example jane-doe: letters, numbers and single hyphens, up to 39 characters. Not a link and not an email address.'
 
 export const GITHUB_INVITE_GUIDANCE =
-  'GitHub, not us, sends the invitations: one to join our organization, because we give access by group, and for site owners one to the website’s repository. Sign in to GitHub first, and accept within 7 days.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 
 export const ACCEPT_INVITATION_PATH = '/site-owner/accept-invitation/'
 
@@ -67,4 +67,4 @@ export const SUPPORT_ESCALATION =
 
 /** For site owners who gave their GitHub username on the WHMCS application. */
 export const APPLICANT_INVITE_SKIP =
-  'Applied through the application with your GitHub username? Skip this step: your invitations arrive after we approve your application.'
+  'Applied through the application with your GitHub username? Skip this step: your invitation arrives after we approve your application.'

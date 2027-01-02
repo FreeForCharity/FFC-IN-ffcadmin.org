@@ -54,9 +54,9 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
   },
   {
     pattern:
-      /(don(&apos;|['’])t|do not|never) (need|have) to join (our|the) (\w+ )?(GitHub )?organization/i,
+      /everyone (who works on our sites )?joins (our|the) (GitHub )?organization|accept (both|two) (GitHub )?invitations/i,
     reason:
-      'Everyone joins the GitHub organization, because access is given by group — use the GitHubAccess component.',
+      'Only volunteers join the GitHub organization. Someone who manages only their own site accepts one invitation, to its repository — use the GitHubAccess component.',
   },
   {
     pattern: /triage within 5 business days/i,
