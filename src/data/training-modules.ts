@@ -93,7 +93,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-accounts-t1-3',
-            text: 'Sign in to Microsoft 365 and turn on MFA; store your recovery codes somewhere safe.',
+            text: 'Once your charity has email at its own domain, sign in to it (Microsoft 365 or Google Workspace), turn on MFA, and store your recovery codes somewhere safe.',
           },
         ],
       },
@@ -159,11 +159,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
       },
       T2: {
-        objective: 'Edit the underlying components and structure new sections.',
+        objective: 'Direct your AI agent to change components and add new sections.',
         directives: [
           {
             id: 'm-content-t2-1',
-            text: 'Understand the page/component structure of the Next.js template and edit JSX directly.',
+            text: 'Understand how the template’s pages and components fit together, so you can ask your AI agent for the right change and check what it did.',
           },
           {
             id: 'm-content-t2-2',
@@ -247,7 +247,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-email-t1-1',
-            text: 'Know that your charity email lives in Microsoft 365, and turn on MFA — this is the single most important step for protecting it.',
+            text: 'Know whether your charity email is with Microsoft 365 or Google Workspace, and turn on MFA. This is the single most important step for protecting it.',
           },
           {
             id: 'm-email-t1-2',
@@ -319,7 +319,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-sec-t1-3',
-            text: 'Understand the checks: a green check means a change is safe to publish; a red one means it did not go live — ask your assistant to fix it.',
+            text: 'Understand the checks: a green check means the site still works, so read the words yourself before you publish; a red one means something broke — ask your assistant to fix it.',
           },
           {
             id: 'm-sec-t1-4',
@@ -465,7 +465,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-analytics-t1-1',
-            text: 'Ask your assistant to show you how many people visit and which pages are popular.',
+            text: 'Open Google Analytics to see how many people visit and which pages are popular. Your assistant can’t see those numbers unless you share them, but it can explain them.',
           },
           {
             id: 'm-analytics-t1-2',
@@ -681,6 +681,14 @@ export const TRAINING_MODULES: TrainingModule[] = [
             text: 'When you’re unsure or something looks wrong, ask the assistant to explain — or escalate to FFC.',
             link: { url: '/site-owner', label: 'Site Owner walkthrough' },
           },
+          {
+            id: 'm-ai-t1-4',
+            text: 'Trying to stay 100% free ($0)? Meta Muse connects to GitHub on its free plan, on a phone or a computer. Google Antigravity’s free plan works too (start a fresh chat per edit so your weekly quota lasts).',
+            link: {
+              url: '/guides/meta-muse',
+              label: 'Meta Muse guide',
+            },
+          },
         ],
       },
       T2: {
@@ -688,7 +696,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-ai-t2-1',
-            text: 'Set up your AI agent (Claude Desktop, Codex, or in an IDE) and connect GitHub.',
+            text: 'Set up your AI agent (Claude, Codex, Copilot, Google Antigravity or Meta Muse) and connect GitHub.',
             link: { url: '/developer-environment-setup', label: 'Developer Environment Setup' },
           },
           {
@@ -723,7 +731,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-build-t2-1',
-            text: 'Create a site from FreeForCharity/FFC_Single_Page_Template and customize it.',
+            text: 'Create a site from FreeForCharity/FFC-IN-FFC_Single_Page_Template and customize it.',
           },
           {
             id: 'm-build-t2-2',
@@ -830,7 +838,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-spost-t2-3',
-            text: 'Schedule approved posts in Meta Business Suite.',
+            text: 'Schedule approved posts in the charity’s Canva Content Planner, or in Meta Business Suite if it doesn’t have Canva for Nonprofits yet.',
             link: { url: 'https://business.facebook.com/', label: 'Meta Business Suite' },
           },
           {
@@ -921,7 +929,6 @@ export const LEARNING_PATHS: LearningPath[] = [
       'multi-factor-authentication',
       'password-manager',
       'ai-assistant',
-      'microsoft-365-email',
     ],
     entries: [
       { moduleId: 'accounts-access', tier: 'T1' },

@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { textLinkEvent } from '@/lib/text-link-events'
 
 /**
- * One listener for every "text FFC" link, so a new link is counted without
+ * One listener for the volunteer form and every "text FFC" link, so a new link is counted without
  * anyone having to tag it, and the links stay plain server-rendered anchors.
  */
 export default function TextLinkTracking() {

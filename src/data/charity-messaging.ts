@@ -51,15 +51,30 @@ export const GITHUB_USERNAME_GUIDANCE =
   'Enter only the username, for example jane-doe: letters, numbers and single hyphens, up to 39 characters. Not a link and not an email address.'
 
 export const GITHUB_INVITE_GUIDANCE =
-  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 
 export const ACCEPT_INVITATION_PATH = '/site-owner/accept-invitation/'
 
 export const REVIEW_TIME = 'usually within a few days'
 
+/** Mail to this address opens a ticket in the client area (Clarke, 2027-01-02). */
+export const FFC_SUPPORT_EMAIL = 'support@freeforcharity.org'
+
+/** Step 2 of WEBSITE_HELP, for places that have already covered step 1. */
+export const TICKET_HELP =
+  'Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org, which opens one too.'
+
+/**
+ * Where a charity we support goes for website changes, in Clarke's order
+ * (2027-01-02): its own repository first, then a ticket or an email, and a text
+ * last. A website that is down is the exception: see SUPPORT_LINE.
+ */
+export const WEBSITE_HELP =
+  'Make the change in your own website’s files first, with your AI assistant. If you run into a problem, open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org, which opens one too. If that doesn’t solve it, text Clarke Moyer at 520-222-8104.'
+
 /** Full support line. */
 export const SUPPORT_LINE =
-  'Already applied? Open a ticket in your client area at freeforcharity.org/hub. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at 520-222-8104.'
+  'Already applied? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org, which opens one too. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at 520-222-8104.'
 
 /** Short escalation form — replaces every older "48 hours" promise. */
 export const SUPPORT_ESCALATION =

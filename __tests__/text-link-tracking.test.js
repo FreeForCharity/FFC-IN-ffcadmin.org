@@ -1,30 +1,30 @@
 /**
- * Taps on "text FFC" links are counted, and nothing else is.
+ * Taps on the volunteer form and "text FFC" links are counted, and nothing else is.
  */
 import { fireEvent, render } from '@testing-library/react'
 import TextLinkTracking from '../src/components/TextLinkTracking'
 import { textLinkEvent } from '../src/lib/text-link-events'
 import { FFC_CONTACT_SMS_HREF } from '../src/data/charity-messaging'
-import { FFC_SMS_HREF } from '../src/data/volunteer-signup'
+import { FFC_SMS_HREF, VOLUNTEER_FORM_URL } from '../src/data/volunteer-signup'
 
 describe('textLinkEvent', () => {
   it.each(['/volunteer/', '/volunteer/social-media/', '/movsm/'])(
-    'counts a text from %s as a volunteer sign-up, like freeforcharity.org does',
+    'counts the volunteer form from %s as a sign-up, like freeforcharity.org does',
     (page) => {
-      expect(textLinkEvent(FFC_SMS_HREF, page, ' Text FFC ')).toEqual({
+      expect(textLinkEvent(VOLUNTEER_FORM_URL, page, ' Sign up to volunteer ')).toEqual({
         name: 'volunteer_apply',
         params: {
           // Without this, Google's tag drops the event (checked live 2026-12-24).
           send_to: 'G-541Y8JRDLX',
-          conversion_destination: 'sms',
+          conversion_destination: 'www.zeffy.com',
           conversion_source: page,
-          conversion_label: 'Text FFC',
+          conversion_label: 'Sign up to volunteer',
         },
       })
     }
   )
 
-  it.each(['/site-owner/accept-invitation/', '/volunteer-roster/', '/'])(
+  it.each(['/site-owner/accept-invitation/', '/volunteer/', '/movsm/', '/'])(
     'counts a text from %s as a question',
     (page) => {
       expect(textLinkEvent(FFC_CONTACT_SMS_HREF, page)?.name).toBe('contact_text')
@@ -32,7 +32,7 @@ describe('textLinkEvent', () => {
   )
 
   it('recognizes a pre-filled text', () => {
-    expect(textLinkEvent('sms:+15202228104?&body=Hi', '/volunteer/')?.name).toBe('volunteer_apply')
+    expect(textLinkEvent('sms:+15202228104?&body=Hi', '/volunteer/')?.name).toBe('contact_text')
   })
 
   it.each(['sms:+18005551234', 'tel:520-222-8104', 'https://ffcadmin.org/volunteer/', ''])(

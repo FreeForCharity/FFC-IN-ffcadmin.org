@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/' },
   title: 'Developer Environment Setup',
   description:
-    'Start developing for Free For Charity with the AI agent of your choice — Claude, OpenAI Codex, Google Gemini, or GitHub Copilot. The easiest path is your AI’s native desktop app; advanced developers move into VS Code or Google Antigravity. New here? We recommend Claude Pro with Claude Desktop and Claude Mobile.',
+    'Start developing for Free For Charity with the AI agent of your choice — Claude, OpenAI Codex, Google Gemini, GitHub Copilot, or Meta Muse. The easiest path is your AI’s native desktop app; advanced developers move into VS Code or Google Antigravity. New here? We recommend Claude Pro with Claude Desktop and Claude Mobile.',
   keywords:
-    'developer environment, AI agents, Claude, OpenAI Codex, Google Gemini, GitHub Copilot, Claude Desktop, Antigravity, VS Code, MCP servers, Free For Charity',
+    'developer environment, AI agents, Claude, OpenAI Codex, Google Gemini, GitHub Copilot, Meta Muse, Claude Desktop, Antigravity, VS Code, MCP servers, Free For Charity',
 }
 
 interface Agent {
@@ -40,7 +40,7 @@ const agents: Agent[] = [
   {
     name: 'OpenAI Codex',
     vendor: 'OpenAI',
-    easiest: 'Codex app (desktop)',
+    easiest: 'ChatGPT desktop app, with Codex in it',
     easiestHref: '/developer-environment-setup/codex',
     advanced: [VSCODE, ANTIGRAVITY],
     advancedNote: 'run Codex as a CLI or extension',
@@ -49,10 +49,11 @@ const agents: Agent[] = [
   {
     name: 'Google Gemini',
     vendor: 'Google',
-    easiest: 'Google Antigravity (agent-first IDE)',
-    easiestHref: '/developer-environment-setup/google-antigravity',
+    easiest: 'Google Antigravity app ($0 free plan)',
+    easiestHref: '/guides/google-antigravity',
     advanced: [ANTIGRAVITY],
-    ifYouPay: 'Have a Google AI / Gemini plan? Use Gemini.',
+    advancedNote: 'full Antigravity IDE + local builds',
+    ifYouPay: 'Have a Google AI plan, or want a second free choice? Use Antigravity.',
   },
   {
     name: 'GitHub Copilot',
@@ -61,6 +62,15 @@ const agents: Agent[] = [
     easiestHref: '/developer-environment-setup/vscode',
     advanced: [VSCODE],
     ifYouPay: 'Have GitHub Copilot? Use Copilot in VS Code.',
+  },
+  {
+    name: 'Meta Muse',
+    vendor: 'Meta',
+    easiest: 'Muse app (phone or computer)',
+    easiestHref: '/guides/meta-muse',
+    advanced: [],
+    advancedNote: 'best for small edits, not an IDE',
+    ifYouPay: 'Not paying for an AI? Start free with Muse.',
   },
 ]
 
@@ -85,24 +95,38 @@ const guideCards: GuideCard[] = [
     gradient: 'from-amber-500 to-orange-600',
     emoji: '🟠',
     bullets: [
-      'Our recommendation for new developers — Claude Pro level',
+      'Our recommendation for new developers. Needs Claude Pro',
       'Native desktop app plus Claude Mobile for work on the go',
-      'Connect GitHub via MCP; CI runs the tests for you',
+      'Connect GitHub in its Code tab; CI runs the tests for you',
       'No local build tools required to get started',
     ],
   },
   {
     href: '/developer-environment-setup/codex',
     name: 'OpenAI Codex',
-    tagline: 'Codex app, signed in with ChatGPT',
+    tagline: 'In the ChatGPT desktop app',
     level: 'Beginner',
     gradient: 'from-slate-600 to-slate-800',
     emoji: '⚫',
     bullets: [
       'Best if you already pay for ChatGPT Plus or Pro',
-      'Codex desktop app (and CLI) with MCP + GitHub',
+      'Codex in the ChatGPT desktop app (and CLI) with MCP + GitHub',
       'Reads our AGENTS.md instructions automatically',
       'Same issue → PR → merge loop as every FFC repo',
+    ],
+  },
+  {
+    href: '/guides/meta-muse',
+    name: 'Meta Muse',
+    tagline: 'Free, on your phone or computer',
+    level: 'Beginner',
+    gradient: 'from-sky-500 to-blue-700',
+    emoji: '🔵',
+    bullets: [
+      'Our free pick. Connects to GitHub on its free plan',
+      'Works in its phone app or a web browser',
+      'Best for small edits, one at a time',
+      'Nothing to install on your computer',
     ],
   },
   {
@@ -122,15 +146,15 @@ const guideCards: GuideCard[] = [
   {
     href: '/developer-environment-setup/google-antigravity',
     name: 'Google Antigravity',
-    tagline: 'Google’s agent-first IDE',
+    tagline: 'Google’s agent-first desktop app & IDE',
     level: 'Advanced',
     gradient: 'from-emerald-500 to-teal-600',
     emoji: '🚀',
     bullets: [
       'Gemini agents built in; add Claude or Codex too',
-      'Dedicated Agent Manager alongside a VS Code-style editor',
+      'Standalone Antigravity App plus full VS Code-style IDE',
       'Local builds, tests, Playwright, and bigger refactors',
-      'Free public preview, sign in with a Google account',
+      '$0 free plan with a weekly quota',
     ],
   },
 ]
@@ -173,7 +197,7 @@ export default function DeveloperEnvironmentSetupPage() {
               Beginner-friendly first
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Last updated: June 2026
+              Last updated: January 2027
             </span>
           </div>
         </div>
@@ -304,25 +328,42 @@ export default function DeveloperEnvironmentSetupPage() {
                 <strong>Claude Desktop</strong> on your computer and <strong>Claude Mobile</strong>{' '}
                 on your phone. It is the gentlest on-ramp to the FFC workflow.
               </p>
+              <p className="text-sm text-emerald-900 mt-2">
+                Want to start free?{' '}
+                <Link
+                  href="/guides/meta-muse"
+                  className="font-semibold underline hover:text-emerald-950"
+                >
+                  Meta Muse
+                </Link>{' '}
+                connects to GitHub on its free plan, with a usage limit.{' '}
+                <Link
+                  href="/guides/google-antigravity"
+                  className="font-semibold underline hover:text-emerald-950"
+                >
+                  Google Antigravity
+                </Link>{' '}
+                is free too, with a weekly limit.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* The four primary AI agents */}
+        {/* The five primary AI agents */}
         <section className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ⚖️
             </span>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">The four primary AI agents</h2>
+              <h2 className="text-2xl font-bold text-gray-900">The five primary AI agents</h2>
               <p className="text-gray-600">
-                All four can do the job — pick by what you already have or prefer
+                All five can do the job — pick by what you already have or prefer
               </p>
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            Free For Charity supports four primary AI coding agents. In practice they{' '}
+            Free For Charity supports five primary AI agents. In practice they{' '}
             <strong>work almost the same</strong> for our purposes: you describe a change in plain
             English, the agent edits the code, runs the checks, and opens a pull request. The main
             difference is which app you sign in to and where it runs.
@@ -376,7 +417,13 @@ export default function DeveloperEnvironmentSetupPage() {
                           </Link>
                         </span>
                       ))}
-                      {a.advancedNote && <span className="text-gray-500"> ({a.advancedNote})</span>}
+                      {a.advancedNote && (
+                        <span className="text-gray-500">
+                          {a.advanced.length > 0
+                            ? ` (${a.advancedNote})`
+                            : `None (${a.advancedNote})`}
+                        </span>
+                      )}
                     </td>
                     <td className="p-3 border border-gray-200 text-gray-700">{a.ifYouPay}</td>
                   </tr>
@@ -414,7 +461,7 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
                   Start here · Beginner
                 </span>
-                <span className="text-sm text-gray-600">Your AI’s native desktop app</span>
+                <span className="text-sm text-gray-600">Your AI’s own app</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {beginnerGuides.map((g) => (
@@ -456,12 +503,13 @@ export default function DeveloperEnvironmentSetupPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-5">
-              <h3 className="font-bold text-emerald-800 mb-3">Beginner (native desktop app)</h3>
+              <h3 className="font-bold text-emerald-800 mb-3">Beginner (your AI’s own app)</h3>
               <ul className="space-y-2 text-sm text-emerald-900">
                 <li className="flex items-start">
                   <span className="text-emerald-600 mr-2 mt-0.5">&#10003;</span>
                   <span>
-                    Read issues, edit content, and open pull requests through the GitHub MCP server
+                    Read issues, edit content, and open pull requests through your AI&apos;s GitHub
+                    connection
                   </span>
                 </li>
                 <li className="flex items-start">
@@ -506,10 +554,10 @@ export default function DeveloperEnvironmentSetupPage() {
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
               <strong>Important caveat:</strong> most charities will never require an advanced
-              developer. The beginner path — your AI’s desktop app plus the GitHub MCP server, with
-              CI validating every change — handles the vast majority of website work. Only move to
-              an IDE when a specific task genuinely needs local builds, browser debugging, or a
-              large refactor. Becoming “advanced” is a nice-to-have for ambitious volunteers, not a
+              developer. The beginner path — your AI’s desktop app connected to GitHub, with CI
+              validating every change — handles the vast majority of website work. Only move to an
+              IDE when a specific task genuinely needs local builds, browser debugging, or a large
+              refactor. Becoming “advanced” is a nice-to-have for ambitious volunteers, not a
               requirement for helping a charity.
             </p>
           </div>
@@ -535,24 +583,27 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">1.</span>
                   <span>
-                    A <strong>GitHub account</strong>, added to the{' '}
-                    <a
-                      href="https://github.com/FreeForCharity"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    A <strong>GitHub account</strong> with access. If you manage only your own
+                    charity&apos;s site, accept the invitation to its repository. If you volunteer,
+                    join our GitHub organization, because we give volunteers access by group. The{' '}
+                    <Link
+                      href="/site-owner/accept-invitation"
                       className="text-blue-600 underline hover:text-blue-800"
                     >
-                      FreeForCharity
-                    </a>{' '}
-                    organization by a maintainer.
+                      invitation walkthrough
+                    </Link>{' '}
+                    shows both.
                   </span>
                 </li>
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">2.</span>
                   <span>
-                    An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, or GitHub
-                    Copilot. Every one has a free tier that is enough to start; upgrade to a paid
-                    tier only if and when you hit usage limits.
+                    An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, GitHub
+                    Copilot, or Meta Muse. Check what the plan can do before you start. Claude needs
+                    Pro ($20 a month) to change a website, and ChatGPT needs Plus ($20 a month) for
+                    Codex in the cloud. Meta Muse connects to GitHub on its free plan, with a usage
+                    limit. GitHub Copilot has a free plan that works in an editor on your own
+                    computer, with limits. Google Antigravity has a free plan with a weekly limit.
                   </span>
                 </li>
               </ul>
@@ -563,10 +614,10 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-indigo-600 mr-2 font-bold">+</span>
                   <span>
-                    <strong>Git</strong>, <strong>Node.js 20+</strong>, and <strong>pnpm 9</strong>{' '}
-                    (our repos pin pnpm 9 via{' '}
-                    <code className="bg-gray-200 px-1 rounded">package.json</code>). Your AI can
-                    install these for you.
+                    <strong>Git</strong>, <strong>Node.js 24 or newer</strong>, and{' '}
+                    <strong>pnpm</strong>, in the version each repo&apos;s{' '}
+                    <code className="bg-gray-200 px-1 rounded">package.json</code> names. Your AI
+                    can install these for you.
                   </span>
                 </li>
                 <li className="flex items-start">
@@ -594,8 +645,8 @@ export default function DeveloperEnvironmentSetupPage() {
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            MCP (Model Context Protocol) servers are small connectors that all four AI agents
-            understand. At a minimum, enable <strong>GitHub</strong>. Add{' '}
+            MCP (Model Context Protocol) servers are small connectors that all five AI agents can
+            use. At a minimum, connect GitHub, in the way your guide shows. Add{' '}
             <strong>Playwright</strong> once you are working in an IDE and running browser tests. In
             most apps these come as ready-made plugins or connectors — you rarely install anything
             by hand; just ask your agent to enable what it needs.
@@ -619,10 +670,11 @@ export default function DeveloperEnvironmentSetupPage() {
                 <tr>
                   <td className="p-3 border border-gray-200 font-medium">GitHub</td>
                   <td className="p-3 border border-gray-200">
-                    Read and create issues, open pull requests, review CI status, and merge
+                    Read and create issues, open pull requests, and review CI status. A person
+                    merges, never the agent
                   </td>
                   <td className="p-3 border border-gray-200 text-red-700 font-semibold">
-                    Required (all paths)
+                    If your guide asks for it
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -708,7 +760,7 @@ export default function DeveloperEnvironmentSetupPage() {
               </h3>
               <p className="text-sm text-gray-700">
                 The agent creates a branch and makes the change — on a beginner path, directly
-                through the GitHub MCP server.
+                through its GitHub connection.
               </p>
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
@@ -725,8 +777,9 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-blue-600 mr-1">4.</span>Review &amp; merge
               </h3>
               <p className="text-sm text-gray-700">
-                You review the diff, the agent fixes any CI failures, and the change merges once
-                checks pass.
+                You read the change, and the agent fixes any CI failures. Once the checks pass, you
+                merge it on your own charity&apos;s site. On any other site, one of our approvers
+                does.
               </p>
             </div>
           </div>
@@ -740,21 +793,25 @@ export default function DeveloperEnvironmentSetupPage() {
 
           <div className="mt-6 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm mb-2">
-              <strong>Find your first task.</strong> New here? Pick something small and well-scoped
-              to start. Browse open issues labeled{' '}
+              <strong>Find your first task.</strong> Start on our practice site. Browse its open
+              issues labeled{' '}
               <a
-                href="https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues"
+                href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-800 underline font-medium"
               >
                 good first issue
-              </a>{' '}
-              across FFC, or ask your agent:
+              </a>
+              , or ask your agent:
             </p>
             <p className="font-mono text-xs text-blue-900 bg-white/60 rounded p-3">
-              &ldquo;List the open issues labeled &lsquo;good first issue&rsquo; in the
-              FreeForCharity organization and help me pick one I can finish, then start it.&rdquo;
+              &ldquo;List the open &lsquo;good first issue&rsquo; tasks on
+              FreeForCharity/FFC-EX-makeacalendarinvite.org that nobody has claimed. Help me pick
+              one. Before we start, write the comment I will post to claim it, in exactly this form:
+              CLAIM: my GitHub name with your name (the AI agent), then the date and time in UTC. I
+              am a volunteer and I can&apos;t push to that repository, so work in my own
+              fork.&rdquo;
             </p>
           </div>
         </section>
@@ -784,6 +841,15 @@ export default function DeveloperEnvironmentSetupPage() {
               </li>
               <li>
                 <Link
+                  href="/guides/meta-muse"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  Meta Muse
+                </Link>
+                <span className="text-gray-500"> &mdash; beginner, free</span>
+              </li>
+              <li>
+                <Link
                   href="/developer-environment-setup/vscode"
                   className="text-blue-600 underline hover:text-blue-800"
                 >
@@ -804,7 +870,7 @@ export default function DeveloperEnvironmentSetupPage() {
             <ul className="space-y-2 text-sm text-gray-700">
               <li>
                 <Link href="/tech-stack" className="text-blue-600 underline hover:text-blue-800">
-                  FFC Tech Stack
+                  How FFC runs its own systems
                 </Link>
                 <span className="text-gray-500"> &mdash; what powers every FFC site</span>
               </li>

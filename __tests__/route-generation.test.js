@@ -369,6 +369,69 @@ describe('Route Generation Tests', () => {
     })
   })
 
+  describe('Meta Muse Guide Page', () => {
+    const pagePath = path.join(outDir, 'guides', 'meta-muse', 'index.html')
+
+    it('generates index.html with a self-canonical URL', () => {
+      expect(fs.existsSync(pagePath)).toBe(true)
+      const content = fs.readFileSync(pagePath, 'utf-8')
+      expect(content).toContain(
+        '<link rel="canonical" href="https://ffcadmin.org/guides/meta-muse/"/>'
+      )
+    })
+
+    it('says whose product Muse is and carries no referral link', () => {
+      const content = fs.readFileSync(pagePath, 'utf-8')
+      expect(content).toContain('product, not ours')
+      expect(content).not.toMatch(/muse\.ai\/join/)
+      // Minified markup can split text, so check the two rules readers must see.
+      // Only volunteers join the organization; site managers accept one invitation.
+      expect(content).toContain('accept one invitation')
+      expect(content).toContain('You volunteer with us:')
+      expect(content).toContain('Before you sign up')
+    })
+
+    it('opens Muse to volunteers, here and on the pilot page', () => {
+      const guide = fs.readFileSync(pagePath, 'utf-8')
+      expect(guide).toContain('id="first-change"')
+      expect(guide).toContain('id="first-task"')
+      const pilot = fs.readFileSync(
+        path.join(outDir, 'bring-your-own-agent', 'index.html'),
+        'utf-8'
+      )
+      const agents = ['Claude', 'Codex', 'Gemini', 'Copilot', 'Meta Muse']
+      for (const agent of agents) expect(pilot).toContain(agent)
+      for (const page of [guide, pilot]) {
+        expect(page).not.toMatch(/Muse isn.t in this pilot|leaves Muse out|cleared yet/)
+      }
+    })
+  })
+
+  describe('Site Owner Google Antigravity Free-Plan Page', () => {
+    const pagePath = path.join(outDir, 'guides', 'google-antigravity', 'index.html')
+
+    it('should generate index.html with a self-canonical URL', () => {
+      expect(fs.existsSync(pagePath)).toBe(true)
+      if (fs.existsSync(pagePath)) {
+        const content = fs.readFileSync(pagePath, 'utf-8')
+        expect(content).toContain(
+          '<link rel="canonical" href="https://ffcadmin.org/guides/google-antigravity/"/>'
+        )
+      }
+    })
+
+    it('says it is free, and what we have not tested on a phone', () => {
+      if (fs.existsSync(pagePath)) {
+        const content = fs.readFileSync(pagePath, 'utf-8')
+        expect(content).toMatch(/100% free/i)
+        expect(content).toMatch(/phone app/i)
+        expect(content).toMatch(/tested/i)
+        expect(content).toMatch(/Claude/i)
+        expect(content).toMatch(/ChatGPT/i)
+      }
+    })
+  })
+
   describe('Roadmap & Intake-Help Route Generation', () => {
     const roadmapRoutes = ['roadmap', 'roadmap/submit', 'roadmap/sponsor', 'roadmap/methodology']
     // /intake-help/ is retired: each URL is a noindex redirect page to the

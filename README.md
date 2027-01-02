@@ -51,7 +51,7 @@ This repository contains the administrative portal for Free For Charity, built w
 
 **For Understanding the Project:**
 
-- 📖 [Technology Stack](https://ffcadmin.org/tech-stack) - Complete infrastructure documentation
+- 📖 [How FFC runs its own systems](https://ffcadmin.org/tech-stack) - Complete infrastructure documentation
 - 🎨 [Responsive Design](RESPONSIVE_DESIGN.md) - Mobile, tablet, and desktop support
 - ✅ [Test Cases](TEST_CASES.md) - Testing strategy and coverage
 
@@ -555,7 +555,7 @@ If you're new to this project:
 
 1. **Start Here:** Read this README to understand the project structure
 2. **Explore the Site:** Visit [ffcadmin.org](https://ffcadmin.org) to see the live portal
-3. **Review Tech Stack:** Read the [Technology Stack page](https://ffcadmin.org/tech-stack) for infrastructure details
+3. **Review our systems:** Read [How FFC runs its own systems](https://ffcadmin.org/tech-stack) for infrastructure details
 4. **Set Up Development:** Follow [DEPLOYMENT.md](DEPLOYMENT.md) for local development setup
 5. **Understand Standards:** Review [CODE_QUALITY.md](CODE_QUALITY.md) before contributing
 6. **Browse All Docs:** Visit the [Documentation Center](https://ffcadmin.org/documentation) for complete documentation

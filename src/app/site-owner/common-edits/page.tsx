@@ -24,6 +24,13 @@ interface QuickEdit {
 
 const quickEdits: QuickEdit[] = [
   {
+    title: 'Undo a change that went live',
+    blurb: 'Every past version is saved, so you can go back.',
+    prompt:
+      'find the last pull request that was merged and tell me what it changed. If I say yes, make a change that undoes exactly that one and nothing else.',
+    caution: 'Your live site changes back only when you merge the new pull request.',
+  },
+  {
     title: 'Update contact info',
     blurb: 'Phone number, email address, or mailing address.',
     prompt:
@@ -123,14 +130,22 @@ export default function CommonEditsCookbookPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* How to use */}
         <div className="bg-teal-50 border-l-4 border-teal-500 p-5 rounded mb-8 text-sm text-teal-900">
-          <strong>How to use a prompt:</strong> copy it, replace anything in{' '}
-          <strong>&lt;angle brackets&gt;</strong> with your details, and paste it to your assistant.
-          Every prompt assumes the assistant is already connected to your repository (set up on the{' '}
+          <strong>How to use a prompt:</strong> your repository is{' '}
+          <strong>FreeForCharity/FFC-EX-</strong> followed by your website&apos;s address. Copy the
+          prompt, replace anything in <strong>&lt;angle brackets&gt;</strong> with your details, and
+          paste it to your assistant. Every prompt assumes the assistant is already connected to
+          your repository (set up on the{' '}
           <Link href="/site-owner" className="underline font-medium">
             main Site Owner page
           </Link>
-          ). When in doubt, add: “follow the conventions in the repository&apos;s{' '}
-          <code>AGENTS.md</code>, and use FreeForCharity/FFC-IN-ffcadmin.org as an example.”
+          ). When in doubt, add: &ldquo;follow the conventions in the repository&apos;s{' '}
+          <code>AGENTS.md</code>, and use FreeForCharity/FFC-IN-ffcadmin.org as an example.&rdquo;
+          Using{' '}
+          <Link href="/guides/google-antigravity" className="underline font-medium">
+            Google Antigravity on the $0 free plan
+          </Link>
+          ? Start a fresh conversation for each edit and ask it to let GitHub Actions run the build
+          checks instead of running them locally, so your weekly quota lasts.
         </div>
 
         {/* Quick edits */}
@@ -154,9 +169,9 @@ export default function CommonEditsCookbookPage() {
                 <p className="text-sm text-gray-600 mt-0.5">{edit.blurb}</p>
                 <PromptBox accent="emerald" label="Paste this — fill in the blanks">
                   &ldquo;In my charity&apos;s website repository{' '}
-                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Show me what
-                  changed before publishing, and once I approve and the checks pass, publish
-                  it.&rdquo;
+                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Show me what you
+                  changed. When I say yes, open a pull request and give me the link. Don&apos;t
+                  merge it.&rdquo;
                 </PromptBox>
                 {edit.link && (
                   <p className="mt-3 text-sm">
@@ -216,8 +231,8 @@ export default function CommonEditsCookbookPage() {
               just add this as the newest post. Follow the repository&apos;s <code>
                 AGENTS.md
               </code>{' '}
-              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Show me the result before
-              publishing.&rdquo;
+              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Show me the result. When I
+              say yes, open a pull request and give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
 
@@ -234,7 +249,8 @@ export default function CommonEditsCookbookPage() {
               <strong>&lt;paste newsletter text&gt;</strong>&rsquo;. If there&apos;s no newsletter
               section yet, create one that matches the site&apos;s style and link to it from the
               main page; otherwise add this as the newest issue and keep past issues listed. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result before publishing.&rdquo;
+              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
+              give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
 
@@ -266,9 +282,52 @@ export default function CommonEditsCookbookPage() {
               &rsquo;. If there&apos;s no minutes section yet, create one that matches the
               site&apos;s style and link to it; otherwise add this as the newest entry and keep
               prior minutes listed by date. Remember this will be publicly visible. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result before publishing.&rdquo;
+              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
+              give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
+        </section>
+
+        {/* Add something new */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Add something new</h2>
+          <p className="text-gray-600 mb-4">
+            Each of these has a short guide: set up the tool, then copy one request to your
+            assistant.
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            {[
+              { href: '/guides/email-form', label: 'A contact form that uses email' },
+              { href: '/guides/google-forms', label: 'A Google Form' },
+              { href: '/guides/microsoft-forms', label: 'A Microsoft Form' },
+              { href: '/guides/google-calendar', label: 'An events calendar' },
+              { href: '/guides/appointments', label: 'A button to book a time' },
+              { href: '/guides/video-and-maps', label: 'A video or a map' },
+              { href: '/guides/volunteer-shifts', label: 'Volunteer shifts' },
+              { href: '/guides/zeffy-organization', label: 'Donations and a mailing list' },
+              { href: '/guides/task-list', label: 'A shared task list' },
+            ].map((g) => (
+              <li key={g.href}>
+                <Link
+                  href={g.href}
+                  className="block rounded-lg border border-gray-200 bg-white p-4 font-semibold text-teal-700 hover:bg-teal-50"
+                >
+                  {g.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-700 mt-4">
+            <strong>Did your assistant offer to build an app instead?</strong> Say no almost every
+            time. It is usually a shortcut that turns out badly, and a tool on our{' '}
+            <a
+              href="https://freeforcharity.org/techstack/"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              tech stack
+            </a>{' '}
+            almost always meets the need better.
+          </p>
         </section>
 
         {/* Footer nav */}
@@ -287,7 +346,34 @@ export default function CommonEditsCookbookPage() {
               >
                 Claude Desktop setup guide
               </Link>
-              <span className="text-gray-500"> &mdash; how the assistant connects to GitHub</span>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; desktop + mobile connection details (recommended)
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/meta-muse"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Meta Muse setup
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; free, on your phone or computer, with a usage limit
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/google-antigravity"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Google Antigravity setup (100% free plan)
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; another $0 option, with a personal Google account
+              </span>
             </li>
           </ul>
         </div>

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 import TrackPrerequisites from '@/components/TrackPrerequisites'
-import { FFC_SMS_DISPLAY, FFC_SMS_HREF } from '@/data/volunteer-signup'
+import { FFC_SMS_DISPLAY, FFC_SMS_HREF, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { VOLUNTEER_ROLES, getVolunteerRole, recruitingUrl } from '@/data/volunteer-roles'
 
 export function generateStaticParams() {
@@ -99,6 +99,28 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
                 </>
               )}
             </li>
+            {role.pathId && (
+              <li>
+                <strong>Join our GitHub organization.</strong> Sign up on our{' '}
+                <a
+                  href={VOLUNTEER_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+                </a>{' '}
+                with your GitHub username, if you haven&apos;t yet. Then{' '}
+                <Link
+                  href="/site-owner/accept-invitation#organization"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  accept the invitation
+                </Link>{' '}
+                GitHub emails you. Every volunteer does, even if you never edit a website, because
+                our shared task list is there.
+              </li>
+            )}
             <li>
               <strong>{role.pathId ? 'Work through the training.' : 'Learn how it counts.'}</strong>{' '}
               {role.pathId

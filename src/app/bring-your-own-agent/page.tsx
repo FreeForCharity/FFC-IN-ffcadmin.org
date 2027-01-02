@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { FIRST_GROUP_SENTENCE, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { CALENDAR_TRAINING_ACCESS, LADDER_STEPS } from '@/data/contributor-ladder'
 
 export const metadata: Metadata = {
@@ -130,12 +131,12 @@ const faqs = [
   {
     question: 'Do I need to know how to code?',
     answer:
-      'Not for every task. Some only ask you to look and report, such as comparing an old site with its new version. You do need a free GitHub account, and you have to be able to read and judge what your agent made.',
+      'Not for every task. Some only ask you to look and report, such as comparing an old site with its new version. You do need a free GitHub account that has joined our organization, and you have to be able to read and judge what your agent made.',
   },
   {
     question: 'Which AI agents can I use?',
     answer:
-      'Any agent whose own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change.',
+      'Claude, ChatGPT and Codex, Google Gemini in Antigravity, GitHub Copilot, Grok and Meta Muse are all welcome, on a free or a paid plan. You can bring another agent if its own terms allow it. Grok’s maker asks for a “Written with Grok” or “Created with Grok” label on text and pictures that visitors see, or you can have another agent make that part. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change.',
   },
   {
     question: 'I’m doing an internship course. Do I have to bring my own agent?',
@@ -204,9 +205,13 @@ export default function BringYourOwnAgentPage() {
         <div className="max-w-3xl mx-auto">
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
             Small charities need a website and someone to look after it, often with no money for
-            either. If you pay for an AI agent, you may have some of your plan to spare. Free For
-            Charity connects the two: you bring the agent, and we bring the tasks, the rules and a
-            person who checks the result.
+            either. If you pay for an AI agent, you may have some of your plan to spare. If you
+            don&apos;t,{' '}
+            <Link href="/guides/meta-muse#first-task" className={link}>
+              Meta Muse
+            </Link>{' '}
+            connects to GitHub on its free plan. Free For Charity connects the two: you bring the
+            agent, and we bring the tasks, the rules and a person who checks the result.
           </p>
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
             <strong>This is new.</strong> Our first pilot is planned for January 6 to February 3,
@@ -378,6 +383,23 @@ export default function BringYourOwnAgentPage() {
               covers both.
             </li>
             <li>
+              <strong>Join our GitHub organization.</strong> We give volunteers access by group, and
+              only members can be in one. Sign up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>{' '}
+              with your GitHub username, or ask on Wednesday. Then{' '}
+              <Link href="/site-owner/accept-invitation#organization" className={link}>
+                accept the invitation
+              </Link>{' '}
+              that GitHub emails you, signed in as that username. {FIRST_GROUP_SENTENCE}
+            </li>
+            <li>
               <strong>Read the rules.</strong> There is{' '}
               <ExternalLink href={`${RULES_REPO}/blob/main/CONTRIBUTING.md`}>
                 one page for you
@@ -391,18 +413,23 @@ export default function BringYourOwnAgentPage() {
             <li>
               <strong>Practice.</strong> Take a small{' '}
               <ExternalLink href={PRACTICE_ISSUES}>starter task</ExternalLink> on our practice site.
-              Read the{' '}
+              Only have a phone? Follow{' '}
+              <Link href="/guides/meta-muse#first-task" className={link}>
+                the first task in our Meta Muse guide
+              </Link>
+              . Pick a read-only task, because it needs no copy of the site. We haven&apos;t tested
+              making a copy on a phone yet. Read the{' '}
               <Link href="/training/web-developer" className={link}>
                 developer training guide
               </Link>
               . {CALENDAR_TRAINING_ACCESS}
             </li>
             <li>
-              <strong>Ask to join.</strong> Open a{' '}
+              <strong>Ask for real tasks.</strong> Open a{' '}
               <ExternalLink href={`${RULES_REPO}/issues/new?template=join.yml`}>
                 join request
-              </ExternalLink>
-              , then take real tasks.
+              </ExternalLink>{' '}
+              once an approver has merged your first change or accepted your report.
             </li>
           </ol>
         </div>

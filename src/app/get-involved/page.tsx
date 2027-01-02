@@ -3,6 +3,7 @@ import Link from 'next/link'
 import NonprofitCallout from '@/components/NonprofitCallout'
 import ExpectationsCallout from '@/components/ExpectationsCallout'
 import { VOLUNTEER_ROLES } from '@/data/volunteer-roles'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/get-involved/' },
@@ -21,30 +22,37 @@ const steps = [
   },
   {
     number: '2',
+    title: 'Sign Up and Join Our GitHub',
+    href: VOLUNTEER_FORM_URL,
+    description:
+      'Fill in our volunteer form with your GitHub username and the role you want, then accept the invitation GitHub emails you. Every volunteer joins our GitHub organization, even if you never edit a website, because our shared task list is there. It costs nothing.',
+  },
+  {
+    number: '3',
     title: 'Choose Your Track',
     href: '#choose-your-track',
     description: 'Pick a role that matches your skills and interests from the tracks below.',
   },
   {
-    number: '3',
+    number: '4',
     title: 'Learn While Contributing',
     href: '/training/',
     description:
       'Meet the prerequisites for your role, then learn alongside safe, scoped contributions. No full course is required before a first developer task.',
   },
   {
-    number: '4',
+    number: '5',
     title: 'Join the Contributor Ladder',
     href: '/contributor-ladder/',
     description:
       'Start as a Contributor, level up through the ladder, and grow into a Maintainer or Mentor.',
   },
   {
-    number: '5',
+    number: '6',
     title: 'Find Your First Task',
-    href: '/agentic-os/board/',
+    href: '/bring-your-own-agent/#start',
     description:
-      'Choose Good for volunteers on the work board and follow the task’s eligibility and claiming instructions. Your work helps real nonprofits.',
+      'For website work, start with a small task on our practice site. After your first task there, ask to be cleared for more tasks. Once we clear you, choose Good for volunteers on the work board.',
   },
 ]
 
@@ -86,12 +94,12 @@ export default function GetInvolved() {
             >
               Join Wednesday AI Volunteer Office Hours
             </a>
-            <Link
-              href="/agentic-os/board/"
+            <a
+              href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
               className="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all"
             >
-              Find Volunteer Tasks
-            </Link>
+              Find a First Task
+            </a>
           </div>
           <p className="mt-4 text-sm text-blue-100">
             Free For Charity.org AI Volunteer Office Hours: Wednesdays, 7:30–8:30 PM Eastern. Come
@@ -226,7 +234,7 @@ export default function GetInvolved() {
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">How It Works</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {steps.map((step) => (
               <div key={step.number} className="text-center">
                 <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
@@ -322,8 +330,15 @@ export default function GetInvolved() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Not sure where to start?</h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
-              Maintainer. Already have development skills? Jump into the Conversion Guide to start
-              building charity websites. Find eligible volunteer tasks on the{' '}
+              Maintainer. Every volunteer joins our GitHub organization. For website work, start
+              with a small task on our practice site. After your first task there,{' '}
+              <a
+                href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml"
+                className="text-blue-700 underline hover:text-blue-900"
+              >
+                ask to be cleared for more tasks
+              </a>
+              . Once we clear you, find more on the{' '}
               <Link
                 href="/agentic-os/board/"
                 className="text-blue-700 underline hover:text-blue-900"
@@ -356,7 +371,7 @@ export default function GetInvolved() {
                 href="/tech-stack"
                 className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm"
               >
-                View Tech Stack
+                How FFC Runs Its Systems
               </Link>
               <Link
                 href="/documentation"

@@ -38,12 +38,11 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
     reason: 'Old order — the domain is set up last, after website validation.',
   },
   // Support routing aligned with WHMCS (2026-11-13): help goes through a
-  // client-area ticket, urgent through a text or call to Clarke.
-  {
-    pattern: /support@freeforcharity\.org/i,
-    reason:
-      'The support@ mailbox is not connected to WHMCS tickets; route to a client-area ticket.',
-  },
+  // client-area ticket, urgent through a text or call to Clarke. support@ was
+  // banned here because it opened no ticket. It does now: mail to it opened
+  // tickets in December 2026, and Clarke put it beside the client area on
+  // 2027-01-02. Use WEBSITE_HELP or TICKET_HELP from
+  // src/data/charity-messaging.ts.
   {
     pattern: /private coordination channel/i,
     reason: 'Undefined channel — use a client-area ticket, or text/call Clarke when urgent.',
@@ -51,6 +50,20 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
   {
     pattern: /answered within 48 hours/i,
     reason: 'Old escalation window — use SUPPORT_ESCALATION from src/data/charity-messaging.ts.',
+  },
+  {
+    pattern:
+      /everyone (who works on our sites )?joins (our|the) (GitHub )?organization|accept (both|two) (GitHub )?invitations/i,
+    reason:
+      'Only volunteers join the GitHub organization. Someone who manages only their own site accepts one invitation, to its repository — use the GitHubAccess component.',
+  },
+  {
+    pattern: /validated through \*\*TechSoup|TechSoup\*{0,2} \(QuickBooks, Microsoft/i,
+    reason: 'TechSoup stopped checking charities for Microsoft in August 2025 — Goodstack does it.',
+  },
+  {
+    pattern: /Claim Microsoft 365 Business Premium/i,
+    reason: 'The free Premium grant ended in 2025 — the free nonprofit plan is Business Basic.',
   },
   {
     pattern: /triage within 5 business days/i,

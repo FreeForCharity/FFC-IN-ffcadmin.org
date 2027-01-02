@@ -1,31 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { FIRST_GROUP_SENTENCE, VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = {
-  title: 'Accept Your GitHub Repository Invitation',
+  title: 'Accept Your GitHub Invitation',
   description:
-    'The exact, every-click walkthrough for accepting the GitHub invitation to your charity’s website repository: what the email looks like, who it’s from, where to find it if it’s not in your inbox, and the two other ways to accept it if the email never arrives.',
+    'The exact, every-click walkthrough for accepting your GitHub invitation, to your charity’s website repository or to our organization if you volunteer: what the email looks like, who it’s from, where to find it if it’s not in your inbox, and the two other ways to accept it if the email never arrives.',
   keywords:
-    'accept GitHub invitation, GitHub repository invite, collaborate invitation, github.com/notifications, accept invite GitHub charity, FreeForCharity onboarding',
+    'accept GitHub invitation, join GitHub organization, GitHub invitation 404, GitHub repository invite, collaborate invitation, github.com/notifications, accept invite GitHub charity, FreeForCharity onboarding',
   alternates: { canonical: 'https://ffcadmin.org/site-owner/accept-invitation/' },
 }
 
 // The repo name is always FFC-EX- + the domain, inside the FreeForCharity org.
 const repoForDomain = (domain: string) => `FreeForCharity/FFC-EX-${domain}`
 
-// A real, live FFC charity site used as the running example so the repo name is
-// recognizable and clickable.
-const EXAMPLE_DOMAIN = 'mitchellnchistory.org'
+// Our practice site is the running example, so no charity is singled out.
+const EXAMPLE_DOMAIN = 'makeacalendarinvite.org'
 const EXAMPLE_REPO = repoForDomain(EXAMPLE_DOMAIN)
-
-// Three deliberately different kinds of charity, to show the same pattern holds.
-// Repos are derived from the domain so they can never drift out of sync.
-const PATTERN_EXAMPLES = [
-  { kind: 'History museum', domain: EXAMPLE_DOMAIN },
-  { kind: 'Veterans post', domain: 'americanlegionpost64.org' },
-  { kind: 'Environmental nonprofit', domain: 'savewatersaveplanet.org' },
-]
 
 /** A faithful, illustration-only reproduction of the GitHub invitation email. */
 function EmailMock() {
@@ -71,8 +63,8 @@ function EmailMock() {
         </div>
       </div>
       <figcaption className="text-center text-xs text-gray-400 mt-2">
-        Real example: the Mitchell County NC history museum at <strong>{EXAMPLE_DOMAIN}</strong>.
-        Yours will show your charity&apos;s own domain.
+        This one is for our practice site, <strong>{EXAMPLE_DOMAIN}</strong>. Yours will show your
+        charity&apos;s own domain.
       </figcaption>
     </figure>
   )
@@ -153,7 +145,7 @@ export default function AcceptInvitationPage() {
         items={[
           { label: 'Home', href: '/' },
           { label: 'Edit My Charity Website', href: '/site-owner' },
-          { label: 'Accept your repository invitation' },
+          { label: 'Accept your GitHub invitation' },
         ]}
       />
 
@@ -164,14 +156,13 @@ export default function AcceptInvitationPage() {
             <span className="text-5xl" aria-hidden="true">
               📨
             </span>
-            <h1 className="text-3xl md:text-4xl font-bold">Accept your repository invitation</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">Accept your GitHub invitation</h1>
           </div>
           <p className="text-white/90">
             This is the step that trips everyone up, so we&apos;re going to be extremely precise.
-            After you send FFC your GitHub username, we send you an invitation to your
-            charity&apos;s repository. You have to accept it once before you can edit anything. Here
-            is exactly what it looks like, who it&apos;s from, and three different ways to accept
-            it.
+            After you send FFC your GitHub username, GitHub sends you an invitation. You have to
+            accept it once before you can start. Here is exactly what it looks like, who it&apos;s
+            from, and how to accept it.
           </p>
         </div>
       </div>
@@ -179,7 +170,7 @@ export default function AcceptInvitationPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         {/* Where you are */}
         <p className="text-sm text-gray-500">
-          You are on <strong className="text-gray-700">step 4</strong> of the{' '}
+          Site managers, you are on <strong className="text-gray-700">step 4</strong> of the{' '}
           <Link href="/site-owner" className="text-teal-700 underline hover:text-teal-900">
             complete site-owner path
           </Link>
@@ -188,80 +179,30 @@ export default function AcceptInvitationPage() {
           assistant.
         </p>
 
-        {/* The big idea */}
-        <section className="bg-blue-50 border-l-4 border-blue-500 rounded p-5">
-          <h2 className="text-base font-bold text-blue-900 mb-2">
-            The one thing to understand first
-          </h2>
-          <p className="text-sm text-blue-900/90 mb-2">
-            The same invitation shows up in more than one place, and you only need to use{' '}
-            <em>one</em> of them to accept:
-          </p>
-          <ul className="text-sm text-blue-900/90 list-disc pl-5 space-y-1">
-            <li>An email from GitHub, and</li>
+        {/* Two paths */}
+        <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-bold text-gray-900 mb-2">Which invitation is yours?</h2>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700">
             <li>
-              Your GitHub notifications at{' '}
-              <a
-                href="https://github.com/notifications"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-              >
-                github.com/notifications
-              </a>{' '}
-              when you&apos;re signed in.
+              <strong>You manage only your own charity&apos;s site:</strong> accept the invitation
+              to{' '}
+              <a href="#repository" className="text-teal-700 underline hover:text-teal-900">
+                your website&apos;s repository
+              </a>
+              . You don&apos;t need to join our organization. Joining is optional, and it may help
+              if Claude on the web or a phone says GitHub refused it. If that invitation comes too,
+              you can accept it or leave it.
+            </li>
+            <li>
+              <strong>You volunteer with us, on websites or anything else:</strong>{' '}
+              <a href="#organization" className="text-teal-700 underline hover:text-teal-900">
+                join our organization
+              </a>
+              . If you also manage a site and get an invitation to its repository, accept that too.
+              If you are already a member, none may come, so text Clarke and ask whether you have
+              access.
             </li>
           </ul>
-          <p className="text-sm text-blue-900/90 mt-2">
-            There&apos;s also a direct accept link for your repository (Route&nbsp;C) that always
-            works. If a place looks empty, it&apos;s almost always because you&apos;re signed in as
-            the wrong account — check that first, below.
-          </p>
-        </section>
-
-        {/* The naming pattern, shown with real charities */}
-        <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">
-            What your repository is called (the pattern)
-          </h2>
-          <p className="text-sm text-gray-700 mb-4">
-            Every FFC charity site lives in a repository named{' '}
-            <span className="font-mono">FFC-EX-</span>
-            <em>your-domain</em> inside the <strong>FreeForCharity</strong> organization. Once you
-            know your charity&apos;s website address, you know your repository address. These are
-            three real, live FFC charities — open any one to see a finished site and the repository
-            behind it:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {PATTERN_EXAMPLES.map((ex) => (
-              <div key={ex.domain} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">
-                  {ex.kind}
-                </p>
-                <a
-                  href={`https://${ex.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-sm font-semibold text-blue-600 hover:underline break-all"
-                >
-                  {ex.domain}
-                </a>
-                <a
-                  href={`https://github.com/${repoForDomain(ex.domain)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 block text-xs font-mono text-indigo-600 hover:underline break-all"
-                >
-                  github.com/{repoForDomain(ex.domain)}
-                </a>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-gray-500 mt-3">
-            See how each repository name is just <span className="font-mono">FFC-EX-</span> followed
-            by that charity&apos;s domain? Yours follows the same rule. (These are real examples —
-            you&apos;ll only ever be invited to your own.)
-          </p>
         </section>
 
         {/* Step 0: right account */}
@@ -293,8 +234,136 @@ export default function AcceptInvitationPage() {
           </p>
         </section>
 
+        {/* Volunteers: the organization */}
+        <section
+          id="organization"
+          className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 scroll-mt-20"
+        >
+          <h2 className="text-lg font-bold text-gray-900 mb-2">
+            Volunteers: join our organization
+          </h2>
+          <p className="text-sm text-gray-700 mb-3">
+            Every volunteer joins, even if you never edit a website, because our shared task list is
+            there. We also give volunteers access by group, and GitHub only lets members into a
+            group. {FIRST_GROUP_SENTENCE} It costs nothing.
+          </p>
+          <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
+            <li>
+              Sign in to GitHub with the username you gave us. Do this before you open the
+              invitation.
+            </li>
+            <li>
+              Open GitHub&apos;s email that invites you to join <strong>FreeForCharity</strong>, or
+              go straight to{' '}
+              <a
+                href="https://github.com/orgs/FreeForCharity/invitation"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-teal-700 underline hover:text-teal-900 break-all"
+              >
+                github.com/orgs/FreeForCharity/invitation
+              </a>
+              .
+            </li>
+            <li>
+              Press the button to join. If you see a 404 page instead, you are signed out, signed in
+              to another account, or the invitation has ended. Check the account first.
+            </li>
+          </ol>
+          <p className="text-sm text-gray-700 mt-3">
+            Haven&apos;t signed up yet? Use our{' '}
+            <a
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+            </a>
+            , and give us your GitHub username there. The invitation lasts 7 days. If you signed up
+            and yours has ended or never came, text Clarke at{' '}
+            <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
+              (520)&nbsp;222-8104
+            </a>{' '}
+            with your GitHub username. Then go on with{' '}
+            <Link
+              href="/bring-your-own-agent#start"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              Bring Your Own Agent
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* The big idea */}
+        <section
+          id="repository"
+          className="bg-blue-50 border-l-4 border-blue-500 rounded p-5 scroll-mt-20"
+        >
+          <h2 className="text-base font-bold text-blue-900 mb-2">Site managers: your repository</h2>
+          <p className="text-sm text-blue-900/90 mb-2">
+            The same invitation shows up in more than one place, and you only need to use{' '}
+            <em>one</em> of them to accept:
+          </p>
+          <ul className="text-sm text-blue-900/90 list-disc pl-5 space-y-1">
+            <li>An email from GitHub, and</li>
+            <li>
+              Your GitHub notifications at{' '}
+              <a
+                href="https://github.com/notifications"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                github.com/notifications
+              </a>{' '}
+              when you&apos;re signed in.
+            </li>
+          </ul>
+          <p className="text-sm text-blue-900/90 mt-2">
+            There&apos;s also a direct accept link for your repository (Route&nbsp;C) that works
+            until the invitation ends, after 7 days. If a place looks empty, it&apos;s almost always
+            because you&apos;re signed in as the wrong account — check that first, above.
+          </p>
+        </section>
+
+        {/* The naming pattern, shown with our practice site */}
+        <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-bold text-gray-900 mb-1">
+            What your repository is called (the pattern)
+          </h2>
+          <p className="text-sm text-gray-700 mb-4">
+            Every FFC charity site lives in a repository named{' '}
+            <span className="font-mono">FFC-EX-</span>
+            <em>your-domain</em> inside the <strong>FreeForCharity</strong> organization. Once you
+            know your charity&apos;s website address, you know your repository address. For example,
+            our practice site is at{' '}
+            <a
+              href={`https://${EXAMPLE_DOMAIN}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              {EXAMPLE_DOMAIN}
+            </a>
+            , so its repository is{' '}
+            <a
+              href={`https://github.com/${EXAMPLE_REPO}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline hover:text-teal-900 break-all"
+            >
+              github.com/{EXAMPLE_REPO}
+            </a>
+            . Yours follows the same rule.
+          </p>
+        </section>
+
         {/* Routes */}
-        <h2 className="text-2xl font-bold text-gray-900">Three ways to accept — pick any one</h2>
+        <h2 className="text-2xl font-bold text-gray-900">
+          Three ways to accept your repository — pick any one
+        </h2>
 
         <Route
           letter="A"
@@ -368,9 +437,9 @@ export default function AcceptInvitationPage() {
           subtitle="The surest way — a link that goes straight to the accept button"
         >
           <p className="text-sm text-gray-700 mb-2">
-            FFC will give you your repository&apos;s web address. Signed in, open it with{' '}
-            <strong>/invitations</strong> on the end — this goes straight to the accept button
-            (yours will have your charity&apos;s name):
+            Signed in to GitHub, open your repository&apos;s address with{' '}
+            <strong>/invitations</strong> on the end. It goes straight to the accept button. Put
+            your own website&apos;s address in place of {EXAMPLE_DOMAIN}:
           </p>
           <p className="text-sm font-mono bg-gray-100 rounded p-2 mb-3 break-all">
             https://github.com/{EXAMPLE_REPO}/invitations
@@ -391,8 +460,8 @@ export default function AcceptInvitationPage() {
           <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
             (520)&nbsp;222-8104
           </a>{' '}
-          and say you&apos;re ready to accept your repository invitation. He can re-send it and stay
-          on the phone while you click <strong>Accept</strong>.
+          and say you&apos;re ready to accept your repository invitation. Clarke can send it again
+          and stay on the phone while you click <strong>Accept</strong>.
         </div>
 
         {/* What success looks like */}
@@ -417,33 +486,45 @@ export default function AcceptInvitationPage() {
                 &ldquo;This invitation has expired&rdquo; or the link does nothing
               </dt>
               <dd className="text-gray-700">
-                Invitations expire after 7 days. Text Clarke at (520)&nbsp;222-8104 and ask him to
-                re-send the invitation to your GitHub username — it arrives again within minutes.
+                Invitations expire after 7 days. Text Clarke at (520)&nbsp;222-8104 and ask for a
+                new invitation to your GitHub username — it arrives again within minutes.
+              </dd>
+            </div>
+            <div className="border-l-4 border-gray-200 pl-4">
+              <dt className="font-bold text-gray-900">
+                I&apos;m in your organization, and no repository invitation came
+              </dt>
+              <dd className="text-gray-700">
+                GitHub gives members access straight away and sends nothing. Seeing your
+                website&apos;s files doesn&apos;t prove it, because anyone can see them. Text Clarke
+                and ask whether you already have access.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">I clicked Decline by accident</dt>
               <dd className="text-gray-700">
                 No problem and nothing is broken — the invitation just needs to be sent again. Text
-                Clarke and he&apos;ll re-send it.
+                Clarke to ask for a new one.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">
-                The repository page says &ldquo;404&rdquo; / &ldquo;not found&rdquo;
+                The invitation page says &ldquo;404&rdquo; / &ldquo;not found&rdquo;
               </dt>
               <dd className="text-gray-700">
                 That almost always means you&apos;re signed out or signed in as the wrong account
-                (the repo is private until you accept). Re-check the top-right profile picture, then
-                reload the page.
+                (the invitation shows only to you), or the invitation has ended. Check the top-right
+                profile picture, then reload the page. If the account is right, text Clarke for a
+                new one.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">I never gave FFC my username</dt>
               <dd className="text-gray-700">
-                That&apos;s step 3 — no invitation can be sent until you do. Text Clarke your{' '}
-                <strong>GitHub username</strong> (the name under your top-right profile picture) and
-                your charity&apos;s name, and the invite will follow.
+                That&apos;s step 3 — no invitation can be sent until you do. If you volunteer, sign
+                up on the volunteer form above. If you manage a charity&apos;s site, text Clarke
+                your <strong>GitHub username</strong> (the name under your top-right profile
+                picture) and your charity&apos;s name, and the invite will follow.
               </dd>
             </div>
           </dl>
@@ -459,7 +540,7 @@ export default function AcceptInvitationPage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/site-owner#before-you-start"
+              href="/site-owner#set-up-assistant"
               className="inline-flex items-center justify-center px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm"
             >
               Next: set up your assistant →

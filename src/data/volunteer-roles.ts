@@ -164,7 +164,7 @@ export const VOLUNTEER_ROLES: VolunteerRole[] = [
       'Contribute in any FFC role (dev, admin, design, analytics)',
       'Track qualifying volunteer hours (self-report + board attestation)',
       'Work toward MOVSM eligibility',
-      'Get started by texting FFC to find your fit',
+      'Sign up on our volunteer form and choose Military Volunteer (MOVSM)',
     ],
     startHref: '/movsm',
     startLabel: 'Learn about the MOVSM',

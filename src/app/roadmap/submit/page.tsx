@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { SUPPORT_LINE } from '@/data/charity-messaging'
+import { SUPPORT_LINE, WEBSITE_HELP } from '@/data/charity-messaging'
 
 export const metadata: Metadata = {
   title: 'Submit a Request',
   description:
-    'Apply for Free For Charity service, request an additional service for your existing FFC charity, or raise a question or escalation. FFC reviews new requests, usually within a few days.',
+    'Apply for Free For Charity service, find out how to change your charity’s website, request another service, or ask a question. FFC reviews new requests, usually within a few days.',
   keywords:
-    'apply Free For Charity, charity application, FFC intake, request nonprofit website, charity escalation',
+    'apply Free For Charity, charity application, FFC intake, request nonprofit website, change charity website',
   alternates: { canonical: 'https://ffcadmin.org/roadmap/submit/' },
 }
 
@@ -35,17 +35,24 @@ const cards: PathCard[] = [
     external: true,
   },
   {
-    title: 'I’m an existing FFC charity',
-    body: 'Application approved and ready for your website build or the next service tier? GitHub issues are FFC’s website-provisioning work orders — open one so we can score readiness and route it to a sponsoring admin.',
+    title: 'I want to change my charity’s website',
+    body: WEBSITE_HELP,
+    href: '/site-owner/common-edits/',
+    cta: 'Make a change yourself',
+    external: false,
+  },
+  {
+    title: 'I’m ready for the next service',
+    body: 'Application approved, and ready for your website to be built or for another service? Open an intake issue, and we score your readiness and pass it to a sponsoring admin. Don’t use it to change a website you already have.',
     href: INTAKE_ISSUE_URL,
     cta: 'Open an intake issue',
     external: true,
   },
   {
-    title: 'I have a question or escalation',
-    body: 'A community member, sponsoring admin, or charity with a concern? Use the public escalation form. Never include sensitive or security details in a public issue.',
+    title: 'I have another question or concern',
+    body: 'If we support your charity, open a ticket in your client area or email support@freeforcharity.org instead, which keeps it private. Community members and sponsoring admins can use the public form. Never put sensitive or security details in it.',
     href: ESCALATION_ISSUE_URL,
-    cta: 'File an escalation',
+    cta: 'Open the public form',
     external: true,
   },
 ]
@@ -72,7 +79,7 @@ export default function SubmitPage() {
       </div>
 
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {cards.map((card) => (
             <div
               key={card.title}

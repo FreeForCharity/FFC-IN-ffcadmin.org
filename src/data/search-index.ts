@@ -84,11 +84,20 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'site owner edit manage my site charity website',
   },
   {
-    title: 'Accept your site invitation',
-    description: 'Set up access to manage your charity website.',
+    title: 'Accept your GitHub invitation',
+    description:
+      'Get access to your charity website, or join our GitHub organization as a volunteer.',
     href: '/site-owner/accept-invitation',
     category: 'Site owners',
-    keywords: 'invitation invite access onboarding github',
+    keywords: 'invitation invite access onboarding github organization join member 404',
+  },
+  {
+    title: 'Google Antigravity for charity site owners (Free Plan)',
+    description:
+      'Set up Google Antigravity on the $0 Free Plan to manage your charity website from your computer.',
+    href: '/guides/google-antigravity',
+    category: 'Site owners',
+    keywords: 'google antigravity free plan charity site owner desktop gemini neon zero cost',
   },
   {
     title: 'Common site edits',
@@ -104,6 +113,14 @@ const STANDALONE_PAGES: SearchDoc[] = [
     href: '/developer-environment-setup/claude-desktop',
     category: 'Resources',
     keywords: 'claude desktop ai assistant setup environment',
+  },
+  {
+    title: 'Meta Muse guide',
+    description:
+      'Set up Meta’s free AI agent, connect it to GitHub, and ask for a first change to a charity website.',
+    href: '/guides/meta-muse',
+    category: 'Resources',
+    keywords: 'meta muse facebook ai agent free plan github browser volunteer',
   },
   {
     title: 'Codex setup',

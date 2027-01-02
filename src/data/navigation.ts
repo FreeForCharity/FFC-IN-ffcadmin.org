@@ -161,9 +161,9 @@ export const operateMenu: NavMenu = {
           description: 'Project documentation and reference materials.',
         },
         {
-          label: 'Tech Stack',
+          label: 'How FFC Runs Its Systems',
           href: '/tech-stack',
-          description: 'Technologies and tools used across FFC projects.',
+          description: 'The technology behind FFC itself: hosting, security, email and costs.',
         },
         {
           label: 'Automation',
@@ -198,7 +198,8 @@ export const operateMenu: NavMenu = {
         {
           label: 'Dev Environment Setup',
           href: '/developer-environment-setup',
-          description: 'Start with your AI of choice — Claude, Codex, Gemini, or Copilot.',
+          description:
+            'Start with your AI of choice: Claude, Codex, Google Antigravity, Copilot or Meta Muse.',
         },
         {
           label: 'Blog',

@@ -3,6 +3,7 @@ import {
   FFC_SMS_HREF,
   IDEALIST_BOARD,
   VOLUNTEER_FIRST_STEPS,
+  VOLUNTEER_FORM_URL,
   VOLUNTEER_NEXT_STEP,
 } from '@/data/volunteer-signup'
 import type { Metadata } from 'next'
@@ -97,7 +98,7 @@ const faqs = [
   {
     question: 'What technologies will I learn?',
     answer:
-      'Web Developers learn Next.js/React static sites and the AI-agent (Claude/Codex) GitHub workflow. Global Admins learn Microsoft 365, GitHub, Cloudflare, DNS, and CI/CD pipelines. Canva Designers learn Canva Pro, brand design, and digital marketing materials.',
+      'Web Developers learn Next.js/React static sites and the GitHub workflow with an AI agent, such as Claude, Codex or Meta Muse. Global Admins learn Microsoft 365, GitHub, Cloudflare, DNS, and CI/CD pipelines. Canva Designers learn Canva Pro, brand design, and digital marketing materials.',
   },
   {
     question: 'Is this an internship or paid position?',
@@ -107,7 +108,7 @@ const faqs = [
   {
     question: 'How do I get started?',
     answer:
-      'Visit the Get Involved page, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
+      'Sign up on our volunteer form, join our GitHub organization, choose your track (Web Developer, Global Admin, or Canva Designer), and start working through the self-paced path. If you just want to edit your own charity’s FFC site, head to the Site Owner walkthrough instead.',
   },
 ]
 
@@ -268,7 +269,7 @@ export default function VolunteerPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  AI-agent development (Claude / Codex)
+                  Development with an AI agent (Claude, Codex, Copilot, Antigravity or Muse)
                 </li>
                 <li className="flex items-center">
                   <svg
@@ -501,7 +502,23 @@ export default function VolunteerPage() {
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup guides
             </Link>
-            , then pick a role above.
+            , sign up on our{' '}
+            <a
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+            </a>
+            , then{' '}
+            <Link
+              href="/site-owner/accept-invitation#organization"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              join our GitHub organization
+            </Link>
+            , which every volunteer does, and pick a role above.
           </div>
         </div>
       </section>
@@ -564,21 +581,24 @@ export default function VolunteerPage() {
             Getting started &amp; getting help
           </h2>
           <p className="text-lg text-gray-600 text-center mb-10 max-w-2xl mx-auto">
-            Brand new? The fastest way in is to reach out — we&apos;ll help you find the right
-            track.
+            Brand new? The fastest way in is our volunteer form, and we&apos;ll help you find the
+            right track.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
               <h3 className="text-lg font-bold text-emerald-900 mb-2">
-                New here? Text FFC to get started
+                New here? Sign up on our volunteer form
               </h3>
               <p className="text-sm text-emerald-900/90 mb-3">{VOLUNTEER_NEXT_STEP}</p>
               <a
-                href={FFC_SMS_HREF}
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center px-5 py-2 bg-emerald-700 text-white rounded-lg text-sm font-semibold hover:bg-emerald-800"
               >
-                Text FFC: {FFC_SMS_DISPLAY}
+                Sign up to volunteer
+                <span className="sr-only"> (opens our Zeffy form in a new tab)</span>
               </a>
               <a
                 href={IDEALIST_BOARD}
@@ -588,6 +608,13 @@ export default function VolunteerPage() {
               >
                 Or apply on Idealist
               </a>
+              <p className="mt-2 text-sm text-emerald-900/90">
+                Have a question first? Text FFC at{' '}
+                <a href={FFC_SMS_HREF} className="whitespace-nowrap underline">
+                  {FFC_SMS_DISPLAY}
+                </a>
+                .
+              </p>
               <h4 className="text-sm font-bold text-emerald-900 mt-5 mb-2">Your first steps</h4>
               <ul className="space-y-2 text-sm">
                 {VOLUNTEER_FIRST_STEPS.map((step) => (
@@ -625,8 +652,8 @@ export default function VolunteerPage() {
             >
               Taproot Foundation
             </a>
-            . Wherever you found us, the next step is the same: text FFC, or apply on Idealist if
-            you prefer a formal application.
+            . Wherever you found us, the next step is the same: sign up on our volunteer form, or
+            apply on Idealist if you prefer a formal application.
           </p>
         </div>
       </section>

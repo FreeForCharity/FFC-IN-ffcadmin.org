@@ -195,7 +195,8 @@ export default function WebsiteTemplatesAndFooterStandardGuide() {
             otherwise the site shows the template&apos;s placeholders until it is rebranded. Choose
             the Single Page template when a volunteer is building a complete single-page site. Both
             paths converge on the same gate: the site validated live on its free GitHub Pages
-            address, which unlocks the free .org domain, which unlocks email.
+            address and the charity&apos;s maintainer on GitHub, which unlocks the free .org domain,
+            which unlocks email.
           </p>
         </section>
 

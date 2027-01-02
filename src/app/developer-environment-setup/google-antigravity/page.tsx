@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/google-antigravity/' },
   title: 'Google Antigravity Setup',
   description:
-    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues, make PRs, and merge changes.",
+    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues and pull requests.",
   keywords:
     'Google Antigravity, agent IDE, Gemini, MCP servers, Playwright MCP, GitHub MCP, AI coding agent, Free For Charity, developer environment',
 }
@@ -23,7 +25,7 @@ const sections: GuideSection[] = [
   { id: 'overview', number: '1', title: 'What Antigravity Is', icon: '🚀' },
   { id: 'install', number: '2', title: 'Download and Install', icon: '⬇️' },
   { id: 'sign-in', number: '3', title: 'Sign In with Google', icon: '🔑' },
-  { id: 'tour', number: '4', title: 'Tour: Editor and Agent Manager', icon: '🧭' },
+  { id: 'tour', number: '4', title: 'Tour: Editor and Agent Side Panel', icon: '🧭' },
   { id: 'core-tools', number: '5', title: 'Install Git, Node, and pnpm', icon: '🔧' },
   { id: 'github', number: '6', title: 'Connect to GitHub', icon: '🐙' },
   { id: 'mcp', number: '7', title: 'Enable MCP Servers', icon: '🔌' },
@@ -59,16 +61,20 @@ export default function GoogleAntigravitySetupGuide() {
             </div>
           </div>
           <p className="text-emerald-50 text-lg max-w-3xl">
-            Antigravity is a free, agent-first code editor built on the VS Code foundation. Its
-            built-in Gemini agents can plan work, write code, run our tests, and open pull requests
-            for you. This guide gets you from zero to opening your first FFC pull request.
+            Antigravity is Google&apos;s agent-first desktop app and code editor (built on the VS
+            Code foundation). Its built-in Gemini agents can plan work, write code, run our tests,
+            and open pull requests for you. This guide covers the full local developer setup — from
+            zero to opening your first FFC pull request.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Free public preview
+              $0 Free Plan (weekly quota)
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
-              Sign in with Google
+              This guide uses a computer
+            </span>
+            <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
+              Personal Google account
             </span>
             <span className="bg-white/15 px-3 py-1 rounded-full text-sm font-medium">
               ~30 minutes
@@ -78,16 +84,32 @@ export default function GoogleAntigravitySetupGuide() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Site-owner free-plan fast track */}
+        <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-5 mb-6">
+          <p className="text-sm text-emerald-900">
+            <strong>Just managing your one charity&apos;s website on the $0 Free Plan?</strong> You
+            don&apos;t need Node.js, pnpm, Playwright, or the full IDE steps below. Use our shorter,
+            plain-English{' '}
+            <Link
+              href="/guides/google-antigravity"
+              className="text-emerald-950 underline font-semibold hover:text-emerald-700"
+            >
+              Google Antigravity for Charity Site Owners
+            </Link>{' '}
+            guide instead (best if you want to stay 100% free).
+          </p>
+        </div>
+
         {/* Advanced positioning */}
         <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-8">
           <p className="text-sm text-indigo-900">
-            <strong>This is an advanced environment.</strong> If you are new to development, start
-            with{' '}
+            <strong>This is an advanced developer environment for a computer.</strong> If you are
+            new to development — or want to manage sites from your phone too — start with{' '}
             <Link
               href="/developer-environment-setup/claude-desktop"
               className="text-indigo-800 underline font-medium"
             >
-              Claude Desktop
+              Claude Desktop + Mobile
             </Link>{' '}
             — most charity website work never needs more. Come here when you want local builds,
             browser debugging, or larger refactors. Antigravity ships Gemini agents, but you can
@@ -157,9 +179,11 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded">
             <p className="text-emerald-900 text-sm">
-              <strong>Why we like it for volunteers:</strong> the free public preview signs in with
-              an ordinary Google account, and the agent can do almost everything in this guide for
-              you once it is connected. When in doubt, ask the agent.
+              <strong>Why we like it for $0 volunteers:</strong> the Free Individual plan signs in
+              with an ordinary personal Google account (no credit card), includes a weekly agent
+              quota, and the agent can do almost everything in this guide for you once it is
+              connected. Since December 2026 it also has a phone app and a web version, which we
+              haven&apos;t tested on our sites yet.
             </p>
           </div>
         </section>
@@ -176,15 +200,16 @@ export default function GoogleAntigravitySetupGuide() {
             <li>
               Go to{' '}
               <a
-                href="https://antigravity.google"
+                href="https://antigravity.google/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-700 underline hover:text-emerald-900"
               >
-                antigravity.google
+                antigravity.google/download
               </a>{' '}
-              and download the installer for your operating system (Windows, macOS, or a supported
-              Linux distribution).
+              and download <strong>Antigravity IDE</strong> for your computer (Windows, macOS, or a
+              supported Linux distribution). Don&apos;t pick the Antigravity App for this guide: it
+              has no code editor.
             </li>
             <li>Run the installer and accept the defaults.</li>
             <li>
@@ -215,8 +240,10 @@ export default function GoogleAntigravitySetupGuide() {
               On first launch, Antigravity prompts you to sign in. Choose to sign in with Google.
             </li>
             <li>
-              Your browser opens. Sign in with your <strong>personal Gmail/Google account</strong> —
-              the free preview does not require a credit card or a paid plan.
+              Your browser opens. Sign in with your <strong>personal Gmail/Google account</strong>{' '}
+              (18+) — the $0 Free Plan does not require a credit card or a paid plan. Note that{' '}
+              <strong>Google Workspace accounts</strong> (such as <code>you@yourcharity.org</code>)
+              are not eligible for personal Antigravity plans.
             </li>
             <li>
               After authentication, the browser shows a success message and hands you back to the
@@ -239,7 +266,9 @@ export default function GoogleAntigravitySetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               🧭
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">4. Tour: Editor and Agent Manager</h2>
+            <h2 className="text-2xl font-bold text-gray-900">
+              4. Tour: Editor and Agent Side Panel
+            </h2>
           </div>
           <p className="text-gray-700 mb-4">
             Antigravity has two primary surfaces. Knowing which is which saves a lot of confusion.
@@ -254,7 +283,7 @@ export default function GoogleAntigravitySetupGuide() {
               </p>
             </div>
             <div className="border border-gray-200 rounded-lg p-5">
-              <h3 className="font-bold text-gray-900 mb-2">🤖 The Agent Manager</h3>
+              <h3 className="font-bold text-gray-900 mb-2">🤖 The Agent side panel</h3>
               <p className="text-sm text-gray-700">
                 Where you give the agent tasks and watch it work across plans, edits, and test runs.
                 This is where most of your FFC work happens: describe the issue, approve the plan,
@@ -264,9 +293,8 @@ export default function GoogleAntigravitySetupGuide() {
           </div>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              Newer builds may be branded <strong>Antigravity 2.0</strong> and ship a companion{' '}
-              <strong>Antigravity CLI</strong>. They share the same agent harness and settings, so
-              this guide applies to both.
+              Older versions called the agent screen the <strong>Agent Manager</strong>. Google also
+              has a companion <strong>Antigravity CLI</strong> for the terminal.
             </p>
           </div>
         </section>
@@ -280,15 +308,17 @@ export default function GoogleAntigravitySetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">5. Install Git, Node, and pnpm</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            FFC sites are Next.js projects, so you need Git, Node.js 20+ and pnpm 9 (our repos pin
-            pnpm 9). <strong>Do not look up install commands — let the agent do it for you.</strong>{' '}
-            Open the Agent Manager and ask:
+            FFC sites are Next.js projects, so you need Git, Node.js 24 or newer, and pnpm (matching
+            the version pinned in each repo&apos;s{' '}
+            <code className="bg-gray-200 px-1 rounded">package.json</code>
+            ). <strong>Do not look up install commands — let the agent do it for you.</strong> Open
+            the Agent side panel and ask:
           </p>
           <PromptBox accent="emerald">
             &ldquo;Set up my machine for Free For Charity Next.js development. Check whether Git,
-            Node.js 20 LTS or newer, and pnpm 9 are installed, install anything missing using the
-            right method for my operating system, and confirm the versions when you are done. Our
-            repositories pin pnpm 9, so match that.&rdquo;
+            Node.js 24 or newer, and pnpm (via Corepack or matching the repo&apos;s{' '}
+            <code>packageManager</code> field) are installed, install anything missing using the
+            right method for my operating system, and confirm the versions when you are done.&rdquo;
           </PromptBox>
         </section>
 
@@ -307,19 +337,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-5">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">6.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-700 underline hover:text-emerald-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                GitHub organization. Accept the email invitation before continuing.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">6.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">
@@ -335,8 +354,8 @@ export default function GoogleAntigravitySetupGuide() {
           </div>
           <PromptBox accent="emerald">
             &ldquo;Help me connect this editor to GitHub. Set my Git name and email, confirm I am
-            signed in, and verify I have access to the FreeForCharity organization. Walk me through
-            any browser authorization that is needed.&rdquo;
+            signed in, and tell me which FreeForCharity repositories I can push to. Use my own fork
+            for any other. Walk me through any browser authorization that is needed.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
@@ -391,7 +410,7 @@ export default function GoogleAntigravitySetupGuide() {
           <p className="text-gray-700 mb-4">
             Practice on a real FFC repository. The{' '}
             <a
-              href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+              href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-700 underline hover:text-emerald-900"
@@ -405,10 +424,10 @@ export default function GoogleAntigravitySetupGuide() {
             for the current toolchain, so you do not have to:
           </p>
           <PromptBox accent="emerald">
-            &ldquo;Clone <strong>FreeForCharity/FFC_Single_Page_Template</strong>, open it, install
-            dependencies, then run our full set of checks in the order our <code>AGENTS.md</code>{' '}
-            describes (formatting, linting, build, tests, and end-to-end tests). For an example of a
-            finished Free For Charity site, also pull up{' '}
+            &ldquo;Clone <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, open it,
+            install dependencies, then run our full set of checks in the order our{' '}
+            <code>AGENTS.md</code> describes (formatting, linting, build, tests, and end-to-end
+            tests). For an example of a finished Free For Charity site, also pull up{' '}
             <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong>. Do not cancel long-running
             commands; tell me if anything fails and how to fix it.&rdquo;
           </PromptBox>
@@ -434,16 +453,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <p className="text-sm text-gray-700">
-                Ask the agent to list open issues on the repo, or to open a new one describing your
-                change.
-              </p>
-              <PromptBox accent="emerald">
-                &ldquo;Using the GitHub MCP server, list the open issues on this repository. If
-                there is no issue for the small change I want to make, open a new issue titled
-                &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Branch and edit</h3>
@@ -453,9 +464,11 @@ export default function GoogleAntigravitySetupGuide() {
                 the diff in the Editor.
               </p>
               <PromptBox accent="emerald">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
+                &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
+                #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
+                to <code>main</code>) and make the change it describes. If I can&apos;t push to that
+                repository, stop and tell me. Use my own fork only if I say I am a volunteer. Follow
+                the repo&apos;s <code>AGENTS.md</code> conventions, and use{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
                 site is built. When you are done, show me the full diff so I can review it before we
                 go further.&rdquo;
@@ -490,14 +503,19 @@ export default function GoogleAntigravitySetupGuide() {
                   Conventional Commit
                 </a>{' '}
                 message, pushes the branch, and opens a PR linked to the issue with{' '}
-                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>. Once CI passes and a
-                maintainer approves, the PR merges into the repository.
+                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>.
               </p>
               <PromptBox accent="emerald">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
-                open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.&rdquo;
+                open a pull request to <code>main</code> of{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> that links the issue with
+                &lsquo;Fixes #&lt;number&gt;&rsquo; and says which AI agent made the change. Then
+                watch the CI checks and fix anything that fails until they are green. Don&apos;t
+                merge it.&rdquo;
               </PromptBox>
+              <div className="mt-3">
+                <ReadAndMerge />
+              </div>
             </div>
           </div>
           <div className="mt-4 bg-green-50 border-l-4 border-green-600 p-4 rounded">
@@ -603,7 +621,9 @@ export default function GoogleAntigravitySetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, push to your own fork. Then check that you are on a branch, not{' '}
                     <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ interface GuideSection {
 
 const sections: GuideSection[] = [
   { id: 'overview', number: '1', title: 'Why Codex', icon: '⚫' },
-  { id: 'install', number: '2', title: 'Install the Codex App', icon: '⬇️' },
+  { id: 'install', number: '2', title: 'Install the ChatGPT Desktop App', icon: '⬇️' },
   { id: 'sign-in', number: '3', title: 'Sign In with ChatGPT', icon: '🔑' },
   { id: 'github', number: '4', title: 'Connect GitHub', icon: '🐙' },
   { id: 'mcp', number: '5', title: 'Add MCP Servers', icon: '🔌' },
@@ -109,22 +111,14 @@ export default function CodexSetupGuide() {
           </div>
           <p className="text-gray-700 mb-4">
             Codex comes as a <strong>desktop app</strong>, a <strong>command-line (CLI)</strong>{' '}
-            tool, an IDE extension, and a cloud agent at{' '}
-            <a
-              href="https://chatgpt.com/codex"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-700 underline hover:text-slate-900"
-            >
-              chatgpt.com/codex
-            </a>
-            . They share one account and one configuration. If you already pay for ChatGPT, this is
-            the most natural way to help Free For Charity.
+            tool, an IDE extension, and a cloud agent inside ChatGPT. They share one account and one
+            configuration. If you already pay for ChatGPT, this is the most natural way to help Free
+            For Charity.
           </p>
           <div className="bg-slate-100 border-l-4 border-slate-500 p-4 rounded">
             <p className="text-slate-800 text-sm">
-              <strong>Prefer Claude, Gemini, or Copilot?</strong> Use the AI you already pay for —
-              the{' '}
+              <strong>Prefer Claude, Google Antigravity, Copilot or Meta Muse?</strong> Use the AI
+              you already pay for — the{' '}
               <Link
                 href="/developer-environment-setup"
                 className="text-slate-900 underline font-medium"
@@ -142,22 +136,22 @@ export default function CodexSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               ⬇️
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">2. Install the Codex App</h2>
+            <h2 className="text-2xl font-bold text-gray-900">2. Install the ChatGPT Desktop App</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            The <strong>Codex app</strong> is available on macOS and Windows and is the easiest
-            place to start.
+            Codex is now part of the <strong>ChatGPT desktop app</strong>, for Mac, Windows and
+            Linux. It is the easiest place to start.
           </p>
           <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5">
             <li>
-              Download the Codex app from the{' '}
+              Download the ChatGPT desktop app from the{' '}
               <a
-                href="https://developers.openai.com/codex/app"
+                href="https://learn.chatgpt.com/docs/app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-700 underline hover:text-slate-900"
               >
-                Codex app page
+                ChatGPT desktop app page
               </a>{' '}
               and install it.
             </li>
@@ -181,10 +175,12 @@ export default function CodexSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">3. Sign In with ChatGPT</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            Open the app and choose <strong>Sign in with ChatGPT</strong>. Codex is included with{' '}
+            Open the app and choose <strong>Sign in with ChatGPT</strong>. Then choose{' '}
+            <strong>Codex</strong> in the app. It opens in ChatGPT otherwise. Codex is included with{' '}
             <strong>ChatGPT Plus, Pro, Business, Edu, and Enterprise</strong> plans — Plus or Pro is
-            plenty for FFC work. (An OpenAI API key also works but needs extra setup; signing in
-            with ChatGPT is simpler.)
+            plenty for FFC work. On the free plan, Codex works in the ChatGPT app on your computer,
+            with limits. Your phone can steer it while that computer is on. (An OpenAI API key also
+            works but needs extra setup; signing in with ChatGPT is simpler.)
           </p>
         </section>
 
@@ -198,37 +194,18 @@ export default function CodexSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">4.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 underline hover:text-slate-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">4.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">4.2 — Connect your repository</h3>
               <p className="text-sm text-gray-700">
-                For the cloud agent, open the environment settings at{' '}
-                <a
-                  href="https://chatgpt.com/codex"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 underline hover:text-slate-900"
-                >
-                  chatgpt.com/codex
-                </a>{' '}
-                and follow the steps to connect a GitHub repository (for example{' '}
-                <code className="bg-gray-200 px-1 rounded">
-                  FreeForCharity/FFC_Single_Page_Template
-                </code>
-                ). The desktop app and CLI can also work on a local clone you open directly.
+                To work in the cloud, start a new task and choose <strong>Work in</strong>, then{' '}
+                <strong>Cloud</strong>. Open <strong>Select environment</strong> and choose{' '}
+                <strong>Create environment</strong>. Connect GitHub when it asks, and pick your
+                charity&apos;s repository, or your own fork if you volunteer. Press{' '}
+                <strong>Get started</strong>, read the report, then press <strong>Publish</strong>.
+                The desktop app and CLI can also work on a local clone you open directly.
               </p>
             </div>
           </div>
@@ -255,7 +232,7 @@ export default function CodexSetupGuide() {
             read issues and open pull requests, and the Playwright MCP server if we will run the
             site&apos;s end-to-end tests. Install or enable whatever you need, walk me through any
             sign-in, then confirm you can see{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong> and list its open
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong> and list its open
             issues.&rdquo;
           </PromptBox>
 
@@ -304,19 +281,18 @@ export default function CodexSetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <PromptBox accent="slate">
-                &ldquo;List the open issues on FreeForCharity/FFC_Single_Page_Template. If none
-                cover the small change I want, open one titled &lsquo;&lt;short
-                title&gt;&rsquo;.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="slate">
-                &ldquo;Create a branch for issue #&lt;number&gt; (never <code>main</code>) and make
-                the change. Follow the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
-                <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
+                &ldquo;Create a branch for issue #&lt;number&gt; in{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> (never <code>main</code>) and
+                make the change. If I can&apos;t push to that repository, stop and tell me. Use my
+                own fork only if I say I am a volunteer. Follow the repo&apos;s{' '}
+                <code>AGENTS.md</code>; our template is{' '}
+                <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
               </PromptBox>
@@ -324,17 +300,16 @@ export default function CodexSetupGuide() {
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 3 — Open a PR and watch CI</h3>
               <PromptBox accent="slate">
-                &ldquo;Open a pull request with a Conventional Commit title, link the issue with
-                &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build,
-                tests, Playwright) and fix anything that fails.&rdquo;
+                &ldquo;Open a pull request to <code>main</code> of{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> with a Conventional Commit title,
+                say in it which AI agent made the change, link the issue with &lsquo;Fixes
+                #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build, tests,
+                Playwright) and fix anything that fails. Don&apos;t merge it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <p className="text-sm text-gray-700">
-                Review the diff on GitHub. Once a maintainer approves and all checks are green, the
-                pull request merges.
-              </p>
+              <ReadAndMerge />
             </div>
           </div>
         </section>
@@ -348,9 +323,9 @@ export default function CodexSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">8. When to Move to an IDE</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            The Codex app and CLI already cover the vast majority of charity website work. Move into
-            a full IDE only when you want a tighter local edit-run-debug loop or a large refactor.
-            Codex has a first-class extension for both editors:
+            Codex in the ChatGPT app and the CLI already cover the vast majority of charity website
+            work. Move into a full IDE only when you want a tighter local edit-run-debug loop or a
+            large refactor. Codex has a first-class extension for both editors:
           </p>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start">
@@ -451,8 +426,9 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Sign-in not recognized</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm your ChatGPT plan includes Codex (Plus/Pro/Business/Edu/Enterprise) and
-                    sign in again.
+                    Check that you signed in with the right ChatGPT account, then sign in again. The
+                    free plan works in the ChatGPT app on your computer, not in the cloud. The cloud
+                    needs Plus or higher.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -465,8 +441,10 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that the repo is connected at
-                    chatgpt.com/codex.
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, work from your own fork. Then check that the repository is in your
+                    Codex environment.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

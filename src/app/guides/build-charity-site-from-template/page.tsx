@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 
 export const metadata: Metadata = {
   title: 'Build a Charity Site from the Template',
@@ -53,10 +54,10 @@ export default function BuildFromTemplateGuide() {
           </div>
           <p className="text-blue-50 text-lg max-w-3xl">
             This guide takes a developer from the{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong> to a live, deployed charity
-            site. It&apos;s prompt-driven: you hand each step to your AI agent and review the
-            result, using <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a finished example
-            to match.
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong> to a live, deployed
+            charity site. It&apos;s prompt-driven: you hand each step to your AI agent and review
+            the result, using <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a finished
+            example to match.
           </p>
         </div>
       </div>
@@ -97,7 +98,20 @@ export default function BuildFromTemplateGuide() {
               </Link>
               ).
             </li>
-            <li>Write access to the FreeForCharity organization (a maintainer can grant it).</li>
+            <li>
+              Membership of the FreeForCharity organization on GitHub, in a group that can create
+              and change repositories (we give volunteers access by group). Not a member yet? Sign
+              up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-700 underline"
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>
+              . A member without that access? Text Clarke.
+            </li>
             <li>The charity&apos;s basic content on hand: name, mission, contact info, logo.</li>
           </ul>
         </section>
@@ -113,9 +127,9 @@ export default function BuildFromTemplateGuide() {
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Create a new repository in the FreeForCharity organization from the template{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong>, named{' '}
-            <strong>&lt;charity-slug&gt;</strong>. Then confirm you can see it and summarize what
-            the template contains.&rdquo;
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, named{' '}
+            <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong>. Then confirm you can see it and
+            summarize what the template contains.&rdquo;
           </PromptBox>
         </section>
 
@@ -126,10 +140,10 @@ export default function BuildFromTemplateGuide() {
             Have the agent read the repo&apos;s conventions before changing anything.
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
-            &ldquo;Read the <code>AGENTS.md</code> in <strong>&lt;charity-slug&gt;</strong> and
-            follow its conventions. Use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a
-            reference for how a finished FFC site is structured. Don&apos;t change anything yet —
-            tell me your plan first.&rdquo;
+            &ldquo;Read the <code>AGENTS.md</code> in{' '}
+            <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong> and follow its conventions. Use{' '}
+            <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a reference for how a finished
+            FFC site is structured. Don&apos;t change anything yet — tell me your plan first.&rdquo;
           </PromptBox>
         </section>
 
@@ -143,8 +157,8 @@ export default function BuildFromTemplateGuide() {
             Work in small, reviewable changes on a branch — name, mission, sections, branding.
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
-            &ldquo;On a new branch, customize <strong>&lt;charity-slug&gt;</strong> for{' '}
-            <strong>&lt;Charity Name&gt;</strong>: set the site title and mission to
+            &ldquo;On a new branch, customize <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong>{' '}
+            for <strong>&lt;Charity Name&gt;</strong>: set the site title and mission to
             &lsquo;&lt;mission&gt;&rsquo;, update contact details to &lt;details&gt;, and swap in
             the logo I&apos;ll provide. Use <code>assetPath()</code> for images, keep it accessible
             (alt text, contrast), and show me what changed before opening anything.&rdquo;
@@ -174,9 +188,12 @@ export default function BuildFromTemplateGuide() {
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Open a pull request with a Conventional Commit title, watch the CI checks, and
-            fix any failures. Once everything is green and it merges, confirm the site deployed and
-            give me the live URL.&rdquo;
+            fix any failures. Don&apos;t merge it. Give me the link.&rdquo;
           </PromptBox>
+          <p className="mt-3 text-gray-700">
+            One of our approvers reads it and merges it. You don&apos;t merge your own. Then ask
+            your agent to confirm that the site deployed and give you its address.
+          </p>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded text-sm text-blue-900">
             Custom domain &amp; DNS (Cloudflare → GitHub Pages) is a Global Admin task — see the{' '}
             <Link href="/training" className="underline font-medium">
@@ -194,8 +211,8 @@ export default function BuildFromTemplateGuide() {
             <Link href="/site-owner" className="text-blue-700 underline hover:text-blue-900">
               Edit Your Charity&apos;s Website
             </Link>{' '}
-            and add them as a maintainer on the repository so they can make everyday changes with
-            AI.
+            and text their GitHub username to Clarke at (520)&nbsp;222-8104, so we can invite them
+            to the repository. Then they can make everyday changes with AI.
           </p>
         </section>
 

@@ -29,7 +29,7 @@ const included: {
   },
   {
     title: 'A domain',
-    body: 'A free .org registration (or transfer-in) and DNS managed through Cloudflare, kept renewed while you partner with FFC. Registered once your site is validated on its GitHub Pages URL — the website always comes first.',
+    body: 'A free .org registration (or transfer-in) and DNS managed through Cloudflare, kept renewed while you partner with FFC. Registered once your site is validated on its GitHub Pages URL and your maintainer has accepted the GitHub invitation.',
   },
   {
     title: 'Email & Microsoft 365 / Google Workspace',

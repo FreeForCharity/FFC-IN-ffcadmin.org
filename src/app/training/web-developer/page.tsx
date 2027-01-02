@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import TrainingTrack from '@/components/TrainingTrack'
+import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import { getPath, TIER_LABELS, TIER_BLURB } from '@/data/training-modules'
 
 export const metadata: Metadata = {
@@ -90,12 +91,12 @@ export default function WebDeveloperTrainingPage() {
               >
                 Join Wednesday AI Volunteer Office Hours
               </a>
-              <Link
-                href="/agentic-os/board/"
+              <a
+                href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
                 className="inline-flex min-h-11 items-center rounded-md border border-blue-700 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-100"
               >
-                Find Volunteer Tasks
-              </Link>
+                Find a First Task
+              </a>
             </div>
           </div>
           <ol className="list-decimal space-y-4 pl-6 text-gray-800">
@@ -110,12 +111,28 @@ export default function WebDeveloperTrainingPage() {
               .
             </li>
             <li>
-              <strong>Confirm your contribution path and claim one issue.</strong> Ask a mentor to
-              verify your GitHub identity. Scoped same-repository Write is an exception for this
-              training repository only, after a maintainer verifies the repository safeguards and
-              approves and confirms your individual access. The access gates are not yet verified.
-              Otherwise, use a permitted fork for an eligible public task or work locally with your
-              mentor. Browse the{' '}
+              <strong>Join our GitHub organization, then claim one issue.</strong> We give
+              volunteers access by group, and only members can be in one. Sign up on our{' '}
+              <a
+                href={VOLUNTEER_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-700 underline"
+              >
+                volunteer form<span className="sr-only"> (opens Zeffy in a new tab)</span>
+              </a>{' '}
+              with your GitHub username, or ask at office hours, then{' '}
+              <Link
+                href="/site-owner/accept-invitation#organization"
+                className="text-blue-700 underline"
+              >
+                accept the invitation
+              </Link>
+              . Ask a mentor to verify your GitHub identity. Scoped same-repository Write is an
+              exception for this training repository only, after a maintainer verifies the
+              repository safeguards and approves and confirms your individual access. The access
+              gates are not yet verified. Otherwise, use a permitted fork for an eligible public
+              task or work locally with your mentor. Browse the{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
                 className="text-blue-700 underline"
@@ -146,10 +163,11 @@ export default function WebDeveloperTrainingPage() {
           </ol>
           <div className="mt-6 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">
             <strong>Donate unused AI capacity:</strong> after your mentor confirms readiness, your
-            own scheduled agent may claim an approved task, work in a separate branch and open a
-            reviewable pull request. Stop at the agreed time or included usage limit, whichever
-            comes first. No shared credentials, paid overages, unattended merges or deployment. If
-            an issue is claimed or blocked, choose another approved task or stop.
+            own scheduled agent may claim an approved task, work in a separate branch and prepare a
+            change. You read it before it opens a pull request. Stop at the agreed time or included
+            usage limit, whichever comes first. No shared credentials, paid overages, unattended
+            merges or deployment. If an issue is claimed or blocked, choose another approved task or
+            stop.
           </div>
           <div className="mt-6 flex flex-wrap gap-4">
             <a

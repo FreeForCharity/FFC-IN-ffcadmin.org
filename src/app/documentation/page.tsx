@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import NonprofitCallout from '@/components/NonprofitCallout'
 import DocSearch from './DocSearch'
-import { SUPPORT_ESCALATION, SUPPORT_LINE } from '@/data/charity-messaging'
+import { SUPPORT_ESCALATION, TICKET_HELP, WEBSITE_HELP } from '@/data/charity-messaging'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/documentation/' },
@@ -74,8 +74,10 @@ export default function Documentation() {
             <div className="border border-gray-200 rounded-lg p-4">
               <h3 className="font-semibold text-gray-900 mb-2">General Support</h3>
               <p className="text-gray-600 text-sm">
-                Open a support ticket with Free For Charity for general questions, feature requests,
-                or non-urgent issues. {SUPPORT_LINE}
+                <strong>Want to change your charity&apos;s website?</strong> {WEBSITE_HELP}
+              </p>
+              <p className="mt-2 text-gray-600 text-sm">
+                <strong>Anything else?</strong> {TICKET_HELP}
               </p>
             </div>
 

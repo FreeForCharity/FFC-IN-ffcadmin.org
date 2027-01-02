@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
+import SupportOrder, { TicketOrEmail } from '@/components/SupportOrder'
 import {
   APPLICANT_INVITE_SKIP,
   GITHUB_INVITE_GUIDANCE,
@@ -45,7 +46,7 @@ const tldr = [
   {
     step: '2',
     title: 'Install your AI assistant',
-    body: 'Download Claude Desktop, sign in, and connect it to GitHub once.',
+    body: 'Use Claude, or Meta Muse for free. Sign in, and connect it to GitHub once.',
   },
   {
     step: '3',
@@ -55,7 +56,7 @@ const tldr = [
   {
     step: '4',
     title: 'Approve — it’s live',
-    body: 'Read what the assistant changed, click approve, and your site updates in minutes.',
+    body: 'Read what the assistant changed, press Merge on GitHub, and your site updates in minutes.',
   },
 ]
 
@@ -82,7 +83,7 @@ const glossary = [
   {
     term: 'Checks',
     plain:
-      'Quick automatic tests that confirm your site still builds correctly. A green check means it’s safe.',
+      'Quick automatic tests that confirm your site still builds correctly. They don’t check your words, so read those yourself.',
   },
 ]
 
@@ -126,13 +127,39 @@ export default function SiteOwnerPage() {
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* For readers we haven't built a website for yet */}
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded mb-6">
+          <p className="text-amber-900 text-sm">
+            <strong>Don&apos;t have a website from us yet?</strong>{' '}
+            <a
+              href="https://freeforcharity.org/help-for-charities/"
+              className="underline font-semibold hover:text-amber-700"
+            >
+              Apply for one first
+            </a>
+            . This page is for charities whose website we already built, so don&apos;t pay for an AI
+            assistant before then.
+          </p>
+        </div>
+
         {/* Reassurance banner */}
         <div className="bg-emerald-50 border-l-4 border-emerald-500 p-5 rounded mb-8">
           <p className="text-emerald-900 text-sm">
             <strong>You can ignore the technical stuff.</strong> If you only want to edit your one
-            charity site, you never need VS&nbsp;Code, Google Antigravity, Playwright, or anything
-            you install and run on your computer. Those are for full-time developers. Everything on
-            this page happens in a friendly chat window. The longer{' '}
+            charity site, you never need VS&nbsp;Code, a code editor, Playwright, or local developer
+            build tools. Those are for full-time developers. Everything on this page happens in a
+            friendly chat window, using Claude, or for free{' '}
+            <Link href="/guides/meta-muse" className="text-emerald-900 underline font-medium">
+              Meta Muse
+            </Link>{' '}
+            (phone or computer) or{' '}
+            <Link
+              href="/guides/google-antigravity"
+              className="text-emerald-900 underline font-medium"
+            >
+              Google Antigravity
+            </Link>{' '}
+            (personal Google account). The longer{' '}
             <Link
               href="/developer-environment-setup"
               className="text-emerald-900 underline font-medium"
@@ -176,7 +203,7 @@ export default function SiteOwnerPage() {
                 n: '3',
                 title: 'Send FFC your GitHub username',
                 body: `Text Clarke your username + charity name so we can invite you. (Copy-paste message in step 2 below.) ${APPLICANT_INVITE_SKIP}`,
-                href: '#before-you-start',
+                href: '#request-access',
                 cta: 'See the message to send',
               },
               {
@@ -190,8 +217,8 @@ export default function SiteOwnerPage() {
               {
                 n: '5',
                 title: 'Install your AI assistant & connect it once',
-                body: 'Download Claude, sign in, and connect it to GitHub a single time.',
-                href: '#before-you-start',
+                body: 'Download Claude (desktop + mobile) — or Meta Muse if you want a free one — sign in, and connect it to GitHub once.',
+                href: '#set-up-assistant',
                 cta: 'Jump to setup',
               },
               {
@@ -257,8 +284,8 @@ export default function SiteOwnerPage() {
               <span>
                 <strong>After you request access</strong> (you&apos;ll text FFC in step&nbsp;2
                 below), expect your repository invitation within a day or so. Gave your GitHub
-                username on the application? Your invitation arrives after we approve your
-                application.
+                username on the application? Your invitation comes once we approve it and start your
+                website.
               </span>
             </li>
             <li className="flex items-start">
@@ -332,7 +359,10 @@ export default function SiteOwnerPage() {
         </div>
 
         {/* 1. How it works */}
-        <section id="how-it-works" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="how-it-works"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               💡
@@ -362,7 +392,7 @@ export default function SiteOwnerPage() {
             <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
               <h3 className="font-bold text-teal-800 mb-1 text-sm">You approve</h3>
               <p className="text-sm text-teal-900">
-                Read what changed, click approve, and your site updates a few minutes later.
+                Read what changed, press Merge on GitHub, and your site updates a few minutes later.
               </p>
             </div>
           </div>
@@ -375,7 +405,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 2. Before you start */}
-        <section id="before-you-start" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="before-you-start"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✅
@@ -446,27 +479,25 @@ export default function SiteOwnerPage() {
                 </p>
               </div>
             </li>
-            <li className="flex items-start">
+            <li id="request-access" className="flex items-start scroll-mt-20">
               <span className="flex-shrink-0 w-8 h-8 bg-teal-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
                 2
               </span>
               <div>
                 <h3 className="font-bold text-gray-900">Request access to your repository</h3>
                 <p className="mb-2 rounded bg-emerald-50 p-3 text-sm text-emerald-900">
-                  {APPLICANT_INVITE_SKIP}
+                  {APPLICANT_INVITE_SKIP} Is your website already live, and you have no invitation?
+                  It may have ended, so ask for a new one.
                 </p>
                 <p className="text-sm text-gray-700">
-                  FFC has to grant you access before you can edit anything. Text{' '}
-                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> (or message{' '}
+                  FFC has to grant you access before you can edit anything. Text Clarke Moyer at{' '}
                   <a
-                    href="https://github.com/clarkemoyer"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-teal-700 underline hover:text-teal-900"
+                    href="sms:520-222-8104"
+                    className="font-semibold text-teal-700 underline hover:text-teal-900"
                   >
-                    github.com/clarkemoyer
-                  </a>
-                  ) and ask to be added to your charity&apos;s repository as a{' '}
+                    (520)&nbsp;222-8104
+                  </a>{' '}
+                  and ask to be added to your charity&apos;s repository as a{' '}
                   <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
                   your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
                   site owner who&apos;ll be editing the site.
@@ -488,7 +519,8 @@ export default function SiteOwnerPage() {
                 </h3>
                 <p className="text-sm text-gray-700">
                   Once FFC adds you, you become a <strong>collaborator</strong> on your
-                  charity&apos;s repository — just your one repo, nothing else. The invitation
+                  charity&apos;s repository — just your one repo. You don&apos;t need to join our
+                  GitHub organization for that; only people who also volunteer do. The invitation
                   arrives as an email from GitHub <em>and</em> in your GitHub notifications. This is
                   the step people get stuck on, so we wrote a separate, every-click walkthrough —
                   what the email looks like, who it&apos;s from, where to find it if it&apos;s not
@@ -504,13 +536,15 @@ export default function SiteOwnerPage() {
                   Open the &ldquo;Accept your invitation&rdquo; walkthrough →
                 </Link>
                 <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-xs text-amber-900">
-                  Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at
-                  (520)&nbsp;222-8104 and ask to re-send the maintainer invitation to your GitHub
-                  username.
+                  Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at{' '}
+                  <a href="sms:520-222-8104" className="underline">
+                    (520)&nbsp;222-8104
+                  </a>{' '}
+                  and ask for a new maintainer invitation to your GitHub username.
                 </div>
               </div>
             </li>
-            <li className="flex items-start">
+            <li id="set-up-assistant" className="flex items-start scroll-mt-20">
               <span className="flex-shrink-0 w-8 h-8 bg-teal-600 text-white rounded-full flex items-center justify-center font-bold mr-4">
                 4
               </span>
@@ -519,7 +553,7 @@ export default function SiteOwnerPage() {
                 <p className="text-sm text-gray-700">
                   We recommend <strong>Claude Desktop</strong> on your computer and{' '}
                   <strong>Claude Mobile</strong> on your phone — it&apos;s the gentlest starting
-                  point. Download it from{' '}
+                  point and lets you edit from your phone on the go. Download Claude from{' '}
                   <a
                     href="https://claude.ai/download"
                     target="_blank"
@@ -528,15 +562,41 @@ export default function SiteOwnerPage() {
                   >
                     claude.ai/download
                   </a>{' '}
-                  and sign in. Already pay for ChatGPT or another AI? You can use that instead — see
-                  the{' '}
+                  and sign in. Already pay for ChatGPT? Use{' '}
                   <Link
-                    href="/developer-environment-setup"
+                    href="/guides/codex"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
-                    full list of options
+                    Codex
+                  </Link>{' '}
+                  instead. Already use{' '}
+                  <Link
+                    href="/guides/github-copilot"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    GitHub Copilot
                   </Link>
-                  .
+                  ? You can use that.
+                </p>
+                <p className="mt-2 text-sm text-gray-700">
+                  Want to start free, or only have a phone?{' '}
+                  <Link
+                    href="/guides/meta-muse"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    Use Meta Muse instead
+                  </Link>
+                  . Its free plan connects to GitHub and works from your phone, with a usage limit.
+                </p>
+                <p className="mt-2 text-sm text-gray-700">
+                  Have a personal Google account?{' '}
+                  <Link
+                    href="/guides/google-antigravity"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    Google Antigravity
+                  </Link>{' '}
+                  has a free plan too.
                 </p>
               </div>
             </li>
@@ -547,39 +607,57 @@ export default function SiteOwnerPage() {
               <div>
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
-                  Your assistant needs a one-time connection to GitHub so it can see your
-                  repository. The{' '}
+                  Your assistant needs a one-time connection to GitHub so it can see and change your
+                  repository. With Claude, that needs a paid plan: Pro at $20 a month, or the
+                  nonprofit Team plan at $8 a person each month for two people or more. The{' '}
                   <Link
-                    href="/developer-environment-setup/claude-desktop"
+                    href="/guides/claude"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
-                    Claude Desktop guide
+                    Claude guide
                   </Link>{' '}
-                  walks you through it — or just paste this and let the assistant set itself up:
+                  walks you through it, and the{' '}
+                  <Link
+                    href="/guides/meta-muse"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    Meta Muse guide
+                  </Link>{' '}
+                  does the same for free. In Claude, open the <strong>Code</strong> tab first,
+                  because the Chat tab can&apos;t change your website. Once GitHub is connected,
+                  paste this to check it:
                 </p>
                 <PromptBox accent="emerald" label="Paste this into your AI assistant">
                   &ldquo;I want to edit my charity&apos;s website, which lives in a GitHub
-                  repository I was just added to. Set yourself up to work with GitHub: connect to it
-                  and walk me through any sign-in. When you&apos;re ready, confirm you can see my
-                  repository{' '}
+                  repository I was just added to. Don&apos;t change anything yet. Confirm you can
+                  see my repository{' '}
                   <strong>
-                    &lt;paste your repository address here, e.g. github.com/FreeForCharity/
-                    your-charity&gt;
+                    FreeForCharity/FFC-EX-&lt;your website&apos;s address, such as
+                    yourcharity.org&gt;
                   </strong>{' '}
-                  and tell me what website is inside it.&rdquo;
+                  and tell me what website is inside it. Then check my permission on that
+                  repository: do I have write, maintain or admin access, and can you create a branch
+                  and open a pull request there? Anyone can read it, so reading it doesn&apos;t
+                  prove access.&rdquo;
                 </PromptBox>
               </div>
             </li>
           </ol>
 
           <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-900">
-            <strong>You&apos;re set up when</strong> your assistant can tell you what&apos;s in your
-            repository. From here on, you just describe changes — the rest of this page shows how.
+            <strong>You&apos;re set up when</strong> your assistant says you have write or maintain
+            access and it can open a pull request. If it can only read, check that you accepted your
+            invitation, then connect GitHub again. Still can only read? We may have to switch your
+            assistant on for your repository, so <TicketOrEmail />. From here on, you just describe
+            changes — the rest of this page shows how.
           </div>
         </section>
 
         {/* 3. First edit */}
-        <section id="first-edit" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="first-edit"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✏️
@@ -590,15 +668,16 @@ export default function SiteOwnerPage() {
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            The best first edit is something small and safe — like fixing a typo or updating your
-            phone number. Paste the prompt below into your assistant, filling in the blanks. It will
-            make the change on a safe scratch copy and show you the result; behind the scenes it
-            handles all the technical steps so you don&apos;t have to.
+            In Claude, stay in the <strong>Code</strong> tab. The best first edit is something small
+            and safe — like fixing a typo or updating your phone number. Paste the prompt below into
+            your assistant, filling in the blanks. It will make the change on a safe scratch copy
+            and show you the result; behind the scenes it handles all the technical steps so you
+            don&apos;t have to.
           </p>
 
           <PromptBox accent="emerald" label="Paste this — fill in the blanks">
             &ldquo;In my charity&apos;s website repository{' '}
-            <strong>&lt;your repository address&gt;</strong>, please{' '}
+            <strong>FreeForCharity/FFC-EX-&lt;your website&apos;s address&gt;</strong>, please{' '}
             <strong>
               &lt;describe the change, e.g. update the phone number on the home page to
               (555)&nbsp;123-4567&gt;
@@ -622,15 +701,17 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Then: approve it</h3>
               <p className="text-sm text-gray-700">
-                When you&apos;re happy, tell the assistant to open it for review and approve it. On
-                GitHub this appears as a <strong>pull request</strong> — but you can think of it
-                simply as a <em>“here&apos;s the change, okay to publish?”</em> page. You read it
-                and click approve.
+                When you&apos;re happy, paste the request below. On GitHub the change appears as a{' '}
+                <strong>pull request</strong>, a <em>“here&apos;s the change, okay to publish?”</em>{' '}
+                page. When its checks are green, press <strong>Merge when ready</strong> (or{' '}
+                <strong>Merge pull request</strong>) and confirm. That is your yes. Can&apos;t press
+                it? Someone, or an automatic reviewer, may have left a comment. Ask your assistant
+                to answer it and mark it resolved.
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;That looks good. Open this change for review (a pull request) with a clear
-                title, then once the automatic checks pass, go ahead and publish it. Tell me when
-                it&apos;s live.&rdquo;
+                title. Don&apos;t merge it. Give me the link, and tell me when the checks are
+                green.&rdquo;
               </PromptBox>
             </div>
           </div>
@@ -645,7 +726,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 4. Publish */}
-        <section id="publish" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="publish"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🚀
@@ -664,8 +748,8 @@ export default function SiteOwnerPage() {
               <p className="text-sm text-gray-700">
                 When your change is ready to publish, a few automatic checks run for a minute or two
                 to make sure the site still builds correctly. You&apos;ll see them turn into a{' '}
-                <strong className="text-green-700">green check</strong> when all is well — that
-                means your change is safe to go live.
+                <strong className="text-green-700">green check</strong> when the site still works.
+                They don&apos;t check your words or facts, so read those yourself.
               </p>
             </div>
             <div>
@@ -682,10 +766,10 @@ export default function SiteOwnerPage() {
             <div>
               <h3 className="font-bold text-gray-900 mb-1">After you approve</h3>
               <p className="text-sm text-gray-700">
-                Once you approve and the checks are green, your change publishes automatically and
-                your live site updates in <strong>a few minutes</strong>. Refresh your website in
-                your browser to see it. (If it doesn&apos;t show right away, wait a couple of
-                minutes and refresh again — browsers sometimes hold an old copy.)
+                Once you press Merge and confirm, your live site updates in{' '}
+                <strong>a few minutes</strong>. Refresh your website in your browser to see it. (If
+                it doesn&apos;t show right away, wait a couple of minutes and refresh again —
+                browsers sometimes hold an old copy.)
               </p>
             </div>
             <div>
@@ -703,7 +787,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 5. Cookbook link */}
-        <section id="cookbook" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="cookbook"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               📒
@@ -739,7 +826,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 6. Glossary */}
-        <section id="glossary" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="glossary"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               📖
@@ -766,7 +856,7 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 7. Help */}
-        <section id="help" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section id="help" className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🤝
@@ -798,12 +888,11 @@ export default function SiteOwnerPage() {
             <li className="flex items-start">
               <span className="text-teal-600 mr-2 mt-0.5">&#10003;</span>
               <span>
-                <strong>Stuck?</strong> Ask your assistant to explain in simpler terms, or text your
-                FFC contact (Clarke Moyer,{' '}
-                <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
-                  (520)&nbsp;222-8104
+                <strong>Stuck?</strong> Ask your assistant to explain in simpler terms. Still stuck?{' '}
+                <a href="#who-to-contact" className="text-teal-700 underline hover:text-teal-900">
+                  Here is who to ask
                 </a>
-                ) — we&apos;re happy to help.
+                .
               </span>
             </li>
           </ul>
@@ -813,9 +902,10 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-200 pl-4">
               <dt className="font-bold text-gray-900 text-sm">I think I broke something — help!</dt>
               <dd className="text-sm text-gray-700">
-                Don&apos;t worry: nothing is live until you approve it, and every past version is
-                saved. Ask your assistant to &ldquo;undo the last change&rdquo; or revert to how the
-                site looked before, then tell FFC if you&apos;re unsure.
+                Every past version is saved, so you can go back. If you haven&apos;t merged it,
+                nothing is live: ask your assistant to close the pull request. If you have, say
+                &ldquo;Open a pull request that undoes my last merged change, and give me the
+                link&rdquo;, then read it and merge it. Tell us if you&apos;re unsure.
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">
@@ -837,22 +927,20 @@ export default function SiteOwnerPage() {
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">
+              <dt className="font-bold text-gray-900 text-sm">
+                How do I give a helper access, or take it away?
+              </dt>
+              <dd className="text-sm text-gray-700">
+                For either one, <TicketOrEmail />. Give the helper&apos;s name, their GitHub
+                username and your charity&apos;s name. We send them their own invitation to your
+                website&apos;s repository. Never share your login. Tell us the day someone leaves,
+                so we can remove them.
+              </dd>
+            </div>
+            <div id="who-to-contact" className="scroll-mt-20 border-l-4 border-teal-200 pl-4">
               <dt className="font-bold text-gray-900 text-sm">Who do I contact at FFC?</dt>
               <dd className="text-sm text-gray-700">
-                Text Clarke Moyer at{' '}
-                <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
-                  (520)&nbsp;222-8104
-                </a>{' '}
-                or message{' '}
-                <a
-                  href="https://github.com/clarkemoyer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-teal-700 underline hover:text-teal-900"
-                >
-                  github.com/clarkemoyer
-                </a>
-                .
+                <SupportOrder />
               </dd>
             </div>
           </dl>
@@ -911,7 +999,31 @@ export default function SiteOwnerPage() {
               >
                 Claude Desktop setup guide
               </Link>
-              <span className="text-gray-500"> &mdash; the connection details, step by step</span>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; our recommended desktop + mobile setup, step by step
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/google-antigravity"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Google Antigravity setup (100% free plan)
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; another $0 option, with a personal Google account
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/meta-muse"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Meta Muse setup guide
+              </Link>
+              <span className="text-gray-500"> &mdash; the free option, on phone or computer</span>
             </li>
             <li>
               <Link href="/get-involved" className="text-teal-700 underline hover:text-teal-900">

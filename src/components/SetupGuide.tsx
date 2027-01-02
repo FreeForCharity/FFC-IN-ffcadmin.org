@@ -1,19 +1,50 @@
 import Link from 'next/link'
+import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
-/** Render inline **bold** segments without dangerouslySetInnerHTML. */
-function emphasize(text: string, keyPrefix: string) {
-  return text.split('**').map((part, i) =>
+const OWN_PAGE = /((?:https:\/\/)?ffcadmin\.org\/[a-z0-9/-]*)/
+
+/** Turn full addresses of our own pages into links. */
+function linkOwnPages(text: string) {
+  return text.split(OWN_PAGE).map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={`${keyPrefix}-${i}`} className="font-semibold text-gray-900">
-        {part}
-      </strong>
+      <Link
+        key={i}
+        href={part.replace(/^(https:\/\/)?ffcadmin\.org/, '')}
+        className="text-blue-600 underline hover:text-blue-800 break-words"
+      >
+        {part.replace('https://', '')}
+      </Link>
     ) : (
-      <span key={`${keyPrefix}-${i}`}>{part}</span>
+      part
     )
   )
+}
+
+/** Render inline **bold** segments and [links](/path) without dangerouslySetInnerHTML. */
+function emphasize(text: string, keyPrefix: string) {
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+    const key = `${keyPrefix}-${i}`
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part)
+    if (link) {
+      return (
+        <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
+          {link[1]}
+        </Link>
+      )
+    }
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={key} className="font-semibold text-gray-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return <span key={key}>{linkOwnPages(part)}</span>
+  })
 }
 
 export default function SetupGuide({ guide }: { guide: SetupGuide }) {
@@ -144,6 +175,14 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
                       </p>
                     ))}
                   </div>
+                  {step.prompt && (
+                    <PromptBox
+                      accent="blue"
+                      label={step.promptLabel ?? 'Copy this to your AI assistant'}
+                    >
+                      {step.prompt}
+                    </PromptBox>
+                  )}
                   {step.tip && (
                     <p className="mt-3 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded p-3">
                       <span aria-hidden="true">💡 </span>
@@ -183,11 +222,24 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
               {guide.faqs.map((f, i) => (
                 <div key={i} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
                   <h3 className="text-sm font-bold text-gray-900 mb-1">{f.q}</h3>
-                  <p className="text-sm text-gray-700">{f.a}</p>
+                  <p className="text-sm text-gray-700">{emphasize(f.a, `faq-${i}`)}</p>
                 </div>
               ))}
             </div>
           </section>
+        )}
+
+        {/* Longer guide */}
+        {guide.longerGuide && (
+          <p className="mt-10 text-sm text-gray-700">
+            Want more detail?{' '}
+            <Link
+              href={guide.longerGuide.href}
+              className="text-blue-600 underline hover:text-blue-800"
+            >
+              {guide.longerGuide.label}
+            </Link>
+          </p>
         )}
 
         {/* Related */}
@@ -258,11 +310,12 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
 
         {/* Support */}
         <p className="mt-10 text-sm text-gray-600">
-          Stuck on any step? Text Clarke Moyer at{' '}
+          Stuck on any step? If we support your charity, <TicketOrEmail />. If that doesn&apos;t
+          solve it, or you volunteer with us, text Clarke Moyer at{' '}
           <a href="sms:520-222-8104" className="text-blue-600 underline hover:text-blue-800">
             (520)&nbsp;222-8104
-          </a>{' '}
-          — every step is meant to be simple, so if something doesn&apos;t match what you see, ask.
+          </a>
+          . Every step is meant to be simple, so if something doesn&apos;t match what you see, ask.
         </p>
       </main>
     </div>

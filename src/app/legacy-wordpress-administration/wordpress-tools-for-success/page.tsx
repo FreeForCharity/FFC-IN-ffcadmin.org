@@ -45,8 +45,7 @@ const categories: ToolCategory[] = [
         description:
           'Password vault for credential storage. Legacy FFC standard for secrets sharing across volunteers.',
         ffcStance: 'recommended',
-        modernNotes:
-          'Modern FFC is migrating to Bitwarden / 1Password Teams. Still acceptable but evaluate at next renewal.',
+        modernNotes: 'LastPass is still our pick for shared logins.',
       },
       {
         id: 'mint',
@@ -54,16 +53,15 @@ const categories: ToolCategory[] = [
         cost: 'Free, ad-supported',
         description: 'Personal financial tracking — earning and spending patterns over time.',
         ffcStance: 'optional',
-        modernNotes:
-          'Intuit retired Mint in early 2024. Replacements: Credit Karma (same vendor), Monarch, YNAB.',
+        modernNotes: 'Intuit retired Mint in early 2024.',
       },
       {
         id: 'credit-karma',
         name: 'Credit Karma',
         cost: 'Free, ad-supported',
         description: 'Credit score and report monitoring.',
-        ffcStance: 'optional',
-        modernNotes: 'Still active; the Mint replacement for budgeting features.',
+        ffcStance: 'deprecated',
+        modernNotes: 'Not on FFC’s tech stack. It is for personal credit, not a charity.',
       },
       {
         id: 'rescuetime',
@@ -208,9 +206,8 @@ const categories: ToolCategory[] = [
         name: 'Fiverr',
         cost: '$5+/task',
         description: 'Outsourced micro-tasks.',
-        ffcStance: 'optional',
-        modernNotes:
-          'Use sparingly — charity-relevant tasks usually need a long-term relationship.',
+        ffcStance: 'deprecated',
+        modernNotes: 'Not on FFC’s tech stack.',
       },
       {
         id: 'upwork',
@@ -236,8 +233,8 @@ export default function Page() {
 
       <p>
         The charity-facing curated list lives at{' '}
-        <a href={page.publicSourceUrl} target="_blank" rel="noopener noreferrer">
-          freeforcharity.org/free-for-charitys-tools-for-success/
+        <a href="https://freeforcharity.org/techstack/" target="_blank" rel="noopener noreferrer">
+          freeforcharity.org/techstack/
         </a>
         . This page adds the FFC stance (required / recommended / optional / deprecated) plus modern
         notes so a volunteer admin onboarding a charity knows what to push for, what to tolerate,

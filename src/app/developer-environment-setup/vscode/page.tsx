@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/vscode/' },
   title: 'VS Code Setup',
   description:
-    'Set up Microsoft VS Code for Free For Charity website development. Install it, sign in with GitHub Copilot agent mode, connect GitHub, and enable the GitHub and Playwright MCP servers so the AI agent can open issues, make PRs, and merge changes.',
+    'Set up Microsoft VS Code for Free For Charity website development. Install it, sign in with GitHub Copilot agent mode, connect GitHub, and enable the GitHub and Playwright MCP servers so the AI agent can open issues and pull requests.',
   keywords:
     'VS Code, GitHub Copilot, agent mode, MCP servers, Playwright MCP, GitHub MCP, AI coding agent, Free For Charity, developer environment',
 }
@@ -148,9 +150,8 @@ export default function VSCodeSetupGuide() {
           </p>
           <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              <strong>Agent mode is the key.</strong> Copilot&apos;s Ask and Edit modes cannot use
-              MCP tools. You must select <em>Agent</em> in the Copilot Chat mode dropdown for the
-              Playwright and GitHub servers to be usable.
+              <strong>Choose Agent.</strong> In the Chat view, pick <em>Agent</em> in the agent
+              picker. <em>Ask</em> only explains, and <em>Plan</em> only proposes.
             </p>
           </div>
         </section>
@@ -195,15 +196,17 @@ export default function VSCodeSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">3. Install Git, Node, and pnpm</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            FFC sites are Next.js projects, so you need Git, Node.js 20+ and pnpm 9 (our repos pin
-            pnpm 9). <strong>Do not look up install commands — let Copilot do it for you.</strong>{' '}
-            Open Copilot Chat in <em>Agent</em> mode and ask:
+            FFC sites are Next.js projects, so you need Git, Node.js 24 or newer, and pnpm, in the
+            version each repo&apos;s <code>package.json</code> names.{' '}
+            <strong>Do not look up install commands — let Copilot do it for you.</strong> Do step 4
+            first, so that Copilot is signed in. Then open the Chat view, pick <em>Agent</em> and
+            ask:
           </p>
           <PromptBox accent="blue">
             &ldquo;Set up my machine for Free For Charity Next.js development. Check whether Git,
-            Node.js 20 LTS or newer, and pnpm 9 are installed, install anything missing using the
-            right method for my operating system, and confirm the versions when you are done. Our
-            repositories pin pnpm 9, so match that.&rdquo;
+            Node.js 24 or newer, and pnpm are installed, install anything missing using the right
+            method for my operating system, and confirm the versions when you are done. Match the
+            pnpm version in the repository&apos;s package.json.&rdquo;
           </PromptBox>
         </section>
 
@@ -219,23 +222,24 @@ export default function VSCodeSetupGuide() {
           </div>
           <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5">
             <li>
-              In the Extensions view (
-              <code className="bg-gray-200 px-1 rounded">Ctrl/Cmd+Shift+X</code>
-              ), install <strong>GitHub Copilot</strong> and <strong>GitHub Copilot Chat</strong>.
+              GitHub Copilot is built in to current versions of VS Code, so there is nothing to
+              install. If you don&apos;t see it, update VS Code.
             </li>
             <li>
               Click the Copilot icon and sign in with your GitHub account. The{' '}
               <strong>Copilot free tier</strong> is enough to get started.
             </li>
             <li>
-              Open Copilot Chat, click the <strong>mode dropdown</strong>, and choose{' '}
-              <strong>Agent</strong>. This is required for MCP tools to be visible.
+              Open the Chat view, click the <strong>agent picker</strong>, and choose{' '}
+              <strong>Agent</strong>. MCP tools need it.
             </li>
           </ol>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              The <strong>Configure Tools</strong> button in the chat input lets you see and toggle
-              which tools (including MCP servers) the agent may use.
+              To see which tools (including MCP servers) the agent may use, choose{' '}
+              <strong>Open Customizations</strong> at the top of the Chat view, then{' '}
+              <strong>Tools</strong>. Older versions have a <strong>Configure Tools</strong> button
+              in the chat box instead.
             </p>
           </div>
         </section>
@@ -250,19 +254,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">5.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization, and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">5.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">5.2 — Sign in to GitHub in VS Code</h3>
@@ -276,8 +269,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <PromptBox accent="blue">
             &ldquo;Help me connect VS Code to GitHub. Set my Git name and email, confirm I am signed
-            in, install the GitHub Pull Requests extension, and verify I have access to the
-            FreeForCharity organization.&rdquo;
+            in, install the GitHub Pull Requests extension, and tell me which FreeForCharity
+            repositories I can push to. Use my own fork for any other.&rdquo;
           </PromptBox>
         </section>
 
@@ -326,7 +319,7 @@ export default function VSCodeSetupGuide() {
             <li className="flex items-start">
               <span className="text-blue-600 mr-2">&bull;</span>
               <span>
-                <strong>GitHub Copilot</strong> + <strong>Copilot Chat</strong> &mdash; the AI agent
+                <strong>GitHub Copilot</strong> &mdash; the AI agent, already built in
               </span>
             </li>
           </ul>
@@ -357,15 +350,15 @@ export default function VSCodeSetupGuide() {
             &ldquo;Configure the MCP servers I need for this workspace so you can work on Free For
             Charity repositories: a GitHub server (issues and pull requests) and a Playwright server
             (for our end-to-end tests). Add them however the current version of VS Code expects,
-            start them, and confirm both appear in <strong>Configure Tools</strong>. I&apos;ll
-            approve any sign-in.&rdquo;
+            start them, and confirm both appear under <strong>Open Customizations</strong>, then{' '}
+            <strong>Tools</strong>. I&apos;ll approve any sign-in.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              <strong>Verify:</strong> make sure Copilot Chat is in <em>Agent</em> mode (Ask/Edit
-              cannot use MCP tools), open <strong>Configure Tools</strong>, and check the GitHub and
-              Playwright tools are listed and enabled. The first Playwright run downloads a browser
-              — that is expected.
+              <strong>Verify:</strong> make sure <em>Agent</em> is picked in the Chat view, open{' '}
+              <strong>Open Customizations</strong>, then <strong>Tools</strong>, and check the
+              GitHub and Playwright tools are listed and enabled. The first Playwright run downloads
+              a browser — that is expected.
             </p>
           </div>
         </section>
@@ -381,7 +374,7 @@ export default function VSCodeSetupGuide() {
           <p className="text-gray-700 mb-4">
             Practice on the{' '}
             <a
-              href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+              href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-700 underline hover:text-blue-900"
@@ -395,8 +388,8 @@ export default function VSCodeSetupGuide() {
             for the current toolchain:
           </p>
           <PromptBox accent="blue">
-            &ldquo;Clone <strong>FreeForCharity/FFC_Single_Page_Template</strong>, open it in this
-            window, install dependencies, then run our full set of checks in the order this
+            &ldquo;Clone <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, open it in
+            this window, install dependencies, then run our full set of checks in the order this
             repo&apos;s <code>AGENTS.md</code> describes (formatting, linting, build, tests, and
             end-to-end tests). For an example of a finished Free For Charity site, also pull up{' '}
             <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong>. Do not cancel long-running
@@ -423,15 +416,8 @@ export default function VSCodeSetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <p className="text-sm text-gray-700">
-                Ask the agent to list open issues, or open a new one describing your change.
-              </p>
-              <PromptBox accent="blue">
-                &ldquo;Using the GitHub MCP server, list the open issues on this repository. If
-                there is no issue for the small change I want to make, open a new issue titled
-                &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Branch and edit</h3>
@@ -441,9 +427,11 @@ export default function VSCodeSetupGuide() {
                 the diff in Source Control.
               </p>
               <PromptBox accent="blue">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
+                &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
+                #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
+                to <code>main</code>) and make the change it describes. If I can&apos;t push to that
+                repository, stop and tell me. Use my own fork only if I say I am a volunteer. Follow
+                the repo&apos;s <code>AGENTS.md</code> conventions, and use{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
                 site is built. When you are done, show me the full diff so I can review it before we
                 go further.&rdquo;
@@ -478,14 +466,19 @@ export default function VSCodeSetupGuide() {
                   Conventional Commit
                 </a>{' '}
                 message, pushes, and opens a PR linked with{' '}
-                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>. After CI passes and a
-                maintainer approves, it merges.
+                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>.
               </p>
               <PromptBox accent="blue">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
-                open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.&rdquo;
+                open a pull request to <code>main</code> of{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> that links the issue with
+                &lsquo;Fixes #&lt;number&gt;&rsquo; and says which AI agent made the change. Then
+                watch the CI checks and fix anything that fails until they are green. Don&apos;t
+                merge it.&rdquo;
               </PromptBox>
+              <div className="mt-3">
+                <ReadAndMerge />
+              </div>
             </div>
           </div>
           <div className="mt-4 bg-green-50 border-l-4 border-green-600 p-4 rounded">
@@ -567,8 +560,7 @@ export default function VSCodeSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">MCP tools are invisible in chat</td>
                   <td className="p-3 border border-gray-200">
-                    Switch Copilot Chat to <strong>Agent</strong> mode — Ask/Edit cannot use MCP
-                    tools.
+                    Pick <strong>Agent</strong> in the Chat view&apos;s agent picker.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -587,7 +579,9 @@ export default function VSCodeSetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, push to your own fork. Then check that you are on a branch, not{' '}
                     <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>

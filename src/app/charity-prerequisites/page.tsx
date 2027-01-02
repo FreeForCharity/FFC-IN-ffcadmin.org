@@ -78,16 +78,16 @@ const ELIGIBILITY = [
     body: 'A Chair or President, a Secretary and a Treasurer, each with a personal LinkedIn profile and their own phone number and email. The applicant adds them; FFC doesn’t ask each one separately.',
   },
   {
-    title: 'A full US address you’re comfortable making public',
-    body: 'The founder provides a full US mailing address that will be public. If you don’t have one you’re comfortable sharing, get an address from a registered agent service first.',
+    title: 'A US city and state for your website',
+    body: 'Your footer always shows your city and state. A public street address is optional. Never use a volunteer’s home.',
   },
   {
-    title: 'Fiscally sponsored? Your sponsor applies too',
-    body: 'Fiscally sponsored projects and chapters can apply, but the fiscal sponsor must also submit its own application.',
+    title: 'Fiscally sponsored? Your sponsor applies',
+    body: 'Your sponsor applies for you on the 501(c)(3) form. Your project applies as well only if it is also seeking its own 501(c)(3). A chapter of a larger group? Talk with us before you apply.',
   },
   {
     title: 'Candid Gold (501(c)(3) track)',
-    body: 'A Candid (GuideStar) Gold seal is required before service. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
+    body: 'A Candid (GuideStar) Gold seal is required before you apply. Your finances go to Candid, not to FFC. A new charity with no money in or out yet can report 0.',
   },
 ]
 
@@ -99,7 +99,6 @@ const PERSONAL_PREREQS = [
   'ai-assistant',
   'linkedin',
   'facebook',
-  'microsoft-365-email',
   'cloud-storage-scanning',
   'canva',
   'candid',
@@ -107,11 +106,11 @@ const PERSONAL_PREREQS = [
 
 /** Organizational prerequisites that come once the charity is recognized. */
 const ORG_PREREQS = [
+  'candid-organization',
   'zeffy-organization',
   'idealist-organization',
   'techsoup',
   'goodstack',
-  'microsoft-365-organization',
   'canva-organization',
 ]
 
@@ -327,8 +326,8 @@ export default function CharityPrerequisitesPage() {
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
             Everything at FFC is run by <strong>real people, not anonymous logins</strong>. The
-            applicant (and each board member where it applies) sets up these accounts first — each
-            has a standalone, every-step guide. See them all on the{' '}
+            applicant (and each board member where it applies) sets up these accounts — each has a
+            standalone, every-step guide. See them all on the{' '}
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup
             </Link>{' '}
@@ -340,7 +339,10 @@ export default function CharityPrerequisitesPage() {
             Also create the organization&apos;s <strong>starting email address</strong> for its
             email track — a Gmail address for Google Workspace, or an Outlook.com address for
             Microsoft 365, not both — and make it recoverable. It&apos;s used to sign up for each
-            service and to recover accounts later.
+            service and to recover accounts later. The application itself asks for your GitHub
+            username and each officer&apos;s LinkedIn profile, and you need a Facebook login to make
+            your charity&apos;s Page. You&apos;ll use the other accounts as we set up your website
+            and email.
           </p>
 
           <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
@@ -360,13 +362,16 @@ export default function CharityPrerequisitesPage() {
             3. Organizational setup (once recognized)
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
-            After 501(c)(3) recognition, set up the organization&apos;s <strong>Zeffy</strong>{' '}
-            (donations) and <strong>Idealist</strong> (volunteers) accounts — both are required for
-            501(c)(3)s, and pre-501(c)(3) applicants identify their donation and volunteer sources
-            now. Then get your charity validated so donated software unlocks —{' '}
-            <strong>TechSoup</strong> (QuickBooks, Microsoft, Adobe) and <strong>Goodstack</strong>{' '}
-            (Google for Nonprofits, Canva, and more — Google now relies on Goodstack as its
-            nonprofit validator) — and stand up the organization-level accounts.
+            You can set up the organization&apos;s <strong>Zeffy</strong> (donations) account as
+            soon as you have an EIN and a bank account in its name. After 501(c)(3) recognition, set
+            up <strong>Idealist</strong> (volunteers) and earn a <strong>Candid Gold</strong> seal.
+            All three are required for 501(c)(3)s and optional for pre-501(c)(3) groups. Every
+            501(c)(3) must also be validated on <strong>TechSoup</strong>, because that is how you
+            get QuickBooks. The application doesn&apos;t ask about it, so please do it before you
+            apply. Groups still waiting on the IRS do it once they are approved. You don&apos;t need
+            these to apply, but your charity will want them too: <strong>Goodstack</strong>{' '}
+            (Microsoft, Google for Nonprofits, Canva and more) and <strong>Canva</strong>. Charity
+            email comes later, once your website and domain are live.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>
@@ -415,12 +420,9 @@ export default function CharityPrerequisitesPage() {
                   .
                 </li>
                 <li>
-                  <strong>Your website application is approved</strong> — a separate step that
-                  requires the approved application first.
-                </li>
-                <li>
-                  <strong>Your website is built and validated</strong> on its free GitHub Pages URL
-                  — no custom domain yet.
+                  <strong>We build your website from what you wrote on the application</strong> and
+                  check it on its free GitHub Pages URL — no custom domain yet. There is no second
+                  application.
                 </li>
                 <li>
                   <strong>We email you a preview link</strong> — review your site and send any

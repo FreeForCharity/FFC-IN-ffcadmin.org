@@ -123,7 +123,8 @@ const SITE_OWNER_SHORT_LIST = [
   { label: 'Create your GitHub account', href: '/guides/github-account' },
   { label: 'Turn on multi-factor authentication', href: '/guides/multi-factor-authentication' },
   { label: 'Accept your repository invitation', href: '/site-owner/accept-invitation' },
-  { label: 'Set up your AI assistant', href: '/guides/ai-assistant' },
+  { label: 'Set up Claude, our pick', href: '/guides/claude' },
+  { label: 'Or start free with Meta Muse', href: '/guides/meta-muse' },
   { label: 'Common edits cookbook', href: '/site-owner/common-edits' },
 ]
 
@@ -301,7 +302,8 @@ export default function GuidesPage() {
                   Building websites? Set up your dev environment
                 </span>
                 <span className="block text-sm text-gray-600">
-                  Develop with the AI agent of your choice — Claude, Codex, Gemini, or Copilot.
+                  Develop with the AI agent of your choice: Claude, Codex, Google Antigravity,
+                  Copilot or Meta Muse.
                 </span>
               </span>
               <span className="text-gray-300 group-hover:text-blue-600" aria-hidden="true">
