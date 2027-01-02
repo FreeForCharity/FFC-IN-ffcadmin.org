@@ -144,7 +144,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Pick a username that is **your name**, like Clarke did with **ClarkeMoyer** — e.g. firstnamelastname or a close variation if it’s taken.',
           'It is public and shown on everything you do, and it’s painful to change later, so choose a clean, professional version of your name.',
-          'Do **not** use the charity’s name as your username. The charity gets its own organization later; this account is you.',
+          'Do **not** use the charity’s name as your username. This account is you, and your charity’s website has its own repository.',
         ],
       },
       {
@@ -180,7 +180,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Should I make a separate GitHub account for the charity?',
-        a: 'No. You make one personal account (you, the person) and add your charity email to it. The charity itself is represented by a GitHub Organization that your personal account is given access to — not a second login you create.',
+        a: 'No. You make one personal account (you, the person) and add your charity email to it. Your charity’s website lives in its own repository, and we invite your personal account to it.',
       },
       {
         q: 'I already have a GitHub account — do I need a new one?',
@@ -550,7 +550,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your **phone**, use the one tied to your device: **Apple Passwords / iCloud Keychain** on iPhone, or **Google Password Manager** on Android (both are already built in — just turn on sync).',
           'On your **computer**, use the **browser-profile** manager — Chrome signed into Google, or Edge signed into Microsoft (see those guides).',
-          'For your charity, install **LastPass** (browser extension + phone app), so your team can **share a login** safely. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
+          'To share logins across your charity, use **LastPass Teams**, which is paid. The free plan is for one person, on computers or on phones, not both. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
         ],
       },
       {
@@ -1801,7 +1801,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Microsoft for Nonprofits grants require validated 501(c)(3) (or equivalent) status.',
+      'Microsoft for Nonprofits grants require validated 501(c)(3) (or equivalent) status. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'What’s the difference between this and the personal email guide?',
@@ -1858,7 +1858,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Google for Nonprofits requires validated nonprofit (501(c)(3) or equivalent) status.',
+      'Google for Nonprofits requires validated nonprofit (501(c)(3) or equivalent) status. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'Should our charity use Google or Microsoft?',
@@ -2164,7 +2164,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🔑',
     gradient: 'from-indigo-700 to-purple-800',
     description:
-      'At the organizational phase, use LastPass to securely share the charity’s shared logins across the team — without anyone ever seeing or copying the raw passwords.',
+      'At the organizational phase, use LastPass to securely share the charity’s shared logins across the team — without sending passwords by text or email.',
     keywords:
       'LastPass teams nonprofit, shared credentials charity, password sharing organization, LastPass folders, Free For Charity LastPass org',
     audience: 'Charity owners and admins managing shared accounts (organizational phase)',
@@ -2175,12 +2175,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     principle: {
       title: 'Share access, not passwords',
-      body: 'LastPass lets you share a login so a teammate can use it without seeing or copying the password — and you can revoke access the moment someone leaves. That’s far safer than emailing passwords or using one weak shared secret.',
+      body: 'LastPass lets you share a login without sending the password, and you can take the access back when someone leaves. That’s far safer than emailing passwords or using one weak shared secret.',
     },
     steps: [
       {
         title: 'Set up the LastPass account & MFA',
         body: [
+          'Shared folders need the paid **LastPass Teams** plan, $4.25 a person each month, billed yearly. One person buys it and invites the others.',
           'Each team member installs the **LastPass** browser extension and phone app and secures it with a strong master password plus an authenticator app (see the MFA guide).',
         ],
       },
@@ -2193,7 +2194,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Share by role and revoke on exit',
         body: [
-          'Share each folder only with the people who need it, using **hide password** where possible so they can log in without seeing the secret. Remove access immediately when someone leaves.',
+          'Share each folder only with the people who need it, using **hide password** where possible so they can log in without seeing the secret. When someone leaves, remove their access and change the passwords they could use.',
         ],
         tip: 'Pair this with the holistic personal setup: everyone still keeps their own phone-tied manager and MFA recovery codes.',
       },
@@ -2205,7 +2206,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can I share a login without revealing the password?',
-        a: 'Yes — LastPass can share an item so the recipient can use it to sign in without seeing or copying the password, and you can revoke that access at any time.',
+        a: 'Yes. You can hide the password when you share it, and take the access back at any time. Hiding it isn’t perfect, so change the password when someone leaves.',
       },
     ],
     related: ['password-manager', 'multi-factor-authentication', 'microsoft-365-organization'],
@@ -2297,7 +2298,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Submit for validation',
         body: [
-          'Provide the charity’s **EIN** and supporting documents. TechSoup asks for an IRS letter **dated within the last 12 months**. If yours is older, call the IRS at 877-829-5500 and ask for an **affirmation letter**. TechSoup independently confirms you’re a legitimate 501(c)(3), usually within a couple of business days.',
+          'Provide the charity’s **EIN** and supporting documents. TechSoup may ask for an IRS letter **dated within the last 12 months**. If it does and yours is older, call the IRS at 877-829-5500 and ask for an **affirmation letter**. TechSoup independently confirms you’re a legitimate 501(c)(3), usually within a couple of business days.',
           'Note the difference TechSoup makes between **“Qualified”** (your organization is legitimate) and **“Eligible”** (you meet a specific vendor’s rules, e.g. budget caps).',
         ],
       },
@@ -2311,7 +2312,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'TechSoup needs IRS 501(c)(3) recognition: your EIN, and an IRS letter dated within the last 12 months.',
+      'TechSoup needs IRS 501(c)(3) recognition and your EIN. It may also ask for an IRS letter dated within the last 12 months.',
     faqs: [
       {
         q: 'What software does TechSoup unlock?',
@@ -2323,7 +2324,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'How long does validation take?',
-        a: 'Usually a couple of business days while TechSoup independently confirms your legal status. Have your EIN and a recent IRS letter ready. If yours is more than 12 months old, ask the IRS for an affirmation letter first.',
+        a: 'Usually a couple of business days while TechSoup independently confirms your legal status. Have your EIN and your IRS letter ready. If TechSoup asks for a newer letter, ask the IRS for an affirmation letter.',
       },
       {
         q: 'Why is there no personal version of this guide?',
@@ -2683,7 +2684,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Create the organization account',
         body: [
-          'Go to **zeffy.com** and sign up **as the charity** — use the charity’s email (e.g. info@ or treasurer@yourcharity.org), legal name, and **EIN**.',
+          'Go to **zeffy.com** and sign up **as the charity** — use an email address the charity controls, its legal name, and its **EIN**. No email at your own domain yet? A free address made for the charity, such as yourcharityname@gmail.com, is fine.',
           'This is the one moment the “sign up” button is correct: it creates the charity’s organization. Everyone after you joins by invitation instead.',
         ],
       },
@@ -2738,7 +2739,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Who should own the Zeffy account?',
-        a: 'Register it with a charity role address (like treasurer@yourcharity.org) so it survives any one person leaving, then add real people — owner, treasurer, volunteers — as individual users with their own logins.',
+        a: 'Register it with an address the charity controls (treasurer@yourcharity.org, or a free address made for the charity until you have your own domain) so it survives any one person leaving, then add real people — owner, treasurer, volunteers — as individual users with their own logins.',
       },
     ],
     related: ['zeffy', 'quickbooks-online', 'canva-organization'],

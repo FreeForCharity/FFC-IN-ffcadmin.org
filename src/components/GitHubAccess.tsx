@@ -46,7 +46,16 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
           </Link>
           . Joining doesn&apos;t let you change every site. Until we add you to a group for a site,
           your agent works in your own copy of it, called a fork, and sends the change back as a
-          pull request. Read{' '}
+          pull request. Make that copy once, before you connect your agent: open{' '}
+          <a
+            href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
+          >
+            our practice site on GitHub
+          </a>
+          , press <strong>Fork</strong>, then <strong>Create fork</strong>. Read{' '}
           <Link href="/bring-your-own-agent" className={link}>
             Bring Your Own Agent
           </Link>{' '}

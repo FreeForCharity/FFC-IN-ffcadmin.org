@@ -467,7 +467,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Go to **google.com/nonprofits**, choose **Get started**, and sign in with a charity account. A personal address may lead to a request for a signed letter.',
           'Google’s partner **Goodstack** checks your status. Watch your inbox and spam folder for its emails, and send what it asks for.',
         ],
-        tip: 'Google says most answers take 2 to 14 days. Allow longer if Goodstack asks for more proof.',
+        tip: 'Google says most answers take 2 to 14 business days. Allow longer if Goodstack asks for more proof.',
       },
       {
         title: 'Turn on what you need',

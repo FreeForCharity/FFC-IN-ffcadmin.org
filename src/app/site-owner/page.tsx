@@ -552,8 +552,7 @@ export default function SiteOwnerPage() {
                 <p className="text-sm text-gray-700">
                   We recommend <strong>Claude Desktop</strong> on your computer and{' '}
                   <strong>Claude Mobile</strong> on your phone — it&apos;s the gentlest starting
-                  point and lets you edit from your phone on the go. Only have a phone? Start with
-                  Meta Muse, below. You can set it up there. Download it from{' '}
+                  point and lets you edit from your phone on the go. Download Claude from{' '}
                   <a
                     href="https://claude.ai/download"
                     target="_blank"
@@ -579,7 +578,7 @@ export default function SiteOwnerPage() {
                   ? You can use that.
                 </p>
                 <p className="mt-2 text-sm text-gray-700">
-                  Want to start free?{' '}
+                  Want to start free, or only have a phone?{' '}
                   <Link
                     href="/guides/meta-muse"
                     className="text-teal-700 underline hover:text-teal-900"
@@ -924,6 +923,17 @@ export default function SiteOwnerPage() {
               <dd className="text-sm text-gray-700">
                 Just tell it in plain English — &ldquo;that&apos;s not what I meant, please change
                 it back&rdquo; — and review again. You only approve when it&apos;s right.
+              </dd>
+            </div>
+            <div className="border-l-4 border-teal-200 pl-4">
+              <dt className="font-bold text-gray-900 text-sm">
+                How do I give a helper access, or take it away?
+              </dt>
+              <dd className="text-sm text-gray-700">
+                Text Clarke at the number below with the helper&apos;s name, their GitHub username
+                and your charity&apos;s name. We send them their own invitation to your
+                website&apos;s repository. Never share your login. Tell us the day someone leaves,
+                so we can remove them.
               </dd>
             </div>
             <div className="border-l-4 border-teal-200 pl-4">
