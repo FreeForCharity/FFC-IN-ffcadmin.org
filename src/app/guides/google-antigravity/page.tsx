@@ -433,14 +433,17 @@ export default function SiteOwnerGoogleAntigravityPage() {
             this repository and I&apos;m using Antigravity on the free plan. Please connect to
             GitHub with GitHub&apos;s own command line tool, so I sign in through my browser and
             never need a token. Keep setup lightweight — do not install Node.js, pnpm, or
-            Playwright, because GitHub Actions runs our checks. When you&apos;re connected, confirm
-            you can see my repository and tell me in plain English what website is inside it.&rdquo;
+            Playwright, because GitHub Actions runs our checks. When you&apos;re connected, tell me
+            in plain English what website is inside it. Then check my permission on that repository:
+            do I have write, maintain or admin access? Anyone can read it, so reading it
+            doesn&apos;t prove access. Don&apos;t change anything yet.&rdquo;
           </PromptBox>
 
           <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900">
-            <strong>You&apos;re ready when</strong> Antigravity confirms it can see your repository
-            and describes your charity&apos;s site. From here on, you just ask for edits in plain
-            English.
+            <strong>You&apos;re ready when</strong> Antigravity describes your charity&apos;s site
+            and says you have write, maintain or admin access. If it says you can only read, check
+            that you accepted your invitation and signed in to GitHub with the username you gave us.
+            From here on, you just ask for edits in plain English.
           </div>
 
           <div className="mt-4 bg-amber-50 border-l-4 border-amber-500 p-4 rounded text-sm text-amber-900">

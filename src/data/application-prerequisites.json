@@ -97,7 +97,7 @@
     {
       "key": "candid",
       "label": "Candid (GuideStar) profile",
-      "what": "A claimed Candid profile, with its public and full profile links.",
+      "what": "A Candid profile with at least the Gold seal, and its public and full profile links.",
       "guides": [
         "candid-organization"
       ],

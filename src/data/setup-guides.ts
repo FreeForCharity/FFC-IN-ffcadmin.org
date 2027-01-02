@@ -137,7 +137,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
           'If you have an **Android** phone, that’s your Google/Gmail address, so choose **“Continue with Google”** and pick that account. If you have an **iPhone**, use your iCloud/Apple email (or “Continue with Google” if Gmail is your main email).',
           'Using your phone’s primary email means password resets and security prompts land somewhere you always have with you.',
         ],
-        tip: 'This first email is just how you log in. You are NOT making a “work” account — you’re making your personal account. Work emails get added later in Step 5.',
+        tip: 'This first email is just how you log in. You are NOT making a “work” account — you’re making your personal account. Work emails get added later, in step 6.',
       },
       {
         title: 'Choose your username',
@@ -1138,7 +1138,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'FFC leans on AI assistants — they’re remarkably good at walking you through any step in plain language, at any hour. Being **willing to use one** is a Phase 0 requirement.',
-      'The required assistant **matches your email ecosystem**, so the one you need is already tied to an account you have.',
+      'Already pay for one? Keep it. If not, the free one that matches your email is an easy start. If your email is iCloud, you need a free Google account for Gemini.',
     ],
     principle: {
       title: 'Use the assistant that matches your ecosystem',
@@ -2019,7 +2019,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Complete the profile for the seal',
         body: [
           'Fill in mission, programs, leadership, finances, and goals. Each section you complete raises your **transparency seal**: Bronze → Silver → Gold → Platinum.',
-          'Aim for **Gold** as a practical target; many funders filter for it.',
+          'Reach at least **Gold** before you apply to Free For Charity. We require it of every 501(c)(3).',
         ],
       },
       {
@@ -2038,7 +2038,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Which seal should we aim for?',
-        a: 'Gold is a strong, achievable target that many funders look for. Platinum adds quantified results/metrics — pursue it once you have outcomes to report.',
+        a: 'At least Gold. Free For Charity requires it of every 501(c)(3), and many funders look for it. Platinum adds quantified results/metrics — pursue it once you have outcomes to report.',
       },
     ],
     related: ['candid', 'idealist-organization', 'taproot-organization'],
@@ -2350,7 +2350,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     intro: [
       'Goodstack (formerly **Percent**) is the **other major nonprofit-status validator** alongside TechSoup. It checks your organization’s legal and charitable status, and partner vendors trust that check to grant you nonprofit access.',
       'It’s the validator FFC recommends behind **Canva** and **Google for Nonprofits** — and many others, including Microsoft, Adobe, Asana, Atlassian, monday.com, OpenAI (ChatGPT), and Zoom.',
-      '**Google for Nonprofits relies on Goodstack as its validator** — Google does not check your nonprofit status itself. That makes Goodstack a standard FFC prerequisite, alongside **Candid** and **TechSoup**: register once, up front, and every Goodstack partner (Google Workspace, the $10,000/month Ad Grant, Canva Pro) goes quickly.',
+      '**Google for Nonprofits relies on Goodstack as its validator** — Google does not check your nonprofit status itself. We recommend registering with Goodstack early. It isn’t required to apply to Free For Charity, and each company still makes its own check.',
     ],
     principle: {
       title: 'A second validator for a different set of vendors',
@@ -2360,14 +2360,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Start verification with Goodstack',
         body: [
-          'FFC recommends registering **directly at goodstack.org** as soon as you have IRS recognition, rather than waiting to be routed there. Partner programs — e.g. **Google for Nonprofits** or **Canva for Nonprofits** — send you to **Goodstack** to verify anyway, and an organization that is already verified moves straight through.',
+          'FFC recommends registering **directly at goodstack.org** as soon as you have IRS recognition, rather than waiting to be routed there. Partner programs — e.g. **Google for Nonprofits** or **Canva for Nonprofits** — send you to **Goodstack** to verify anyway, so registering early shows you what it asks for.',
           'You sign in as a real person representing the charity, the same person-not-entity pattern as everywhere else.',
         ],
       },
       {
         title: 'Provide your charity’s details',
         body: [
-          'Supply the charity’s legal name, **EIN**, and supporting documents (your **IRS determination letter** from the shared drive). Goodstack runs due-diligence checks to confirm you’re a legally registered, active nonprofit.',
+          'Supply the charity’s legal name and **EIN**. Keep your **IRS determination letter** ready in case it asks about your status. To show that you belong to the charity, it may ask for something else: your IRS **EIN verification letter**, signed bylaws or board minutes, or a bank statement, as original PDFs. Bylaws, minutes and statements must be more than 30 days old. Goodstack runs due-diligence checks to confirm you’re a legally registered, active nonprofit.',
         ],
       },
       {
@@ -2379,7 +2379,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Goodstack verification requires recognized nonprofit (501(c)(3)) status (EIN + determination letter).',
+      'Goodstack verification requires recognized nonprofit (501(c)(3)) status and your EIN. It may also ask for papers that show you belong to the charity.',
     faqs: [
       {
         q: 'How is Goodstack different from TechSoup?',
@@ -2391,7 +2391,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Do I have to go to Goodstack first?',
-        a: 'You don’t have to — partners like Google for Nonprofits and Canva route you into Goodstack’s verification automatically — but FFC recommends it. Registering at goodstack.org up front, like Candid and TechSoup, means your charity is already verified when Google checks, instead of stalling the Google for Nonprofits application while Goodstack reviews your documents.',
+        a: 'You don’t have to — partners like Google for Nonprofits and Canva route you into Goodstack’s verification automatically — but we recommend it, because you find out early if Goodstack needs more papers.',
       },
       {
         q: 'Why is there no personal version of this guide?',
@@ -2587,7 +2587,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     intro: [
       '**Read this first: max out personal AI before you set up organizational AI.** Every contributor — volunteers and the charity’s own founders included — should use, consume, and fully exhaust their **individual** AI accounts (see the personal AI assistant guide) before the charity pays for anything at the organization level.',
       'The personal AI guide matches each person to an assistant by their email. Only once individual accounts are genuinely maxed out — and the charity is large enough to justify the cost — do you move here, where AI either **comes with the workspace you already run** or is set up as a shared team plan.',
-      'Two ride on accounts you already have: **Gemini is included in Google Workspace**, and **Copilot is an add-on to Microsoft 365**. **ChatGPT** and **Claude** offer their own Team/Enterprise plans, with nonprofit pricing available.',
+      'Two ride on accounts you already have: **the Gemini app comes with Google Workspace for Nonprofits**, and **Copilot is an add-on to Microsoft 365**. **ChatGPT** and **Claude** offer their own Team/Enterprise plans, with nonprofit pricing available.',
     ],
     principle: {
       title: 'Max out personal AI before organizational AI',
@@ -2606,7 +2606,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Google Gemini — included with Google Workspace',
         body: [
-          'If the charity runs **Google Workspace** (Business/Enterprise), **Gemini is already included** across Gmail, Docs, Sheets, Slides, Meet, and Drive — no separate purchase. An admin enables it in the **Admin console** (see the Google Workspace organization guide).',
+          'The free **Google Workspace for Nonprofits** plan includes the **Gemini app**. Gemini inside Gmail, Docs, Sheets, Slides, Meet and Drive needs a paid Business or Enterprise plan. An admin enables it in the **Admin console** (see the Google Workspace organization guide).',
           'This is the clearest example of org AI as **a function of the Workspace account**: turn it on and the whole team has it.',
         ],
       },
@@ -2643,7 +2643,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is organizational AI free?',
-        a: 'Gemini is included in Google Workspace plans and Copilot is a paid Microsoft 365 add-on. ChatGPT and Claude have paid plans with nonprofit prices, both checked by Goodstack. Claude’s is $8 a person each month.',
+        a: 'The Gemini app comes with the free Google Workspace for Nonprofits plan, and Copilot is a paid Microsoft 365 add-on. ChatGPT and Claude have paid plans with nonprofit prices, both checked by Goodstack. Claude’s is $8 a person each month.',
       },
       {
         q: 'How is this different from the personal AI guide?',

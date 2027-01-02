@@ -645,9 +645,10 @@ export default function SiteOwnerPage() {
 
           <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-900">
             <strong>You&apos;re set up when</strong> your assistant says you have write or maintain
-            access and it can open a pull request. If it can only read, accept your invitation
-            first, then connect GitHub again. From here on, you just describe changes — the rest of
-            this page shows how.
+            access and it can open a pull request. If it can only read, check that you accepted your
+            invitation, then connect GitHub again. Still can only read? Text Clarke at
+            (520)&nbsp;222-8104, because we may have to switch your assistant on for your
+            repository. From here on, you just describe changes — the rest of this page shows how.
           </div>
         </section>
 

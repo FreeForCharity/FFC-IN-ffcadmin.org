@@ -51,7 +51,7 @@ const steps = [
     title: 'Find Your First Task',
     href: '/bring-your-own-agent/#start',
     description:
-      'For website work, start with a small task on our practice site. After your first change there, choose Good for volunteers on the work board.',
+      'For website work, start with a small task on our practice site. After your first change there, ask to be cleared for more tasks. Once we clear you, choose Good for volunteers on the work board.',
   },
 ]
 
@@ -330,7 +330,14 @@ export default function GetInvolved() {
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
               Maintainer. For website work, join our GitHub organization, then start with a small
-              task on our practice site. After your first change there, find more on the{' '}
+              task on our practice site. After your first change there,{' '}
+              <a
+                href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml"
+                className="text-blue-700 underline hover:text-blue-900"
+              >
+                ask to be cleared for more tasks
+              </a>
+              . Once we clear you, find more on the{' '}
               <Link
                 href="/agentic-os/board/"
                 className="text-blue-700 underline hover:text-blue-900"

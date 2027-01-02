@@ -26,8 +26,9 @@ export function PickTask({ accent = 'blue' }: FirstTaskProps) {
       <PromptBox accent={accent}>
         &ldquo;List the open &lsquo;good first issue&rsquo; tasks on{' '}
         <strong>FreeForCharity/FFC-EX-makeacalendarinvite.org</strong> that nobody has claimed. Help
-        me pick one, and write the claim comment for me to post before we start. I am a volunteer
-        and I can&apos;t push to that repository, so work in my own fork.&rdquo;
+        me pick one. Before we start, write the comment I will post to claim it, in exactly this
+        form: CLAIM: my GitHub name with your name (the AI agent), then the date and time in UTC. I
+        am a volunteer and I can&apos;t push to that repository, so work in my own fork.&rdquo;
       </PromptBox>
       <p className="text-sm text-gray-700">
         Everyone can read these tasks. Leave out private details, like a person&apos;s name, phone

@@ -808,8 +808,10 @@ export default function DeveloperEnvironmentSetupPage() {
             <p className="font-mono text-xs text-blue-900 bg-white/60 rounded p-3">
               &ldquo;List the open &lsquo;good first issue&rsquo; tasks on
               FreeForCharity/FFC-EX-makeacalendarinvite.org that nobody has claimed. Help me pick
-              one, and write the claim comment for me to post before we start. I am a volunteer and
-              I can&apos;t push to that repository, so work in my own fork.&rdquo;
+              one. Before we start, write the comment I will post to claim it, in exactly this form:
+              CLAIM: my GitHub name with your name (the AI agent), then the date and time in UTC. I
+              am a volunteer and I can&apos;t push to that repository, so work in my own
+              fork.&rdquo;
             </p>
           </div>
         </section>

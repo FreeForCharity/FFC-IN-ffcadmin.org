@@ -78,8 +78,8 @@ const ELIGIBILITY = [
     body: 'A Chair or President, a Secretary and a Treasurer, each with a personal LinkedIn profile and their own phone number and email. The applicant adds them; FFC doesn’t ask each one separately.',
   },
   {
-    title: 'A full US address you’re comfortable making public',
-    body: 'The founder provides a full US mailing address that will be public. If you don’t have one you’re comfortable sharing, get an address from a registered agent service first.',
+    title: 'A US city and state for your website',
+    body: 'Your footer always shows your city and state. A public street address is optional. Never use a volunteer’s home.',
   },
   {
     title: 'Fiscally sponsored? Your sponsor applies too',
@@ -110,7 +110,6 @@ const ORG_PREREQS = [
   'idealist-organization',
   'techsoup',
   'goodstack',
-  'microsoft-365-organization',
   'canva-organization',
 ]
 
@@ -364,7 +363,8 @@ export default function CharityPrerequisitesPage() {
             501(c)(3)s, and pre-501(c)(3) applicants identify their donation and volunteer sources
             now. Then get your charity validated so donated software unlocks —{' '}
             <strong>TechSoup</strong> (QuickBooks) and <strong>Goodstack</strong> (Microsoft, Google
-            for Nonprofits, Canva and more) — and stand up the organization-level accounts.
+            for Nonprofits, Canva and more) — and set up Canva. Charity email comes later, once your
+            website and domain are live.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>
