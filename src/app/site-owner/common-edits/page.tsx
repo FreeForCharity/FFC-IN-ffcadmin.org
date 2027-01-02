@@ -216,8 +216,8 @@ export default function CommonEditsCookbookPage() {
               just add this as the newest post. Follow the repository&apos;s <code>
                 AGENTS.md
               </code>{' '}
-              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Show me the result before
-              publishing.&rdquo;
+              and use FreeForCharity/FFC-IN-ffcadmin.org as an example. Show me the result. When I
+              say yes, open a pull request and give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
 
@@ -234,7 +234,8 @@ export default function CommonEditsCookbookPage() {
               <strong>&lt;paste newsletter text&gt;</strong>&rsquo;. If there&apos;s no newsletter
               section yet, create one that matches the site&apos;s style and link to it from the
               main page; otherwise add this as the newest issue and keep past issues listed. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result before publishing.&rdquo;
+              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
+              give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
 
@@ -266,7 +267,8 @@ export default function CommonEditsCookbookPage() {
               &rsquo;. If there&apos;s no minutes section yet, create one that matches the
               site&apos;s style and link to it; otherwise add this as the newest entry and keep
               prior minutes listed by date. Remember this will be publicly visible. Follow{' '}
-              <code>AGENTS.md</code>. Show me the result before publishing.&rdquo;
+              <code>AGENTS.md</code>. Show me the result. When I say yes, open a pull request and
+              give me the link. Don&apos;t merge it.&rdquo;
             </PromptBox>
           </div>
         </section>

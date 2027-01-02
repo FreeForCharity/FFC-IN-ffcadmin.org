@@ -673,13 +673,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request.',
+          'On our contact page, change the phone number to NEW NUMBER. Change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
       },
       {
         title: 'Read it, then approve it',
         body: [
           'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
           'If GitHub says a conversation must be resolved first, ask Claude to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
+          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
           'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -757,6 +758,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         body: [
           'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
           'If GitHub says a conversation must be resolved first, ask Codex to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
+          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
           'On your phone, open the ChatGPT app and choose **Codex**, **New task**, then **Cloud** and the environment you made.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -828,6 +830,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         body: [
           'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue.',
           'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask Copilot to fix or answer each comment, and press **Resolve conversation** under it. Still stuck? Text us.',
+          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
         ],
       },
     ],
