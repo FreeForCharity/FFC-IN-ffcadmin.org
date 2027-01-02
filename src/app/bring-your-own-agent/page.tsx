@@ -411,7 +411,8 @@ export default function BringYourOwnAgentPage() {
               <Link href="/guides/meta-muse#first-task" className={link}>
                 the first task in our Meta Muse guide
               </Link>
-              , which works from one. Read the{' '}
+              . Pick a read-only task, because it needs no copy of the site. We haven&apos;t tested
+              making a copy on a phone yet. Read the{' '}
               <Link href="/training/web-developer" className={link}>
                 developer training guide
               </Link>
@@ -422,7 +423,7 @@ export default function BringYourOwnAgentPage() {
               <ExternalLink href={`${RULES_REPO}/issues/new?template=join.yml`}>
                 join request
               </ExternalLink>{' '}
-              once your first change is merged or your report is accepted.
+              once an approver has merged your first change or accepted your report.
             </li>
           </ol>
         </div>

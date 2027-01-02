@@ -384,7 +384,10 @@ export default function MetaMuseGuidePage() {
         </Section>
 
         <Section id="set-up" title="Set up Muse">
-          <p className="text-gray-700 mb-5">You do this once. It works from your phone.</p>
+          <p className="text-gray-700 mb-5">
+            You do this once, on a computer or in Muse&apos;s phone app. We haven&apos;t tested the
+            GitHub steps on a phone yet.
+          </p>
           <ol className="space-y-6">
             <Step n={1} title="Get your GitHub access">
               <p>
@@ -485,7 +488,11 @@ export default function MetaMuseGuidePage() {
                 and the invitation in Step 1 gives you access to it. If you volunteer, make your
                 copy before you connect: open{' '}
                 <ExternalLink href={VOLUNTEER.site}>our practice site on GitHub</ExternalLink>,
-                press <strong>Fork</strong>, then <strong>Create fork</strong>.
+                press <strong>Fork</strong>, then <strong>Create fork</strong>. On a phone, see{' '}
+                <a href="#first-task" className="text-blue-700 underline hover:text-blue-900">
+                  Step 2 of your first task
+                </a>
+                . A read-only task needs no copy.
               </p>
               <p>
                 Connect only accounts that are yours to use. Whatever Muse does on GitHub is done as
@@ -593,6 +600,13 @@ export default function MetaMuseGuidePage() {
                 when you set up Muse, or for a read-only task.
               </p>
               <p>
+                <strong>On a phone:</strong> use{' '}
+                <ExternalLink href="https://github.com/mobile">GitHub&apos;s own app</ExternalLink>,
+                because GitHub says you can make the copy there. We haven&apos;t tested it
+                ourselves. If it doesn&apos;t work, make the copy on a computer, or pick a read-only
+                task instead.
+              </p>
+              <p>
                 If we later add you to a group for a site, you won&apos;t need a copy of that one.
               </p>
             </Step>
@@ -621,10 +635,18 @@ export default function MetaMuseGuidePage() {
                 fix it.
               </p>
             </Step>
-            <Step n={5} title="An approver publishes it">
+            <Step n={5} title="An approver checks it">
               <p>
                 A person at Free For Charity reads your change and merges it, or asks you for a fix.
                 Answer them yourself, and let Muse make the fix. Nobody approves their own change.
+              </p>
+              <p>
+                For a read-only task, an approver reads your report and says on the task whether it
+                is accepted. The{' '}
+                <ExternalLink href={`${RULES_REPO}/blob/main/APPROVERS.md`}>
+                  approvers page
+                </ExternalLink>{' '}
+                names them.
               </p>
             </Step>
             <Step n={6} title="Ask for real tasks">
