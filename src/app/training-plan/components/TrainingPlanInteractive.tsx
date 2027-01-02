@@ -267,19 +267,19 @@ export function TrainingPlanInteractive({ prerequisites }: { prerequisites: Reac
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="px-4 py-3 text-sm text-gray-900 border-r border-gray-300">
-                    LastPass Teams
+                    LastPass Business
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-700 border-r border-gray-300">
                     Secure "Break Glass" vault
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-700 border-r border-gray-300">
-                    $51.00 /user/year
+                    $84.00 /user/year
                   </td>
                   <td className="px-4 py-3 text-sm font-bold text-yellow-600 border-r border-gray-300">
-                    $51.00 /user/year
+                    About $67.00 /user/year
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-700">
-                    Paid yearly. We found no nonprofit price
+                    Paid yearly. LastPass sets the nonprofit price when you ask
                   </td>
                 </tr>
               </tbody>

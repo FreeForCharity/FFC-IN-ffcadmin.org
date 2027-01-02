@@ -6,7 +6,8 @@
  * before approval, `before` is null and the page says so.
  *
  * Prices are a person each month unless `flat` is set. Read on the makers' own
- * pages, January 2, 2027, except LastPass, whose page loads its price by script.
+ * pages, January 2, 2027. LastPass loads its prices by script, so its public
+ * Business price comes from findnonprofitsoftware.org.
  */
 export interface LicensePrice {
   license: string
@@ -18,16 +19,18 @@ export interface LicensePrice {
   people?: number
   /** Prices for the whole charity for a year, not for each person. */
   flat?: boolean
+  /** The price after approval is our estimate, so the page says “about”. */
+  estimate?: boolean
   note?: string
 }
 
 export const CLAUDE_TEAM: LicensePrice = {
   license: 'Claude Team, standard seat',
-  billing: 'Paid monthly',
-  before: 25,
+  billing: 'Price when paid yearly',
+  before: 20,
   after: 8,
   people: 2,
-  note: 'Claude lists its nonprofit price by the month. Paid for a year at once, the public price is $20 a person each month.',
+  note: 'Claude’s public price is $25 if you pay month by month. Its page lists the $8 nonprofit price without saying how it is billed, so check at checkout.',
 }
 
 export const GOOGLE_BUSINESS_STANDARD: LicensePrice = {
@@ -60,13 +63,14 @@ export const MICROSOFT_BUSINESS_BASIC: LicensePrice = {
   after: 0,
 }
 
-export const LASTPASS_TEAMS: LicensePrice = {
-  license: 'LastPass Teams',
+export const LASTPASS_BUSINESS: LicensePrice = {
+  license: 'LastPass Business',
   billing: 'Paid yearly',
-  before: 4.25,
-  after: 4.25,
+  before: 7,
+  after: 5.58,
+  estimate: true,
   people: 2,
-  note: 'We found no nonprofit price, so it costs the same after approval.',
+  note: 'LastPass sets its nonprofit price when you ask. Ours came to about 20% less, so that figure is an estimate.',
 }
 
 export const QUICKBOOKS_PLUS: LicensePrice = {
@@ -87,6 +91,7 @@ export function priceLines(p: LicensePrice, side: 'before' | 'after'): [string, 
   if (n === null) return ['Not available yet']
   if (n === 0) return ['$0']
   if (p.flat) return [`${usd(n)} a year`]
-  const each = `${usd(n)} a person each month`
-  return p.people ? [each, `$${Math.round(n * 12 * p.people)} a year for two`] : [each]
+  const about = p.estimate && side === 'after' ? 'about ' : ''
+  const each = `${about}${usd(n)} a person each month`
+  return p.people ? [each, `${about}$${Math.round(n * 12 * p.people)} a year for two`] : [each]
 }

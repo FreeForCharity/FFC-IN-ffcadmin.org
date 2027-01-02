@@ -611,9 +611,9 @@ export default function SiteOwnerPage() {
                 <p className="text-sm text-gray-700">
                   Your assistant needs a one-time connection to GitHub so it can see and change your
                   repository. With Claude, that needs a paid plan. We recommend a Claude Team
-                  standard seat: $25 a person each month, or $8 once the IRS approves you. At least
-                  two people at your charity need it, so one can carry on if the other is locked
-                  out. The{' '}
+                  standard seat: $20 a person each month on a yearly plan, or $8 once the IRS
+                  approves you. At least two people at your charity need it, so one can carry on if
+                  the other is locked out. The{' '}
                   <Link
                     href="/guides/claude"
                     className="text-teal-700 underline hover:text-teal-900"

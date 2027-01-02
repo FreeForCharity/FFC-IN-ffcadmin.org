@@ -21,7 +21,7 @@ import {
   CLAUDE_TEAM,
   GOOGLE_BUSINESS_STANDARD,
   GOOGLE_NONPROFITS,
-  LASTPASS_TEAMS,
+  LASTPASS_BUSINESS,
   MICROSOFT_BUSINESS_BASIC,
   MICROSOFT_BUSINESS_STANDARD,
   QUICKBOOKS_PLUS,
@@ -582,7 +582,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your **phone**, use the one tied to your device: **Apple Passwords / iCloud Keychain** on iPhone, or **Google Password Manager** on Android (both are already built in — just turn on sync).',
           'On your **computer**, use the **browser-profile** manager — Chrome signed into Google, or Edge signed into Microsoft (see those guides).',
-          'To share logins across your charity, use **LastPass Teams**, which is paid. At least two people need it, so that one can help if the other is locked out. See [LastPass for teams](/guides/lastpass-organization). The free plan is for one person, on computers or on phones, not both. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
+          'To share logins across your charity, use **LastPass Business**, which is paid. At least two people need it, so that one can help if the other is locked out. See [LastPass for teams](/guides/lastpass-organization). The free plan is for one person, on computers or on phones, not both. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
         ],
       },
       {
@@ -1205,7 +1205,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $25 a person each month, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $20 a person each month on a yearly plan, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -1234,7 +1234,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 15,
     intro: [
       'The charity needs a **public phone number**, and **Google Voice** gives you one that rings the phone you already carry. It’s what the FFC founder uses.',
-      'Google offers a free number, but it says that plan is **for personal use**. Its plan for work is **Voice Starter**, at $10 a month for one person. Decide which fits before you print the number anywhere.',
+      'Google offers a free number, but it says that plan is **for personal use**. Its plan for work is **Voice Starter**, at $10 a month for one person. The whole charity needs only one line, so that is $120 a year. Decide which fits before you print the number anywhere.',
     ],
     principle: {
       title: 'A public number that protects your personal one',
@@ -2310,10 +2310,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     intro: [
       'Personal password managers (the personal guide) secure your own logins. When the charity has **shared accounts** several people must use, LastPass adds **credential sharing** done safely.',
       '**Two people need it from the start:** your main contact and a backup, on the same plan with the same rights. If only one person can open the vault and that person is locked out, your charity loses every login in it.',
-      '**What it costs:** **LastPass Teams** is $4.25 a person each month, billed yearly, so $102 a year for two people. We found no nonprofit price.',
+      '**What it costs:** **LastPass Business** is $7 a person each month, billed yearly, so $168 a year for two people. Nonprofits can [ask LastPass for a lower price](https://www.lastpass.com/contact-sales-impact). Ours came to about 20% less, so ask before you buy.',
     ],
     estMinutes: 20,
-    prices: [LASTPASS_TEAMS],
+    prices: [LASTPASS_BUSINESS],
     principle: {
       title: 'Share access, not passwords',
       body: 'LastPass lets you share a login without sending the password, and you can take the access back when someone leaves. That’s far safer than emailing passwords or using one weak shared secret.',
@@ -2322,7 +2322,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Set up the LastPass account & MFA',
         body: [
-          'Shared folders need the paid **LastPass Teams** plan. One person buys it and invites the backup. Make the backup an administrator too, and share every folder with both of them, with full rights.',
+          'Shared folders need a paid plan, and we use **LastPass Business**. One person asks LastPass for its nonprofit price, buys it, and invites the backup. Make the backup an administrator too, and share every folder with both of them, with full rights.',
           'Each team member installs the **LastPass** browser extension and phone app and secures it with a strong master password plus an authenticator app (see the MFA guide).',
         ],
       },
@@ -2493,7 +2493,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Start here, because this is how you get an **AI assistant** at the nonprofit price. Goodstack (formerly **Percent**) checks that your charity is real, and other companies trust its answer.',
-      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $25, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
+      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $20, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
       'Goodstack also checks charities for **Google** and **Microsoft**, our two equal picks for email and files, and for **Canva**, **monday.com**, Adobe, Zoom and others. It isn’t required to apply to Free For Charity.',
     ],
     prices: [CLAUDE_TEAM],
@@ -2747,7 +2747,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       '**We recommend a paid AI assistant for every charity.** No other tool helps with so much: your website, letters, grant drafts, posts, policies and plans. It can build something, keep it up to date, improve it and show you what changed.',
-      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $25, so $600 a year for two. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
+      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $20 on a yearly plan, so $480 a year for two. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
       '**Start with two people**, your main contact and a backup, on the same plan. If one is locked out, the other can still look after your website. Everyone else can use the free assistant that matches their email.',
     ],
     prices: [CLAUDE_TEAM],
@@ -2785,7 +2785,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $25 a person each month, or your two people can use the free Meta Muse.',
+      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $20 a person each month on a yearly plan, or your two people can use the free Meta Muse.',
     faqs: [
       {
         q: 'Is it worth $16 a month?',
