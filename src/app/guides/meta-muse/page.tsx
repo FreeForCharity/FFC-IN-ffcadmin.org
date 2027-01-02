@@ -20,6 +20,8 @@ const ANTHROPIC = {
 
 const MAIN_SITE = 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org'
 
+const CHURCH_SITE = 'https://github.com/FreeForCharity/FFC-EX-anbministries.org'
+
 /** Muse's work on FFC's own sites. Each one was checked against the public GitHub record. */
 const stories = [
   {
@@ -300,18 +302,37 @@ export default function MetaMuseGuidePage() {
 
         <Section id="how-we-use-it" title="What Muse has done for us">
           <p className="text-gray-700 mb-4">
-            These are real jobs from December 24 to January 1. Four of them link to their public
-            record on GitHub.
+            These are real jobs from December 24 to January 1. Each one links to a public record on
+            GitHub that you can open.
           </p>
           <div className="space-y-4">
             <article className="border border-gray-200 rounded-lg p-4 text-sm text-gray-700">
               <h3 className="font-bold text-gray-900 text-base mb-2">
-                It helped a charity update its own site
+                It helped a church update its own site
               </h3>
               <p>
-                One of our charities used Muse for more than 40 published changes to its own website
-                between December 30 and January 1. They include clearer phone links, a filter for
-                local help listings and a tidier phone layout.
+                <ExternalLink href="https://anbministries.org/">
+                  A New Beginning Triad Church of Faith
+                </ExternalLink>
+                , in North Carolina, used Muse for{' '}
+                <ExternalLink
+                  href={`${CHURCH_SITE}/pulls?q=is%3Apr+is%3Amerged+created%3A2026-12-30..2027-01-01`}
+                >
+                  more than 40 published changes
+                </ExternalLink>{' '}
+                to its website between December 30 and January 1. They include{' '}
+                <ExternalLink href={`${CHURCH_SITE}/pull/99`}>
+                  a city filter for its list of local help
+                </ExternalLink>
+                ,{' '}
+                <ExternalLink href={`${CHURCH_SITE}/pull/118`}>
+                  call buttons that show the phone number
+                </ExternalLink>{' '}
+                and{' '}
+                <ExternalLink href={`${CHURCH_SITE}/pull/90`}>
+                  a smaller cookie notice on phones
+                </ExternalLink>
+                .
               </p>
             </article>
             {stories.map((story) => (
