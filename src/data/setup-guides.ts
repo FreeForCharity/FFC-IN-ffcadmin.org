@@ -1960,6 +1960,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Build the folder structure',
         body: [
           'Mirror the personal guide’s structure at the org level: **Formation & IRS**, **Board**, **Finances**, **Brand/Logos**, **Website**. Move the documents you scanned personally into the shared drive.',
+          'These are the core documents to keep there. **Formation & IRS**: articles of incorporation, state registrations, your EIN letter, Form 1023 or 1023-EZ, the IRS approval letter and every yearly filing. **Board**: bylaws, meeting minutes, a conflict of interest policy and your mission plan, which is your charity’s business plan.',
         ],
       },
       {
