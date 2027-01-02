@@ -49,8 +49,8 @@ export function ReadAndMerge({ accent = 'blue' }: FirstTaskProps) {
         on GitHub.
       </p>
       <PromptBox accent={accent}>
-        &ldquo;Yes, merge pull request #&lt;number&gt;. First answer any open comment and mark it
-        resolved. Then check the live page and tell me what you see.&rdquo;
+        &ldquo;Yes, merge pull request #&lt;number&gt;. First fix or answer any open comment, then
+        mark it resolved. Then check the live page and tell me what you see.&rdquo;
       </PromptBox>
       <p className="text-sm text-gray-700">
         If it says it can&apos;t, see{' '}

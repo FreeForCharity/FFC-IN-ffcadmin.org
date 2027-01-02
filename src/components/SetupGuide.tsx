@@ -208,12 +208,12 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             </h2>
             <p className="text-sm text-blue-900/90">
               {emphasize(
-                '**Do this on your computer, not only your phone.** This website wants your own sign-in, so we recommend that your agent works in your Chrome or Edge browser. [The three ways an agent works](/guides/ai-agent-ways) shows how to turn that on.',
+                '**Do this on your computer, not only your phone.** This website wants your own sign-in, so we recommend that your agent works in your own browser there. Claude and Meta Muse use Chrome, and ChatGPT can also use Edge. [The three ways an agent works](/guides/ai-agent-ways) shows how to turn that on.',
                 'browser'
               )}
             </p>
             <PromptBox accent="blue" label="Copy this to your AI agent">
-              {`Use the browser on this computer. Open ${guide.browserHelp.site} and help me ${guide.browserHelp.task}. Follow the steps on ffcadmin.org/guides/${guide.slug}. Go one screen at a time, and tell me what you’re about to enter. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.`}
+              {`Use the browser on this computer. Open ${guide.browserHelp.site} and help me ${guide.browserHelp.task}. Do only that. The steps are on ffcadmin.org/guides/${guide.slug}. Go one screen at a time, and tell me what you’re about to enter. Ask me before you send, publish, invite, delete, or change anyone’s access. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.`}
             </PromptBox>
           </section>
         )}

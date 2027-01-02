@@ -1,7 +1,13 @@
 import { test, expect } from '@playwright/test'
 import { TECH_STACK_GUIDES } from '../src/data/tech-stack-guides'
 
-const slugs = [...TECH_STACK_GUIDES.map((g) => g.slug), 'goodstack', 'video-and-maps', 'meta-muse']
+const slugs = [
+  ...TECH_STACK_GUIDES.map((g) => g.slug),
+  'goodstack',
+  'video-and-maps',
+  'meta-muse',
+  'ai-agent-ways',
+]
 
 test.describe('Guides for the tech stack picks', () => {
   for (const slug of slugs) {

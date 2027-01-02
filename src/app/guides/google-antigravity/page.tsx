@@ -234,7 +234,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     </Link>
                   </td>
                   <td className="p-3 border border-gray-200 text-gray-700">
-                    Claude Pro, $20 a month (needed to change a website)
+                    Team at $8 a person each month for a 501(c)(3), or Pro at $20
                   </td>
                   <td className="p-3 border border-gray-200 font-semibold text-emerald-700">
                     Yes — Claude Mobile app
@@ -515,8 +515,8 @@ export default function SiteOwnerGoogleAntigravityPage() {
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;Yes, publish it. Commit this on the new branch with a clear Conventional
                 Commit message, push it, and open a pull request with a clear title. Wait for the
-                checks, fix anything that fails, and merge it. Then check the live page and tell me
-                what you see.&rdquo;
+                checks and fix anything that fails. If a fix changes what visitors see, show me
+                first. Then merge it, check the live page and tell me what you see.&rdquo;
               </PromptBox>
               <p className="text-sm text-gray-700 mt-3">
                 If Antigravity asks for permission to run a GitHub command, allow it. Your website

@@ -304,13 +304,14 @@ export default function CodexSetupGuide() {
                 <strong>FreeForCharity/&lt;repository&gt;</strong> with a Conventional Commit title,
                 say in it which AI agent made the change, link the issue with &lsquo;Fixes
                 #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build, tests,
-                Playwright) and fix anything that fails. Then show me what changed, and wait for my
-                yes before you merge.&rdquo;
+                Playwright) and fix anything that fails. Then show me what changed. On my own
+                charity&apos;s site, merge it when I say yes. On any other site, stop at the pull
+                request.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">
-                Step 4 — Say yes, and your agent merges
+                Step 4: Say yes, and your agent merges
               </h3>
               <ReadAndMerge accent="slate" />
             </div>

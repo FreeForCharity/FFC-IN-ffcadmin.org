@@ -1182,7 +1182,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Pick your website-editing assistant',
         body: [
-          'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on Claude Pro) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
+          'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on a paid plan) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
           'Want to start free? **Meta Muse** connects to GitHub on its free plan, with a usage limit, and works on your phone or computer. See the **Meta Muse** guide (https://ffcadmin.org/guides/meta-muse/).',
           'Another free choice: **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/guides/google-antigravity/).',
           'See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for all five options (Claude, Codex, Gemini/Antigravity, Copilot and Meta Muse).',
@@ -1193,7 +1193,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan for that, and ChatGPT needs its Plus plan to do it from the web or your phone. Each is $20 a month for one person.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: Team at $8 a person each month for a 501(c)(3), or Pro at $20. ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -1611,7 +1611,6 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'A Page is a team effort behind real admins',
       body: 'The charity’s Page should never depend on one person. Add several admins (each on their own MFA-secured personal profile), and treat the Page as the organization’s public voice — consistent, on-brand, and active.',
     },
-    browserHelp: { site: 'linkedin.com', task: 'finish our charity’s LinkedIn Page' },
     steps: [
       {
         title: 'Complete the Page profile',
@@ -1817,7 +1816,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'The tenant is the charity’s foundation — change it deliberately',
       body: 'The Microsoft 365 tenant holds every mailbox, identity, and security setting. It’s powerful and easy to misconfigure, so FFC partners with you on tenant-level changes rather than leaving them to guesswork.',
     },
-    browserHelp: { site: 'admin.microsoft.com', task: 'set up our charity’s Microsoft 365' },
+    browserHelp: {
+      site: 'admin.microsoft.com',
+      task: 'add our people and turn on security defaults',
+    },
     steps: [
       {
         title: 'Get the Microsoft for Nonprofits grant',
@@ -1852,7 +1854,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Set baseline security with FFC',
         body: [
-          'Check that **security defaults** are on. They make everyone use MFA, and they come with the free plan. Ask FFC before changing sharing, retention, or admin roles.',
+          'Check that **security defaults** are on. They make everyone use MFA, and they come with the free plan. Ask FFC before changing sharing, retention, or any other admin role.',
         ],
         tip: 'Once a year, have the backup person sign in and check that they can still open the admin center.',
       },
@@ -1908,7 +1910,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'The Workspace is the charity’s foundation — change it deliberately',
       body: 'The admin console controls every account, identity, and sharing setting. Treat tenant-level changes carefully and lean on FFC, the same way you would for a Microsoft 365 tenant.',
     },
-    browserHelp: { site: 'admin.google.com', task: 'set up our charity’s Google Workspace' },
+    browserHelp: {
+      site: 'admin.google.com',
+      task: 'add our people and require 2-Step Verification',
+    },
     steps: [
       {
         title: 'Register for Google for Nonprofits',
@@ -2553,7 +2558,6 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'Clean books from day one',
       body: 'Set QuickBooks up for nonprofit accounting from the start — a sensible chart of accounts and fund/class tracking — so income and restricted funds are recorded correctly. Fixing messy books later is far harder than starting clean.',
     },
-    browserHelp: { site: 'quickbooks.intuit.com', task: 'set up our chart of accounts' },
     steps: [
       {
         title: 'Claim QuickBooks Online via TechSoup',
@@ -2813,7 +2817,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       title: 'One Zeffy organization, owned by the charity',
       body: 'Register Zeffy with the charity’s email and details — not a personal address — and connect it to the charity’s bank account. Then add people as individual team members with their own MFA-secured logins. One organization, one bank connection, many individual users: donor data and donations stay in one place with a clear owner.',
     },
-    browserHelp: { site: 'zeffy.com', task: 'build our first donation form' },
+    browserHelp: {
+      site: 'zeffy.com',
+      task: 'build our first donation form, after I have connected the bank myself',
+    },
     steps: [
       {
         title: 'Create the organization account',

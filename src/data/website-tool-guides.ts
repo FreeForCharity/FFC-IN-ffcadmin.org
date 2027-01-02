@@ -643,7 +643,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           '**On your own charity’s site**, say yes when it’s right, and your assistant merges it. **On any other site**, tell it not to merge. It stops at the pull request, and one of our approvers reads and merges it.',
         ],
         prompt:
-          'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue, and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
+          'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue, and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page. If this isn’t my own charity’s site, stop at the pull request and don’t merge.',
       },
       {
         title: 'Look at the list yourself',
@@ -704,7 +704,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'The agent works on a computer in the cloud that belongs to the company that makes it. You can ask from your phone and close your own computer.',
           '**Good for:** changing your website on GitHub, looking things up, and simple public websites.',
           '**What it can’t do:** reach many websites with high security, such as banks, government sites and some sign-in pages. They often block a computer they don’t know. It can’t see the files on your computer either.',
-          '**Who offers it:** **Meta Muse**, on its free plan. **Claude** changes websites this way on every paid plan, and its cloud browser for other websites is on Pro, but not yet on the Team plan. **ChatGPT** has it on Plus and above.',
+          '**Who offers it:** **Meta Muse**, on its free plan. **Claude** changes websites this way on every paid plan, and it is adding a cloud browser for other websites on Pro, but not yet on the Team plan. **ChatGPT** has one on most paid plans.',
           '**Your part:** when a page asks you to sign in, press **Take control**, type it yourself, and hand it back.',
         ],
       },
@@ -712,13 +712,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'In your own browser',
         body: [
           'You add the agent to **Chrome** or **Edge** on your computer. It works in your browser, on sites where you are already signed in, while you watch.',
-          '**Good for:** setting up accounts, filling in applications, and settings pages, such as Google, Microsoft, Goodstack or Facebook. Most sites let it in, because it is your own browser.',
+          '**Good for:** setting up accounts, filling in applications, and settings pages, such as Google, Microsoft, Goodstack or Facebook. Many sites that block a cloud computer let it in, because it is your own browser.',
           '**What it can’t do:** work when your computer is off, or from a phone alone.',
           '**Who offers it:** **Claude in Chrome**, on every paid plan. **ChatGPT** has an extension for Chrome and Edge that works with its desktop app. **Meta Muse** has one for Chrome. For Claude, use Chrome, because its own pages disagree about Edge.',
           '**Your part:** make a **separate browser profile** for your charity first. In Chrome or Edge, click your picture at the top right and add a profile. Sign in there with your charity’s accounts only, never your bank or your personal email. Then add the agent to that profile.',
         ],
         prompt:
-          'Use the browser on this computer. Open WEBSITE and help me WHAT YOU NEED. Go one screen at a time, and tell me what you’re about to enter. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.',
+          'Use the browser on this computer. Open WEBSITE and help me WHAT YOU NEED. Go one screen at a time, and tell me what you’re about to enter. Ask me before you send, publish, invite, delete, or change anyone’s access. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.',
         tip: 'Websites can hide instructions meant to trick an agent. If yours starts doing something you didn’t ask for, stop it and close the page.',
       },
       {
@@ -727,7 +727,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'You install the company’s app on your Mac or Windows computer. The agent can then open files and other programs, not only websites. The phone app and the website can’t do that by themselves.',
           '**Good for:** sorting scanned papers, working through a spreadsheet, and programs that aren’t websites.',
           '**What it can’t do:** work when your computer is off or asleep. Some apps, such as trading and crypto apps, are closed to it.',
-          '**Who offers it:** **Claude**’s desktop app on Mac and Windows, where using the screen is still being tested on the Team plan. **ChatGPT**’s desktop app on both. **Meta Muse** on a Mac.',
+          '**Who offers it:** **Claude**’s desktop app on Mac and Windows. It has its own browser built in, and using your whole screen is still being tested on the Team plan. **ChatGPT**’s desktop app on both. **Meta Muse** on a Mac.',
           '**Your part:** it can see what is on your screen, so close anything private first. Give it one folder to work in, not the whole computer, and keep a copy of anything you can’t lose.',
         ],
       },
@@ -787,7 +787,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Connect Claude to GitHub, once',
         body: [
           'In a web browser go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks. A computer is easiest. We haven’t tested this first step on a phone, so if a phone is all you have, try it before you count on it, or use [Meta Muse](/guides/meta-muse).',
-          'On the **Team** plan, the person who set it up first turns on GitHub under **Organization settings**, then **Connectors**.',
+          'On the **Team** plan, the person who set it up opens **Organization settings**. Under **Members**, choose **Add member**, invite your backup, and make them an **Owner** too, so either one can run the account. Under **Connectors**, turn on GitHub.',
           'Choose your charity’s repository. If Claude can read it but can’t send a change, we may have to switch Claude on for that repository, so open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
         ],
       },
@@ -795,7 +795,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page. If this isn’t my own charity’s site, stop at the pull request and don’t merge.',
       },
       {
         title: 'Look at it, then say yes',
@@ -875,7 +875,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page. If this isn’t my own charity’s site, stop at the pull request and don’t merge.',
       },
       {
         title: 'Look at it, then say yes',

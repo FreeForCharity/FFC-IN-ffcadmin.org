@@ -492,7 +492,7 @@ export default function GoogleAntigravitySetupGuide() {
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">
-                Step 4 — Open a PR, say yes, and your agent merges
+                Step 4: Open a PR, say yes, and your agent merges
               </h3>
               <p className="text-sm text-gray-700">
                 Using the GitHub MCP server, the agent commits with a{' '}
@@ -513,7 +513,8 @@ export default function GoogleAntigravitySetupGuide() {
                 <strong>FreeForCharity/&lt;repository&gt;</strong> that links the issue with
                 &lsquo;Fixes #&lt;number&gt;&rsquo; and says which AI agent made the change. Then
                 watch the CI checks and fix anything that fails until they are green. Then show me
-                what changed, and wait for my yes before you merge.&rdquo;
+                what changed. On my own charity&apos;s site, merge it when I say yes. On any other
+                site, stop at the pull request.&rdquo;
               </PromptBox>
               <div className="mt-3">
                 <ReadAndMerge accent="emerald" />

@@ -104,7 +104,8 @@ const comparison = [
   {
     topic: 'Cost',
     muse: 'Free with a usage limit. Meta’s paid plans, from $20 a month, raise the limit.',
-    claude: 'We recommend the paid Pro plan. Nonprofits can apply for a discount on team plans.',
+    claude:
+      'Paid. The Team plan is $8 a person each month for a 501(c)(3). Before that, Pro is $20.',
   },
   {
     topic: 'Editing your site',

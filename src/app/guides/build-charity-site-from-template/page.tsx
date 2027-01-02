@@ -188,8 +188,8 @@ export default function BuildFromTemplateGuide() {
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Open a pull request with a Conventional Commit title, watch the CI checks, and
-            fix any failures. Then show me how the site looks, and wait for my yes before you
-            merge.&rdquo;
+            fix any failures. Then show me how the site looks. If it is my own charity&apos;s site,
+            merge it when I say yes. If not, stop at the pull request.&rdquo;
           </PromptBox>
           <p className="mt-3 text-gray-700">
             <strong>Your own charity&apos;s site:</strong> say yes, and your agent merges it.{' '}

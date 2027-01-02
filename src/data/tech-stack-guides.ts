@@ -454,7 +454,6 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'Your decision on who pays: the charity, the volunteer, or both.',
       'One or two people who will see the results, and nobody else.',
     ],
-    browserHelp: { site: 'sterlingvolunteers.com', task: 'set up our account' },
     steps: [
       {
         title: 'Ask for a quote',

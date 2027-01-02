@@ -711,8 +711,8 @@ export default function SiteOwnerPage() {
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;Yes, publish it. Open a pull request with a clear title, wait for the checks,
-                fix anything that fails, and merge it. Then check the live page and tell me what you
-                see.&rdquo;
+                and fix anything that fails. If a fix changes what visitors see, show me first. Then
+                merge it, check the live page and tell me what you see.&rdquo;
               </PromptBox>
             </div>
           </div>
@@ -799,7 +799,7 @@ export default function SiteOwnerPage() {
                 </li>
                 <li>If it asks for permission to use GitHub, allow it.</li>
                 <li>
-                  Say: &ldquo;Answer every open comment and mark it resolved. Then turn on{' '}
+                  Say: &ldquo;Fix or answer every open comment, then mark it resolved. Then turn on{' '}
                   <em>merge when ready</em> for this pull request.&rdquo;
                 </li>
                 <li>
