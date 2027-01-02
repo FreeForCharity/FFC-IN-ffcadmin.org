@@ -264,7 +264,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
               </span>
               <div>
                 <h3 className="font-bold text-gray-900">
-                  Your GitHub account, with both invitations accepted
+                  Your GitHub account, with your repository invitation accepted
                 </h3>
                 <p>
                   Make sure you&apos;ve completed steps 1–4 on the{' '}
@@ -276,14 +276,14 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     href="/site-owner/accept-invitation"
                     className="text-teal-700 underline hover:text-teal-900 font-medium"
                   >
-                    accepting your invitations
-                  </Link>
-                  . There are two: one to join our GitHub organization, because we give access by
-                  group, and one to your charity&apos;s repo (named{' '}
+                    accepting your invitation
+                  </Link>{' '}
+                  to your charity&apos;s repo (named{' '}
                   <code className="bg-gray-100 px-1.5 py-0.5 rounded">
                     FreeForCharity/FFC-EX-your-domain.org
                   </code>
-                  ). You can change only your own charity&apos;s repo.
+                  ). You don&apos;t need to join our GitHub organization unless you also volunteer
+                  on other sites.
                 </p>
               </div>
             </li>
@@ -399,12 +399,12 @@ export default function SiteOwnerGoogleAntigravityPage() {
 
           <PromptBox accent="emerald" label="Paste this into Antigravity — fill in your repo">
             &ldquo;I manage my charity&apos;s website on GitHub at{' '}
-            <strong>github.com/FreeForCharity/FFC-EX-&lt;your-domain.org&gt;</strong>. I am a member
-            with access to this repository and I&apos;m using Antigravity on the free plan. Please
-            help me connect to GitHub and walk me through any browser sign-in. Keep setup
-            lightweight — do not install Node.js, pnpm, or Playwright, because GitHub Actions runs
-            our checks. When you&apos;re connected, confirm you can see my repository and tell me in
-            plain English what website is inside it.&rdquo;
+            <strong>github.com/FreeForCharity/FFC-EX-&lt;your-domain.org&gt;</strong>. I can change
+            this repository and I&apos;m using Antigravity on the free plan. Please help me connect
+            to GitHub and walk me through any browser sign-in. Keep setup lightweight — do not
+            install Node.js, pnpm, or Playwright, because GitHub Actions runs our checks. When
+            you&apos;re connected, confirm you can see my repository and tell me in plain English
+            what website is inside it.&rdquo;
           </PromptBox>
 
           <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900">
@@ -678,7 +678,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     GitHub says &ldquo;404&rdquo; or &ldquo;permission denied&rdquo;
                   </td>
                   <td className="p-3 border border-gray-200">
-                    Confirm you accepted both invitations, to our organization and to your repo (see{' '}
+                    Confirm you accepted the invitation to your repo (see{' '}
                     <Link href="/site-owner/accept-invitation" className="text-teal-700 underline">
                       the walkthrough
                     </Link>
