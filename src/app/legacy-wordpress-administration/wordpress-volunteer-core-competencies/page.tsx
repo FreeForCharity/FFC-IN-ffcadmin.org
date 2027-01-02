@@ -44,7 +44,7 @@ const modules: Module[] = [
       'LastPass Authenticator app (MFA requirement)',
     ],
     modernNotes:
-      'FFC is evaluating Bitwarden / 1Password Teams as the post-LastPass replacement. Either way, the password-hygiene competency stays the same.',
+      'LastPass is still our pick for shared logins. The password-hygiene competency stays the same.',
   },
   {
     id: 'ai-assistants',

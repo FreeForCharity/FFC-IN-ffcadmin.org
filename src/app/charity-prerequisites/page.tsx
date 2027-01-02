@@ -87,7 +87,7 @@ const ELIGIBILITY = [
   },
   {
     title: 'Candid Gold (501(c)(3) track)',
-    body: 'A Candid (GuideStar) Gold seal is required before service. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
+    body: 'A Candid (GuideStar) Gold seal is required before you apply. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
   },
 ]
 

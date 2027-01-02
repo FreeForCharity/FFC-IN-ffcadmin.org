@@ -45,8 +45,7 @@ const categories: ToolCategory[] = [
         description:
           'Password vault for credential storage. Legacy FFC standard for secrets sharing across volunteers.',
         ffcStance: 'recommended',
-        modernNotes:
-          'Modern FFC is migrating to Bitwarden / 1Password Teams. Still acceptable but evaluate at next renewal.',
+        modernNotes: 'LastPass is still our pick for shared logins.',
       },
       {
         id: 'mint',
