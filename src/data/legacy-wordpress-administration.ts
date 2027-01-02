@@ -100,12 +100,11 @@ export interface LegacyWpAdminPage {
 export const LEGACY_WP_ADMIN_PAGES: LegacyWpAdminPage[] = [
   {
     slug: 'wordpress-hosting-techstack',
-    title: 'WordPress Hosting Techstack',
-    shortLabel: 'Hosting Techstack',
+    title: 'Legacy WordPress Tech Stack',
+    shortLabel: 'WordPress Tech Stack',
     summary:
-      'The layered hosting stack behind FFC WordPress sites — Cloudflare, the origin host, cPanel/Hostinger, and the plugin floor.',
+      'Every layer of the WordPress setup Free For Charity used to recommend: free hosts for nonprofits, the main plugins, the theme, domain settings and email.',
     category: 'wordpress-operations',
-    publicSourceUrl: 'https://freeforcharity.org/techstack/',
     relatedFfcAdminPaths: ['/tech-stack'],
   },
   {

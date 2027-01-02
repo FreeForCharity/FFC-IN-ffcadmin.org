@@ -96,7 +96,7 @@ export default function VolunteerSpotlightWebDev() {
             <p className="text-gray-700 leading-relaxed">
               Most FFC website projects follow a consistent workflow:
             </p>
-            <ol className="space-y-4 mt-4 list-none pl-0">
+            <ol className="not-prose space-y-4 mt-4 list-none pl-0">
               <li className="flex items-start">
                 <span className="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3 mt-0.5">
                   1
@@ -161,7 +161,7 @@ export default function VolunteerSpotlightWebDev() {
               FFC volunteers do not just write code. They learn the full stack of modern web
               development and cloud operations:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 mb-6">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 mb-6">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <h3 className="font-bold text-gray-900 mb-2">Frontend</h3>
                 <ul className="text-sm text-gray-700 space-y-1">
@@ -222,7 +222,7 @@ export default function VolunteerSpotlightWebDev() {
           {/* Related Links */}
           <div className="mt-12 pt-8 border-t border-gray-200">
             <h3 className="text-lg font-bold text-gray-900 mb-4">Continue Reading</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/welcome-to-ffc"
                 className="block bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"

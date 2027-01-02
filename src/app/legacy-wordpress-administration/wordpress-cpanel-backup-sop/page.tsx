@@ -116,7 +116,7 @@ export default function Page() {
         before risky operations, on quarterly verification cadence, and during rescue scenarios.
       </p>
 
-      <aside className="not-prose my-6 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4 text-amber-900">
+      <aside className="not-prose my-6 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4 text-amber-900 [&_a]:underline">
         <p className="font-semibold mb-2">Before you start</p>
         <ul className="list-disc list-inside space-y-1 text-sm">
           <li>cPanel / DirectAdmin / hPanel login for the charity site (FFC password manager).</li>

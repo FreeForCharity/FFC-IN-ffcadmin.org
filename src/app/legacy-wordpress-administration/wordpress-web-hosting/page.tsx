@@ -51,7 +51,7 @@ const hosts: Host[] = [
     ipPattern: '153.92.213.212 (shared)',
     status: 'current',
     notes:
-      'Default host for new FFC WordPress onboardings since 2024. Nonprofit pricing applied via the Hostinger nonprofit program; footer link is "Powered by Hostinger".',
+      'The last host we used for new WordPress websites, from 2024. New websites now go on GitHub Pages. Nonprofit pricing applied via the Hostinger nonprofit program; footer link is "Powered by Hostinger".',
   },
   {
     id: 'hostpapa',
@@ -70,7 +70,7 @@ const operationalProcedures = [
     title: 'Provisioning a new hosting account',
     steps: [
       'Confirm the charity has cleared the wordpress-charity-validation gate.',
-      'Open a nonprofit account with the chosen host (Hostinger is current default) using the charity-domain mailbox.',
+      'Open a nonprofit account with the chosen host using the charity-domain mailbox.',
       'Email host nonprofit support with the IRS letter + the registered domain.',
       'FFC admin co-signs as tech sponsor.',
       'Once approved, install WordPress via Softaculous / hPanel one-click installer.',
@@ -139,7 +139,7 @@ export default function Page() {
         <section key={host.id} id={host.id}>
           <h3>
             {host.name} {host.status === 'legacy' && <em>(legacy)</em>}
-            {host.status === 'current' && <em>(current default)</em>}
+            {host.status === 'current' && <em>(the last one we used)</em>}
           </h3>
           <p>
             <strong>Control panel:</strong> {host.panel}

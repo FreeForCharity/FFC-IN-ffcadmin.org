@@ -129,7 +129,7 @@ export default function WordPressToNextJSGuide() {
             </div>
           </div>
 
-          <div className="prose prose-blue max-w-none">
+          <div>
             <p className="text-gray-700 mb-4">
               Free For Charity made the strategic decision to migrate all supported charity websites
               from WordPress/Divi to Next.js static sites. This section explains the reasoning for
