@@ -9,6 +9,7 @@ import {
   daysUntil,
   sslBadge,
   lighthouseBadge,
+  einBadge,
   dataGeneratedAt,
   dataIsStale,
   FFC_CLOUDFLARE_ACCOUNT_ID,
@@ -144,6 +145,14 @@ describe('optional data-signal badges (#418, #421)', () => {
     expect(lighthouseBadge(95)).toContain('green')
     expect(lighthouseBadge(70)).toContain('yellow')
     expect(lighthouseBadge(30)).toContain('red')
+  })
+
+  it('colours the EIN status label by IRS result', () => {
+    expect(einBadge('Valid (Pub 78)')).toContain('green')
+    expect(einBadge('Revoked 2026-05-15')).toContain('red')
+    expect(einBadge('Not in Pub 78')).toContain('yellow')
+    expect(einBadge('Not found at IRS')).toContain('yellow')
+    expect(einBadge('No EIN on file')).toContain('gray')
   })
 })
 

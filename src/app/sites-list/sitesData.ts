@@ -63,6 +63,8 @@ export function loadSites(): SiteData[] {
     nsMatch: r['NS Match'] || '',
     redirectTarget: r['Redirect Target'] || '',
     lighthouse: r['Lighthouse'] || '',
+    einStatus: r['EIN Status'] || '',
+    einChecked: r['EIN Checked'] || '',
     owner: SITE_OWNERS[(r['Domain'] || '').toLowerCase()] || '',
     changed: prev ? diffSummary(prev.get(r['Domain'] || ''), r) : '',
   }))

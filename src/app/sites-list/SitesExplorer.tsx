@@ -18,6 +18,7 @@ import {
   migrationSteps,
   sslBadge,
   lighthouseBadge,
+  einBadge,
 } from './sitesShared'
 import {
   FilterState,
@@ -119,6 +120,7 @@ const COLUMN_SOURCE: Record<string, string> = {
   Health: 'HTTP health probe',
   SSL: 'TLS probe (upstream pipeline)',
   LH: 'Lighthouse CI (upstream pipeline)',
+  EIN: 'IRS Pub 78 and revocation list (workflow 237)',
   Owner: 'src/data/site-owners.ts in this repo',
   Progress: 'Derived from Cloudflare, repo, server, and health fields',
   Server: 'HTTP health probe / host detection',
@@ -190,6 +192,7 @@ function TierTable({ sites, num, label }: { sites: SiteData[]; num: string; labe
   const hasSsl = sites.some((s) => s.sslExpiry)
   const hasLh = sites.some((s) => s.lighthouse)
   const hasOwner = sites.some((s) => s.owner)
+  const hasEin = sites.some((s) => s.einStatus)
   const showProgress = num === '3'
   const headers = [
     'Domain',
@@ -197,6 +200,7 @@ function TierTable({ sites, num, label }: { sites: SiteData[]; num: string; labe
     'Health',
     ...(hasSsl ? ['SSL'] : []),
     ...(hasLh ? ['LH'] : []),
+    ...(hasEin ? ['EIN'] : []),
     ...(hasOwner ? ['Owner'] : []),
     ...(showProgress ? ['Progress'] : []),
     'Server',
@@ -346,6 +350,24 @@ function TierTable({ sites, num, label }: { sites: SiteData[]; num: string; labe
                         title={`Lighthouse score ${s.lighthouse}/100`}
                       >
                         {s.lighthouse}
+                      </span>
+                    ) : (
+                      dash
+                    )}
+                  </td>
+                )}
+                {hasEin && (
+                  <td className="px-4 py-2 whitespace-nowrap text-xs">
+                    {s.einStatus ? (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${einBadge(s.einStatus)}`}
+                        title={
+                          s.einChecked
+                            ? `IRS status checked ${s.einChecked}`
+                            : 'IRS status of the EIN on file'
+                        }
+                      >
+                        {s.einStatus}
                       </span>
                     ) : (
                       dash

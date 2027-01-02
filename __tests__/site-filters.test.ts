@@ -44,6 +44,8 @@ function site(overrides: Partial<SiteData>): SiteData {
     nsMatch: '',
     redirectTarget: '',
     lighthouse: '',
+    einStatus: '',
+    einChecked: '',
     owner: '',
     changed: '',
     ...overrides,
