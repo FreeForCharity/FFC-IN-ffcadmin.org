@@ -135,7 +135,7 @@ export default function ContributorLadder() {
       description:
         'Anyone can join our GitHub organization and contribute to Free For Charity with their own AI agent, on their own account. Your first contributions help you understand our processes and demonstrate your interest in supporting nonprofits through technology.',
       requirements: [
-        'Make your first pull request to any repository',
+        'Make your first pull request on our practice site',
         'Follow our code of conduct and contribution guidelines',
         'Engage respectfully with the community',
         'Complete at least 2 merged contributions',

@@ -299,9 +299,10 @@ export default function CodexSetupGuide() {
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="slate">
-                &ldquo;Create a branch for issue #&lt;number&gt; (never <code>main</code>) and make
-                the change. If I can&apos;t push to that repository, use my own fork. Follow the
-                repo&apos;s <code>AGENTS.md</code>; our template is{' '}
+                &ldquo;Create a branch for issue #&lt;number&gt; in{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> (never <code>main</code>) and
+                make the change. If I can&apos;t push to that repository, use my own fork. Follow
+                the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
@@ -312,7 +313,7 @@ export default function CodexSetupGuide() {
               <PromptBox accent="slate">
                 &ldquo;Open a pull request with a Conventional Commit title, link the issue with
                 &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build,
-                tests, Playwright) and fix anything that fails.&rdquo;
+                tests, Playwright) and fix anything that fails. Don&apos;t merge it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-slate-500 pl-4">

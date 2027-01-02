@@ -728,8 +728,9 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-blue-600 mr-1">4.</span>Review &amp; merge
               </h3>
               <p className="text-sm text-gray-700">
-                You review the diff, the agent fixes any CI failures, and the change merges once
-                checks pass.
+                You read the change, and the agent fixes any CI failures. Once the checks pass, you
+                merge it on your own charity&apos;s site. On any other site, one of our approvers
+                does.
               </p>
             </div>
           </div>
@@ -743,21 +744,22 @@ export default function DeveloperEnvironmentSetupPage() {
 
           <div className="mt-6 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm mb-2">
-              <strong>Find your first task.</strong> New here? Pick something small and well-scoped
-              to start. Browse open issues labeled{' '}
+              <strong>Find your first task.</strong> Start on our practice site. Browse its open
+              issues labeled{' '}
               <a
-                href="https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues"
+                href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-800 underline font-medium"
               >
                 good first issue
-              </a>{' '}
-              across FFC, or ask your agent:
+              </a>
+              , or ask your agent:
             </p>
             <p className="font-mono text-xs text-blue-900 bg-white/60 rounded p-3">
-              &ldquo;List the open issues labeled &lsquo;good first issue&rsquo; in the
-              FreeForCharity organization and help me pick one I can finish, then start it.&rdquo;
+              &ldquo;List the open &lsquo;good first issue&rsquo; tasks on
+              FreeForCharity/FFC-EX-makeacalendarinvite.org that nobody has claimed. Help me pick
+              one, and write the claim comment for me to post before we start.&rdquo;
             </p>
           </div>
         </section>

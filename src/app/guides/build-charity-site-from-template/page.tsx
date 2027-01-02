@@ -178,9 +178,12 @@ export default function BuildFromTemplateGuide() {
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Open a pull request with a Conventional Commit title, watch the CI checks, and
-            fix any failures. Once everything is green and it merges, confirm the site deployed and
-            give me the live URL.&rdquo;
+            fix any failures. Don&apos;t merge it. Give me the link.&rdquo;
           </PromptBox>
+          <p className="mt-3 text-gray-700">
+            One of our approvers reads it and merges it. You don&apos;t merge your own. Then ask
+            your agent to confirm that the site deployed and give you its address.
+          </p>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded text-sm text-blue-900">
             Custom domain &amp; DNS (Cloudflare → GitHub Pages) is a Global Admin task — see the{' '}
             <Link href="/training" className="underline font-medium">
