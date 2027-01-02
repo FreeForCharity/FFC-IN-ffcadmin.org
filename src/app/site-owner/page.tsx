@@ -130,9 +130,9 @@ export default function SiteOwnerPage() {
         <div className="bg-emerald-50 border-l-4 border-emerald-500 p-5 rounded mb-8">
           <p className="text-emerald-900 text-sm">
             <strong>You can ignore the technical stuff.</strong> If you only want to edit your one
-            charity site, you never need VS&nbsp;Code, Google Antigravity, Playwright, or anything
-            you install and run on your computer. Those are for full-time developers. Everything on
-            this page happens in a friendly chat window. The longer{' '}
+            charity site, you never need VS&nbsp;Code, a code editor, Playwright, or local developer
+            build tools. Those are for full-time developers. Everything on this page happens in a
+            friendly chat window. The longer{' '}
             <Link
               href="/developer-environment-setup"
               className="text-emerald-900 underline font-medium"

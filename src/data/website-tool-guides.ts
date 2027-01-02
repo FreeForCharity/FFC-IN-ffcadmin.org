@@ -613,7 +613,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Ask it to do one',
         body: [
-          'For a website change, give your assistant the task itself. You still read the change before it goes live.',
+          'For a website change, give your assistant the task itself, then read the change.',
+          '**On your own charity’s site**, when the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. **On any other site**, stop at the pull request. One of our approvers reads it and merges it.',
         ],
         prompt:
           'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue. Don’t merge it.',
