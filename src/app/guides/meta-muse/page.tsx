@@ -356,9 +356,9 @@ export default function MetaMuseGuidePage() {
               passwords or anything private about the people you serve.
             </li>
             <li>
-              <strong>We haven&apos;t read Muse&apos;s own terms.</strong> Everything here comes
-              from Meta&apos;s help pages and our own use. Read the terms yourself before you agree
-              to them.
+              <strong>We haven&apos;t read Muse&apos;s own terms.</strong> What we say about Muse
+              comes from Meta&apos;s help pages and our own use. Read the terms yourself before you
+              agree to them.
             </li>
           </ul>
         </Section>
