@@ -129,7 +129,7 @@ const freeHosts: Host[] = [
     name: 'Kualo',
     url: 'https://www.kualo.com/free-charity-hosting',
     free: 'Its Solo plan: one website, 10 GB of space and up to 10 mailboxes. Kualo moves your old website for you.',
-    who: 'Small, independent US 501(c)(3) charities listed on Charity Navigator. Religious charities, schools, booster clubs, scout groups, local branches and charities with income over $500,000 usually get half price instead.',
+    who: 'Small, independent US 501(c)(3) charities listed on Charity Navigator. Religious charities, schools, booster clubs, scout groups, local branches, and charities with income over $500,000 or an employee paid over $100,000, usually get half price instead.',
     apply:
       'Fill in the application on its page and send your IRS letter. A person checks each one.',
     know: 'You have to keep at least one domain name registered with Kualo and put a small link to it at the bottom of your website. If FFC manages your domain, ask us before you move it.',
@@ -172,6 +172,7 @@ const pluginGroups: PluginGroup[] = [
         job: 'Backups on a schedule, kept away from your host.',
         cost: PAID,
         url: 'https://wpmudev.com/project/snapshot/',
+        note: 'It has no free version. Without Pro, use All-in-One WP Migration, further down.',
       },
       {
         name: 'Hummingbird',
@@ -190,6 +191,7 @@ const pluginGroups: PluginGroup[] = [
         job: 'Connects the website to the WPMU DEV account that pays for the Pro plugins.',
         cost: PAID,
         url: 'https://wpmudev.com/docs/getting-started/download-wpmu-dev-plugins/',
+        note: 'You need this one only if you pay for Pro.',
       },
     ],
   },
@@ -431,9 +433,14 @@ export default function Page() {
         ))}
       </ol>
 
+      <p>
+        Each layer ends with who to ask when something goes wrong. That is for charities that run
+        their own website. If FFC supports yours, <a href="#help">ask us first</a>.
+      </p>
+
       <LayerHeading index={0} />
       <p>
-        We ran charity websites on InterServer and later on Hostinger, and we&rsquo;re{' '}
+        We ran most charity websites on InterServer and later on Hostinger, and we&rsquo;re{' '}
         <Link href="/sites-list/host-shutdown">moving them to GitHub Pages</Link>. If you keep your
         own WordPress website, you don&rsquo;t have to pay for hosting.
       </p>
@@ -570,8 +577,8 @@ export default function Page() {
         </section>
       ))}
       <p>
-        We checked each plugin&rsquo;s page on {CHECKED_ON}. All of them are still offered, and the
-        two notes above are the ones that have fallen behind.
+        We checked each plugin&rsquo;s page on {CHECKED_ON}. All of them are still offered, but
+        Shipper Pro and Tawk.To have fallen behind on updates.
       </p>
       <p>
         <strong>Ask first:</strong>{' '}
@@ -665,8 +672,8 @@ export default function Page() {
           File Generation.
         </li>
         <li>
-          Leave Defender, Tawk.To and the other admin-only plugins out of the copy. Some hold keys,
-          and GitHub refuses the whole batch without telling you.
+          Leave Defender, Microsoft Clarity, Tawk.To and the admin-only plugins out of the copy.
+          Some hold keys, and GitHub refuses the whole batch without telling you.
         </li>
       </ul>
       <p>
