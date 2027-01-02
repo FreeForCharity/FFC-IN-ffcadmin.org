@@ -558,8 +558,8 @@ export default function SiteOwnerPage() {
               <div>
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
-                  Your assistant needs a one-time connection to GitHub so it can see your
-                  repository. The{' '}
+                  Your assistant needs a one-time connection to GitHub so it can see and change your
+                  repository. With Claude, that needs its Pro plan ($20 a month). The{' '}
                   <Link
                     href="/developer-environment-setup/claude-desktop"
                     className="text-teal-700 underline hover:text-teal-900"

@@ -1263,7 +1263,9 @@ export default function WordPressToNextJSGuide() {
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Contact Form</td>
-                  <td className="p-3 border border-gray-200">External service (Formspree, etc.)</td>
+                  <td className="p-3 border border-gray-200">
+                    A form that opens the visitor&apos;s own email app
+                  </td>
                   <td className="p-3 border border-gray-200">
                     Static sites cannot process forms server-side
                   </td>
@@ -1657,19 +1659,20 @@ export default function WordPressToNextJSGuide() {
                 Q: How do we update content after the conversion?
               </h3>
               <p className="text-sm text-gray-700">
-                Content is updated by editing files in the GitHub repository. For simple text
-                changes, you can edit directly on GitHub.com. For more complex changes, clone the
-                repo locally, make changes, and push. The site rebuilds and deploys automatically.
+                The charity asks its AI assistant for the change. The assistant edits the files and
+                opens a pull request, someone reads it and approves it, and the site then rebuilds
+                and deploys by itself. Nobody has to edit files by hand.
               </p>
             </div>
 
             <div className="border-b border-gray-200 pb-4">
               <h3 className="font-bold text-gray-900 mb-2">Q: What about our contact forms?</h3>
               <p className="text-sm text-gray-700">
-                Static sites cannot process form submissions server-side. FFC uses external form
-                services like Formspree or integrates with the charity&apos;s existing form
-                provider. The form still works for visitors; it just submits to an external service
-                instead of WordPress.
+                First ask what each form is for, and drop any that has no purpose. For general
+                contact, use a form that opens the visitor&apos;s own email app with the message
+                filled in, and show the address as text beside it. For answers the charity has to
+                keep, such as an application, link to its Microsoft Form or Google Form. Volunteer
+                and newsletter sign-ups can go in Zeffy.
               </p>
             </div>
 

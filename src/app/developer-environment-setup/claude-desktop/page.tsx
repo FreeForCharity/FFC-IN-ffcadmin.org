@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/claude-desktop/' },
   title: 'Claude Desktop Setup',
   description:
-    'The easiest way to start developing for Free For Charity: Claude Desktop (and Claude Mobile) at the Pro level. Connect GitHub via MCP and run the full issue → PR → merge loop with no local build tools required. Our recommended starting point for new developers.',
+    'The easiest way to start developing for Free For Charity: the Claude app on your computer and phone, with a Pro plan. Connect GitHub in its Code tab and go from issue to pull request with no build tools to install. Our recommended starting point for new developers.',
   keywords:
-    'Claude Desktop, Claude Mobile, Claude Pro, MCP servers, GitHub MCP, connectors, beginner developer, Free For Charity, AI agent',
+    'Claude Desktop, Claude Mobile, Claude Pro, Claude Code, GitHub, beginner developer, Free For Charity, AI agent',
 }
 
 interface GuideSection {
@@ -24,10 +24,10 @@ interface GuideSection {
 const sections: GuideSection[] = [
   { id: 'overview', number: '1', title: 'Why Claude Desktop', icon: '🟠' },
   { id: 'install', number: '2', title: 'Install Desktop + Mobile', icon: '⬇️' },
-  { id: 'sign-in', number: '3', title: 'Sign In (Pro Recommended)', icon: '🔑' },
+  { id: 'sign-in', number: '3', title: 'Sign In (Pro Needed)', icon: '🔑' },
   { id: 'how-it-works', number: '4', title: 'How the Beginner Flow Works', icon: '💡' },
   { id: 'github', number: '5', title: 'Confirm GitHub Access', icon: '🐙' },
-  { id: 'mcp', number: '6', title: 'Connect GitHub via MCP', icon: '🔌' },
+  { id: 'connect', number: '6', title: 'Connect GitHub', icon: '🔌' },
   { id: 'mobile', number: '7', title: 'Use Claude Mobile', icon: '📱' },
   { id: 'first-change', number: '8', title: 'Your First Issue to Merge', icon: '🔁' },
   { id: 'graduate', number: '9', title: 'When to Move to an IDE', icon: '🎓' },
@@ -70,7 +70,7 @@ export default function ClaudeDesktopSetupGuide() {
               Beginner-friendly
             </span>
             <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
-              Claude Pro recommended
+              Claude Pro needed
             </span>
             <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
               ~20 minutes
@@ -112,11 +112,10 @@ export default function ClaudeDesktopSetupGuide() {
           </div>
           <p className="text-gray-700 mb-4">
             For someone new to development, the simplest setup is a desktop app that already knows
-            how to talk to GitHub. Claude Desktop does exactly that. You describe a change in plain
-            English; Claude reads the repository, makes the edit, and opens a pull request through
-            the GitHub <strong>MCP</strong> connector. Free For Charity&apos;s CI then runs the
-            build and tests automatically — so you do not need Node, Git, or a code editor on day
-            one.
+            how to talk to GitHub. Claude Desktop does that in its <strong>Code</strong> tab. You
+            describe a change in plain English; Claude reads the repository, makes the edit, and
+            opens a pull request. Free For Charity&apos;s CI then runs the build and tests
+            automatically — so you do not need Node, Git, or a code editor on day one.
           </p>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
@@ -168,18 +167,19 @@ export default function ClaudeDesktopSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               🔑
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">3. Sign In (Pro Recommended)</h2>
+            <h2 className="text-2xl font-bold text-gray-900">3. Sign In (Pro Needed)</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            Sign in with your Anthropic account. For real FFC work we recommend the personal{' '}
-            <strong>Claude Pro</strong> plan: it gives you enough usage to complete tasks without
-            constantly hitting limits, and it unlocks custom MCP <strong>connectors</strong> (the
-            free tier is limited to a single custom connector).
+            Sign in with your Claude account. Changing a website needs <strong>Claude Code</strong>,
+            which comes with <strong>Claude Pro</strong> ($20 a month) and the plans above it. A
+            verified 501(c)(3) can get the Team plan for $8 a person each month, for two people or
+            more, and that includes Claude Code too.
           </p>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
-              You can start on the free tier to look around, but plan to upgrade to Pro before doing
-              ongoing work — the GitHub connector is central to this guide.
+              <strong>On the free plan?</strong> Claude can read a repository and help you plan or
+              write. It can&apos;t change files or open a pull request. Prices were read on January
+              1, 2027.
             </p>
           </div>
         </section>
@@ -193,11 +193,11 @@ export default function ClaudeDesktopSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">4. How the Beginner Flow Works</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            The key idea: <strong>everything happens through GitHub.</strong> With the GitHub MCP
-            connector, Claude can read issues, create a branch, commit changes, and open a pull
-            request — all on GitHub&apos;s servers. Free For Charity&apos;s CI pipeline then builds
-            the site and runs the tests for you. You never have to install a toolchain or run
-            commands locally.
+            The key idea: <strong>everything happens through GitHub.</strong> In the Code tab,
+            Claude can read a repository, make a branch, commit changes, and open a pull request.
+            Choose <strong>Cloud</strong> and that work runs on Claude&apos;s servers, even after
+            you close the app. Free For Charity&apos;s CI pipeline then builds the site and runs the
+            tests for you. You never have to install a toolchain or run commands locally.
           </p>
           <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900">
             <strong>No local tooling required.</strong> Node.js, pnpm, and Playwright only matter
@@ -217,44 +217,48 @@ export default function ClaudeDesktopSetupGuide() {
           <GitHubAccess accent="amber" />
         </section>
 
-        {/* 6. MCP */}
-        <section id="mcp" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        {/* 6. Connect GitHub */}
+        <section id="connect" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🔌
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">6. Connect GitHub via MCP</h2>
+            <h2 className="text-2xl font-bold text-gray-900">6. Connect GitHub</h2>
           </div>
-          <p className="text-gray-700 mb-4">
-            Claude Desktop calls MCP servers <strong>connectors</strong>, and the GitHub connector
-            is already available — you do not install anything by hand. The simplest path is to let
-            Claude set it up: paste the prompt below and follow whatever sign-in it walks you
-            through. (If you prefer to click through it yourself, the <strong>+</strong> button at
-            the bottom of the chat box has a <strong>Connectors</strong> option, and{' '}
-            <strong>Settings &rarr; Connectors</strong> lists what is enabled.)
-          </p>
+          <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5 mb-4">
+            <li>
+              In Claude Desktop, open the <strong>Code</strong> tab. The Chat tab can read a
+              repository, but it can&apos;t change one.
+            </li>
+            <li>
+              In the <strong>Runs on</strong> menu choose <strong>Cloud</strong>, then{' '}
+              <strong>Repositories</strong>, and connect GitHub when it asks.
+            </li>
+            <li>
+              Pick the repository: your own charity&apos;s, or your own fork. Claude&apos;s GitHub
+              app has to be on it before Claude can send a change (see step 5).
+            </li>
+            <li>Paste the prompt below to check that it works.</li>
+          </ol>
 
           <PromptBox accent="amber">
-            &ldquo;I want to work on Free For Charity&apos;s website repositories on GitHub (the
-            organization is FreeForCharity). Set yourself up end to end: enable the GitHub connector
-            so you can read issues and open pull requests for me, and walk me through any sign-in.
-            When you are ready, confirm you can see the{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong> repository and list its open
-            issues.&rdquo;
+            &ldquo;Tell me which repository this is, whether it is my own fork, and whether you can
+            push a branch and open a pull request from here. Don&apos;t change anything yet. If
+            something is missing, tell me what to do in plain words.&rdquo;
           </PromptBox>
 
           <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-lg p-4 text-sm text-emerald-900">
-            When a connector is active, a small <strong>hammer / tools icon</strong> appears under
-            the chat box showing how many tools are available. If it is missing, fully quit Claude
-            Desktop (Cmd+Q or Quit from the tray) and reopen.
+            <strong>Prefer to work on your own computer?</strong> Choose <strong>Local</strong>{' '}
+            instead and open the folder. Claude then uses the GitHub sign-in on that computer, so
+            you need Git and GitHub&apos;s command line tool (<code>gh</code>) installed first. Ask
+            Claude to walk you through both.
           </div>
 
           <div className="mt-4 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
-              <strong>Let Claude handle the details.</strong> Connector names, sign-in screens, and
-              setup steps change over time, so we deliberately do not print exact configuration here
-              — Claude will use whatever the current version needs. Your job is to approve the
-              sign-in and never paste a token into chat, an issue, or a repository.
+              Button names change between versions. If yours look different, ask Claude where to
+              find them. Approve the GitHub sign-in yourself, and never paste a token into chat, an
+              issue, or a repository.
             </p>
           </div>
         </section>
@@ -268,28 +272,19 @@ export default function ClaudeDesktopSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">7. Use Claude Mobile</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            Claude Mobile can use the same <strong>remote connectors</strong> you set up on the web.
-            One catch: you add connectors on <strong>claude.ai in a browser</strong> (or Claude
-            Desktop), and they sync automatically to your phone — you cannot add a new server from
-            the mobile app itself.
+            The same work runs from your phone. Connect GitHub first, as in step 6, because the
+            phone uses the same connection.
           </p>
           <ol className="space-y-2 text-sm text-gray-700 list-decimal ml-5">
             <li>
-              On <strong>claude.ai</strong>, open settings and add the GitHub connector (remote
-              MCP).
+              Open the Claude app and tap <strong>Code</strong>.
             </li>
-            <li>Open Claude Mobile — the connector is already available.</li>
+            <li>Pick the repository.</li>
             <li>
-              Now you can triage issues, ask for small fixes, and check on a pull request from your
-              phone.
+              Describe the change, and ask for a pull request in the same message. You can close the
+              app while it works.
             </li>
           </ol>
-          <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
-            <p className="text-blue-900 text-sm">
-              Remote connectors run from Anthropic&apos;s cloud, not your device — which is exactly
-              why they work the same on desktop, web, and mobile.
-            </p>
-          </div>
         </section>
 
         {/* 8. First change */}
@@ -301,8 +296,8 @@ export default function ClaudeDesktopSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">8. Your First Issue to Merge</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            With the GitHub connector active, you can run the entire Free For Charity contribution
-            loop from chat. Try a small, safe change like fixing a typo.
+            With GitHub connected, you can run the entire Free For Charity contribution loop from
+            the Code tab. Try a small, safe change like fixing a typo.
           </p>
 
           <div className="space-y-4">
@@ -395,7 +390,7 @@ export default function ClaudeDesktopSetupGuide() {
             </li>
             <li className="flex items-start">
               <span className="text-amber-600 mr-2 mt-0.5">&#10003;</span>
-              <span>Prefer the managed Connectors sign-in over a hand-entered token.</span>
+              <span>Use Claude&apos;s own GitHub sign-in, never a hand-entered token.</span>
             </li>
             <li className="flex items-start">
               <span className="text-amber-600 mr-2 mt-0.5">&#10003;</span>
@@ -446,16 +441,18 @@ export default function ClaudeDesktopSetupGuide() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-3 border border-gray-200">No tools / hammer icon missing</td>
                   <td className="p-3 border border-gray-200">
-                    Fully quit Claude Desktop (Cmd+Q or Quit from the tray) and reopen — a restart
-                    is required after adding a connector.
+                    No Code tab, or it asks you to upgrade
+                  </td>
+                  <td className="p-3 border border-gray-200">
+                    Check that you are signed in to the account with the paid plan, and that the app
+                    is up to date. The free plan doesn&apos;t include Claude Code.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="p-3 border border-gray-200">Connector won&apos;t add on mobile</td>
+                  <td className="p-3 border border-gray-200">No repositories on your phone</td>
                   <td className="p-3 border border-gray-200">
-                    Add it on claude.ai in a browser instead; it syncs to mobile automatically.
+                    Connect GitHub on a computer first, at claude.ai/code or in the desktop app.
                   </td>
                 </tr>
                 <tr>
@@ -472,14 +469,8 @@ export default function ClaudeDesktopSetupGuide() {
                   <td className="p-3 border border-gray-200">
                     Check that you accepted your invitation: to your charity&apos;s repository if
                     you manage its site, or to our organization if you volunteer. On a site you have
-                    no access to, work from your own fork. Then check that the GitHub connector is
-                    signed in.
-                  </td>
-                </tr>
-                <tr className="bg-gray-50">
-                  <td className="p-3 border border-gray-200">Only one custom connector allowed</td>
-                  <td className="p-3 border border-gray-200">
-                    That is the free-tier limit — upgrade to Claude Pro for additional connectors.
+                    no access to, work from your own fork. Then check that Claude&apos;s GitHub app
+                    is on that repository (see step 5).
                   </td>
                 </tr>
               </tbody>
