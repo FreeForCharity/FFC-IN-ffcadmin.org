@@ -279,15 +279,14 @@ export default function DeveloperEnvironmentSetupPage() {
             ))}
           </div>
           <p className="mt-4 text-xs text-gray-500">
-            Use your <strong>personal</strong> AI assistant here and max it out before the charity
-            pays for organizational AI — see the{' '}
+            Is it for your whole charity? We recommend a paid assistant, at a nonprofit price. See{' '}
             <Link
               href="/guides/ai-assistant-organization"
               className="text-blue-700 underline hover:text-blue-900"
             >
-              organizational AI guide
-            </Link>{' '}
-            for when to upgrade.
+              which one to choose and what it costs
+            </Link>
+            .
           </p>
         </div>
 

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
+import GuideTechStack from '@/components/GuideTechStack'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -713,6 +714,8 @@ export default function MetaMuseGuidePage() {
             ))}
           </dl>
         </Section>
+
+        <GuideTechStack slug="meta-muse" />
 
         <div className="bg-blue-50 rounded-xl p-6 md:p-8 border border-blue-200">
           <h2 className="text-xl font-bold text-gray-900 mb-3">Where to next</h2>

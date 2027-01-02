@@ -1,10 +1,10 @@
 import type { SetupGuide } from './setup-guides'
 
 /** The website step assumes a connected assistant, so it says how to get one. */
-const FIRST_TIME =
-  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer.'
+export const FIRST_TIME =
+  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer. In the request, change the words in capitals and keep **FFC-EX-**, so it reads like FreeForCharity/FFC-EX-yourcharity.org.'
 
-const PUBLISH =
+export const PUBLISH =
   'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
 
 /** In every AI assistant guide (Clarke, 2027-01-02). */
@@ -63,11 +63,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: [
-          'Copy this and change the parts in capitals, but keep **FFC-EX-**. The first part ends up like FreeForCharity/FFC-EX-yourcharity.org. Read the change before you approve it.',
-          FIRST_TIME,
-          PUBLISH,
-        ],
+        body: ['Copy this, and read the change before you approve it.', FIRST_TIME, PUBLISH],
         prompt:
           'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
@@ -92,7 +88,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'Yes, in their own email app before they press send.',
       },
     ],
-    related: ['microsoft-forms', 'google-forms', 'claude'],
+    related: ['microsoft-forms', 'google-forms', 'claude', 'tawk-to'],
   },
   {
     slug: 'microsoft-forms',
@@ -128,7 +124,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Open it to the public',
         body: [
           'Choose **Collect responses**, then **Anyone can respond**. People then need no account.',
-          'People outside your charity **can’t attach files**. If you need documents, ask them to email those to you.',
+          'People outside your charity **can’t attach files**. If you need documents, use [monday.com](/guides/monday-com), our pick for that.',
         ],
       },
       {
@@ -170,7 +166,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'The answers already given to it go too. Save a copy in Excel first.',
       },
     ],
-    related: ['email-form', 'google-forms', 'microsoft-365-organization'],
+    related: ['email-form', 'google-forms', 'microsoft-365-organization', 'monday-com'],
   },
   {
     slug: 'google-forms',
@@ -237,10 +233,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can people send us files?',
-        a: 'Only after they sign in to Google. If that would stop some people, ask them to email the files instead.',
+        a: 'Only after they sign in to Google. For applications with documents, use [monday.com](/guides/monday-com), our pick for that.',
       },
     ],
-    related: ['email-form', 'microsoft-forms', 'google-workspace-organization'],
+    related: ['email-form', 'microsoft-forms', 'google-workspace-organization', 'monday-com'],
   },
   {
     slug: 'google-calendar',
@@ -369,7 +365,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Can we charge for appointments?',
-        a: 'Microsoft Bookings can’t take payments. Google’s can, if you connect a Stripe account. Square is another choice if you charge for most visits.',
+        a: 'Microsoft Bookings can’t take payments. Google’s can, if you connect a Stripe account. If you charge for most visits, ask us first.',
       },
       {
         q: 'Can volunteers without a mailbox take bookings?',
@@ -394,6 +390,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
+      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which comes with [the one paid seat we recommend for your main contact](/guides/microsoft-365-organization). Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
+      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a month for that one person, paid yearly.',
     ],
     principle: {
       title: 'Think about who is in it, and where it points',
@@ -403,7 +401,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'For a video: get the link and check the captions',
         body: [
-          'Put the video on your charity’s own YouTube channel. Open it, choose **Share** and copy the link.',
+          'Save your finished video as a file, and upload it to your charity’s own YouTube channel. Open it, choose **Share** and copy the link.',
           'In YouTube Studio, open **Subtitles** and correct the automatic ones. People who are deaf, and people with the sound off, rely on them.',
         ],
       },
@@ -436,6 +434,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'Google’s steps for a simple map don’t ask for an account or a payment card.',
       },
     ],
+    checked: {
+      on: 'January 2, 2027',
+      where: 'Google’s and Microsoft’s own websites',
+    },
     related: ['google-calendar', 'claude', 'canva-organization'],
   },
   {
@@ -454,6 +456,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 30,
     intro: [
       'One free application opens Google’s offers for charities: email and files with **Google Workspace**, up to **$10,000 a month in search ads**, and extras for YouTube and Maps.',
+      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [one paid seat, for your main contact](/guides/google-workspace-organization), at $4.20 a month.',
     ],
     principle: {
       title: 'Approval turns nothing on',
@@ -504,7 +507,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       label: 'Full Google for Nonprofits guide',
       href: 'https://freeforcharity.org/google-for-nonprofits-guide/',
     },
-    related: ['goodstack', 'google-workspace-organization', 'google-calendar'],
+    related: [
+      'goodstack',
+      'google-workspace-organization',
+      'google-calendar',
+      'microsoft-for-nonprofits',
+      'google-meet',
+    ],
   },
   {
     slug: 'volunteer-shifts',
@@ -562,10 +571,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'We need to track hours and screen people. Will this do?',
-        a: 'No. These only fill shifts. Ask us about a volunteer management tool.',
+        a: 'These only fill shifts. For background checks, see [Sterling Volunteers](/guides/sterling-volunteers). To track hours, ask us.',
       },
     ],
-    related: ['zeffy-organization', 'idealist-organization', 'email-form'],
+    related: ['zeffy-organization', 'idealist-organization', 'email-form', 'sterling-volunteers'],
   },
   {
     slug: 'task-list',
@@ -658,7 +667,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'ffcadmin.org/agentic-os/board shows the open work across our public repositories, updated every hour.',
       },
     ],
-    related: ['github-account', 'claude', 'volunteer-shifts'],
+    related: ['github-account', 'claude', 'volunteer-shifts', 'candid-premium'],
   },
   {
     slug: 'claude',
@@ -737,7 +746,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       label: 'Full Claude setup guide',
       href: '/developer-environment-setup/claude-desktop',
     },
-    related: ['github-account', 'codex', 'email-form'],
+    related: ['github-account', 'codex', 'email-form', 'goodstack'],
   },
   {
     slug: 'codex',
