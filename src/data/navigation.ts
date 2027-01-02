@@ -163,7 +163,7 @@ export const operateMenu: NavMenu = {
         {
           label: 'How FFC Runs Its Systems',
           href: '/tech-stack',
-          description: 'The technology behind FFC itself: hosting, security, email and costs.',
+          description: 'The tools FFC itself runs, job by job, AI agents first.',
         },
         {
           label: 'Automation',
