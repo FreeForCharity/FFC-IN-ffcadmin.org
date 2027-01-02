@@ -211,7 +211,7 @@ export default function ClaudeDesktopSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               🐙
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">5. Join Our GitHub Organization</h2>
+            <h2 className="text-2xl font-bold text-gray-900">5. Get Your GitHub Access</h2>
           </div>
           <GitHubAccess accent="amber" />
         </section>
@@ -460,11 +460,21 @@ export default function ClaudeDesktopSetupGuide() {
                   </td>
                 </tr>
                 <tr>
+                  <td className="p-3 border border-gray-200">
+                    &ldquo;GitHub refused Claude&apos;s check of your access&rdquo;
+                  </td>
+                  <td className="p-3 border border-gray-200">
+                    This has happened to site managers who work with Claude in the cloud and
+                    aren&apos;t in our organization. Text Clarke at (520)&nbsp;222-8104.
+                  </td>
+                </tr>
+                <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Check that you accepted both invitations: to our organization, and to your
-                    charity&apos;s repository. On any other site, work from your own fork. Then
-                    check that Claude&apos;s GitHub app is on that repository (see step 5).
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, work from your own fork. Then check that Claude&apos;s GitHub app
+                    is on that repository (see step 5).
                   </td>
                 </tr>
               </tbody>

@@ -84,8 +84,9 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'site owner edit manage my site charity website',
   },
   {
-    title: 'Accept your GitHub invitations',
-    description: 'Join our GitHub organization and get access to your charity website.',
+    title: 'Accept your GitHub invitation',
+    description:
+      'Get access to your charity website, or join our GitHub organization as a volunteer.',
     href: '/site-owner/accept-invitation',
     category: 'Site owners',
     keywords: 'invitation invite access onboarding github organization join member 404',

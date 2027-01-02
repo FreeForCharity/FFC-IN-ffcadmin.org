@@ -103,7 +103,7 @@ export default function Home() {
             <p className="text-emerald-50">
               A complete, every-step path from creating your GitHub account to making your first
               edit — in plain English, no coding. Includes the part everyone gets stuck on:{' '}
-              <strong>accepting your GitHub invitations</strong>.
+              <strong>accepting your repository invitation</strong>.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 flex-shrink-0">
@@ -131,7 +131,7 @@ export default function Home() {
               href="/site-owner/accept-invitation"
               className="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white/10 transition-colors"
             >
-              Accept my GitHub invitations
+              Accept my GitHub invitation
             </Link>
           </div>
         </div>
