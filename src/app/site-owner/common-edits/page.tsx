@@ -298,8 +298,8 @@ export default function CommonEditsCookbookPage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             {[
               { href: '/guides/email-form', label: 'A contact form that uses email' },
-              { href: '/guides/microsoft-forms', label: 'A Microsoft Form' },
               { href: '/guides/google-forms', label: 'A Google Form' },
+              { href: '/guides/microsoft-forms', label: 'A Microsoft Form' },
               { href: '/guides/google-calendar', label: 'An events calendar' },
               { href: '/guides/appointments', label: 'A button to book a time' },
               { href: '/guides/video-and-maps', label: 'A video or a map' },

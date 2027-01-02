@@ -53,7 +53,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         body: [
           'Three or four is enough, in your visitors’ words: “Ask about adopting a dog”, “Offer to volunteer”, “Ask about a donation”, “Something else”.',
         ],
-        tip: 'If you need to keep the answers, such as an application, use a Microsoft Form or a Google Form for that. If someone asks you for help with something private, give them a phone number too.',
+        tip: 'If you need to keep the answers, such as an application, use a Google Form or a Microsoft Form for that, whichever comes with your email. If someone asks you for help with something private, give them a phone number too.',
       },
       {
         title: 'Ask your AI assistant to add it',
@@ -104,7 +104,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Use this when you need to **keep and sort the answers**, such as a grant application, a request for help or a permission form.',
-      'It comes with **Microsoft 365 Business Basic**, the free plan for eligible nonprofits. If your email is with Google, use Google Forms.',
+      'Google Forms and Microsoft Forms are both our pick. Use the one that comes with your charity’s email. This one comes with **Microsoft 365 Business Basic**, the free plan for eligible nonprofits.',
     ],
     principle: {
       title: 'The charity owns the form, not one person',
@@ -182,7 +182,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Use this when you need to **keep and sort the answers**, such as a grant application, a request for help or a permission form.',
-      'If your email is with Microsoft 365, use Microsoft Forms.',
+      'Google Forms and Microsoft Forms are both our pick. Use the one that comes with your charity’s email. If the IRS hasn’t approved you yet, use this one, with a free Google account made for the charity.',
     ],
     principle: {
       title: 'The charity owns the form, not one person',
