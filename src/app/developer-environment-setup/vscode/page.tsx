@@ -151,7 +151,7 @@ export default function VSCodeSetupGuide() {
           <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
               <strong>Choose Agent.</strong> In the Chat view, pick <em>Agent</em> in the agent
-              picker. The other choices can&apos;t use the Playwright and GitHub servers.
+              picker. <em>Ask</em> only explains, and <em>Plan</em> only proposes.
             </p>
           </div>
         </section>
@@ -236,8 +236,10 @@ export default function VSCodeSetupGuide() {
           </ol>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
-              The <strong>Tools</strong> button in the chat box shows which tools (including MCP
-              servers) the agent may use.
+              To see which tools (including MCP servers) the agent may use, choose{' '}
+              <strong>Open Customizations</strong> at the top of the Chat view, then{' '}
+              <strong>Tools</strong>. Older versions have a <strong>Configure Tools</strong> button
+              in the chat box instead.
             </p>
           </div>
         </section>
@@ -348,14 +350,15 @@ export default function VSCodeSetupGuide() {
             &ldquo;Configure the MCP servers I need for this workspace so you can work on Free For
             Charity repositories: a GitHub server (issues and pull requests) and a Playwright server
             (for our end-to-end tests). Add them however the current version of VS Code expects,
-            start them, and confirm both appear in the chat&apos;s <strong>Tools</strong> list.
-            I&apos;ll approve any sign-in.&rdquo;
+            start them, and confirm both appear under <strong>Open Customizations</strong>, then{' '}
+            <strong>Tools</strong>. I&apos;ll approve any sign-in.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
             <p className="text-blue-900 text-sm">
               <strong>Verify:</strong> make sure <em>Agent</em> is picked in the Chat view, open{' '}
-              <strong>Tools</strong>, and check the GitHub and Playwright tools are listed and
-              enabled. The first Playwright run downloads a browser — that is expected.
+              <strong>Open Customizations</strong>, then <strong>Tools</strong>, and check the
+              GitHub and Playwright tools are listed and enabled. The first Playwright run downloads
+              a browser — that is expected.
             </p>
           </div>
         </section>
@@ -371,7 +374,7 @@ export default function VSCodeSetupGuide() {
           <p className="text-gray-700 mb-4">
             Practice on the{' '}
             <a
-              href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+              href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-700 underline hover:text-blue-900"
@@ -385,8 +388,8 @@ export default function VSCodeSetupGuide() {
             for the current toolchain:
           </p>
           <PromptBox accent="blue">
-            &ldquo;Clone <strong>FreeForCharity/FFC_Single_Page_Template</strong>, open it in this
-            window, install dependencies, then run our full set of checks in the order this
+            &ldquo;Clone <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, open it in
+            this window, install dependencies, then run our full set of checks in the order this
             repo&apos;s <code>AGENTS.md</code> describes (formatting, linting, build, tests, and
             end-to-end tests). For an example of a finished Free For Charity site, also pull up{' '}
             <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong>. Do not cancel long-running

@@ -2,7 +2,7 @@ import type { SetupGuide } from './setup-guides'
 
 /** The website step assumes a connected assistant, so it says how to get one. */
 const FIRST_TIME =
-  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and [Claude](/guides/claude) is our pick if you can pay.'
+  'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer.'
 
 const PUBLISH =
   'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
@@ -58,7 +58,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Ask your AI assistant to add it',
         body: [
-          'Copy this, change the parts in capitals, and read the change before you approve it.',
+          'Copy this and change the parts in capitals, but keep **FFC-EX-**. The first part ends up like FreeForCharity/FFC-EX-yourcharity.org. Read the change before you approve it.',
           FIRST_TIME,
           PUBLISH,
         ],
@@ -66,9 +66,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
-        title: 'Test it on a phone and a computer',
+        title: 'Test it on your phone, and on a computer if you can',
         body: [
-          'Send yourself one message from each. Then press the copy button and check that it works, because some computers have no email app set up.',
+          'Send yourself one message from each device you have. Then press the copy button and check that it works, because some computers have no email app set up.',
         ],
       },
     ],
@@ -592,14 +592,16 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask what is on the list',
-        body: ['Put your website’s address in place of the capitals.'],
+        body: [
+          'Put your website’s address in place of OUR WEBSITE ADDRESS, and keep **FFC-EX-** in front of it.',
+        ],
         prompt:
           'Look at the open issues in FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub. Don’t change anything. Tell me in plain words what is waiting, what looks finished, and what to do first.',
       },
       {
         title: 'Ask it to add a task',
         body: [
-          'Say what you want and how you will know it is done. One task for each job works best.',
+          'Say what you want and how you will know it is done. One task for each job works best. Stay in the same chat, so your assistant knows which website you mean.',
         ],
         prompt:
           'Add an issue to that repository. The task: WHAT WE NEED. It is done when: HOW WE WILL KNOW. Check first that it isn’t there already. Leave out anything private about a person, in the title too, and show me the words before you post it.',
@@ -684,7 +686,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Connect Claude to GitHub, once',
         body: [
-          'On a computer go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks.',
+          'In a web browser go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks. A computer is easiest. We haven’t tested this first step on a phone, so if a phone is all you have, try it before you count on it, or use [Meta Muse](/guides/meta-muse).',
           'On the **Team** plan, the person who set it up first turns on GitHub under **Organization settings**, then **Connectors**.',
           'Choose your charity’s repository. If Claude can read it but can’t send a change, text us: we may have to switch Claude on for that repository.',
         ],
@@ -745,7 +747,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Codex is the part of ChatGPT that changes websites. Use it if you **already pay for ChatGPT**. If you have no assistant yet, start with Claude.',
-      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. On the free plan, Codex works in the ChatGPT app on your computer, with limits. Your phone can steer it while that computer is on.',
+      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. The first setup is on a computer. On the free plan, Codex works in the ChatGPT app on your computer, with limits. Your phone can steer it while that computer is on.',
     ],
     principle: {
       title: 'You stay the approver',
@@ -832,10 +834,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Write the change as an issue',
         body: [
-          'On GitHub, open your repository, choose **Issues** and start a new one. Say which page, and give the exact words.',
+          'On GitHub, open your repository, choose **Issues** and start a new one. Copy this into it, and put your own words in place of the capitals.',
         ],
+        promptLabel: 'Copy this into the issue',
         prompt:
-          'On the volunteer page, change the Saturday start time to 9 AM. Change nothing else.',
+          'On our PAGE NAME page, change “WHAT IT SAYS NOW” to “WHAT IT SHOULD SAY”. Change nothing else.',
         tip: 'Anyone can read what you write here. Never include passwords, donor details or anything private about the people you serve.',
       },
       {

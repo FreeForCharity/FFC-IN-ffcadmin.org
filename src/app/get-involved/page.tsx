@@ -93,12 +93,12 @@ export default function GetInvolved() {
             >
               Join Wednesday AI Volunteer Office Hours
             </a>
-            <Link
-              href="/agentic-os/board/"
+            <a
+              href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
               className="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all"
             >
-              Find Volunteer Tasks
-            </Link>
+              Find a First Task
+            </a>
           </div>
           <p className="mt-4 text-sm text-blue-100">
             Free For Charity.org AI Volunteer Office Hours: Wednesdays, 7:30–8:30 PM Eastern. Come
@@ -233,7 +233,7 @@ export default function GetInvolved() {
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">How It Works</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {steps.map((step) => (
               <div key={step.number} className="text-center">
                 <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
@@ -329,8 +329,8 @@ export default function GetInvolved() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Not sure where to start?</h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
-              Maintainer. Already have development skills? Jump into the Conversion Guide to start
-              building charity websites. Find eligible volunteer tasks on the{' '}
+              Maintainer. For website work, join our GitHub organization, then start with a small
+              task on our practice site. After your first change there, find more on the{' '}
               <Link
                 href="/agentic-os/board/"
                 className="text-blue-700 underline hover:text-blue-900"

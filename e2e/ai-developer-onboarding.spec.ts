@@ -10,9 +10,9 @@ test.describe('AI-assisted developer onboarding', () => {
     await expect(
       section.getByRole('link', { name: 'Join Wednesday AI Volunteer Office Hours' })
     ).toHaveAttribute('href', 'https://freeforcharity.org/volunteer-office-hours/')
-    await expect(section.getByRole('link', { name: 'Find Volunteer Tasks' })).toHaveAttribute(
+    await expect(section.getByRole('link', { name: 'Find a First Task' })).toHaveAttribute(
       'href',
-      '/agentic-os/board/'
+      /FFC-EX-makeacalendarinvite\.org\/issues.*good\+first\+issue/
     )
     await expect(
       section.getByRole('link', { name: 'Templates & Footer Standard' })
@@ -46,8 +46,8 @@ test.describe('AI-assisted developer onboarding', () => {
       page.getByRole('link', { name: 'Join Wednesday AI Volunteer Office Hours' })
     ).toHaveAttribute('href', 'https://freeforcharity.org/volunteer-office-hours/')
     await expect(
-      page.getByRole('link', { name: 'Find Volunteer Tasks', exact: true })
-    ).toHaveAttribute('href', '/agentic-os/board/')
+      page.getByRole('link', { name: 'Find a First Task', exact: true })
+    ).toHaveAttribute('href', /FFC-EX-makeacalendarinvite\.org\/issues.*good\+first\+issue/)
     await expect(page.getByRole('link', { name: 'Set Up Your Accounts' })).toHaveAttribute(
       'href',
       '/guides/'

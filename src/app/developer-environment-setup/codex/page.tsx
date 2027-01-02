@@ -23,7 +23,7 @@ interface GuideSection {
 
 const sections: GuideSection[] = [
   { id: 'overview', number: '1', title: 'Why Codex', icon: '⚫' },
-  { id: 'install', number: '2', title: 'Install the Codex App', icon: '⬇️' },
+  { id: 'install', number: '2', title: 'Install the ChatGPT Desktop App', icon: '⬇️' },
   { id: 'sign-in', number: '3', title: 'Sign In with ChatGPT', icon: '🔑' },
   { id: 'github', number: '4', title: 'Connect GitHub', icon: '🐙' },
   { id: 'mcp', number: '5', title: 'Add MCP Servers', icon: '🔌' },
@@ -111,22 +111,14 @@ export default function CodexSetupGuide() {
           </div>
           <p className="text-gray-700 mb-4">
             Codex comes as a <strong>desktop app</strong>, a <strong>command-line (CLI)</strong>{' '}
-            tool, an IDE extension, and a cloud agent at{' '}
-            <a
-              href="https://chatgpt.com/codex"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-700 underline hover:text-slate-900"
-            >
-              chatgpt.com/codex
-            </a>
-            . They share one account and one configuration. If you already pay for ChatGPT, this is
-            the most natural way to help Free For Charity.
+            tool, an IDE extension, and a cloud agent inside ChatGPT. They share one account and one
+            configuration. If you already pay for ChatGPT, this is the most natural way to help Free
+            For Charity.
           </p>
           <div className="bg-slate-100 border-l-4 border-slate-500 p-4 rounded">
             <p className="text-slate-800 text-sm">
-              <strong>Prefer Claude, Gemini, or Copilot?</strong> Use the AI you already pay for —
-              the{' '}
+              <strong>Prefer Claude, Google Antigravity, Copilot or Meta Muse?</strong> Use the AI
+              you already pay for — the{' '}
               <Link
                 href="/developer-environment-setup"
                 className="text-slate-900 underline font-medium"
@@ -144,11 +136,11 @@ export default function CodexSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               ⬇️
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">2. Install the Codex App</h2>
+            <h2 className="text-2xl font-bold text-gray-900">2. Install the ChatGPT Desktop App</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            Codex is now part of the <strong>ChatGPT desktop app</strong>, for Mac and Windows. It
-            is the easiest place to start.
+            Codex is now part of the <strong>ChatGPT desktop app</strong>, for Mac, Windows and
+            Linux. It is the easiest place to start.
           </p>
           <ol className="space-y-3 text-sm text-gray-700 list-decimal ml-5">
             <li>
@@ -159,7 +151,7 @@ export default function CodexSetupGuide() {
                 rel="noopener noreferrer"
                 className="text-slate-700 underline hover:text-slate-900"
               >
-                ChatGPT desktop app page{' '}
+                ChatGPT desktop app page
               </a>{' '}
               and install it.
             </li>
@@ -183,10 +175,12 @@ export default function CodexSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">3. Sign In with ChatGPT</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            Open the app and choose <strong>Sign in with ChatGPT</strong>. Codex is included with{' '}
+            Open the app and choose <strong>Sign in with ChatGPT</strong>. Then choose{' '}
+            <strong>Codex</strong> in the app. It opens in ChatGPT otherwise. Codex is included with{' '}
             <strong>ChatGPT Plus, Pro, Business, Edu, and Enterprise</strong> plans — Plus or Pro is
-            plenty for FFC work. The free plan has Codex in the desktop app only, with limits. (An
-            OpenAI API key also works but needs extra setup; signing in with ChatGPT is simpler.)
+            plenty for FFC work. On the free plan, Codex works in the ChatGPT app on your computer,
+            with limits. Your phone can steer it while that computer is on. (An OpenAI API key also
+            works but needs extra setup; signing in with ChatGPT is simpler.)
           </p>
         </section>
 
@@ -206,18 +200,12 @@ export default function CodexSetupGuide() {
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">4.2 — Connect your repository</h3>
               <p className="text-sm text-gray-700">
-                For the cloud agent, open the environment settings at{' '}
-                <a
-                  href="https://chatgpt.com/codex"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 underline hover:text-slate-900"
-                >
-                  chatgpt.com/codex
-                </a>{' '}
-                and follow the steps to connect a GitHub repository: your charity&apos;s own, or
-                your own fork if you volunteer. The desktop app and CLI can also work on a local
-                clone you open directly.
+                To work in the cloud, start a new task and choose <strong>Work in</strong>, then{' '}
+                <strong>Cloud</strong>. Open <strong>Select environment</strong> and choose{' '}
+                <strong>Create environment</strong>. Connect GitHub when it asks, and pick your
+                charity&apos;s repository, or your own fork if you volunteer. Press{' '}
+                <strong>Get started</strong>, read the report, then press <strong>Publish</strong>.
+                The desktop app and CLI can also work on a local clone you open directly.
               </p>
             </div>
           </div>
@@ -244,7 +232,7 @@ export default function CodexSetupGuide() {
             read issues and open pull requests, and the Playwright MCP server if we will run the
             site&apos;s end-to-end tests. Install or enable whatever you need, walk me through any
             sign-in, then confirm you can see{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong> and list its open
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong> and list its open
             issues.&rdquo;
           </PromptBox>
 
@@ -304,7 +292,7 @@ export default function CodexSetupGuide() {
                 make the change. If I can&apos;t push to that repository, stop and tell me. Use my
                 own fork only if I say I am a volunteer. Follow the repo&apos;s{' '}
                 <code>AGENTS.md</code>; our template is{' '}
-                <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
+                <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
               </PromptBox>
@@ -335,9 +323,9 @@ export default function CodexSetupGuide() {
             <h2 className="text-2xl font-bold text-gray-900">8. When to Move to an IDE</h2>
           </div>
           <p className="text-gray-700 mb-4">
-            The Codex app and CLI already cover the vast majority of charity website work. Move into
-            a full IDE only when you want a tighter local edit-run-debug loop or a large refactor.
-            Codex has a first-class extension for both editors:
+            Codex in the ChatGPT app and the CLI already cover the vast majority of charity website
+            work. Move into a full IDE only when you want a tighter local edit-run-debug loop or a
+            large refactor. Codex has a first-class extension for both editors:
           </p>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start">
@@ -439,7 +427,8 @@ export default function CodexSetupGuide() {
                   <td className="p-3 border border-gray-200">Sign-in not recognized</td>
                   <td className="p-3 border border-gray-200">
                     Check that you signed in with the right ChatGPT account, then sign in again. The
-                    free plan works only in the desktop app. The cloud needs Plus or higher.
+                    free plan works in the ChatGPT app on your computer, not in the cloud. The cloud
+                    needs Plus or higher.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -454,8 +443,8 @@ export default function CodexSetupGuide() {
                   <td className="p-3 border border-gray-200">
                     Check that you accepted your invitation: to your charity&apos;s repository if
                     you manage its site, or to our organization if you volunteer. On a site you have
-                    no access to, work from your own fork. Then check that the repository is
-                    connected at chatgpt.com/codex.
+                    no access to, work from your own fork. Then check that the repository is in your
+                    Codex environment.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

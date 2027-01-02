@@ -26,8 +26,8 @@ export function PickTask({ accent = 'blue' }: FirstTaskProps) {
       <PromptBox accent={accent}>
         &ldquo;List the open &lsquo;good first issue&rsquo; tasks on{' '}
         <strong>FreeForCharity/FFC-EX-makeacalendarinvite.org</strong> that nobody has claimed. Help
-        me pick one, and write the claim comment for me to post before we start. I can&apos;t push
-        to that repository, so work in my own fork.&rdquo;
+        me pick one, and write the claim comment for me to post before we start. I am a volunteer
+        and I can&apos;t push to that repository, so work in my own fork.&rdquo;
       </PromptBox>
       <p className="text-sm text-gray-700">
         Everyone can read these tasks. Leave out private details, like a person&apos;s name, phone

@@ -4,7 +4,7 @@ import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
-const OWN_PAGE = /(https:\/\/ffcadmin\.org\/[a-z0-9/-]*)/
+const OWN_PAGE = /((?:https:\/\/)?ffcadmin\.org\/[a-z0-9/-]*)/
 
 /** Turn full addresses of our own pages into links. */
 function linkOwnPages(text: string) {
@@ -12,7 +12,7 @@ function linkOwnPages(text: string) {
     i % 2 === 1 ? (
       <Link
         key={i}
-        href={part.replace('https://ffcadmin.org', '')}
+        href={part.replace(/^(https:\/\/)?ffcadmin\.org/, '')}
         className="text-blue-600 underline hover:text-blue-800 break-words"
       >
         {part.replace('https://', '')}
@@ -175,7 +175,10 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
                     ))}
                   </div>
                   {step.prompt && (
-                    <PromptBox accent="blue" label="Copy this to your AI assistant">
+                    <PromptBox
+                      accent="blue"
+                      label={step.promptLabel ?? 'Copy this to your AI assistant'}
+                    >
                       {step.prompt}
                     </PromptBox>
                   )}
@@ -218,7 +221,7 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
               {guide.faqs.map((f, i) => (
                 <div key={i} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
                   <h3 className="text-sm font-bold text-gray-900 mb-1">{f.q}</h3>
-                  <p className="text-sm text-gray-700">{f.a}</p>
+                  <p className="text-sm text-gray-700">{emphasize(f.a, `faq-${i}`)}</p>
                 </div>
               ))}
             </div>

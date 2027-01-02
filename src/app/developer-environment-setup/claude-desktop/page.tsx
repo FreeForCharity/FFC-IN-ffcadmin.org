@@ -314,8 +314,8 @@ export default function ClaudeDesktopSetupGuide() {
                 <strong>FreeForCharity/&lt;repository&gt;</strong> (never commit to{' '}
                 <code>main</code>) and make the change it describes. If I can&apos;t push to that
                 repository, stop and tell me. Use my own fork only if I say I am a volunteer. Our
-                template is <strong>FreeForCharity/FFC_Single_Page_Template</strong>; for an example
-                of how a finished Free For Charity site is structured, look at{' '}
+                template is <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>; for an
+                example of how a finished Free For Charity site is structured, look at{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> and match its conventions. Show
                 me exactly what you changed before opening anything.&rdquo;
               </PromptBox>

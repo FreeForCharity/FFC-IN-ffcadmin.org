@@ -461,7 +461,7 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
                   Start here · Beginner
                 </span>
-                <span className="text-sm text-gray-600">Your AI’s native desktop app</span>
+                <span className="text-sm text-gray-600">Your AI’s own app</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {beginnerGuides.map((g) => (
@@ -503,7 +503,7 @@ export default function DeveloperEnvironmentSetupPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-5">
-              <h3 className="font-bold text-emerald-800 mb-3">Beginner (native desktop app)</h3>
+              <h3 className="font-bold text-emerald-800 mb-3">Beginner (your AI’s own app)</h3>
               <ul className="space-y-2 text-sm text-emerald-900">
                 <li className="flex items-start">
                   <span className="text-emerald-600 mr-2 mt-0.5">&#10003;</span>
@@ -602,8 +602,8 @@ export default function DeveloperEnvironmentSetupPage() {
                     Copilot, or Meta Muse. Check what the plan can do before you start. Claude needs
                     Pro ($20 a month) to change a website, and ChatGPT needs Plus ($20 a month) for
                     Codex in the cloud. Meta Muse connects to GitHub on its free plan, with a usage
-                    limit. GitHub Copilot and Google Antigravity have free plans that can work in an
-                    editor on your own computer, with limits.
+                    limit. GitHub Copilot has a free plan that works in an editor on your own
+                    computer, with limits. Google Antigravity has a free plan with a weekly limit.
                   </span>
                 </li>
               </ul>
@@ -808,7 +808,8 @@ export default function DeveloperEnvironmentSetupPage() {
             <p className="font-mono text-xs text-blue-900 bg-white/60 rounded p-3">
               &ldquo;List the open &lsquo;good first issue&rsquo; tasks on
               FreeForCharity/FFC-EX-makeacalendarinvite.org that nobody has claimed. Help me pick
-              one, and write the claim comment for me to post before we start.&rdquo;
+              one, and write the claim comment for me to post before we start. I am a volunteer and
+              I can&apos;t push to that repository, so work in my own fork.&rdquo;
             </p>
           </div>
         </section>
@@ -835,6 +836,15 @@ export default function DeveloperEnvironmentSetupPage() {
                   OpenAI Codex
                 </Link>
                 <span className="text-gray-500"> &mdash; beginner</span>
+              </li>
+              <li>
+                <Link
+                  href="/guides/meta-muse"
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  Meta Muse
+                </Link>
+                <span className="text-gray-500"> &mdash; beginner, free</span>
               </li>
               <li>
                 <Link

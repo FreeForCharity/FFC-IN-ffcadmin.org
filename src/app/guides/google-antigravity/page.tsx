@@ -22,7 +22,7 @@ interface PageSection {
 }
 
 const sections: PageSection[] = [
-  { id: 'trade-off', number: '1', title: 'Who this is for (and your phone)', icon: '⚖️' },
+  { id: 'trade-off', number: '1', title: 'Who this is for (and how it compares)', icon: '⚖️' },
   { id: 'before-you-start', number: '2', title: 'Before you start', icon: '✅' },
   { id: 'install', number: '3', title: 'Download and sign in ($0 Free Plan)', icon: '⬇️' },
   { id: 'connect-github', number: '4', title: 'Connect to your charity repo (once)', icon: '🐙' },
@@ -152,7 +152,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </div>
 
         {/* 1. Who this is for */}
-        <section id="trade-off" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="trade-off"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ⚖️
@@ -264,7 +267,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 2. Before you start */}
-        <section id="before-you-start" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="before-you-start"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✅
@@ -343,7 +349,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 3. Download and sign in */}
-        <section id="install" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="install"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ⬇️
@@ -393,7 +402,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 4. Connect to GitHub */}
-        <section id="connect-github" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="connect-github"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🐙
@@ -439,7 +451,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 5. First edit */}
-        <section id="first-edit" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="first-edit"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✏️
@@ -510,7 +525,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 6. Stretching free quota */}
-        <section id="free-quota" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="free-quota"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🔋
@@ -578,7 +596,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 7. Safety popups */}
-        <section id="safety" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section id="safety" className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🛡️
@@ -628,7 +646,10 @@ export default function SiteOwnerGoogleAntigravityPage() {
         </section>
 
         {/* 8. Troubleshooting */}
-        <section id="troubleshooting" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="troubleshooting"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🩺
@@ -714,7 +735,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
 
           <p className="text-sm text-gray-600 mt-5">
             Still stuck? Text Clarke Moyer at{' '}
-            <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
+            <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
               (520)&nbsp;222-8104
             </a>{' '}
             — we&apos;re happy to walk through it with you.

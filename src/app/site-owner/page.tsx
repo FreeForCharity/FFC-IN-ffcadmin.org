@@ -358,7 +358,10 @@ export default function SiteOwnerPage() {
         </div>
 
         {/* 1. How it works */}
-        <section id="how-it-works" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="how-it-works"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               💡
@@ -401,7 +404,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 2. Before you start */}
-        <section id="before-you-start" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="before-you-start"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✅
@@ -483,11 +489,17 @@ export default function SiteOwnerPage() {
                   It may have ended, so ask for a new one.
                 </p>
                 <p className="text-sm text-gray-700">
-                  FFC has to grant you access before you can edit anything. Text{' '}
-                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> and ask to be added to your
-                  charity&apos;s repository as a <strong>maintainer</strong> (maintain access).
-                  Include your charity&apos;s name, your <strong>GitHub username</strong> from
-                  step&nbsp;1, and that you&apos;re the site owner who&apos;ll be editing the site.
+                  FFC has to grant you access before you can edit anything. Text Clarke Moyer at{' '}
+                  <a
+                    href="sms:520-222-8104"
+                    className="font-semibold text-teal-700 underline hover:text-teal-900"
+                  >
+                    (520)&nbsp;222-8104
+                  </a>{' '}
+                  and ask to be added to your charity&apos;s repository as a{' '}
+                  <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
+                  your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
+                  site owner who&apos;ll be editing the site.
                 </p>
                 <div className="mt-2 bg-teal-50 border-l-4 border-teal-400 p-3 rounded text-xs text-teal-900">
                   <strong>Copy &amp; send:</strong> “Hi Clarke — this is &lt;your name&gt; from
@@ -523,9 +535,11 @@ export default function SiteOwnerPage() {
                   Open the &ldquo;Accept your invitation&rdquo; walkthrough →
                 </Link>
                 <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-xs text-amber-900">
-                  Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at
-                  (520)&nbsp;222-8104 and ask to re-send the maintainer invitation to your GitHub
-                  username.
+                  Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at{' '}
+                  <a href="sms:520-222-8104" className="underline">
+                    (520)&nbsp;222-8104
+                  </a>{' '}
+                  and ask for a new maintainer invitation to your GitHub username.
                 </div>
               </div>
             </li>
@@ -538,7 +552,8 @@ export default function SiteOwnerPage() {
                 <p className="text-sm text-gray-700">
                   We recommend <strong>Claude Desktop</strong> on your computer and{' '}
                   <strong>Claude Mobile</strong> on your phone — it&apos;s the gentlest starting
-                  point and lets you edit from your phone on the go. Download it from{' '}
+                  point and lets you edit from your phone on the go. Only have a phone? Start with
+                  Meta Muse, below. You can set it up there. Download it from{' '}
                   <a
                     href="https://claude.ai/download"
                     target="_blank"
@@ -638,7 +653,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 3. First edit */}
-        <section id="first-edit" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="first-edit"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               ✏️
@@ -707,7 +725,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 4. Publish */}
-        <section id="publish" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="publish"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🚀
@@ -765,7 +786,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 5. Cookbook link */}
-        <section id="cookbook" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="cookbook"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               📒
@@ -801,7 +825,10 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 6. Glossary */}
-        <section id="glossary" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section
+          id="glossary"
+          className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8"
+        >
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               📖
@@ -828,7 +855,7 @@ export default function SiteOwnerPage() {
         </section>
 
         {/* 7. Help */}
-        <section id="help" className="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+        <section id="help" className="scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
           <div className="flex items-center mb-6">
             <span className="text-4xl mr-4" aria-hidden="true">
               🤝
@@ -862,7 +889,7 @@ export default function SiteOwnerPage() {
               <span>
                 <strong>Stuck?</strong> Ask your assistant to explain in simpler terms, or text your
                 FFC contact (Clarke Moyer,{' '}
-                <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
+                <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
                   (520)&nbsp;222-8104
                 </a>
                 ) — we&apos;re happy to help.
@@ -903,7 +930,7 @@ export default function SiteOwnerPage() {
               <dt className="font-bold text-gray-900 text-sm">Who do I contact at FFC?</dt>
               <dd className="text-sm text-gray-700">
                 Text Clarke Moyer at{' '}
-                <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
+                <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
                   (520)&nbsp;222-8104
                 </a>
                 .

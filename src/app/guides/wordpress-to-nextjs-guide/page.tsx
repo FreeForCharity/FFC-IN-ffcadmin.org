@@ -362,7 +362,7 @@ export default function WordPressToNextJSGuide() {
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">1.</span>
                   <span>
-                    <strong>Node.js 20.x+</strong> (LTS) &mdash; JavaScript runtime
+                    <strong>Node.js 24 or newer</strong> &mdash; JavaScript runtime
                   </span>
                 </li>
                 <li className="flex items-start">
@@ -841,7 +841,7 @@ export default function WordPressToNextJSGuide() {
           <p className="text-gray-700 mb-4">
             Every new FFC site starts from the{' '}
             <a
-              href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+              href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 underline hover:text-blue-800"
@@ -860,7 +860,8 @@ export default function WordPressToNextJSGuide() {
               <p>gh repo create FreeForCharity/FFC-EX-CharityName.com --public</p>
               <p className="text-green-400 mt-2"># 2. Clone and copy template files</p>
               <p>
-                git clone https://github.com/FreeForCharity/FFC_Single_Page_Template.git template
+                git clone https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template.git
+                template
               </p>
               <p>git clone https://github.com/FreeForCharity/FFC-EX-CharityName.com.git site</p>
               <p>cp -r template/* site/</p>
@@ -1748,7 +1749,7 @@ export default function WordPressToNextJSGuide() {
               <ul className="space-y-2 text-sm text-gray-700">
                 <li>
                   <a
-                    href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+                    href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-blue-600 underline hover:text-blue-800"

@@ -159,11 +159,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
       },
       T2: {
-        objective: 'Edit the underlying components and structure new sections.',
+        objective: 'Direct your AI agent to change components and add new sections.',
         directives: [
           {
             id: 'm-content-t2-1',
-            text: 'Understand the page/component structure of the Next.js template and edit JSX directly.',
+            text: 'Understand how the template’s pages and components fit together, so you can ask your AI agent for the right change and check what it did.',
           },
           {
             id: 'm-content-t2-2',
@@ -696,7 +696,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-ai-t2-1',
-            text: 'Set up your AI agent (Claude Desktop, Codex, or in an IDE) and connect GitHub.',
+            text: 'Set up your AI agent (Claude, Codex, Copilot, Google Antigravity or Meta Muse) and connect GitHub.',
             link: { url: '/developer-environment-setup', label: 'Developer Environment Setup' },
           },
           {
@@ -731,7 +731,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-build-t2-1',
-            text: 'Create a site from FreeForCharity/FFC_Single_Page_Template and customize it.',
+            text: 'Create a site from FreeForCharity/FFC-IN-FFC_Single_Page_Template and customize it.',
           },
           {
             id: 'm-build-t2-2',

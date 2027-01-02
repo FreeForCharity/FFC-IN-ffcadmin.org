@@ -90,12 +90,12 @@ export default function WebDeveloperTrainingPage() {
               >
                 Join Wednesday AI Volunteer Office Hours
               </a>
-              <Link
-                href="/agentic-os/board/"
+              <a
+                href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
                 className="inline-flex min-h-11 items-center rounded-md border border-blue-700 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-100"
               >
-                Find Volunteer Tasks
-              </Link>
+                Find a First Task
+              </a>
             </div>
           </div>
           <ol className="list-decimal space-y-4 pl-6 text-gray-800">

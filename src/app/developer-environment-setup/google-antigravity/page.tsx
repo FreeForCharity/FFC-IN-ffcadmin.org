@@ -200,15 +200,16 @@ export default function GoogleAntigravitySetupGuide() {
             <li>
               Go to{' '}
               <a
-                href="https://antigravity.google"
+                href="https://antigravity.google/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-700 underline hover:text-emerald-900"
               >
-                antigravity.google
+                antigravity.google/download
               </a>{' '}
-              and download the installer for your operating system (Windows, macOS, or a supported
-              Linux distribution).
+              and download <strong>Antigravity IDE</strong> for your computer (Windows, macOS, or a
+              supported Linux distribution). Don&apos;t pick the Antigravity App for this guide: it
+              has no code editor.
             </li>
             <li>Run the installer and accept the defaults.</li>
             <li>
@@ -409,7 +410,7 @@ export default function GoogleAntigravitySetupGuide() {
           <p className="text-gray-700 mb-4">
             Practice on a real FFC repository. The{' '}
             <a
-              href="https://github.com/FreeForCharity/FFC_Single_Page_Template"
+              href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-700 underline hover:text-emerald-900"
@@ -423,10 +424,10 @@ export default function GoogleAntigravitySetupGuide() {
             for the current toolchain, so you do not have to:
           </p>
           <PromptBox accent="emerald">
-            &ldquo;Clone <strong>FreeForCharity/FFC_Single_Page_Template</strong>, open it, install
-            dependencies, then run our full set of checks in the order our <code>AGENTS.md</code>{' '}
-            describes (formatting, linting, build, tests, and end-to-end tests). For an example of a
-            finished Free For Charity site, also pull up{' '}
+            &ldquo;Clone <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, open it,
+            install dependencies, then run our full set of checks in the order our{' '}
+            <code>AGENTS.md</code> describes (formatting, linting, build, tests, and end-to-end
+            tests). For an example of a finished Free For Charity site, also pull up{' '}
             <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong>. Do not cancel long-running
             commands; tell me if anything fails and how to fix it.&rdquo;
           </PromptBox>

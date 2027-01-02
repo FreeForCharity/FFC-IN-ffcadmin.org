@@ -53,10 +53,10 @@ export default function BuildFromTemplateGuide() {
           </div>
           <p className="text-blue-50 text-lg max-w-3xl">
             This guide takes a developer from the{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong> to a live, deployed charity
-            site. It&apos;s prompt-driven: you hand each step to your AI agent and review the
-            result, using <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a finished example
-            to match.
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong> to a live, deployed
+            charity site. It&apos;s prompt-driven: you hand each step to your AI agent and review
+            the result, using <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a finished
+            example to match.
           </p>
         </div>
       </div>
@@ -117,7 +117,7 @@ export default function BuildFromTemplateGuide() {
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Create a new repository in the FreeForCharity organization from the template{' '}
-            <strong>FreeForCharity/FFC_Single_Page_Template</strong>, named{' '}
+            <strong>FreeForCharity/FFC-IN-FFC_Single_Page_Template</strong>, named{' '}
             <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong>. Then confirm you can see it and
             summarize what the template contains.&rdquo;
           </PromptBox>

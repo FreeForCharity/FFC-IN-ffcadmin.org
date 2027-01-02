@@ -35,6 +35,8 @@ export interface SetupStep {
    * website uses one, because nobody edits website files by hand.
    */
   prompt?: string
+  /** Says where the prompt goes, when it isn’t the AI assistant. */
+  promptLabel?: string
 }
 
 export interface SetupFaq {
@@ -96,6 +98,7 @@ const MFA_STEP_SHARED: SetupStep = {
     'MFA means that after your password, you also approve a second step from your phone — so a stolen password alone can’t get in. See the full walkthrough in the Multi-Factor Authentication guide.',
     'Open one of your **authenticator apps** — FFC has you install **both Google Authenticator and Microsoft Authenticator** (see the Multi-Factor Authentication guide). Use the one that matches the account where you can; for sites that aren’t Google or Microsoft, either app works.',
     'When the site shows a **QR code**, open your authenticator app, tap **+ / Add**, and **scan the QR code**. The app starts showing a 6-digit code that changes every 30 seconds. Type the current code back into the website to confirm.',
+    '**Doing this on the same phone?** You can’t scan your own screen. Look near the QR code for a **setup key** (GitHub calls it that), copy the code it shows, tap **+** in the authenticator app, choose to enter a setup key, and paste it. Never send that code to anyone.',
   ],
   tip: 'Always save the backup / recovery codes the site gives you right after setup — store them in your password manager. They are how you get back in if you lose your phone.',
 }
@@ -232,6 +235,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
           'The website shows a square **QR code**. Open your authenticator app, tap **+** (Add / Scan a QR code), and point your phone’s camera at the code on the screen.',
           'This is the same action you’ve done for your bank or LinkedIn — the QR code privately hands the app a secret so it can generate your codes.',
           'The app immediately starts showing a 6-digit code for that site. Type the current code back into the website to prove it worked.',
+          '**Doing this on the same phone?** You can’t scan your own screen. Look near the QR code for a **setup key** (GitHub calls it that), copy the code it shows, tap **+** in the authenticator app, choose to enter a setup key, and paste it. Never send that code to anyone.',
         ],
       },
       {
@@ -546,7 +550,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your **phone**, use the one tied to your device: **Apple Passwords / iCloud Keychain** on iPhone, or **Google Password Manager** on Android (both are already built in — just turn on sync).',
           'On your **computer**, use the **browser-profile** manager — Chrome signed into Google, or Edge signed into Microsoft (see those guides).',
-          'Power option (advanced / organizational phase): install **LastPass** (browser extension + phone app) for cross-platform use and team **credential sharing** later. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
+          'For your charity, install **LastPass** (browser extension + phone app), so your team can **share a login** safely. Choose a strong, memorable master password — if you forget it, no one can recover the vault.',
         ],
       },
       {
@@ -1207,7 +1211,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Get your Google Voice number',
         body: [
-          'On a computer, go to **voice.google.com**, sign in with your **personal Google account**, and choose a **US number** (search by area code). Use the plan for a charity’s line, **Voice Starter**, $10 a month for one person. It’s tied to your account, so secure that account with MFA (see the MFA guide).',
+          'On a computer, go to **voice.google.com** and sign in with a **personal @gmail.com account**. For a charity’s line, choose **Voice Starter**, $10 a month for one person. Then choose a **US number** (search by area code).',
+          'The number is tied to that account, so secure it with MFA (see the MFA guide).',
         ],
       },
       {
@@ -1221,7 +1226,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Use it as the charity’s public line',
         body: [
           'Put the Google Voice number — not your personal cell — on the website, Google/social profiles, and anywhere the charity is listed publicly.',
-          'When others need to answer too, get a seat for each person, so everyone signs in as themselves. Don’t share the login.',
+          'Voice Starter on a Gmail account is for one person. When others need to answer too, you need Google Workspace, with Voice added for each person. Don’t share the login.',
         ],
         tip: 'Using a separate public number now means you never have to change “the charity’s number” later just because your personal situation changes.',
       },
@@ -1233,7 +1238,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can the team share this number later?',
-        a: 'Not by sharing the login. As the charity grows, get a seat for each person who answers. That needs a business Google Voice plan.',
+        a: 'Not by sharing the login. Voice Starter on a Gmail account is for one person. For more, you need Google Workspace, with Voice added for each person who answers.',
       },
     ],
     related: ['microsoft-teams', 'password-manager', 'multi-factor-authentication'],
@@ -2196,7 +2201,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do all volunteers need LastPass?',
-        a: 'No. Most people are fine with the holistic personal setup (phone-tied manager plus their browser profile). LastPass is for the organizational phase when several people must share specific logins.',
+        a: 'No. Most people are fine with the holistic personal setup (phone-tied manager plus their browser profile). LastPass is our pick for the charity’s shared logins.',
       },
       {
         q: 'Can I share a login without revealing the password?',
@@ -2269,7 +2274,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🎟️',
     gradient: 'from-orange-600 to-red-700',
     description:
-      'Register and get your charity “Validated” on TechSoup, which opens its catalog of donated and discounted software. The main one for FFC charities is QuickBooks Online.',
+      'Register and get your charity “Qualified” on TechSoup, which opens its catalog of donated and discounted software. The main one for FFC charities is QuickBooks Online.',
     keywords:
       'TechSoup validation, nonprofit software discounts, QuickBooks Online nonprofit, donated software charity, Free For Charity TechSoup',
     audience: 'Charity owners and admins (after IRS recognition)',
@@ -2306,7 +2311,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'TechSoup validation requires IRS 501(c)(3) recognition (EIN + determination letter).',
+      'TechSoup needs IRS 501(c)(3) recognition: your EIN, and an IRS letter dated within the last 12 months.',
     faqs: [
       {
         q: 'What software does TechSoup unlock?',

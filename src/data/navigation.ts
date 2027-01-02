@@ -198,7 +198,8 @@ export const operateMenu: NavMenu = {
         {
           label: 'Dev Environment Setup',
           href: '/developer-environment-setup',
-          description: 'Start with your AI of choice — Claude, Codex, Gemini, or Copilot.',
+          description:
+            'Start with your AI of choice: Claude, Codex, Google Antigravity, Copilot or Meta Muse.',
         },
         {
           label: 'Blog',

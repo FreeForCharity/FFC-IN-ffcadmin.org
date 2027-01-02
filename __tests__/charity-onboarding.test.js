@@ -31,14 +31,8 @@ describe('Accept-invitation walkthrough page', () => {
     expect(page).toContain('/invitations')
   })
 
-  it('shows real, clickable charity examples of the FFC-EX- repo pattern', () => {
-    for (const domain of [
-      'mitchellnchistory.org',
-      'americanlegionpost64.org',
-      'savewatersaveplanet.org',
-    ]) {
-      expect(page).toContain(domain)
-    }
+  it('shows our practice site as the clickable example of the FFC-EX- repo pattern', () => {
+    expect(page).toContain('makeacalendarinvite.org')
     // Repos are derived from the domain via repoForDomain() to avoid drift.
     expect(page).toContain('FreeForCharity/FFC-EX-')
     expect(page).toContain('repoForDomain')
