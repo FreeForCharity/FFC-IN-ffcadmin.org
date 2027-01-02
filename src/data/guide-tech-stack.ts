@@ -40,6 +40,7 @@ export const GUIDE_STACK: Record<string, Partial<Record<StackSectionId, string>>
     social: 'Writes your posts.',
   },
   'ai-assistant-organization': { ai: 'Helps you choose, and says what it costs.' },
+  'ai-agent-ways': { ai: 'Shows where your agent can work, and what stays yours.' },
   // Money in
   'zeffy-organization': {
     donations: 'Takes gifts, sells tickets, collects dues and emails receipts.',

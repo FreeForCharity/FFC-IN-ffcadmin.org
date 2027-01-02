@@ -32,7 +32,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     intro: [
       'Microsoft and Google are equal picks for email, files, forms and meetings. Choose one for the whole charity. This is the Microsoft side, and [Google for Nonprofits](/guides/google-for-nonprofits) is the other.',
       '**What it costs:** joining is free, and so is **Microsoft 365 Business Basic**, for paid staff and unpaid leaders such as your board, up to 300 people. It brings email at your own domain, Teams, Word and Excel on the web, 1 TB of files for each person, Forms, Bookings and Planner. You can also claim **$2,000 a year in Azure credits**.',
-      '**What costs extra:** Microsoft 365 Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor. We recommend [one paid seat, for your main contact](/guides/microsoft-365-organization).',
+      '**What costs extra:** Microsoft 365 Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor. We recommend [two paid seats](/guides/microsoft-365-organization), for your main contact and a backup with the same rights.',
     ],
     principle: {
       title: 'Someone at your charity has to apply',
@@ -44,6 +44,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'An ordinary phone number. Microsoft doesn’t accept internet or call-forwarding numbers, such as Google Voice.',
       'The name and email of the person who applies.',
     ],
+    browserHelp: { site: 'nonprofit.microsoft.com', task: 'apply for our charity' },
     steps: [
       {
         title: 'Apply on the Nonprofit Hub',
@@ -114,7 +115,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'Take notes, even if you record',
-      body: 'The free plan can’t record. The [paid seat we recommend for your main contact](/guides/google-workspace-organization) can, when that person starts the meeting. Either way, ask one person to write the minutes, and save them in your charity’s Google Drive.',
+      body: 'The free plan can’t record. The [two paid seats we recommend](/guides/google-workspace-organization) can, when one of those people starts the meeting. Either way, ask one person to write the minutes, and save them in your charity’s Google Drive.',
     },
     haveReady: [
       'Your charity’s Google account.',
@@ -149,7 +150,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       },
       {
         q: 'We need to record. What then?',
-        a: 'Recording comes with Google’s Business Standard plan. We recommend [that plan for your main contact](/guides/google-workspace-organization), at $4.20 a month, so that person can start the meeting and record it. Everyone else stays on the free plan.',
+        a: 'Recording comes with Google’s Business Standard plan. We recommend [that plan for your main contact and a backup](/guides/google-workspace-organization), at $4.20 a person each month. Either one can start the meeting and record it. Everyone else stays on the free plan.',
       },
     ],
     checked: { on: READ_ON, where: 'Google’s own help pages', tried: false },
@@ -187,6 +188,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'One or two people who will answer, and the hours they can do it.',
       'An email address at your charity for messages left after hours.',
     ],
+    browserHelp: { site: 'tawk.to', task: 'set up chat for our website' },
     steps: [
       {
         title: 'Open the account',
@@ -217,7 +219,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
           PUBLISH,
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Tawk.to chat to every page. If the website already has a place for a Tawk.to ID, use that. Load it only after a visitor accepts cookies, and name Tawk.to in our privacy and cookie policies. Here is the code: WIDGET CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Tawk.to chat to every page. If the website already has a place for a Tawk.to ID, use that. Load it only after a visitor accepts cookies, and name Tawk.to in our privacy and cookie policies. Here is the code: WIDGET CODE. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Test it both ways',
@@ -263,7 +265,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       'You send the paper by email, people sign it on a phone or computer, and everyone gets a copy. Which tool you use depends on who runs your email.',
-      '**Email with Google?** Use Google’s own signing. **What it costs:** it comes with [the one paid seat we recommend for your main contact](/guides/google-workspace-organization), $4.20 a month, and there is nothing more to pay.',
+      '**Email with Google?** Use Google’s own signing. **What it costs:** it comes with [the two paid seats we recommend](/guides/google-workspace-organization), $4.20 a person each month, and there is nothing more to pay.',
       '**Email with Microsoft?** Use **BoldSign**. **What it costs:** it is free at a verified nonprofit for one person sending up to 50 documents a month. You need a card to turn that plan on, and it is charged only if you add a second sender, at $60 a year. No Microsoft nonprofit plan includes signing, free or paid.',
     ],
     principle: {
@@ -273,14 +275,14 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     haveReady: [
       'A computer, to place the signature boxes.',
       'The document, and each signer’s email address. A PDF works everywhere. Google also takes a Google Doc, and BoldSign takes a Word file.',
-      'For Google: the main contact’s paid Business Standard seat.',
+      'For Google: a paid Business Standard seat. Your main contact and your backup each have one.',
       'For BoldSign: an email address at your own domain. For its free nonprofit plan, also a card and your IRS letter or other proof that you are a registered nonprofit.',
     ],
     steps: [
       {
         title: 'With Google: ask for signatures',
         body: [
-          'Sign in as the person with the paid seat. For a Google Doc, open it and choose **Tools**, then **eSignature**. For a PDF, open it in Google Drive, then choose **eSignature** from the three-dot menu at the top right.',
+          'Sign in as one of the two people with a paid seat. For a Google Doc, open it and choose **Tools**, then **eSignature**. For a PDF, open it in Google Drive, then choose **eSignature** from the three-dot menu at the top right.',
           'Choose **Manage signers** and add each person. Pick one person, then drag their signature box and date box into place. Do the same for each of the others. Press **Request signature**, enter their email addresses, and press it again. A document can have up to 10 signers.',
         ],
         tip: 'Google doesn’t say how it works for a signer with no Google account. Before you send a real one, send a test to an address that isn’t Gmail.',
@@ -316,8 +318,8 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         a: 'No. Business Basic, Business Standard and Business Premium all leave it out. Microsoft sells signing separately, at $2 for each request, through a pay-as-you-go Azure account. Talk to us before you turn that on.',
       },
       {
-        q: 'We use Google but have no paid seat yet. What then?',
-        a: 'Google’s free nonprofit plan doesn’t include signing. Use BoldSign until your main contact has the seat.',
+        q: 'We use Google but have no paid seats yet. What then?',
+        a: 'Google’s free nonprofit plan doesn’t include signing. Use BoldSign until your two seats are in place.',
       },
       {
         q: 'Can we collect health forms this way?',
@@ -365,6 +367,10 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'Your website address and an email address at your own domain.',
       'The questions you ask, the papers you need, and who decides.',
     ],
+    browserHelp: {
+      site: 'monday.com',
+      task: 'apply for the nonprofit plan and build our application form',
+    },
     steps: [
       {
         title: 'Open the account and ask for the nonprofit plan',
@@ -391,7 +397,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: ['Press **Share form**, copy the link, and paste it into this.', FIRST_TIME, PUBLISH],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add an “Apply for help” page. List who qualifies and what to have ready: OUR LIST. Under it, add a button that opens our application form: FORM LINK. Show our phone number for people who can’t use the form. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add an “Apply for help” page. List who qualifies and what to have ready: OUR LIST. Under it, add a button that opens our application form: FORM LINK. Show our phone number for people who can’t use the form. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Send one in yourself',
@@ -448,6 +454,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'Your decision on who pays: the charity, the volunteer, or both.',
       'One or two people who will see the results, and nobody else.',
     ],
+    browserHelp: { site: 'sterlingvolunteers.com', task: 'set up our account' },
     steps: [
       {
         title: 'Ask for a quote',
@@ -527,6 +534,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'The names of three to five charities that do what you do.',
       'A one-page description of the program you want paid for, and what it costs.',
     ],
+    browserHelp: { site: 'candid.org', task: 'find grants that fit our charity' },
     steps: [
       {
         title: 'Look for your free year',
@@ -613,6 +621,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'The names of your first board members.',
       'A card for the yearly fees, and an email address more than one person reads.',
     ],
+    browserHelp: { site: 'northwestregisteredagent.com', task: 'set up our registered agent' },
     steps: [
       {
         title: 'Choose how to start',
@@ -733,6 +742,10 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     ],
     faqs: [
       {
+        q: 'Can our AI agent do this for us?',
+        a: 'It can explain the papers and write your list. Don’t let it into the bank’s website, and never give it your online banking. See [the three ways an agent works](/guides/ai-agent-ways).',
+      },
+      {
         q: 'Do we need our 501(c)(3) letter first?',
         a: 'Wells Fargo asks for proof that you are a nonprofit, and doesn’t say that it must be the IRS letter. Ask when you book.',
       },
@@ -849,6 +862,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'The paper it is about, such as a contract, a lease or your bylaws.',
       'Your articles of incorporation and IRS letter.',
     ],
+    browserHelp: { site: 'trust.org', task: 'apply for free legal help' },
     steps: [
       {
         title: 'Ask to join',
@@ -1036,7 +1050,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
           PUBLISH,
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, check that our privacy and cookie policies name the Meta Pixel, say what it is for, and say that it loads only after the visitor agrees. If not, add it. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, check that our privacy and cookie policies name the Meta Pixel, say what it is for, and say that it loads only after the visitor agrees. If not, add it. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Create the pixel',
@@ -1053,7 +1067,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         ],
         promptLabel: 'Copy this to an AI assistant that can use your browser',
         prompt:
-          'Walk me through adding our Meta Pixel in Google Tag Manager, one screen at a time. Our pixel ID is PIXEL ID. Load it only after the visitor agrees to marketing cookies, which is the ad_storage setting in consent mode. Never load it on our pages about getting help, applying for help, health, children or safety, and list the pages you left out. Then add a Lead event for people who press our volunteer sign-up button, a Contact event for people who press our email button, and a custom event called DonateClick for people who press our donate button. Keep Automatic Advanced Matching off. Don’t send names, email addresses or anything typed into a form. Stop before you publish, and show me what will change.',
+          'Use the browser on this computer, where I’m signed in. Add our Meta Pixel in Google Tag Manager, one screen at a time. Our pixel ID is PIXEL ID. Load it only after the visitor agrees to marketing cookies, which is the ad_storage setting in consent mode. Never load it on our pages about getting help, applying for help, health, children or safety, and list the pages you left out. Then add a Lead event for people who press our volunteer sign-up button, a Contact event for people who press our email button, and a custom event called DonateClick for people who press our donate button. Keep Automatic Advanced Matching off. Don’t send names, email addresses or anything typed into a form. Stop before you publish, and show me what will change.',
       },
       {
         title: 'Test it',

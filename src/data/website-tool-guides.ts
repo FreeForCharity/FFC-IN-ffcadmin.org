@@ -5,12 +5,18 @@ export const FIRST_TIME =
   'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer. In the request, change the words in capitals and keep **FFC-EX-**, so it reads like FreeForCharity/FFC-EX-yourcharity.org.'
 
 export const PUBLISH =
-  'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
+  'Your assistant tests the change and shows it to you before anything goes live. Read it, and if it’s right, say **yes**. Your assistant then **merges** it, which means it puts the change on your website, and checks the live page. You don’t press anything on GitHub. If it says it can’t, see [what to say next](/site-owner#merge-help).'
 
 /** In every AI assistant guide (Clarke, 2027-01-02). */
 export const APP_FAQ = {
   q: 'My assistant offers to build an app. Should I let it?',
   a: 'Almost never. An app is high risk, and it is usually a shortcut that turns out badly. In 99 cases out of 100, a ready-made tool meets the need better, so ask which one does the same job, and look at freeforcharity.org/techstack. If you truly need an app, that page also says how to run one on nonprofit credits.',
+}
+
+/** In every AI assistant guide (Clarke, 2027-01-02). */
+export const TWO_PEOPLE_FAQ = {
+  q: 'How many people at our charity need this?',
+  a: 'At least two: your main contact and a backup, on the same plan and with the same access to your website on GitHub. If only one person can get in and that person is locked out, nobody can change your website.',
 }
 
 /**
@@ -65,7 +71,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: ['Copy this, and read the change before you approve it.', FIRST_TIME, PUBLISH],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Test it on your phone, and on a computer if you can',
@@ -143,7 +149,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           PUBLISH,
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Test it as a stranger',
@@ -217,7 +223,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: ['Copy the link that responders use, and paste it into this.', FIRST_TIME, PUBLISH],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Test it as a stranger',
@@ -288,7 +294,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           PUBLISH,
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
     ],
     faqs: [
@@ -353,7 +359,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           PUBLISH,
         ],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Book one yourself',
@@ -390,8 +396,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
-      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which comes with [the one paid seat we recommend for your main contact](/guides/microsoft-365-organization). Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
-      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a month for that one person, paid yearly.',
+      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which comes with [the two paid seats we recommend](/guides/microsoft-365-organization). Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
+      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
     ],
     principle: {
       title: 'Think about who is in it, and where it points',
@@ -415,7 +421,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: ['Use the part you need.', FIRST_TIME, PUBLISH],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Look at it on a phone',
@@ -456,12 +462,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 30,
     intro: [
       'One free application opens Google’s offers for charities: email and files with **Google Workspace**, up to **$10,000 a month in search ads**, and extras for YouTube and Maps.',
-      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [one paid seat, for your main contact](/guides/google-workspace-organization), at $4.20 a month.',
+      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [two paid seats](/guides/google-workspace-organization), at $4.20 a person each month, for your main contact and a backup with the same rights.',
     ],
     principle: {
       title: 'Approval turns nothing on',
       body: 'Getting approved only opens the door. Each offer has its own activation step afterwards. If you get the approval email and nothing happens, that is why.',
     },
+    browserHelp: { site: 'google.com/nonprofits', task: 'apply for our charity' },
     steps: [
       {
         title: 'Get your details ready',
@@ -555,7 +562,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add a button',
         body: ['Paste the link from either tool.', FIRST_TIME, PUBLISH],
         prompt:
-          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Try it, then remind people yourself',
@@ -633,10 +640,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask it to do one',
         body: [
           'For a website change, give your assistant the task itself, then read the change.',
-          '**On your own charity’s site**, when the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. **On any other site**, stop at the pull request. One of our approvers reads it and merges it.',
+          '**On your own charity’s site**, say yes when it’s right, and your assistant merges it. **On any other site**, tell it not to merge. It stops at the pull request, and one of our approvers reads and merges it.',
         ],
         prompt:
-          'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue. Don’t merge it.',
+          'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue, and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
         title: 'Look at the list yourself',
@@ -670,6 +677,84 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     related: ['github-account', 'claude', 'volunteer-shifts', 'candid-premium'],
   },
   {
+    slug: 'ai-agent-ways',
+    title: 'Three ways your AI agent can work for you',
+    shortTitle: 'Three ways an AI agent works',
+    category: 'AI Assistants',
+    icon: '🖥️',
+    gradient: 'from-indigo-600 to-blue-800',
+    description:
+      'An AI agent can use its own computer, your web browser, or your whole computer. What each way is good for, what it can’t do, and which assistants offer it.',
+    keywords:
+      'AI agent browser control, Claude in Chrome, ChatGPT browser extension, Meta Muse browser, computer use, AI desktop app, Free For Charity AI agent',
+    audience: 'Anyone who wants an AI agent to do more than answer questions',
+    estMinutes: 10,
+    intro: [
+      'An AI agent doesn’t only write. It can open a website, fill in a form and work through a list. Where it does that decides what it can reach.',
+      '**The short answer:** for your website, let it use **its own computer**. To set up an account or fill in a form, let it use **your browser**. For files and programs on your computer, use **the desktop app**.',
+    ],
+    principle: {
+      title: 'These steps stay yours, whichever way you choose',
+      body: 'Type passwords and sign-in codes yourself. Press Pay yourself. Agree to terms, sign papers and prove who you are yourself. Read anything that goes to another person before it is sent. And keep every agent away from your bank, your password manager, health records and anything about the people you serve.',
+    },
+    steps: [
+      {
+        title: 'On its own computer',
+        body: [
+          'The agent works on a computer in the cloud that belongs to the company that makes it. You can ask from your phone and close your own computer.',
+          '**Good for:** changing your website on GitHub, looking things up, and simple public websites.',
+          '**What it can’t do:** reach many websites with high security, such as banks, government sites and some sign-in pages. They often block a computer they don’t know. It can’t see the files on your computer either.',
+          '**Who offers it:** **Meta Muse**, on its free plan. **Claude** changes websites this way on every paid plan, and its cloud browser for other websites is on Pro, but not yet on the Team plan. **ChatGPT** has it on Plus and above.',
+          '**Your part:** when a page asks you to sign in, press **Take control**, type it yourself, and hand it back.',
+        ],
+      },
+      {
+        title: 'In your own browser',
+        body: [
+          'You add the agent to **Chrome** or **Edge** on your computer. It works in your browser, on sites where you are already signed in, while you watch.',
+          '**Good for:** setting up accounts, filling in applications, and settings pages, such as Google, Microsoft, Goodstack or Facebook. Most sites let it in, because it is your own browser.',
+          '**What it can’t do:** work when your computer is off, or from a phone alone.',
+          '**Who offers it:** **Claude in Chrome**, on every paid plan. **ChatGPT** has an extension for Chrome and Edge that works with its desktop app. **Meta Muse** has one for Chrome. For Claude, use Chrome, because its own pages disagree about Edge.',
+          '**Your part:** make a **separate browser profile** for your charity first. In Chrome or Edge, click your picture at the top right and add a profile. Sign in there with your charity’s accounts only, never your bank or your personal email. Then add the agent to that profile.',
+        ],
+        prompt:
+          'Use the browser on this computer. Open WEBSITE and help me WHAT YOU NEED. Go one screen at a time, and tell me what you’re about to enter. Stop and let me do it myself when a page asks for a password, a code, a payment, bank details, an ID number, a signature or a yes to terms.',
+        tip: 'Websites can hide instructions meant to trick an agent. If yours starts doing something you didn’t ask for, stop it and close the page.',
+      },
+      {
+        title: 'On your whole computer, with the desktop app',
+        body: [
+          'You install the company’s app on your Mac or Windows computer. The agent can then open files and other programs, not only websites. The phone app and the website can’t do that by themselves.',
+          '**Good for:** sorting scanned papers, working through a spreadsheet, and programs that aren’t websites.',
+          '**What it can’t do:** work when your computer is off or asleep. Some apps, such as trading and crypto apps, are closed to it.',
+          '**Who offers it:** **Claude**’s desktop app on Mac and Windows, where using the screen is still being tested on the Team plan. **ChatGPT**’s desktop app on both. **Meta Muse** on a Mac.',
+          '**Your part:** it can see what is on your screen, so close anything private first. Give it one folder to work in, not the whole computer, and keep a copy of anything you can’t lose.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which one should we start with?',
+        a: 'The first, because your website is the first job and it needs no setup beyond GitHub. Add the second when you start setting up accounts. Most charities can wait with the third.',
+      },
+      {
+        q: 'The agent says a website blocked it. What now?',
+        a: 'It was probably on its own computer. Ask it to use the browser on your computer instead. If the site still says no, do that step yourself and let the agent tell you what to enter.',
+      },
+      {
+        q: 'Is it safe to let an agent use my browser?',
+        a: 'Safer with a separate profile, and never free of risk. The companies that make these agents say so themselves. Watch it work, and don’t leave it alone on a page where it could send, buy or delete something.',
+      },
+      TWO_PEOPLE_FAQ,
+    ],
+    checked: {
+      on: 'January 2, 2027',
+      where: 'Anthropic’s, OpenAI’s and Meta’s own help pages',
+      note: 'These features change often, and some are still being tested.',
+    },
+    related: ['claude', 'codex', 'ai-assistant-organization', 'chrome'],
+  },
+  {
     slug: 'claude',
     title: 'Change your website with Claude',
     shortTitle: 'Claude',
@@ -684,11 +769,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'You describe the change, Claude makes it, and you read it before it goes live. Our website guides are written for Claude, so start here if you don’t pay for another assistant.',
-      '**What it costs:** changing a website needs **Claude Pro** at $20 a month. A verified 501(c)(3) can get the **Team** plan for $8 a person each month, for two people or more. The free plan can read your website’s files and help you write, but it can’t change them.',
+      '**What it costs:** a verified 501(c)(3) can get the **Team** plan for $8 a person each month, so $192 a year for the two people we recommend. Before the IRS approves you, **Claude Pro** is $20 a person each month, or $200 a person for a year. The free plan can read your website’s files and help you write, but it can’t change them.',
     ],
     principle: {
       title: 'You stay the approver',
-      body: 'Claude proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+      body: 'Claude does the work, tests it and shows it to you. Nothing reaches your website until you say yes. Then Claude merges it, which means it puts the change on your site.',
     },
     steps: [
       {
@@ -710,14 +795,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
-        title: 'Read it, then approve it',
+        title: 'Look at it, then say yes',
         body: [
-          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
-          'If GitHub says a conversation must be resolved first, ask Claude to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
-          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
+          'Claude shows you what it changed. If something is wrong, say so in the same chat. When it’s right, say **“Yes, merge it”**. Claude waits for GitHub’s checks, merges the change and looks at the live page for you.',
+          'If Claude says it isn’t allowed to merge, name the change: **“Yes, merge pull request NUMBER.”** Claude can hold back until you do. More help: [what to say next](/site-owner#merge-help).',
+          '**If you volunteer on someone else’s website**, tell your assistant not to merge. It stops at the pull request, and one of our approvers reads and merges it.',
           'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -740,13 +825,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'How do we get the nonprofit price?',
         a: 'Start at claude.com/solutions/nonprofits. Goodstack checks your 501(c)(3) status. Within 30 days, make your Claude account with the same email address, then ask for the price at claude.ai/upgrade/nonprofit.',
       },
+      TWO_PEOPLE_FAQ,
       APP_FAQ,
     ],
     longerGuide: {
       label: 'Full Claude setup guide',
       href: '/developer-environment-setup/claude-desktop',
     },
-    related: ['github-account', 'codex', 'email-form', 'goodstack'],
+    related: ['ai-agent-ways', 'github-account', 'codex', 'email-form', 'goodstack'],
   },
   {
     slug: 'codex',
@@ -763,11 +849,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Codex is the part of ChatGPT that changes websites. Use it if you **already pay for ChatGPT**. If you have no assistant yet, start with Claude.',
-      '**What it costs:** plan on **ChatGPT Plus**, $20 a month, to work from the web or your phone. The first setup is on a computer. On the free plan, Codex works in the ChatGPT app on your computer, with limits. Your phone can steer it while that computer is on.',
+      '**What it costs:** plan on **ChatGPT Plus**, $20 a person each month, to work from the web or your phone. The first setup is on a computer. On the free plan, Codex works in the ChatGPT app on your computer, with limits. Your phone can steer it while that computer is on.',
     ],
     principle: {
       title: 'You stay the approver',
-      body: 'Codex proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+      body: 'Codex does the work, tests it and shows it to you. Nothing reaches your website until you say yes. Then it merges the change, which means it puts it on your site.',
     },
     steps: [
       {
@@ -789,14 +875,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask for your first change',
         body: ['Start small, so you learn how it works.'],
         prompt:
-          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Show me what you changed, then open a pull request. Don’t merge it.',
+          'On our contact page, change the phone number to NEW NUMBER. Change it everywhere it appears, including the footer, and change nothing else. Put it in a pull request and test it. Show me what changed and how it looks. When I say yes, merge it, then check the live page.',
       },
       {
-        title: 'Read it, then approve it',
+        title: 'Look at it, then say yes',
         body: [
-          'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
-          'If GitHub says a conversation must be resolved first, ask Codex to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
-          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
+          'Look at what changed, and ask for fixes in the same chat. When it’s right, say **“Yes, merge it”**. Codex waits for GitHub’s checks, merges the change and looks at the live page for you. If it asks for permission to use GitHub, allow it.',
+          'Some Codex cloud tasks can open a pull request but not merge it. If yours says so, see [what to say next](/site-owner#merge-help).',
+          '**If you volunteer on someone else’s website**, tell your assistant not to merge. It stops at the pull request, and one of our approvers reads and merges it.',
           'On your phone, open the ChatGPT app and choose **Codex**, **New task**, then **Cloud** and the environment you made.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -811,6 +897,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'Can I use the free plan?',
         a: 'Yes, with limits, in the ChatGPT app on your computer. Your phone can steer it while that computer is on. Working in the cloud needs Plus.',
       },
+      TWO_PEOPLE_FAQ,
       APP_FAQ,
     ],
     longerGuide: {
@@ -834,11 +921,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 15,
     intro: [
       'Copilot is built into GitHub, so there is nothing to connect. You write the change as an issue, give it to Copilot, and it sends back a pull request.',
-      '**What it costs:** plan on **Copilot Pro**, from $10 a month. GitHub’s pages disagree on whether the free plan can do this, so you can try it first. The free plan works inside a code editor on your computer. There is no nonprofit price.',
+      '**What it costs:** plan on **Copilot Pro**, from $10 a person each month. GitHub’s pages disagree on whether the free plan can do this, so you can try it first. The free plan works inside a code editor on your computer. There is no nonprofit price.',
     ],
     principle: {
       title: 'You stay the approver',
-      body: 'Copilot proposes each change as a pull request, which is a change waiting for a yes. Nothing reaches your website until a person reads it and approves it.',
+      body: 'Copilot does the work and shows it to you. Nothing reaches your website until you say yes. Then Copilot Chat merges it, which means it puts the change on your site.',
     },
     steps: [
       {
@@ -866,12 +953,15 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         ],
       },
       {
-        title: 'Read it, then approve it',
+        title: 'Look at it, then say yes',
         body: [
           'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue.',
-          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask Copilot to fix or answer each comment, and press **Resolve conversation** under it. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
-          '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
+          'GitHub doesn’t let the Copilot that works on issues merge its own change. So open **Copilot Chat** at github.com/copilot and give it your yes. It asks once more before it acts, and you press **Allow**.',
+          '**If you volunteer on someone else’s website**, tell your assistant not to merge. It stops at the pull request, and one of our approvers reads and merges it.',
         ],
+        promptLabel: 'Copy this to Copilot Chat',
+        prompt:
+          'Yes, merge pull request NUMBER in FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS. If it is still a draft, mark it ready first. If a check or a comment stops you, tell me what it says in plain words.',
       },
     ],
     faqs: [
@@ -883,6 +973,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'Can I do this from my phone?',
         a: 'Yes, in the GitHub app. Plan on a paid Copilot plan.',
       },
+      TWO_PEOPLE_FAQ,
       APP_FAQ,
     ],
     longerGuide: {

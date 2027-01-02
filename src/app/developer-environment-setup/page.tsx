@@ -776,9 +776,9 @@ export default function DeveloperEnvironmentSetupPage() {
                 <span className="text-blue-600 mr-1">4.</span>Review &amp; merge
               </h3>
               <p className="text-sm text-gray-700">
-                You read the change, and the agent fixes any CI failures. Once the checks pass, you
-                merge it on your own charity&apos;s site. On any other site, one of our approvers
-                does.
+                You read the change, and the agent fixes any CI failures. On your own charity&apos;s
+                site, you say yes and the agent merges it once the checks pass. On any other site,
+                one of our approvers merges it.
               </p>
             </div>
           </div>

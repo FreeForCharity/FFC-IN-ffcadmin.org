@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { VOLUNTEER_FORM_URL } from '@/data/volunteer-signup'
 import GuideTechStack from '@/components/GuideTechStack'
+import { TWO_PEOPLE_FAQ } from '@/data/website-tool-guides'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -132,6 +133,7 @@ const dontHandOver = [
 ]
 
 const faqs = [
+  TWO_PEOPLE_FAQ,
   {
     q: 'How much can I do on the free plan?',
     a: 'Meta says the free plan has a usage limit that refreshes, but it doesn’t publish the number. When you reach it, you can wait or pay for a bigger plan. Small changes, one at a time, make it last.',
@@ -146,7 +148,7 @@ const faqs = [
   },
   {
     q: 'What if Muse gets something wrong?',
-    a: 'Nothing reaches your live site until the change is merged. Tell Muse what to fix, or close the pull request and start again. If something wrong did go live, text Clarke and we can put the earlier version back.',
+    a: 'Nothing reaches your live site until you say yes. Tell Muse what to fix, or close the pull request and start again. If something wrong did go live, text Clarke and we can put the earlier version back.',
   },
   {
     q: 'Can I use Muse for volunteer tasks on other charities’ sites?',
@@ -345,8 +347,7 @@ export default function MetaMuseGuidePage() {
             <p>
               Muse connects to GitHub through Meta&apos;s app and works under the name of the person
               who connected it. It writes each change on a separate copy of the site, and GitHub
-              tests that copy. Nothing goes live until the change is merged, so a person should read
-              it first.
+              tests that copy. Nothing goes live until a person says yes and the change is merged.
             </p>
           </div>
           <p className="mt-4 text-sm text-gray-700">
@@ -537,29 +538,37 @@ export default function MetaMuseGuidePage() {
                 &ldquo;In <strong>FreeForCharity/FFC-EX-&lt;your website address&gt;</strong>,
                 please{' '}
                 <strong>&lt;your change, such as: update our phone number to 555-0100&gt;</strong>.
-                Read AGENTS.md in that repository first and follow it. Work on a new branch and open
-                a pull request. Do not merge it. Then tell me in plain words what you changed and
-                give me the link.&rdquo;
+                Read AGENTS.md in that repository first and follow it. Work on a new branch, open a
+                pull request and wait for the checks. Fix anything that fails. Then tell me in plain
+                words what you changed and show me how it looks. Don&apos;t merge until I say
+                yes.&rdquo;
               </PromptBox>
             </Step>
-            <Step n={2} title="Read the change yourself">
+            <Step n={2} title="Look at the change">
               <p>
-                Open the link and choose <strong>Files changed</strong>. Red is the old wording and
-                green is the new. If Muse touched anything you didn&apos;t ask for, tell it to put
-                that back.
+                Read what Muse says it changed, and look at the picture or the page it shows you. If
+                it touched anything you didn&apos;t ask for, tell it to put that back. To see every
+                line, open the pull request and choose <strong>Files changed</strong>. Red is the
+                old wording and green is the new.
               </p>
             </Step>
-            <Step n={3} title="Wait for the green checks">
+            <Step n={3} title="Say yes">
+              <PromptBox accent="blue" label="Paste this into Muse">
+                &ldquo;Yes, merge that pull request. Then check the live page and tell me what you
+                see.&rdquo;
+              </PromptBox>
               <p>
-                GitHub tests the site for a few minutes. If a check turns red, ask Muse to read the
-                error and fix it.
-              </p>
-            </Step>
-            <Step n={4} title="Publish it yourself">
-              <p>
-                When you&apos;re happy, press the merge button on GitHub, which may say{' '}
-                <strong>Merge when ready</strong>. Your site updates a few minutes later. Keep this
-                last step for yourself rather than Muse.
+                <strong>Merging</strong> puts the change on your live site, a few minutes later.
+                With <strong>Always ask</strong> on, Muse checks with you once more before it acts
+                on GitHub, so allow it. We haven&apos;t confirmed that Muse&apos;s GitHub connection
+                can merge on every site. If it says it can&apos;t, see{' '}
+                <Link
+                  href="/site-owner#merge-help"
+                  className="text-blue-700 underline hover:text-blue-900"
+                >
+                  what to say next
+                </Link>
+                .
               </p>
             </Step>
           </ol>

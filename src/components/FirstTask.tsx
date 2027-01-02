@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import Link from 'next/link'
 import PromptBox from '@/components/PromptBox'
 
 interface FirstTaskProps {
@@ -38,15 +39,31 @@ export function PickTask({ accent = 'blue' }: FirstTaskProps) {
   )
 }
 
-/** The last step: who reads the change, and who presses Merge. */
-export function ReadAndMerge() {
+/** The last step: who says yes, and who merges. */
+export function ReadAndMerge({ accent = 'blue' }: FirstTaskProps) {
   return (
-    <p className="text-sm text-gray-700">
-      Read the change on GitHub. <strong>On your own charity&apos;s site</strong>, wait for the
-      green checks, press <strong>Merge when ready</strong> (or <strong>Merge pull request</strong>)
-      and confirm. Can&apos;t press it? Ask your agent to answer any open comment and mark it
-      resolved. <strong>On any other site</strong>, one of our approvers reads it and merges it. You
-      don&apos;t merge your own. Your first checks may wait until one of us starts them.
-    </p>
+    <div className="space-y-3">
+      <p className="text-sm text-gray-700">
+        <strong>On your own charity&apos;s site:</strong> look at what changed. When it&apos;s
+        right, your agent merges it, which puts it on the live site. You don&apos;t press anything
+        on GitHub.
+      </p>
+      <PromptBox accent={accent}>
+        &ldquo;Yes, merge pull request #&lt;number&gt;. First answer any open comment and mark it
+        resolved. Then check the live page and tell me what you see.&rdquo;
+      </PromptBox>
+      <p className="text-sm text-gray-700">
+        If it says it can&apos;t, see{' '}
+        <Link href="/site-owner#merge-help" className="text-blue-700 underline hover:text-blue-900">
+          what to say next
+        </Link>
+        .
+      </p>
+      <p className="text-sm text-gray-700">
+        <strong>On any other site:</strong> your agent stops at the pull request. One of our
+        approvers reads it and merges it, because nobody merges their own work there. Your first
+        checks may wait until one of us starts them.
+      </p>
+    </div>
   )
 }

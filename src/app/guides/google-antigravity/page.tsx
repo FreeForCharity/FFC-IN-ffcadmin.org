@@ -509,20 +509,25 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 When the summary looks right, publish it
               </h3>
               <p className="text-sm text-gray-700">
-                Read what Antigravity changed. If it looks right, paste this to open the pull
-                request and let GitHub&apos;s automatic checks verify the build:
+                Look at what Antigravity changed. If it&apos;s right, paste this. Antigravity runs
+                GitHub&apos;s checks, puts the change on your site and looks at the live page:
               </p>
-              <PromptBox accent="emerald" label="Paste this to open for approval">
-                &ldquo;That looks good. Commit this on the new branch with a clear Conventional
-                Commit message, push it, and open a pull request with a clear title. Don&apos;t
-                merge it. Give me the pull request link, and tell me when the checks are
-                green.&rdquo;
+              <PromptBox accent="emerald" label="Paste this to publish">
+                &ldquo;Yes, publish it. Commit this on the new branch with a clear Conventional
+                Commit message, push it, and open a pull request with a clear title. Wait for the
+                checks, fix anything that fails, and merge it. Then check the live page and tell me
+                what you see.&rdquo;
               </PromptBox>
               <p className="text-sm text-gray-700 mt-3">
-                When the checks on GitHub are <strong className="text-green-700">green</strong>,
-                open the pull request, press <strong>Merge when ready</strong> (or{' '}
-                <strong>Merge pull request</strong>) and confirm. That is your yes. Your website
-                updates a few minutes later.
+                If Antigravity asks for permission to run a GitHub command, allow it. Your website
+                updates a few minutes later. If it says it can&apos;t merge, see{' '}
+                <Link
+                  href="/site-owner#merge-help"
+                  className="text-teal-700 underline hover:text-teal-900"
+                >
+                  what to say next
+                </Link>
+                .
               </p>
             </div>
           </div>

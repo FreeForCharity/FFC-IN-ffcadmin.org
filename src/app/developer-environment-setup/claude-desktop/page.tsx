@@ -173,8 +173,9 @@ export default function ClaudeDesktopSetupGuide() {
           <p className="text-gray-700 mb-4">
             Sign in with your Claude account. Changing a website needs <strong>Claude Code</strong>,
             which comes with <strong>Claude Pro</strong> ($20 a month) and the plans above it. A
-            verified 501(c)(3) can get the Team plan for $8 a person each month, for two people or
-            more, and that includes Claude Code too.
+            verified 501(c)(3) can get the Team plan for $8 a person each month, and that includes
+            Claude Code too. At least two people at your charity need the same plan, so one can
+            carry on if the other is locked out.
           </p>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
@@ -328,12 +329,15 @@ export default function ClaudeDesktopSetupGuide() {
                 <strong>FreeForCharity/&lt;repository&gt;</strong> with a Conventional Commit title,
                 say in it which AI agent made the change, link the issue with &lsquo;Fixes
                 #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build, tests,
-                Playwright) and tell me if any fail. Don&apos;t merge it.&rdquo;
+                Playwright) and tell me if any fail. Then show me what changed, and wait for my yes
+                before you merge.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-amber-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <ReadAndMerge />
+              <h3 className="font-bold text-gray-900 mb-1">
+                Step 4 — Say yes, and your agent merges
+              </h3>
+              <ReadAndMerge accent="amber" />
             </div>
           </div>
         </section>
