@@ -413,7 +413,7 @@ export default function BringYourOwnAgentPage() {
               <strong>Ask for real tasks.</strong> Open a{' '}
               <ExternalLink href={`${RULES_REPO}/issues/new?template=join.yml`}>
                 join request
-              </ExternalLink>
+              </ExternalLink>{' '}
               once your first change is merged.
             </li>
           </ol>

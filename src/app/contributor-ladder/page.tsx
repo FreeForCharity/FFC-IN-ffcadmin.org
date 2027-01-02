@@ -133,7 +133,7 @@ export default function ContributorLadder() {
       title: 'Contributor',
       nextLevel: 'Unpaid Intern',
       description:
-        'Anyone can contribute to Free For Charity, by hand or with your own AI agent on your own account. Your first contributions help you understand our processes and demonstrate your interest in supporting nonprofits through technology.',
+        'Anyone can join our GitHub organization and contribute to Free For Charity with their own AI agent, on their own account. Your first contributions help you understand our processes and demonstrate your interest in supporting nonprofits through technology.',
       requirements: [
         'Make your first pull request to any repository',
         'Follow our code of conduct and contribution guidelines',

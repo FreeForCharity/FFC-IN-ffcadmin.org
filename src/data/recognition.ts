@@ -69,11 +69,11 @@ export const RECOGNITION_TIERS: RecognitionTier[] = [
     name: 'Crew',
     githubRole: 'Read',
     role: 'read',
-    blurb: 'Added to the group with read access across FFC repositories.',
+    blurb: 'An active volunteer, confirmed by the board or a maintainer.',
     grants: [
       'Read and clone organization repositories',
       'Be @-mentioned with your group',
-      'Open issues and pull requests from branches',
+      'Open issues and pull requests',
     ],
     criteria: [
       'A few merged contributions evidenced in commit history',
