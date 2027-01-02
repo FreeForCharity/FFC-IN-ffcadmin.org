@@ -610,11 +610,11 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     plusWaiting: true,
     intro: [
       'Your state wants your nonprofit to have a registered agent: a name and street address where legal papers can be handed over on a workday. Northwest does that for you. It is what we use ourselves.',
-      '**What it costs:** $125 a year for each state. If Northwest forms your nonprofit, that costs $39 plus your state’s fee, and the first year as your agent is included. Signing up also turns on yearly report filing, $100 plus the state’s fee, charged to your card by itself. You can cancel that part and file it yourself.',
+      '**What it costs:** $125 a year for each state at Northwest, or about $70 a year through us, which is our estimate for charities. Plan on **$99 a year** more for its office lease with 20 mail scans, so that someone can open your ordinary mail. If Northwest forms your nonprofit, that costs $39 plus your state’s fee, and the first year as your agent is included. Signing up also turns on yearly report filing, $100 plus the state’s fee, charged to your card by itself. You can cancel that part and file it yourself.',
     ],
     principle: {
       title: 'Your legal address, for legal papers only',
-      body: 'Use the Northwest address as your charity’s legal address on state filings, and for nothing else. Don’t ask donors to mail checks there, because having paper sent on to you costs extra. Don’t have packages sent there either, because Northwest generally refuses them. For the IRS, your bank and ordinary mail, use an address your own people can open, and give the same one every time.',
+      body: 'Northwest sells two addresses. Use the registered agent address on state filings, and for nothing else. The office address, in step 5, is for mail and your website. Don’t ask donors to mail checks to either one, because having paper sent on to you costs extra. Don’t have packages sent there, because Northwest generally refuses them. For the IRS, your bank and ordinary mail, use an address your own people can open, and give the same one every time.',
     },
     haveReady: [
       'The name you want, and a second choice.',
@@ -627,7 +627,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Choose how to start',
         body: [
-          'We can set you up under our own Northwest account, and you pay the yearly fee. Ask us in a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org. Ask who will get the emails about legal papers, too.',
+          'We can set you up under our own Northwest account, for about $70 a year. Ask us in a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org. Ask who will get the emails about legal papers, too.',
           'To do it yourself, go to [northwestregisteredagent.com](https://www.northwestregisteredagent.com/nonprofit) and open its nonprofit page for your state.',
         ],
       },
@@ -652,9 +652,17 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         ],
       },
       {
+        title: 'Add mail scanning and an office address',
+        body: [
+          'Choose the plan with **20 scans and an office lease**, $99 a year. It gives your charity its own suite number, and Northwest opens and scans the mail on the day it arrives. Get scanning even if you later choose a local mailbox or office, because someone has to open what your charity is sent.',
+          'Northwest [offers it in 25 states](https://www.northwestregisteredagent.com/business-address/virtual-office): AL, AZ, CA, CO, DE, FL, GA, ID, IL, IA, KY, MD, MS, MT, NV, NH, NJ, NM, NY, OR, TX, UT, VA, WA and WY. In any other state, put the $99 toward a local mailbox or office.',
+          'Ask for the paper within 50 days if you need it, because Northwest shreds it after that. It may also ask you for post office form 1583, which lets it take in your mail.',
+        ],
+      },
+      {
         title: 'Watch for its emails',
         body: [
-          'Northwest scans state and legal mail the day it arrives. Open those emails at once, because legal papers have deadlines. It scans only a few ordinary letters a year, and then charges for more.',
+          'Northwest scans state and legal mail the day it arrives. Open those emails at once, because legal papers have deadlines. Without the plan in step 5, it scans only a few ordinary letters a year, and then charges for more.',
         ],
       },
     ],
@@ -665,7 +673,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       },
       {
         q: 'What address goes on our website?',
-        a: 'Your city and state are enough. Never show a volunteer’s home.',
+        a: 'The office address from step 5, if your state has it. Otherwise your city and state are enough. Never show a volunteer’s home, and don’t put the office on Google Maps unless your own people work there.',
       },
       {
         q: 'Will it file our IRS application?',
