@@ -408,8 +408,8 @@ export default function SiteOwnerGoogleAntigravityPage() {
           <p className="text-gray-700 mb-4">
             Open a <strong>New Conversation</strong> in the Antigravity App and paste the prompt
             below, filling in your charity&apos;s repository address. Antigravity will walk you
-            through connecting to GitHub (via the GitHub MCP connector or Git sign-in) without
-            installing heavy developer build tools.
+            through connecting to GitHub (with GitHub&apos;s own command line tool and a browser
+            sign-in) without installing heavy developer build tools.
           </p>
 
           <PromptBox accent="emerald" label="Paste this into Antigravity — fill in your repo">
@@ -453,9 +453,9 @@ export default function SiteOwnerGoogleAntigravityPage() {
 
           <p className="text-gray-700 mb-4">
             Start a <strong>New Conversation</strong> and try one small, safe change — like fixing a
-            typo or updating your phone number. Notice the last sentence in the prompt below:
-            telling Antigravity to let GitHub run the automatic checks saves a huge amount of your
-            free weekly quota.
+            typo or updating your phone number. Notice the sentence about GitHub Actions in the
+            prompt below: telling Antigravity to let GitHub run the automatic checks saves a huge
+            amount of your free weekly quota.
           </p>
 
           <PromptBox accent="emerald" label="Paste this — fill in the blanks">
