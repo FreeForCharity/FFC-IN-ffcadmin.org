@@ -178,7 +178,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       'Make a form that keeps every answer in one list, open it to the public, and add it to your website. Comes with a Google account.',
     keywords:
       'Google Forms nonprofit, charity application form, request form, embed Google Form, Free For Charity forms',
-    audience: 'Charities whose email is with Google',
+    audience: 'Charities whose email is with Google, or that the IRS hasn’t approved yet',
     estMinutes: 20,
     intro: [
       'Use this when you need to **keep and sort the answers**, such as a grant application, a request for help or a permission form.',
@@ -186,7 +186,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'The charity owns the form, not one person',
-      body: 'Make it in your charity’s Google Workspace account, never a personal one. Then the answers stay with the charity when someone leaves.',
+      body: 'Make it in an account the charity owns: its Google Workspace account, or a free Google account made for the charity. Never use one person’s own account. Then the answers stay with the charity when someone leaves.',
     },
     steps: [
       {
@@ -320,7 +320,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     audience: 'Charities that meet people by appointment',
     estMinutes: 25,
     intro: [
-      'People choose a free time themselves, and it lands in your calendar. Use the tool that comes with your email: **Microsoft Bookings** with Microsoft 365, or **appointment schedules** with Google Workspace.',
+      'People choose a free time themselves, and it lands in your calendar. Use the tool that comes with your email: **Microsoft Bookings** with Microsoft 365, or **appointment schedules** in Google Calendar. A free Google account can make one booking page.',
     ],
     principle: {
       title: 'Use a charity account',

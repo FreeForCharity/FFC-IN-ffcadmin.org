@@ -361,13 +361,14 @@ export default function CharityPrerequisitesPage() {
             3. Organizational setup (once recognized)
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
-            After 501(c)(3) recognition, set up the organization&apos;s <strong>Zeffy</strong>{' '}
-            (donations) and <strong>Idealist</strong> (volunteers) accounts and earn a{' '}
-            <strong>Candid Gold</strong> seal. All three are required for 501(c)(3)s and optional
-            for pre-501(c)(3) groups. The rest isn&apos;t required to apply, so you can do it later:{' '}
-            <strong>TechSoup</strong> (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google
-            for Nonprofits, Canva and more) and <strong>Canva</strong>. Charity email comes later,
-            once your website and domain are live.
+            You can set up the organization&apos;s <strong>Zeffy</strong> (donations) account as
+            soon as you have an EIN and a bank account in its name. After 501(c)(3) recognition, set
+            up <strong>Idealist</strong> (volunteers) and earn a <strong>Candid Gold</strong> seal.
+            All three are required for 501(c)(3)s and optional for pre-501(c)(3) groups. The rest
+            isn&apos;t required to apply, so you can do it later: <strong>TechSoup</strong>{' '}
+            (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google for Nonprofits, Canva and
+            more) and <strong>Canva</strong>. Charity email comes later, once your website and
+            domain are live.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>
