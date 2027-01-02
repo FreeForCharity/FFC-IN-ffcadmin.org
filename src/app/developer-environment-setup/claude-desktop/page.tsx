@@ -172,10 +172,11 @@ export default function ClaudeDesktopSetupGuide() {
           </div>
           <p className="text-gray-700 mb-4">
             Sign in with your Claude account. Changing a website needs <strong>Claude Code</strong>,
-            which comes with <strong>Claude Pro</strong> ($20 a month) and the plans above it. A
-            verified 501(c)(3) can get the Team plan for $8 a person each month, and that includes
-            Claude Code too. At least two people at your charity need the same plan, so one can
-            carry on if the other is locked out.
+            which comes with <strong>Claude Pro</strong> ($20 a month) and the plans above it.
+            Setting this up for a charity? Use the Team plan, which includes Claude Code too. A
+            standard seat is $25 a person each month, or $8 for a verified 501(c)(3). At least two
+            people at your charity need the same plan, so one can carry on if the other is locked
+            out.
           </p>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">

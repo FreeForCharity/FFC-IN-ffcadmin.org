@@ -1,3 +1,4 @@
+import { MICROSOFT_BUSINESS_BASIC, MICROSOFT_BUSINESS_STANDARD } from './license-prices'
 import type { SetupGuide } from './setup-guides'
 import { FIRST_TIME, PUBLISH } from './website-tool-guides'
 
@@ -34,6 +35,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       '**What it costs:** joining is free, and so is **Microsoft 365 Business Basic**, for paid staff and unpaid leaders such as your board, up to 300 people. It brings email at your own domain, Teams, Word and Excel on the web, 1 TB of files for each person, Forms, Bookings and Planner. You can also claim **$2,000 a year in Azure credits**.',
       '**What costs extra:** Microsoft 365 Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor. We recommend [two paid seats](/guides/microsoft-365-organization), for your main contact and a backup with the same rights.',
     ],
+    prices: [MICROSOFT_BUSINESS_STANDARD, MICROSOFT_BUSINESS_BASIC],
     principle: {
       title: 'Someone at your charity has to apply',
       body: 'Microsoft lets only an employee or a key volunteer of the charity register, so we can’t send it in for you. We can sit with you while you do it.',

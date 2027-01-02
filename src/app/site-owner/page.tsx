@@ -610,9 +610,10 @@ export default function SiteOwnerPage() {
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
                   Your assistant needs a one-time connection to GitHub so it can see and change your
-                  repository. With Claude, that needs a paid plan: the nonprofit Team plan at $8 a
-                  person each month, or Pro at $20 before the IRS approves you. At least two people
-                  at your charity need it, so one can carry on if the other is locked out. The{' '}
+                  repository. With Claude, that needs a paid plan. We recommend a Claude Team
+                  standard seat: $25 a person each month, or $8 once the IRS approves you. At least
+                  two people at your charity need it, so one can carry on if the other is locked
+                  out. The{' '}
                   <Link
                     href="/guides/claude"
                     className="text-teal-700 underline hover:text-teal-900"

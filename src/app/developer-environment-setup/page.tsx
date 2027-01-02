@@ -599,11 +599,11 @@ export default function DeveloperEnvironmentSetupPage() {
                   <span>
                     An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, GitHub
                     Copilot, or Meta Muse. Check what the plan can do before you start. Claude needs
-                    a paid plan to change a website (Team at $8 a person each month for a 501(c)(3),
-                    or Pro at $20), and ChatGPT needs Plus ($20 a month) for Codex in the cloud.
-                    Meta Muse connects to GitHub on its free plan, with a usage limit. GitHub
-                    Copilot has a free plan that works in an editor on your own computer, with
-                    limits. Google Antigravity has a free plan with a weekly limit.
+                    a paid plan to change a website (Pro is $20 a month for one volunteer), and
+                    ChatGPT needs Plus ($20 a month) for Codex in the cloud. Meta Muse connects to
+                    GitHub on its free plan, with a usage limit. GitHub Copilot has a free plan that
+                    works in an editor on your own computer, with limits. Google Antigravity has a
+                    free plan with a weekly limit.
                   </span>
                 </li>
               </ul>

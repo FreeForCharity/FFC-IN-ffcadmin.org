@@ -234,7 +234,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     </Link>
                   </td>
                   <td className="p-3 border border-gray-200 text-gray-700">
-                    Team at $8 a person each month for a 501(c)(3), or Pro at $20
+                    A Team standard seat is $25 a person each month, or $8 for a 501(c)(3)
                   </td>
                   <td className="p-3 border border-gray-200 font-semibold text-emerald-700">
                     Yes — Claude Mobile app

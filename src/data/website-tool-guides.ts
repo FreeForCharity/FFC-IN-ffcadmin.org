@@ -1,3 +1,4 @@
+import { CLAUDE_TEAM, GOOGLE_BUSINESS_STANDARD, GOOGLE_NONPROFITS } from './license-prices'
 import type { SetupGuide } from './setup-guides'
 
 /** The website step assumes a connected assistant, so it says how to get one. */
@@ -462,8 +463,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 30,
     intro: [
       'One free application opens Google’s offers for charities: email and files with **Google Workspace**, up to **$10,000 a month in search ads**, and extras for YouTube and Maps.',
-      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [two paid seats](/guides/google-workspace-organization), at $4.20 a person each month, for your main contact and a backup with the same rights.',
+      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [two Business Standard seats](/guides/google-workspace-organization), at $4.20 a person each month, for your main contact and a backup with the same rights.',
     ],
+    prices: [GOOGLE_BUSINESS_STANDARD, GOOGLE_NONPROFITS],
     principle: {
       title: 'Approval turns nothing on',
       body: 'Getting approved only opens the door. Each offer has its own activation step afterwards. If you get the approval email and nothing happens, that is why.',
@@ -769,8 +771,9 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'You describe the change, Claude makes it, and you read it before it goes live. Our website guides are written for Claude, so start here if you don’t pay for another assistant.',
-      '**What it costs:** a verified 501(c)(3) can get the **Team** plan for $8 a person each month, so $192 a year for the two people we recommend. Before the IRS approves you, **Claude Pro** is $20 a person each month, or $200 a person for a year. The free plan can read your website’s files and help you write, but it can’t change them.',
+      '**What it costs:** a **Claude Team standard seat** is $8 a person each month for a verified 501(c)(3), so $192 a year for the two people we recommend. Before the IRS approves you, the same seat is $25, so $600 a year for two. The free plan can read your website’s files and help you write, but it can’t change them.',
     ],
+    prices: [CLAUDE_TEAM],
     principle: {
       title: 'You stay the approver',
       body: 'Claude does the work, tests it and shows it to you. Nothing reaches your website until you say yes. Then Claude merges it, which means it puts the change on your site.',

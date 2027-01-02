@@ -1,3 +1,4 @@
+import LicensePriceTable from '@/components/LicensePriceTable'
 import Link from 'next/link'
 import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -199,6 +200,8 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
             <span className="mt-2 block text-xs text-gray-600">{guide.download.note}</span>
           </p>
         )}
+
+        {guide.prices && <LicensePriceTable rows={guide.prices} />}
 
         {/* Let an AI agent fill it in, on the reader's own computer */}
         {guide.browserHelp && (

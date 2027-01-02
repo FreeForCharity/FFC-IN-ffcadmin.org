@@ -18,6 +18,16 @@
  */
 
 import {
+  CLAUDE_TEAM,
+  GOOGLE_BUSINESS_STANDARD,
+  GOOGLE_NONPROFITS,
+  LASTPASS_TEAMS,
+  MICROSOFT_BUSINESS_BASIC,
+  MICROSOFT_BUSINESS_STANDARD,
+  QUICKBOOKS_PLUS,
+  type LicensePrice,
+} from './license-prices'
+import {
   APPLICANT_INVITE_SKIP,
   GITHUB_INVITE_GUIDANCE,
   GITHUB_USERNAME_GUIDANCE,
@@ -92,6 +102,8 @@ export interface SetupGuide {
    * Leave it out for banks, password managers and anything else an agent must not open.
    */
   browserHelp?: { site: string; task: string }
+  /** The same license before and after IRS approval. Drawn as a table under the intro. */
+  prices?: LicensePrice[]
   /** What to have at hand before step 1. */
   haveReady?: string[]
   /** A file the guide is about, served from /public. */
@@ -1193,7 +1205,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: Team at $8 a person each month for a 501(c)(3), or Pro at $20. ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $25 a person each month, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -1812,6 +1824,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'You send in the application yourself. We add the domain records and help with the settings.',
     ],
     estMinutes: 25,
+    prices: [MICROSOFT_BUSINESS_STANDARD, MICROSOFT_BUSINESS_BASIC],
     principle: {
       title: 'The tenant is the charity’s foundation — change it deliberately',
       body: 'The Microsoft 365 tenant holds every mailbox, identity, and security setting. It’s powerful and easy to misconfigure, so FFC partners with you on tenant-level changes rather than leaving them to guesswork.',
@@ -1860,7 +1873,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Before the IRS approves you, you pay the public price: **Microsoft 365 Business Basic** at $7 a person each month, paid yearly, so $168 a year for two people. Microsoft for Nonprofits grants require validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Before the IRS approves you, you pay the public price for the same **Microsoft 365 Business Standard** license: $14 a person each month, paid yearly, so $336 a year for two people. Microsoft for Nonprofits grants require validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'What’s the difference between this and the personal email guide?',
@@ -1906,6 +1919,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'For charities on Google rather than Microsoft, this is the **organization** side of the personal Google Workspace guide: the domain, the nonprofit grant, and user accounts.',
     ],
     estMinutes: 25,
+    prices: [GOOGLE_BUSINESS_STANDARD, GOOGLE_NONPROFITS],
     principle: {
       title: 'The Workspace is the charity’s foundation — change it deliberately',
       body: 'The admin console controls every account, identity, and sharing setting. Treat tenant-level changes carefully and lean on FFC, the same way you would for a Microsoft 365 tenant.',
@@ -1947,7 +1961,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Before the IRS approves you, you pay the public price: **Business Starter** at $7 a person each month on a yearly plan, so $168 a year for two people. Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Before the IRS approves you, you pay the public price for the same **Business Standard** license: $16.80 a person each month, paid monthly, so about $403 a year for two people. Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'Should our charity use Google or Microsoft?',
@@ -2299,6 +2313,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       '**What it costs:** **LastPass Teams** is $4.25 a person each month, billed yearly, so $102 a year for two people. We found no nonprofit price.',
     ],
     estMinutes: 20,
+    prices: [LASTPASS_TEAMS],
     principle: {
       title: 'Share access, not passwords',
       body: 'LastPass lets you share a login without sending the password, and you can take the access back when someone leaves. That’s far safer than emailing passwords or using one weak shared secret.',
@@ -2478,9 +2493,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Start here, because this is how you get an **AI assistant** at the nonprofit price. Goodstack (formerly **Percent**) checks that your charity is real, and other companies trust its answer.',
-      '**What it costs:** nothing. What it opens: **Claude’s Team plan** for $8 a person each month, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
+      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $25, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
       'Goodstack also checks charities for **Google** and **Microsoft**, our two equal picks for email and files, and for **Canva**, **monday.com**, Adobe, Zoom and others. It isn’t required to apply to Free For Charity.',
     ],
+    prices: [CLAUDE_TEAM],
     principle: {
       title: 'A second validator for a different set of vendors',
       body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks and its own catalog. Goodstack covers Microsoft, Google, Canva, Adobe and many other software companies. Each company still makes its own check.',
@@ -2551,9 +2567,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners and treasurers/admins (after IRS recognition)',
     estMinutes: 30,
     intro: [
-      'QuickBooks Online is the charity’s **bookkeeping** home — and you get it **through TechSoup** for **$80 a year**. That is the Plus plan, for up to five people. It is why FFC requires TechSoup.',
+      'QuickBooks Online is the charity’s **bookkeeping** home — and you get it **through TechSoup** for **$80 a year**. That is **QuickBooks Online Plus**, for up to five people. The same plan costs the public $140 a month. It is why FFC requires TechSoup.',
       'Clean books from day one make your Form 990, board reporting, and Candid profile far easier later.',
     ],
+    prices: [QUICKBOOKS_PLUS],
     principle: {
       title: 'Clean books from day one',
       body: 'Set QuickBooks up for nonprofit accounting from the start — a sensible chart of accounts and fund/class tracking — so income and restricted funds are recorded correctly. Fixing messy books later is far harder than starting clean.',
@@ -2730,9 +2747,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       '**We recommend a paid AI assistant for every charity.** No other tool helps with so much: your website, letters, grant drafts, posts, policies and plans. It can build something, keep it up to date, improve it and show you what changed.',
-      '**What it costs:** a verified 501(c)(3) pays **$8 a person each month** for Claude’s Team plan, so $192 a year for two people. Before the IRS approves you, **Claude Pro** is $20 a person each month, or $200 a person for a year, so $400 a year for two. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
+      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $25, so $600 a year for two. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
       '**Start with two people**, your main contact and a backup, on the same plan. If one is locked out, the other can still look after your website. Everyone else can use the free assistant that matches their email.',
     ],
+    prices: [CLAUDE_TEAM],
     principle: {
       title: 'One good assistant, used for everything',
       body: 'Most of what we recommend works better with an assistant beside it. So learn one well before you buy a second. A person at your charity still reads and approves what it makes.',
@@ -2767,7 +2785,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'The nonprofit prices need 501(c)(3) status. Until then, your two people can each use Claude Pro or the free Meta Muse.',
+      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $25 a person each month, or your two people can use the free Meta Muse.',
     faqs: [
       {
         q: 'Is it worth $16 a month?',
