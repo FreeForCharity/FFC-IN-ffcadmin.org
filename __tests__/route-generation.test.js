@@ -370,7 +370,7 @@ describe('Route Generation Tests', () => {
   })
 
   describe('Site Owner Google Antigravity Free-Plan Page', () => {
-    const pagePath = path.join(outDir, 'site-owner', 'google-antigravity', 'index.html')
+    const pagePath = path.join(outDir, 'guides', 'google-antigravity', 'index.html')
 
     it('should generate index.html with a self-canonical URL', () => {
       expect(fs.existsSync(pagePath)).toBe(true)
