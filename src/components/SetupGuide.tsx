@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
@@ -309,11 +310,12 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
 
         {/* Support */}
         <p className="mt-10 text-sm text-gray-600">
-          Stuck on any step? Text Clarke Moyer at{' '}
+          Stuck on any step? If we support your charity, <TicketOrEmail />. If that doesn&apos;t
+          solve it, or you volunteer with us, text Clarke Moyer at{' '}
           <a href="sms:520-222-8104" className="text-blue-600 underline hover:text-blue-800">
             (520)&nbsp;222-8104
-          </a>{' '}
-          — every step is meant to be simple, so if something doesn&apos;t match what you see, ask.
+          </a>
+          . Every step is meant to be simple, so if something doesn&apos;t match what you see, ask.
         </p>
       </main>
     </div>

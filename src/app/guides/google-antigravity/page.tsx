@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
 
@@ -737,11 +738,12 @@ export default function SiteOwnerGoogleAntigravityPage() {
           </div>
 
           <p className="text-sm text-gray-600 mt-5">
-            Still stuck? Text Clarke Moyer at{' '}
+            Still stuck? If we support your charity, <TicketOrEmail />. If that doesn&apos;t solve
+            it, or you volunteer with us, text Clarke Moyer at{' '}
             <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
               (520)&nbsp;222-8104
-            </a>{' '}
-            — we&apos;re happy to walk through it with you.
+            </a>
+            .
           </p>
         </section>
 

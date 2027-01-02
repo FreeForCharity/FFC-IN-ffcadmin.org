@@ -38,12 +38,11 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
     reason: 'Old order — the domain is set up last, after website validation.',
   },
   // Support routing aligned with WHMCS (2026-11-13): help goes through a
-  // client-area ticket, urgent through a text or call to Clarke.
-  {
-    pattern: /support@freeforcharity\.org/i,
-    reason:
-      'The support@ mailbox is not connected to WHMCS tickets; route to a client-area ticket.',
-  },
+  // client-area ticket, urgent through a text or call to Clarke. support@ was
+  // banned here because it opened no ticket. It does now: mail to it opened
+  // tickets in December 2026, and Clarke put it beside the client area on
+  // 2027-01-02. Use WEBSITE_HELP or TICKET_HELP from
+  // src/data/charity-messaging.ts.
   {
     pattern: /private coordination channel/i,
     reason: 'Undefined channel — use a client-area ticket, or text/call Clarke when urgent.',

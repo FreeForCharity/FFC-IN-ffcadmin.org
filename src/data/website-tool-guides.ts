@@ -688,7 +688,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         body: [
           'In a web browser go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks. A computer is easiest. We haven’t tested this first step on a phone, so if a phone is all you have, try it before you count on it, or use [Meta Muse](/guides/meta-muse).',
           'On the **Team** plan, the person who set it up first turns on GitHub under **Organization settings**, then **Connectors**.',
-          'Choose your charity’s repository. If Claude can read it but can’t send a change, text us: we may have to switch Claude on for that repository.',
+          'Choose your charity’s repository. If Claude can read it but can’t send a change, we may have to switch Claude on for that repository, so open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
         ],
       },
       {
@@ -701,7 +701,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Read it, then approve it',
         body: [
           'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
-          'If GitHub says a conversation must be resolved first, ask Claude to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
+          'If GitHub says a conversation must be resolved first, ask Claude to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
           '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
           'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
         ],
@@ -715,7 +715,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Claude says “GitHub refused Claude’s check of your access”. What now?',
-        a: 'This has happened to site managers who use Claude on the web or a phone and aren’t in our GitHub organization. Text Clarke at (520) 222-8104.',
+        a: 'This has happened to site managers who use Claude on the web or a phone and aren’t in our GitHub organization. Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
       },
       {
         q: 'What can I ask for?',
@@ -766,7 +766,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         body: [
           'On a computer, start a new task in ChatGPT and choose **Work in**, then **Cloud**. Create an environment, connect GitHub when it asks, and pick your charity’s repository.',
           'Press **Get started** and let Codex set itself up. Read its report, then press **Publish**. Until you do, you can’t give it a task.',
-          'If your repository isn’t in the list, text us: we may have to switch Codex on for it.',
+          'If your repository isn’t in the list, we may have to switch Codex on for it, so open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
         ],
       },
       {
@@ -779,7 +779,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Read it, then approve it',
         body: [
           'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your site.',
-          'If GitHub says a conversation must be resolved first, ask Codex to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Text us.',
+          'If GitHub says a conversation must be resolved first, ask Codex to fix or answer each comment, press **Resolve conversation** under it, and try again. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
           '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
           'On your phone, open the ChatGPT app and choose **Codex**, **New task**, then **Cloud** and the environment you made.',
         ],
@@ -845,14 +845,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Give it to Copilot',
         body: [
           'Under **Assignees**, choose **Copilot**. It works by itself and asks you to review when it is done.',
-          'If Copilot isn’t in the list, your plan or the repository doesn’t allow it yet. Text us and we’ll look.',
+          'If Copilot isn’t in the list, your plan or the repository doesn’t allow it yet. Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org, and we’ll look.',
         ],
       },
       {
         title: 'Read it, then approve it',
         body: [
           'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue.',
-          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask Copilot to fix or answer each comment, and press **Resolve conversation** under it. Still stuck? Text us.',
+          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask Copilot to fix or answer each comment, and press **Resolve conversation** under it. Still stuck? Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
           '**If you volunteer on someone else’s website**, stop at the pull request. One of our approvers reads it and merges it. You don’t merge your own.',
         ],
       },

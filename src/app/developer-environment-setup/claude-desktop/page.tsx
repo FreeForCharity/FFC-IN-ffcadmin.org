@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { TicketOrEmail } from '@/components/SupportOrder'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { PickTask, ReadAndMerge } from '@/components/FirstTask'
 import GitHubAccess from '@/components/GitHubAccess'
@@ -464,7 +465,7 @@ export default function ClaudeDesktopSetupGuide() {
                   </td>
                   <td className="p-3 border border-gray-200">
                     This has happened to site managers who work with Claude in the cloud and
-                    aren&apos;t in our organization. Text Clarke at (520)&nbsp;222-8104.
+                    aren&apos;t in our organization. To fix it, <TicketOrEmail />.
                   </td>
                 </tr>
                 <tr>

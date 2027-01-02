@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
+import SupportOrder, { TicketOrEmail } from '@/components/SupportOrder'
 import {
   APPLICANT_INVITE_SKIP,
   GITHUB_INVITE_GUIDANCE,
@@ -646,9 +647,9 @@ export default function SiteOwnerPage() {
           <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-900">
             <strong>You&apos;re set up when</strong> your assistant says you have write or maintain
             access and it can open a pull request. If it can only read, check that you accepted your
-            invitation, then connect GitHub again. Still can only read? Text Clarke at
-            (520)&nbsp;222-8104, because we may have to switch your assistant on for your
-            repository. From here on, you just describe changes — the rest of this page shows how.
+            invitation, then connect GitHub again. Still can only read? We may have to switch your
+            assistant on for your repository, so <TicketOrEmail />. From here on, you just describe
+            changes — the rest of this page shows how.
           </div>
         </section>
 
@@ -887,12 +888,11 @@ export default function SiteOwnerPage() {
             <li className="flex items-start">
               <span className="text-teal-600 mr-2 mt-0.5">&#10003;</span>
               <span>
-                <strong>Stuck?</strong> Ask your assistant to explain in simpler terms, or text your
-                FFC contact (Clarke Moyer,{' '}
-                <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
-                  (520)&nbsp;222-8104
+                <strong>Stuck?</strong> Ask your assistant to explain in simpler terms. Still stuck?{' '}
+                <a href="#who-to-contact" className="text-teal-700 underline hover:text-teal-900">
+                  Here is who to ask
                 </a>
-                ) — we&apos;re happy to help.
+                .
               </span>
             </li>
           </ul>
@@ -931,20 +931,16 @@ export default function SiteOwnerPage() {
                 How do I give a helper access, or take it away?
               </dt>
               <dd className="text-sm text-gray-700">
-                Text Clarke at the number below with the helper&apos;s name, their GitHub username
-                and your charity&apos;s name. We send them their own invitation to your
+                For either one, <TicketOrEmail />. Give the helper&apos;s name, their GitHub
+                username and your charity&apos;s name. We send them their own invitation to your
                 website&apos;s repository. Never share your login. Tell us the day someone leaves,
                 so we can remove them.
               </dd>
             </div>
-            <div className="border-l-4 border-teal-200 pl-4">
+            <div id="who-to-contact" className="scroll-mt-20 border-l-4 border-teal-200 pl-4">
               <dt className="font-bold text-gray-900 text-sm">Who do I contact at FFC?</dt>
               <dd className="text-sm text-gray-700">
-                Text Clarke Moyer at{' '}
-                <a href="sms:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
-                  (520)&nbsp;222-8104
-                </a>
-                .
+                <SupportOrder />
               </dd>
             </div>
           </dl>

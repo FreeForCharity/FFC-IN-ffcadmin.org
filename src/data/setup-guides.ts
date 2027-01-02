@@ -452,7 +452,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'I never got a temporary password — what do I do?',
-        a: 'Ask your charity’s Microsoft 365 administrator, who creates the mailbox and gives you the first password. If that’s you, follow the organization version of this guide, or text us for help.',
+        a: 'Ask your charity’s Microsoft 365 administrator, who creates the mailbox and gives you the first password. If that’s you, follow the organization version of this guide, or open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
       },
       {
         q: 'Can I just forward charity email to my personal inbox?',
@@ -1374,7 +1374,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'I already added my domain to my personal account — what now?',
-        a: 'Stop there — don’t delete the site or change nameservers yourself, especially if the domain is live. Contact FFC (text Clarke Moyer at (520) 222-8104) and we’ll move the domain into the FFC account cleanly, with no downtime.',
+        a: 'Stop there — don’t delete the site or change nameservers yourself, especially if the domain is live. Open a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org, and we’ll move the domain into the FFC account cleanly, with no downtime.',
       },
       {
         q: 'Does this cost anything?',

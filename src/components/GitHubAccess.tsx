@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TicketOrEmail } from '@/components/SupportOrder'
 
 /**
  * GitHubAccess says how a reader gets access before their AI agent can send a
@@ -78,8 +79,8 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
       <p>
         An agent that runs in the cloud, not on your computer, also needs its company&apos;s GitHub
         app on the repository. On your own fork, you can install it. On your charity&apos;s
-        repository only we can, so if your agent can read the site but can&apos;t send a change,
-        text Clarke.
+        repository only we can, so if your agent can read the site but can&apos;t send a change,{' '}
+        <TicketOrEmail />.
       </p>
     </div>
   )
