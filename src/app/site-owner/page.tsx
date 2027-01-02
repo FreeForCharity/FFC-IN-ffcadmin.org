@@ -55,7 +55,7 @@ const tldr = [
   {
     step: '4',
     title: 'Approve — it’s live',
-    body: 'Read what the assistant changed, click approve, and your site updates in minutes.',
+    body: 'Read what the assistant changed, press Merge on GitHub, and your site updates in minutes.',
   },
 ]
 
@@ -130,9 +130,9 @@ export default function SiteOwnerPage() {
         <div className="bg-emerald-50 border-l-4 border-emerald-500 p-5 rounded mb-8">
           <p className="text-emerald-900 text-sm">
             <strong>You can ignore the technical stuff.</strong> If you only want to edit your one
-            charity site, you never need VS&nbsp;Code, Google Antigravity, Playwright, or anything
-            you install and run on your computer. Those are for full-time developers. Everything on
-            this page happens in a friendly chat window. The longer{' '}
+            charity site, you never need VS&nbsp;Code, a code editor, Playwright, or local developer
+            build tools. Those are for full-time developers. Everything on this page happens in a
+            friendly chat window. The longer{' '}
             <Link
               href="/developer-environment-setup"
               className="text-emerald-900 underline font-medium"
@@ -362,7 +362,7 @@ export default function SiteOwnerPage() {
             <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
               <h3 className="font-bold text-teal-800 mb-1 text-sm">You approve</h3>
               <p className="text-sm text-teal-900">
-                Read what changed, click approve, and your site updates a few minutes later.
+                Read what changed, press Merge on GitHub, and your site updates a few minutes later.
               </p>
             </div>
           </div>
@@ -457,19 +457,10 @@ export default function SiteOwnerPage() {
                 </p>
                 <p className="text-sm text-gray-700">
                   FFC has to grant you access before you can edit anything. Text{' '}
-                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> (or message{' '}
-                  <a
-                    href="https://github.com/clarkemoyer"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-teal-700 underline hover:text-teal-900"
-                  >
-                    github.com/clarkemoyer
-                  </a>
-                  ) and ask to be added to your charity&apos;s repository as a{' '}
-                  <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
-                  your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
-                  site owner who&apos;ll be editing the site.
+                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> and ask to be added to your
+                  charity&apos;s repository as a <strong>maintainer</strong> (maintain access).
+                  Include your charity&apos;s name, your <strong>GitHub username</strong> from
+                  step&nbsp;1, and that you&apos;re the site owner who&apos;ll be editing the site.
                 </p>
                 <div className="mt-2 bg-teal-50 border-l-4 border-teal-400 p-3 rounded text-xs text-teal-900">
                   <strong>Copy &amp; send:</strong> “Hi Clarke — this is &lt;your name&gt; from
@@ -529,15 +520,21 @@ export default function SiteOwnerPage() {
                   >
                     claude.ai/download
                   </a>{' '}
-                  and sign in. Already pay for ChatGPT or another AI? You can use that instead — see
-                  the{' '}
+                  and sign in. Already pay for ChatGPT? Use{' '}
                   <Link
-                    href="/developer-environment-setup"
+                    href="/guides/codex"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
-                    full list of options
+                    Codex
+                  </Link>{' '}
+                  instead. Already use{' '}
+                  <Link
+                    href="/guides/github-copilot"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    GitHub Copilot
                   </Link>
-                  .
+                  ? You can use that.
                 </p>
                 <p className="mt-2 text-sm text-gray-700">
                   Want to start free?{' '}
@@ -559,25 +556,28 @@ export default function SiteOwnerPage() {
                 <h3 className="font-bold text-gray-900">Connect your assistant to GitHub (once)</h3>
                 <p className="text-sm text-gray-700">
                   Your assistant needs a one-time connection to GitHub so it can see and change your
-                  repository. With Claude, that needs its Pro plan ($20 a month). The{' '}
+                  repository. With Claude, that needs a paid plan: Pro at $20 a month, or the
+                  nonprofit Team plan at $8 a person each month for two people or more. The{' '}
                   <Link
                     href="/developer-environment-setup/claude-desktop"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
                     Claude Desktop guide
                   </Link>{' '}
-                  walks you through it — or just paste this and let the assistant set itself up:
+                  walks you through it. In Claude, open the <strong>Code</strong> tab first, because
+                  the Chat tab can&apos;t change your website. Once GitHub is connected, paste this
+                  to check it:
                 </p>
                 <PromptBox accent="emerald" label="Paste this into your AI assistant">
                   &ldquo;I want to edit my charity&apos;s website, which lives in a GitHub
-                  repository I was just added to. Set yourself up to work with GitHub: connect to it
-                  and walk me through any sign-in. When you&apos;re ready, confirm you can see my
-                  repository{' '}
+                  repository I was just added to. Don&apos;t change anything yet. Confirm you can
+                  see my repository{' '}
                   <strong>
                     &lt;paste your repository address here, e.g. github.com/FreeForCharity/
                     your-charity&gt;
                   </strong>{' '}
-                  and tell me what website is inside it.&rdquo;
+                  and tell me what website is inside it, and whether you can open a pull request
+                  there.&rdquo;
                 </PromptBox>
               </div>
             </li>
@@ -601,10 +601,11 @@ export default function SiteOwnerPage() {
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            The best first edit is something small and safe — like fixing a typo or updating your
-            phone number. Paste the prompt below into your assistant, filling in the blanks. It will
-            make the change on a safe scratch copy and show you the result; behind the scenes it
-            handles all the technical steps so you don&apos;t have to.
+            In Claude, stay in the <strong>Code</strong> tab. The best first edit is something small
+            and safe — like fixing a typo or updating your phone number. Paste the prompt below into
+            your assistant, filling in the blanks. It will make the change on a safe scratch copy
+            and show you the result; behind the scenes it handles all the technical steps so you
+            don&apos;t have to.
           </p>
 
           <PromptBox accent="emerald" label="Paste this — fill in the blanks">
@@ -633,15 +634,15 @@ export default function SiteOwnerPage() {
             <div className="border-l-4 border-teal-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Then: approve it</h3>
               <p className="text-sm text-gray-700">
-                When you&apos;re happy, tell the assistant to open it for review and approve it. On
-                GitHub this appears as a <strong>pull request</strong> — but you can think of it
-                simply as a <em>“here&apos;s the change, okay to publish?”</em> page. You read it
-                and click approve.
+                When you&apos;re happy, paste the request below. On GitHub the change appears as a{' '}
+                <strong>pull request</strong>, a <em>“here&apos;s the change, okay to publish?”</em>{' '}
+                page. When its checks are green, press <strong>Merge when ready</strong> (or{' '}
+                <strong>Merge pull request</strong>) and confirm. That is your yes.
               </p>
               <PromptBox accent="emerald" label="Paste this to publish">
                 &ldquo;That looks good. Open this change for review (a pull request) with a clear
-                title, then once the automatic checks pass, go ahead and publish it. Tell me when
-                it&apos;s live.&rdquo;
+                title. Don&apos;t merge it. Give me the link, and tell me when the checks are
+                green.&rdquo;
               </PromptBox>
             </div>
           </div>
@@ -693,10 +694,10 @@ export default function SiteOwnerPage() {
             <div>
               <h3 className="font-bold text-gray-900 mb-1">After you approve</h3>
               <p className="text-sm text-gray-700">
-                Once you approve and the checks are green, your change publishes automatically and
-                your live site updates in <strong>a few minutes</strong>. Refresh your website in
-                your browser to see it. (If it doesn&apos;t show right away, wait a couple of
-                minutes and refresh again — browsers sometimes hold an old copy.)
+                Once you press Merge and confirm, your live site updates in{' '}
+                <strong>a few minutes</strong>. Refresh your website in your browser to see it. (If
+                it doesn&apos;t show right away, wait a couple of minutes and refresh again —
+                browsers sometimes hold an old copy.)
               </p>
             </div>
             <div>
@@ -853,15 +854,6 @@ export default function SiteOwnerPage() {
                 Text Clarke Moyer at{' '}
                 <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
                   (520)&nbsp;222-8104
-                </a>{' '}
-                or message{' '}
-                <a
-                  href="https://github.com/clarkemoyer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-teal-700 underline hover:text-teal-900"
-                >
-                  github.com/clarkemoyer
                 </a>
                 .
               </dd>

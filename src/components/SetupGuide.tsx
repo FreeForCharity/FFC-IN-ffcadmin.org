@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
@@ -22,17 +23,27 @@ function linkOwnPages(text: string) {
   )
 }
 
-/** Render inline **bold** segments without dangerouslySetInnerHTML. */
+/** Render inline **bold** segments and [links](/path) without dangerouslySetInnerHTML. */
 function emphasize(text: string, keyPrefix: string) {
-  return text.split('**').map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={`${keyPrefix}-${i}`} className="font-semibold text-gray-900">
-        {part}
-      </strong>
-    ) : (
-      <span key={`${keyPrefix}-${i}`}>{linkOwnPages(part)}</span>
-    )
-  )
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+    const key = `${keyPrefix}-${i}`
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part)
+    if (link) {
+      return (
+        <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
+          {link[1]}
+        </Link>
+      )
+    }
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={key} className="font-semibold text-gray-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return <span key={key}>{linkOwnPages(part)}</span>
+  })
 }
 
 export default function SetupGuide({ guide }: { guide: SetupGuide }) {
@@ -163,6 +174,11 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
                       </p>
                     ))}
                   </div>
+                  {step.prompt && (
+                    <PromptBox accent="blue" label="Copy this to your AI assistant">
+                      {step.prompt}
+                    </PromptBox>
+                  )}
                   {step.tip && (
                     <p className="mt-3 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded p-3">
                       <span aria-hidden="true">💡 </span>
@@ -207,6 +223,19 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
               ))}
             </div>
           </section>
+        )}
+
+        {/* Longer guide */}
+        {guide.longerGuide && (
+          <p className="mt-10 text-sm text-gray-700">
+            Want more detail?{' '}
+            <Link
+              href={guide.longerGuide.href}
+              className="text-blue-600 underline hover:text-blue-800"
+            >
+              {guide.longerGuide.label}
+            </Link>
+          </p>
         )}
 
         {/* Related */}

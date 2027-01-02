@@ -185,8 +185,8 @@ export default function CodexSetupGuide() {
           <p className="text-gray-700 mb-4">
             Open the app and choose <strong>Sign in with ChatGPT</strong>. Codex is included with{' '}
             <strong>ChatGPT Plus, Pro, Business, Edu, and Enterprise</strong> plans — Plus or Pro is
-            plenty for FFC work. (An OpenAI API key also works but needs extra setup; signing in
-            with ChatGPT is simpler.)
+            plenty for FFC work. The free plan has Codex in the desktop app only, with limits. (An
+            OpenAI API key also works but needs extra setup; signing in with ChatGPT is simpler.)
           </p>
         </section>
 
@@ -435,8 +435,8 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Sign-in not recognized</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm your ChatGPT plan includes Codex (Plus/Pro/Business/Edu/Enterprise) and
-                    sign in again.
+                    Check that you signed in with the right ChatGPT account, then sign in again. The
+                    free plan works only in the desktop app. The cloud needs Plus or higher.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

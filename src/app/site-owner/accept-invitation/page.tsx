@@ -500,6 +500,16 @@ export default function AcceptInvitationPage() {
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
+              <dt className="font-bold text-gray-900">
+                I&apos;m in your organization, and no repository invitation came
+              </dt>
+              <dd className="text-gray-700">
+                GitHub gives members access straight away and sends nothing. Seeing your
+                website&apos;s files doesn&apos;t prove it, because anyone can see them. Text Clarke
+                and ask whether you already have access.
+              </dd>
+            </div>
+            <div className="border-l-4 border-gray-200 pl-4">
               <dt className="font-bold text-gray-900">I clicked Decline by accident</dt>
               <dd className="text-gray-700">
                 No problem and nothing is broken — the invitation just needs to be sent again. Text

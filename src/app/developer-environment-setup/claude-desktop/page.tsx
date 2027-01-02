@@ -232,7 +232,9 @@ export default function ClaudeDesktopSetupGuide() {
             </li>
             <li>
               In the <strong>Runs on</strong> menu choose <strong>Cloud</strong>, then{' '}
-              <strong>Repositories</strong>, and connect GitHub when it asks.
+              <strong>Repositories</strong>, and connect GitHub when it asks. On the Team plan, the
+              person who set it up first turns on GitHub under{' '}
+              <strong>Organization settings</strong>, then <strong>Connectors</strong>.
             </li>
             <li>
               Pick the repository: your own charity&apos;s, or your own fork. Claude&apos;s GitHub
