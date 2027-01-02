@@ -72,12 +72,26 @@ const META = {
   githubApp: 'https://github.com/apps/meta-muse-ai',
 }
 
+const RULES_REPO = 'https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent'
+const PRACTICE_SITE = 'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org'
+
+/** The same places the Bring Your Own Agent page sends volunteers. */
+const VOLUNTEER = {
+  site: PRACTICE_SITE,
+  practice: `${PRACTICE_SITE}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
+  join: `${RULES_REPO}/issues/new?template=join.yml`,
+  tasks:
+    'https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed&type=issues',
+  officeHours: 'https://freeforcharity.org/volunteer-office-hours/',
+}
+
 const sections = [
   { id: 'right-for-you', title: 'Is Muse right for you?' },
   { id: 'how-we-use-it', title: 'What Muse has done for us' },
   { id: 'before', title: 'Before you sign up' },
   { id: 'set-up', title: 'Set up Muse' },
-  { id: 'first-change', title: 'Ask for your first change' },
+  { id: 'first-change', title: 'Site managers: your first change' },
+  { id: 'first-task', title: 'Volunteers: your first task' },
   { id: 'browser', title: 'Let Muse use a browser, carefully' },
   { id: 'questions', title: 'Quick answers' },
 ]
@@ -120,7 +134,7 @@ const faqs = [
   },
   {
     q: 'Muse can’t see my website’s repository. What now?',
-    a: 'First check that you accepted the invitation to your website’s repository and connected the same GitHub account. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
+    a: 'First check that you accepted our invitation and connected the same GitHub account. If you volunteer, also check that you picked your own copy of the site when you connected. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
   },
   {
     q: 'Can I use Muse and Claude together?',
@@ -132,7 +146,7 @@ const faqs = [
   },
   {
     q: 'Can I use Muse for volunteer tasks on other charities’ sites?',
-    a: 'Not yet. Volunteers join our GitHub organization, but our Bring Your Own Agent pilot leaves Muse out until we have read its terms. You can use it on your own charity’s site.',
+    a: 'Yes. Muse is welcome in our Bring Your Own Agent pilot and in all our volunteer work, like every other agent we use. Follow “Volunteers: your first task” above. If you also look after your own charity’s site, its work comes first.',
   },
 ]
 
@@ -229,18 +243,19 @@ export default function MetaMuseGuidePage() {
         <Section id="right-for-you" title="Is Muse right for you?">
           <ul className="space-y-2 text-gray-700 mb-4 list-disc ml-5">
             <li>
-              <strong>If you run a charity&apos;s site,</strong> you can follow this whole guide
-              with your own website. You ask for a change, Muse makes it, and you read it and
-              approve it. Nobody edits files by hand.
+              <strong>If you run a charity&apos;s site,</strong> you can use Muse on your own
+              website. You ask for a change, Muse makes it, and you read it and approve it. Nobody
+              edits files by hand.
             </li>
             <li>
-              <strong>If you volunteer with us,</strong> you can use Muse to draft social posts or
-              get to know GitHub. It isn&apos;t cleared yet for volunteer work on a charity&apos;s
-              website, as the{' '}
-              <a href="#questions" className="text-blue-700 underline hover:text-blue-900">
-                quick answers
-              </a>{' '}
-              explain.
+              <strong>If you volunteer with us,</strong> you can use Muse for your volunteer tasks,
+              from checking a page to changing a charity&apos;s site. It works in a copy of the
+              site, you read the change, and one of our approvers publishes it. Set up Muse, then
+              follow{' '}
+              <a href="#first-task" className="text-blue-700 underline hover:text-blue-900">
+                your first volunteer task
+              </a>
+              .
             </li>
           </ul>
           <p className="text-gray-700 mb-4">
@@ -356,9 +371,9 @@ export default function MetaMuseGuidePage() {
               passwords or anything private about the people you serve.
             </li>
             <li>
-              <strong>We haven&apos;t read Muse&apos;s own terms.</strong> What we say about Muse
-              comes from Meta&apos;s help pages and our own use. Read the terms yourself before you
-              agree to them.
+              <strong>Meta will ask you to agree to its terms.</strong> Read them when you sign up,
+              as you would for any account. What we say here comes from Meta&apos;s help pages and
+              our own use.
             </li>
           </ul>
         </Section>
@@ -454,7 +469,8 @@ export default function MetaMuseGuidePage() {
                 <strong>Connect</strong> next to GitHub and sign in to GitHub when it asks. The app
                 GitHub shows you is called{' '}
                 <ExternalLink href={META.githubApp}>Meta Muse AI</ExternalLink>. If GitHub lets you
-                pick repositories, pick only your charity&apos;s site.
+                pick repositories, pick only the one you need: your charity&apos;s site, or your own
+                copy of a site if you volunteer.
               </p>
               <p>
                 Whatever Muse does on GitHub is done as you, under your name, so read each request
@@ -470,15 +486,20 @@ export default function MetaMuseGuidePage() {
                 change anything. Tell me which charity it is for and list the pages it has.&rdquo;
               </PromptBox>
               <p>If it names your charity, you&apos;re set up.</p>
+              <PromptBox accent="blue" label="If you volunteer, paste this instead">
+                &ldquo;Look at our practice website on GitHub:{' '}
+                <strong>FreeForCharity/FFC-EX-makeacalendarinvite.org</strong>. Don&apos;t change
+                anything. Tell me what the website is for and list the pages it has.&rdquo;
+              </PromptBox>
             </Step>
           </ol>
         </Section>
 
-        <Section id="first-change" title="Ask for your first change">
+        <Section id="first-change" title="Site managers: your first change">
           <p className="text-gray-700 mb-5">
-            Pick something small, like one sentence or your phone number. Muse drafts the change as
-            a <strong>pull request</strong>, which is a page that shows what would change before it
-            goes live.
+            This is for your own charity&apos;s site. Pick something small, like one sentence or
+            your phone number. Muse drafts the change as a <strong>pull request</strong>, which is a
+            page that shows what would change before it goes live.
           </p>
           <ol className="space-y-6">
             <Step n={1} title="Ask for one change">
@@ -521,6 +542,92 @@ export default function MetaMuseGuidePage() {
               common edits cookbook
             </Link>
             . Its prompts work in Muse too.
+          </p>
+        </Section>
+
+        <Section id="first-task" title="Volunteers: your first task">
+          <p className="text-gray-700 mb-5">
+            Start on our practice site, Make a Calendar Invite. Muse works in your own copy of it,
+            called a <strong>fork</strong>, so nothing changes on the real site until one of our
+            approvers says yes. Every later task works the same way.
+          </p>
+          <ol className="space-y-6">
+            <Step n={1} title="Pick a task and claim it">
+              <p>
+                Open the <ExternalLink href={VOLUNTEER.practice}>starter tasks</ExternalLink>. The
+                ones called <strong>Read-only practice</strong> are a good first pick, because Muse
+                only looks and reports.
+              </p>
+              <p>
+                Then add a comment to the task, so nobody else does it too:{' '}
+                <strong className="break-words">
+                  CLAIM: &lt;your GitHub name&gt; with Muse, &lt;date and time in UTC&gt;
+                </strong>
+                . You have 48 hours to send your change.
+              </p>
+            </Step>
+            <Step n={2} title="Make your own copy of the site">
+              <p>
+                Open <ExternalLink href={VOLUNTEER.site}>the practice site on GitHub</ExternalLink>,
+                press <strong>Fork</strong>, then <strong>Create fork</strong>. In Muse, check that
+                the GitHub connection can use that copy. You can skip this step for a read-only
+                task.
+              </p>
+              <p>
+                If we later add you to a group for a site, you won&apos;t need a copy of that one.
+              </p>
+            </Step>
+            <Step n={3} title="Give Muse the task">
+              <PromptBox accent="blue" label="Paste this and fill in the blanks">
+                &ldquo;Do this task for me: <strong>&lt;link to the task&gt;</strong>. First read
+                AGENTS.md in FreeForCharity/FFC-IN-Bring-Your-Own-Agent and in the site&apos;s
+                repository, and follow both. Work on a new branch in my copy,{' '}
+                <strong>&lt;your GitHub name&gt;/FFC-EX-makeacalendarinvite.org</strong>, and change
+                only what the task names. Show me the whole change. When I say yes, open a pull
+                request to FreeForCharity/FFC-EX-makeacalendarinvite.org and say in it that Muse
+                wrote the change. Do not merge it.&rdquo;
+              </PromptBox>
+              <p>
+                If Muse can&apos;t open the pull request, open your copy on GitHub, press{' '}
+                <strong>Contribute</strong>, then <strong>Open pull request</strong>. For a
+                read-only task, ask Muse for a report, check it against the site, and post it on the
+                task as a comment.
+              </p>
+            </Step>
+            <Step n={4} title="Read all of it yourself">
+              <p>
+                Open <strong>Files changed</strong> in the pull request and read every line. You
+                answer for the change, whichever agent wrote it. The tests on your first change may
+                wait until one of us starts them. If one turns red, ask Muse to read the error and
+                fix it.
+              </p>
+            </Step>
+            <Step n={5} title="An approver publishes it">
+              <p>
+                A person at Free For Charity reads your change and merges it, or asks you for a fix.
+                Answer them yourself, and let Muse make the fix. Nobody approves their own change.
+              </p>
+            </Step>
+            <Step n={6} title="Ask for real tasks">
+              <p>
+                Once your first change is merged, send us a{' '}
+                <ExternalLink href={VOLUNTEER.join}>join request</ExternalLink> and name Meta Muse
+                as your agent. After we add you, pick from the{' '}
+                <ExternalLink href={VOLUNTEER.tasks}>open tasks</ExternalLink>.
+              </p>
+            </Step>
+          </ol>
+          <p className="mt-6 text-sm text-gray-700">
+            <strong>Want company?</strong> Bring Muse to our{' '}
+            <ExternalLink href={VOLUNTEER.officeHours}>volunteer office hours</ExternalLink>,
+            Wednesdays 7:30 to 8:30 p.m. Eastern. The{' '}
+            <Link
+              href="/bring-your-own-agent"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              Bring Your Own Agent
+            </Link>{' '}
+            page explains how the program works.
           </p>
         </Section>
 

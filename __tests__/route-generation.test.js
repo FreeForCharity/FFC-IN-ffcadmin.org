@@ -390,6 +390,21 @@ describe('Route Generation Tests', () => {
       expect(content).toContain('You volunteer with us:')
       expect(content).toContain('Before you sign up')
     })
+
+    it('opens Muse to volunteers, here and on the pilot page', () => {
+      const guide = fs.readFileSync(pagePath, 'utf-8')
+      expect(guide).toContain('id="first-change"')
+      expect(guide).toContain('id="first-task"')
+      const pilot = fs.readFileSync(
+        path.join(outDir, 'bring-your-own-agent', 'index.html'),
+        'utf-8'
+      )
+      const agents = ['Claude', 'Codex', 'Gemini', 'Copilot', 'Meta Muse']
+      for (const agent of agents) expect(pilot).toContain(agent)
+      for (const page of [guide, pilot]) {
+        expect(page).not.toMatch(/Muse isn.t in this pilot|leaves Muse out|cleared yet/)
+      }
+    })
   })
 
   describe('Roadmap & Intake-Help Route Generation', () => {

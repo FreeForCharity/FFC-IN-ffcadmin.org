@@ -111,7 +111,7 @@ const STANDALONE_PAGES: SearchDoc[] = [
       'Set up Meta’s free AI agent, connect it to GitHub, and ask for a first change to a charity website.',
     href: '/guides/meta-muse',
     category: 'Resources',
-    keywords: 'meta muse facebook ai agent free plan github browser',
+    keywords: 'meta muse facebook ai agent free plan github browser volunteer',
   },
   {
     title: 'Codex setup',

@@ -135,7 +135,7 @@ const faqs = [
   {
     question: 'Which AI agents can I use?',
     answer:
-      'Any agent whose own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change. Meta Muse isn’t in this pilot yet, because we haven’t read its own terms yet. Charities can already use it on their own sites.',
+      'Claude, ChatGPT and Codex, Google Gemini in Antigravity, GitHub Copilot, Grok and Meta Muse are all welcome, on a free or a paid plan. You can bring another agent if its own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change.',
   },
   {
     question: 'I’m doing an internship course. Do I have to bring my own agent?',
@@ -204,9 +204,13 @@ export default function BringYourOwnAgentPage() {
         <div className="max-w-3xl mx-auto">
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
             Small charities need a website and someone to look after it, often with no money for
-            either. If you pay for an AI agent, you may have some of your plan to spare. Free For
-            Charity connects the two: you bring the agent, and we bring the tasks, the rules and a
-            person who checks the result.
+            either. If you pay for an AI agent, you may have some of your plan to spare. If you
+            don&apos;t,{' '}
+            <Link href="/guides/meta-muse#first-task" className={link}>
+              Meta Muse
+            </Link>{' '}
+            connects to GitHub on its free plan. Free For Charity connects the two: you bring the
+            agent, and we bring the tasks, the rules and a person who checks the result.
           </p>
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
             <strong>This is new.</strong> Our first pilot is planned for January 6 to February 3,
