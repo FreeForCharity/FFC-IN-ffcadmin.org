@@ -109,7 +109,8 @@ export default async function VolunteerRolePage({ params }: { params: Promise<{ 
                 >
                   accept the invitation
                 </Link>{' '}
-                GitHub emails you. It is how we give volunteers access.
+                GitHub emails you. Every volunteer does, even if you never edit a website, because
+                our shared task list is there.
               </li>
             )}
             <li>

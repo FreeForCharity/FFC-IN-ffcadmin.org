@@ -507,8 +507,8 @@ export default function VolunteerPage() {
               className="text-blue-700 underline hover:text-blue-900"
             >
               join our GitHub organization
-            </Link>{' '}
-            and pick a role above.
+            </Link>
+            , which every volunteer does, and pick a role above.
           </div>
         </div>
       </section>

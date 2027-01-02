@@ -192,7 +192,7 @@ export default function AcceptInvitationPage() {
               too, you can accept it or leave it.
             </li>
             <li>
-              <strong>You volunteer on our sites:</strong>{' '}
+              <strong>You volunteer with us, on websites or anything else:</strong>{' '}
               <a href="#organization" className="text-teal-700 underline hover:text-teal-900">
                 join our organization
               </a>
@@ -241,8 +241,9 @@ export default function AcceptInvitationPage() {
             Volunteers: join our organization
           </h2>
           <p className="text-sm text-gray-700 mb-3">
-            We give volunteers access by group, and GitHub only lets members into a group. It costs
-            nothing.
+            Every volunteer joins, even if you never edit a website, because our shared task list is
+            there. We also give volunteers access by group, and GitHub only lets members into a
+            group. It costs nothing.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-gray-700">
             <li>

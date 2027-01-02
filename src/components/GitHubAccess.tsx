@@ -39,9 +39,10 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
           . After that, your agent can work there.
         </li>
         <li>
-          <strong>You volunteer on our sites, even if you also manage one.</strong> You join our
-          GitHub organization, because we give volunteers access by group, and GitHub only lets
-          members into a group. GitHub emails you an{' '}
+          <strong>You volunteer with us, even if you also manage a site.</strong> Every volunteer
+          joins our GitHub organization, even if you never edit a website, because our shared task
+          list is there. We also give volunteers access by group, and GitHub only lets members into
+          a group. GitHub emails you an{' '}
           <Link href="/site-owner/accept-invitation#organization" className={link}>
             invitation to join
           </Link>

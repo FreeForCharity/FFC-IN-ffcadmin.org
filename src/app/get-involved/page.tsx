@@ -24,7 +24,7 @@ const steps = [
     title: 'Join Our GitHub Organization',
     href: '/site-owner/accept-invitation/#organization',
     description:
-      'Text us your name and GitHub username, then accept the invitation GitHub emails you. It costs nothing, and it is how we give volunteers access.',
+      'Text us your name and GitHub username, then accept the invitation GitHub emails you. Every volunteer joins, even if you never edit a website, because our shared task list is there. It costs nothing.',
   },
   {
     number: '3',
@@ -329,8 +329,8 @@ export default function GetInvolved() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Not sure where to start?</h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Check out the Contributor Ladder to understand the progression from Contributor to
-              Maintainer. For website work, join our GitHub organization, then start with a small
-              task on our practice site. After your first task there,{' '}
+              Maintainer. Every volunteer joins our GitHub organization. For website work, then
+              start with a small task on our practice site. After your first task there,{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml"
                 className="text-blue-700 underline hover:text-blue-900"
