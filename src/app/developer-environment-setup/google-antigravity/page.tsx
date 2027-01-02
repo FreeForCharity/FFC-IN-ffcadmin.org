@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/google-antigravity/' },
   title: 'Google Antigravity Setup',
   description:
-    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues, make PRs, and merge changes.",
+    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues and pull requests.",
   keywords:
     'Google Antigravity, agent IDE, Gemini, MCP servers, Playwright MCP, GitHub MCP, AI coding agent, Free For Charity, developer environment',
 }
@@ -436,8 +436,9 @@ export default function GoogleAntigravitySetupGuide() {
                 the diff in the Editor.
               </p>
               <PromptBox accent="emerald">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. If I can&apos;t push to this
+                &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
+                #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
+                to <code>main</code>) and make the change it describes. If I can&apos;t push to that
                 repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
                 conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
                 example of how a finished site is built. When you are done, show me the full diff so
@@ -478,7 +479,8 @@ export default function GoogleAntigravitySetupGuide() {
               <PromptBox accent="emerald">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
                 open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.&rdquo;
+                Then watch the CI checks and fix anything that fails until they are green.
+                Don&apos;t merge it.&rdquo;
               </PromptBox>
               <div className="mt-3">
                 <ReadAndMerge />
