@@ -93,7 +93,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             id: 'm-accounts-t1-3',
-            text: 'Sign in to Microsoft 365 and turn on MFA; store your recovery codes somewhere safe.',
+            text: 'Once your charity has email at its own domain, sign in to it (Microsoft 365 or Google Workspace), turn on MFA, and store your recovery codes somewhere safe.',
           },
         ],
       },
@@ -247,7 +247,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-email-t1-1',
-            text: 'Know that your charity email lives in Microsoft 365, and turn on MFA — this is the single most important step for protecting it.',
+            text: 'Know whether your charity email is with Microsoft 365 or Google Workspace, and turn on MFA. This is the single most important step for protecting it.',
           },
           {
             id: 'm-email-t1-2',
@@ -465,7 +465,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         directives: [
           {
             id: 'm-analytics-t1-1',
-            text: 'Ask your assistant to show you how many people visit and which pages are popular.',
+            text: 'Open Google Analytics to see how many people visit and which pages are popular. Your assistant can’t see those numbers unless you share them, but it can explain them.',
           },
           {
             id: 'm-analytics-t1-2',
@@ -929,7 +929,6 @@ export const LEARNING_PATHS: LearningPath[] = [
       'multi-factor-authentication',
       'password-manager',
       'ai-assistant',
-      'microsoft-365-email',
     ],
     entries: [
       { moduleId: 'accounts-access', tier: 'T1' },

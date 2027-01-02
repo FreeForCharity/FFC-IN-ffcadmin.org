@@ -179,7 +179,7 @@
       "label": "AI assistant for your team",
       "what": "Which AI tools your team uses, and how you plan to use them.",
       "guides": [
-        "ai-assistant-organization"
+        "ai-assistant"
       ],
       "501c3": {
         "requirement": "required",

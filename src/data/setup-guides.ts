@@ -411,18 +411,18 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners and admins issued an @yourcharity Microsoft 365 mailbox',
     estMinutes: 15,
     intro: [
-      'FFC runs charity email on **Microsoft 365**. Once FFC creates your mailbox (e.g. you@yourcharity.org), you’ll get a temporary password to set up — usually from your FFC contact.',
+      'This guide is for charities on **Microsoft 365**. Your charity’s Microsoft 365 administrator creates your mailbox (e.g. you@yourcharity.org) and gives you a temporary password. If you are that administrator, start with the [organization version of this guide](/guides/microsoft-365-organization).',
       'This email becomes one of your **personas**. Remember the principle from the GitHub guide: it’s an address you *add to your identity*, not a whole separate online life.',
     ],
     principle: {
       title: 'Your charity email is a persona, not a new identity',
-      body: 'The mailbox FFC provisions (you@yourcharity.org) is a hat you wear, not a second person. You add it to the accounts where it belongs — like an extra email on your one personal GitHub account — rather than building a parallel online life around it. The human behind it is still you.',
+      body: 'Your charity mailbox (you@yourcharity.org) is a hat you wear, not a second person. You add it to the accounts where it belongs — like an extra email on your one personal GitHub account — rather than building a parallel online life around it. The human behind it is still you.',
     },
     steps: [
       {
         title: 'Sign in for the first time',
         body: [
-          'Go to **microsoft365.com** and sign in with your new address and the temporary password FFC gave you.',
+          'Go to **microsoft365.com** and sign in with your new address and the temporary password you were given.',
           'You’ll be asked to set a new, strong password. Save it in your password manager.',
         ],
       },
@@ -452,7 +452,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'I never got a temporary password — what do I do?',
-        a: 'Reach out to your FFC contact using the Support details at the bottom of this guide. FFC creates the mailbox and issues the first password; you can’t sign in until that’s provisioned.',
+        a: 'Ask your charity’s Microsoft 365 administrator, who creates the mailbox and gives you the first password. If that’s you, follow the organization version of this guide, or text us for help.',
       },
       {
         q: 'Can I just forward charity email to my personal inbox?',
@@ -498,7 +498,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Turn on 2-Step Verification',
         body: [
           'Go to **Google Account → Security → 2-Step Verification** and turn it on. Choose an **authenticator app** and scan the QR code with **Google Authenticator** (the matching app for the Google ecosystem — you’ll already have it installed, since FFC has you set up both authenticators).',
-          'Save the backup codes Google offers into your password manager.',
+          'Print the backup codes Google offers and keep them somewhere safe. If Google also holds your passwords, don’t keep the only copy there.',
         ],
         tip: 'See the Multi-Factor Authentication guide for the full walkthrough and new-phone precautions.',
       },
@@ -586,9 +586,9 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Store your MFA recovery codes here',
         body: [
-          'Save each account’s **recovery codes** (from the MFA setup) in the manager — a secure note in LastPass, or your browser/Google account’s secure notes. This is what saves you when you lose or replace your phone.',
+          'Save each account’s **recovery codes** (from the MFA setup) in the manager — a secure note in LastPass, or your browser/Google account’s secure notes. This is what saves you when you lose or replace your phone. Print the codes for your email and for the password manager itself, because you can’t open the manager to read its own codes.',
         ],
-        tip: 'Passwords + recovery codes in one secured, backed-up vault = you can recover any account from any device.',
+        tip: 'Codes for your email and your password manager go on paper. All the others go in the manager.',
       },
     ],
     faqs: [
@@ -638,14 +638,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         ...MFA_STEP_SHARED,
         body: [
-          'Go to **Settings → Login & security → Two-factor authentication** and turn it on with an **authenticator app**.',
+          'Open your account profile, then **Your account**, then **Account and security**. Next to **Authenticator app**, select **Enable**. Canva asks for your Canva password. If you signed up with Google and have none, first go to **Settings**, then **Login**, then **Password**, and make one.',
           ...MFA_STEP_SHARED.body.slice(1),
         ],
       },
       {
         title: 'Join the charity’s Canva team',
         body: [
-          'Ask your FFC contact to invite your email to the charity’s Canva team (Canva Pro for nonprofits is free). Accept the invite from your email.',
+          'Ask whoever runs the charity’s Canva team to invite your email. Accept the invite from your email. No team yet? The [organization version of this guide](/guides/canva-organization) shows how to get Canva Pro free.',
           'Once in, you’ll see the charity’s **Brand Kit** (logos, colors, fonts) and shared templates — always design from these so everything stays on-brand.',
         ],
       },
@@ -653,7 +653,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Is Canva free for our charity?',
-        a: 'Yes — Canva offers Canva Pro free to verified nonprofits, which includes the Brand Kit and team features. Your FFC contact handles the nonprofit verification and invites you to the team.',
+        a: 'Yes — Canva offers Canva Pro free to verified nonprofits, which includes the Brand Kit and team features. The charity applies itself. See the organization version of this guide.',
       },
       {
         q: 'Should I make a separate Canva account for the charity?',
@@ -671,7 +671,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '💬',
     gradient: 'from-indigo-500 to-blue-700',
     description:
-      'Install Microsoft Teams on your computer and phone — the first app every applicant installs. It’s how you meet with FFC, share your screen, and get live help.',
+      'Install Microsoft Teams on your computer and phone — the first app every applicant installs. It’s how you meet with FFC, share your screen, and get live help. Only have a Chromebook or a phone? You can usually join our calls from the link, with nothing to install. You don’t need Teams to apply.',
     keywords:
       'Microsoft Teams setup, install Teams desktop, Teams mobile app, screen sharing FFC, charity onboarding meeting, Free For Charity Teams',
     audience: 'Charity applicants and site owners — the first install',
@@ -690,7 +690,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'On your computer, download **Microsoft Teams** from **microsoft.com/microsoft-teams/download-app** and install it. Use the full desktop app, not just the browser version — screen sharing works best there.',
         ],
-        tip: 'If installing it works, that’s the proof your computer can install the AI-tool connectors used later. If it won’t install, that’s exactly when to contact FFC for help.',
+        tip: 'If installing it works, that’s the proof your computer can install the AI-tool connectors used later. If it won’t install, that’s exactly when to contact FFC for help. Until then, join calls from the meeting link, and use an AI assistant that works in a browser or on a phone.',
       },
       {
         title: 'Install Teams on your phone',
@@ -701,7 +701,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Sign in',
         body: [
-          'For now, sign in with a **free personal Microsoft account** (create one at **signup.live.com** if you don’t have one). Later, once FFC provisions your charity’s Microsoft 365, you’ll add your **@yourcharity.org** identity to Teams.',
+          'For now, sign in with a **free personal Microsoft account** (create one at **signup.live.com** if you don’t have one). Later, once your charity has Microsoft 365, you’ll add your **@yourcharity.org** identity to Teams.',
         ],
       },
       {
@@ -714,11 +714,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I need a paid Teams license to meet with FFC?',
-        a: 'No. A free personal Microsoft account works for onboarding. Later, once FFC provisions your charity’s Microsoft 365, you’ll add your @yourcharity.org identity to the same Teams app.',
+        a: 'No. A free personal Microsoft account works for onboarding. Later, once your charity has Microsoft 365, you’ll add your @yourcharity.org identity to the same Teams app.',
       },
       {
         q: 'Teams won’t install on my computer — what now?',
-        a: 'That’s exactly the signal this step is designed to catch. Contact FFC using the Support details at the bottom of this guide — your machine may need an update or a different device before the later AI-tool connectors will work.',
+        a: 'That’s exactly the signal this step is designed to catch. Contact FFC using the Support details at the bottom of this guide — your machine may need an update. You can join from the meeting link in the meantime, and some AI assistants work in a browser or on a phone.',
       },
     ],
     related: ['microsoft-365-email', 'multi-factor-authentication'],
@@ -883,7 +883,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Find charities like yours',
         body: [
           'Search by **cause, location, or NTEE code** to see organizations doing the same or a near-identical mission in your area.',
-          'Note **at least three comparable charities** — you’ll be asked for these, and studying them sharpens what makes your organization distinct.',
+          'Note two or three similar charities. Studying them shows what makes yours distinct. We don’t ask for them.',
         ],
       },
     ],
@@ -893,8 +893,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'No. This is your personal research account. Your organization’s Candid profile — and the Bronze-through-Platinum transparency seal — come later, once your charity is IRS-recognized and you claim and complete its profile.',
       },
       {
-        q: 'Why do I need to find three comparable charities?',
-        a: 'It sharpens what makes your organization distinct, and FFC asks for them during validation. Searching by cause, location, or NTEE code on Candid is the fastest way to find organizations doing your exact or near-exact mission.',
+        q: 'Why look at similar charities?',
+        a: 'It sharpens what makes your organization distinct. Searching by cause, location, or NTEE code on Candid is the fastest way to find organizations doing your exact or near-exact mission.',
       },
     ],
     related: ['idealist', 'taproot', 'volunteermatch'],
@@ -908,7 +908,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🧭',
     gradient: 'from-amber-500 to-orange-600',
     description:
-      'Create a personal Idealist account to see how volunteers find and connect with charities. Your organization’s listings come later.',
+      'Create a personal Idealist account to see how volunteers find and connect with charities. Your organization’s page is a separate guide.',
     keywords:
       'Idealist account, nonprofit volunteers, volunteer matching, nonprofit jobs, Free For Charity Idealist',
     audience: 'Charity applicants and founders',
@@ -941,7 +941,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Will I post my charity’s volunteer roles here now?',
-        a: 'Not yet. For now you’re learning the volunteer’s side. Once your charity is running, FFC can help you create the organization’s listings so they attract the right people.',
+        a: 'If your charity is a 501(c)(3), yes: you need an Idealist page before you apply to Free For Charity. Follow the organization version of this guide. Pre-501(c)(3) groups can wait.',
       },
       {
         q: 'How is Idealist different from Taproot?',
@@ -1500,7 +1500,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Will I post my charity’s openings here now?',
-        a: 'Not yet — that’s the organizational guide, once your charity is up and running. For now you’re learning what makes a listing work, from the volunteer’s side.',
+        a: 'Not with this guide. Here you learn what makes a listing work, from the volunteer’s side. Your organization’s page is a separate guide.',
       },
     ],
     related: ['idealist', 'taproot', 'candid'],
@@ -1761,7 +1761,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'Microsoft 365 nonprofit tenant, Microsoft for Nonprofits grant, M365 admin center, add users domain, charity email tenant, Free For Charity Microsoft 365 org',
     audience: 'Charity owners and admins standing up the organization’s Microsoft 365',
     intro: [
-      'Your personal mailbox guide covers signing into a mailbox FFC made. This guide is the **organization** side: the tenant those mailboxes live in, claimed through **Microsoft for Nonprofits**.',
+      'Your personal mailbox guide covers signing into a mailbox. This guide is the **organization** side: the tenant those mailboxes live in, claimed through **Microsoft for Nonprofits**.',
       'FFC does most of this with you — the tenant underpins the whole charity, so changes are made carefully.',
     ],
     estMinutes: 25,
@@ -1789,7 +1789,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Create users and assign licenses',
         body: [
-          'Create a mailbox for each person (you@yourcharity.org), assign a license, and require MFA. Each person then follows the **personal** Microsoft 365 guide to sign in.',
+          'Create a mailbox for each board member and paid staff member (you@yourcharity.org), assign a license, and require MFA. Each person then follows the **personal** Microsoft 365 guide to sign in.',
         ],
       },
       {
@@ -1903,7 +1903,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Create teams and channels',
         body: [
-          'Create a team for the charity and add **channels** by topic (Website, Fundraising, Board, General). Invite volunteers by their charity email.',
+          'Create a team for the charity and add **channels** by topic (Website, Fundraising, Board, General). Invite board members and paid staff by their charity email. Invite other volunteers as guests, with the email they already use.',
         ],
       },
       {
@@ -2070,6 +2070,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Register your organization',
         body: [
           'On **idealist.org**, create the organization’s profile and verify it represents the charity (you manage it from your personal account).',
+          'Idealist asks for a website or a brochure that states your mission and what you do. No website yet? Use a brochure. It usually answers within 2 business days.',
         ],
       },
       {
@@ -2086,7 +2087,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'An organization profile generally expects an established (often recognized) nonprofit.',
+      'A 501(c)(3) needs this page before it applies to Free For Charity. It’s optional for pre-501(c)(3) groups. Idealist doesn’t accept groups still in the planning stage.',
     faqs: [
       {
         q: 'How is this different from my personal Idealist account?',
@@ -2188,7 +2189,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Create shared folders',
         body: [
-          'Make shared **folders** for the charity’s shared logins (e.g. social accounts, vendor portals) and add the credentials there.',
+          'Make shared **folders** only for sites that allow one login, such as a vendor portal, and add those logins there. Facebook and LinkedIn don’t need this: give each person their own access.',
         ],
       },
       {
@@ -2606,7 +2607,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Google Gemini — included with Google Workspace',
         body: [
-          'The free **Google Workspace for Nonprofits** plan includes the **Gemini app**. Gemini inside Gmail, Docs, Sheets, Slides, Meet and Drive needs a paid Business or Enterprise plan. An admin enables it in the **Admin console** (see the Google Workspace organization guide).',
+          'The free **Google Workspace for Nonprofits** plan includes the **Gemini app**, and help with writing and summarizing email in Gmail. Gemini inside Docs, Sheets, Slides, Meet and Drive needs a paid Business or Enterprise plan. An admin enables it in the **Admin console** (see the Google Workspace organization guide).',
           'This is the clearest example of org AI as **a function of the Workspace account**: turn it on and the whole team has it.',
         ],
       },
