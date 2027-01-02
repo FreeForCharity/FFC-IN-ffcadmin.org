@@ -56,7 +56,7 @@ const stages: Stage[] = [
     index: 3,
     name: 'FFC Offers Services',
     description:
-      'Approved charity receives a service offer based on mission fit and operational capacity. Priority is given to charities with under $1M revenue that are not federally grant-funded. FFC supports a limited number of organizations based on current capacity.',
+      'Approved charity receives a service offer based on mission fit and operational capacity. Services are for charities with under $1M revenue that are not primarily funded by federal grants. FFC supports a limited number of organizations based on current capacity.',
     exitGate: 'Charity accepts the offer in writing (WHMCS quote signed).',
     blockerHandling:
       'Over capacity → backlog with a quarterly review. Mission misalignment → polite decline with rationale.',
@@ -161,7 +161,7 @@ export default function Page() {
         <li>US-based charity with US-citizen point of contact.</li>
         <li>501(c)(3) status active (or pre-501(c)(3) using the pre501c3 track).</li>
         <li>At minimum Gold Candid seal (see wordpress-guidestar-guide).</li>
-        <li>Revenue under $1M and not federally grant-funded (priority criterion).</li>
+        <li>Revenue under $1M and not primarily funded by federal grants.</li>
       </ul>
 
       <h2>Stage table</h2>

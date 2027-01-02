@@ -70,8 +70,8 @@ const ELIGIBILITY = [
     body: 'A hard gate, measured per year. FFC focuses on the smaller charities that need the most help, and asks you for no financial information.',
   },
   {
-    title: 'No federal grant funding',
-    body: 'A requirement, not just a priority: organizations with federal grant funding are not eligible.',
+    title: 'Not primarily funded by federal grants',
+    body: 'A requirement, not just a priority: organizations that get most of their funding from federal grants or contracts are not eligible. Having some federal grant funding doesn’t rule you out.',
   },
   {
     title: 'Three named officers',
