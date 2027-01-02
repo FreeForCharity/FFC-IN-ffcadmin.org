@@ -64,6 +64,7 @@ const CHECKED_ON = 'January 1, 2027'
 
 const META = {
   home: 'https://ai.meta.com/muse/',
+  terms: 'https://muse.ai/terms',
   plans: 'https://www.meta.com/help/subscriptions/1021145227643680/',
   connectors: 'https://www.meta.com/help/superintelligence/1687253048996149/',
   browser: 'https://www.meta.com/help/superintelligence/2124746764949121/',
@@ -125,6 +126,7 @@ const dontHandOver = [
   'Your bank, payroll or payment accounts.',
   'Donor names, donation records, or anything about the people you serve.',
   'Your domain or DNS settings. Free For Charity looks after those with you.',
+  'The decision on who gets your charity’s help. Muse’s terms say a person has to really review choices like that.',
 ]
 
 const faqs = [
@@ -357,23 +359,26 @@ export default function MetaMuseGuidePage() {
         <Section id="before" title="Before you sign up">
           <ul className="space-y-3 text-sm text-gray-700 list-disc ml-5">
             <li>
-              <strong>Your chats can train Meta&apos;s AI</strong> unless you turn that off. Step 3
-              below shows how.
+              <strong>Your work stays yours, but it can train Meta&apos;s AI.</strong> You own what
+              you make with Muse. Meta may use it, and your chats, to improve its AI unless you turn
+              that off. Step 3 below shows how.
             </li>
             <li>
               <strong>Your interests can be shared with Facebook and Instagram.</strong> Muse can
-              write a summary of your interests and share it with your other Meta accounts. Meta
-              turns this on by itself for anyone who signed up on or after December 22, 2026. Step 3
-              turns it off too.
+              write a summary of your interests and share it with your other Meta accounts, and it
+              can shape the ads you see. Meta turns this on by itself for anyone who signed up on or
+              after December 22, 2026. Step 3 turns it off too.
             </li>
             <li>
-              <strong>Keep donor details out of it.</strong> Never give Muse donor details,
-              passwords or anything private about the people you serve.
+              <strong>Keep donor details out of it.</strong> Meta can log and review what Muse does,
+              so never give it donor details, passwords or anything private about the people you
+              serve.
             </li>
             <li>
-              <strong>Meta will ask you to agree to its terms.</strong> Read them when you sign up,
-              as you would for any account. What we say here comes from Meta&apos;s help pages and
-              our own use.
+              <strong>You must be 18 or older.</strong> That is in{' '}
+              <ExternalLink href={META.terms}>Muse&apos;s terms</ExternalLink>, which you agree to
+              when you sign up, so read them first. In the US they send disputes to arbitration, and
+              you have 30 days to opt out of that. Meta&apos;s general terms apply too.
             </li>
           </ul>
         </Section>
@@ -435,7 +440,8 @@ export default function MetaMuseGuidePage() {
                 Start from <ExternalLink href={META.home}>Meta&apos;s own Muse page</ExternalLink>,
                 which links to the phone apps and the website. You sign in with a Meta account,
                 which you can make from your Facebook or Instagram account, an email address or a
-                phone number. Read the terms before you agree to them.
+                phone number. Read <ExternalLink href={META.terms}>the terms</ExternalLink> before
+                you agree to them.
               </p>
             </Step>
             <Step n={3} title="Turn off the two sharing settings">
@@ -460,7 +466,9 @@ export default function MetaMuseGuidePage() {
               <p>
                 In Muse, open <strong>Settings</strong>, then <strong>Permissions</strong>, and
                 choose <strong>Always ask</strong> for connectors. Muse then checks with you before
-                it does anything on GitHub. You can loosen this once you know how it behaves.
+                it does anything on GitHub. Its terms say you answer for what it does, and that a
+                person should review changes before they happen. If you loosen this later, still
+                read every change before it goes live.
               </p>
             </Step>
             <Step n={5} title="Connect GitHub">
@@ -473,8 +481,8 @@ export default function MetaMuseGuidePage() {
                 copy of a site if you volunteer.
               </p>
               <p>
-                Whatever Muse does on GitHub is done as you, under your name, so read each request
-                before you allow it. Meta&apos;s{' '}
+                Connect only accounts that are yours to use. Whatever Muse does on GitHub is done as
+                you, under your name, so read each request before you allow it. Meta&apos;s{' '}
                 <ExternalLink href={META.connectors}>connectors page</ExternalLink> explains how to
                 disconnect it again.
               </p>
