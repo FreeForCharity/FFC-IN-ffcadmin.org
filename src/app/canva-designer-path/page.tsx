@@ -62,7 +62,7 @@ export default function CanvaDesignerPath() {
             <p className="text-gray-600 italic">Your mission: Visual excellence for nonprofits</p>
           </div>
 
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-gray-700 mb-4">
               As a <strong>Canva Designer</strong> for Free for Charity, you are the creative force
               behind the nonprofit's visual identity. This training path is specifically designed to

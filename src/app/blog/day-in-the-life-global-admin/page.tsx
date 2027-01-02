@@ -109,7 +109,7 @@ export default function DayInTheLifeGlobalAdmin() {
               </a>
               . Time to set up their infrastructure. The onboarding checklist looks like this:
             </p>
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mt-4 mb-6">
+            <div className="not-prose bg-gray-50 border border-gray-200 rounded-lg p-6 mt-4 mb-6">
               <h3 className="font-bold text-gray-900 mb-3">New Charity Onboarding</h3>
               <ol className="space-y-2 text-gray-700 text-sm">
                 <li className="flex items-start">
@@ -171,7 +171,7 @@ export default function DayInTheLifeGlobalAdmin() {
               checking Cloudflare analytics for unusual traffic patterns, or reviewing pull requests
               on GitHub. A typical session includes:
             </p>
-            <ul className="space-y-2 mt-4">
+            <ul className="not-prose space-y-2 mt-4">
               <li className="flex items-start text-gray-700">
                 <svg
                   className="w-5 h-5 text-teal-500 mt-1 mr-3 flex-shrink-0"
@@ -265,7 +265,7 @@ export default function DayInTheLifeGlobalAdmin() {
             <p className="text-gray-700 leading-relaxed">
               Global Admins work across several platforms daily. Here is the stack:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 mb-6">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 mb-6">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
                 <p className="font-bold text-gray-900">Microsoft 365</p>
                 <p className="text-xs text-gray-600 mt-1">Email, identity, security, compliance</p>
@@ -313,7 +313,7 @@ export default function DayInTheLifeGlobalAdmin() {
           {/* Related Links */}
           <div className="mt-12 pt-8 border-t border-gray-200">
             <h3 className="text-lg font-bold text-gray-900 mb-4">Continue Reading</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/welcome-to-ffc"
                 className="block bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"

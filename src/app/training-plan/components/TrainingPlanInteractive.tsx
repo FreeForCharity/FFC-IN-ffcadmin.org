@@ -85,7 +85,7 @@ export function TrainingPlanInteractive({ prerequisites }: { prerequisites: Reac
             </h2>
           </div>
 
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-gray-700 mb-4">
               This is the full training plan for the Global Administrator and Code Owner track at
               Free For Charity.

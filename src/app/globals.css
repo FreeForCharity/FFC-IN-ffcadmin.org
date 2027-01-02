@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Styles the `prose` class: headings, lists and spacing for long-form pages
+   written as plain HTML. Tailwind removes those by default, so without this
+   plugin every `prose` page reads as one block of body text. */
+@plugin '@tailwindcss/typography';
+
 /* Free For Charity Brand Colors */
 @theme {
   --color-ffc-teal-dark: #1b7fa1;

@@ -95,7 +95,7 @@ export default function WelcomeToFFC() {
             <p className="text-gray-700 leading-relaxed">
               Many organizations offer website builders or templates. We go further:
             </p>
-            <ul className="space-y-3 mt-4">
+            <ul className="not-prose space-y-3 mt-4">
               <li className="flex items-start">
                 <svg
                   className="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0"
@@ -185,7 +185,7 @@ export default function WelcomeToFFC() {
               FFC.
             </p>
             <p className="text-gray-700 leading-relaxed">We offer two volunteer tracks:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 mb-6">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 mb-6">
               <div className="bg-teal-50 border border-teal-200 rounded-lg p-4">
                 <h3 className="font-bold text-gray-900 mb-1">Global Administrator</h3>
                 <p className="text-sm text-gray-600">
@@ -236,7 +236,7 @@ export default function WelcomeToFFC() {
           {/* Related Links */}
           <div className="mt-12 pt-8 border-t border-gray-200">
             <h3 className="text-lg font-bold text-gray-900 mb-4">Continue Reading</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/volunteer-spotlight-web-development"
                 className="block bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
