@@ -23,14 +23,14 @@ st.column_dimensions["A"].width=34; st.column_dimensions["B"].width=70
 st["A1"]="Charity bookkeeping template"; st["A1"].font=Font(bold=True,size=16)
 rows=[("Made by","Free For Charity. Free to copy and change."),
 ("Guide","ffcadmin.org/guides/bookkeeping-spreadsheet"),
-("1. Accounts tab","The list of names you sort money under. Leave the first three lines as they are. You can rename the others, but keep income names on Income lines and cost names on Expenses lines. Add a new one on the first empty line at the bottom, with the type Income or Expenses."),
+("1. Accounts tab","The list of names you sort money under. Leave the first three lines as they are, unless you have a second bank account (see below). You can rename the others, but keep income names on Income lines and cost names on Expenses lines. Add a new one on the first empty line at the bottom, with the type Income or Expenses."),
 ("2. Money tab","One line for every payment, in or out. The gray lines are examples: select columns A to H on them and press Delete. Never insert, delete, or cut and paste a whole row. Add a missed payment on the next empty line, because the order doesn’t matter. Leave columns I and J alone. Column J says what to fix."),
 ("3. Summary tab","What came in and went out this year. Type the year at the top of that tab."),
 ("4. QuickBooks tab","Turns your lines into journal entries for QuickBooks Online. Don’t type in it."),
 ("Every month","“Balance now” below should match your bank, except for checks and deposits the bank hasn’t processed yet."),
 ("Started before today?","Make the first line “Opening balance”, account Opening Balance Equity, with what was in the bank that day as Money in."),
 ("More than one bank account?","Keep a copy of this file for each. Change the bank account’s name below, and the first line of the Accounts tab. For money you move between them, use “Transfers between our accounts” in both files."),
-("Room","The Money tab holds 450 lines. Start a new copy when it is full."),
+("Room","The Money tab holds 450 lines. Start a new copy when it is full, with an “Opening balance” line. The guide says how to move both into QuickBooks."),
 ("Not legal or tax advice","Ask an accountant before you pay staff or if you take in more than $50,000 a year.")]
 for i,(a,b) in enumerate(rows,3):
     st.cell(i,1,a).font=Font(bold=True); st.cell(i,1).alignment=wrap; st.cell(i,2,b).alignment=wrap

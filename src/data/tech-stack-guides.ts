@@ -933,7 +933,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Check the list of accounts',
         body: [
-          'The **Accounts** tab has a short list that suits most small charities. Leave the first three lines as they are. You can rename the others, but keep income names on Income lines and cost names on Expenses lines. Add a new one on the first empty line at the bottom, with the type Income or Expenses. Every line you enter uses a name from this list.',
+          'The **Accounts** tab has a short list that suits most small charities. Leave the first three lines as they are, unless this file is for a second bank account. You can rename the others, but keep income names on Income lines and cost names on Expenses lines. Add a new one on the first empty line at the bottom, with the type Income or Expenses. Every line you enter uses a name from this list.',
         ],
       },
       {
@@ -941,7 +941,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         body: [
           'In the **Money** tab, use one line for each payment: the date, what it was, the account, and the amount in or out. Add the donor or shop, and the program if the money is for just one. The **Check** column says what to fix.',
           'Missed one? Add it on the next empty line, because the order doesn’t matter. Don’t insert, delete, or cut and paste rows.',
-          'Starting partway through? Make your first line “Opening balance”, with what was in the bank that day as money in, and the account **Opening Balance Equity**. Two bank accounts? Keep a file for each, and use the account **Transfers between our accounts** in both when you move money.',
+          'Starting partway through? Make your first line “Opening balance”, with what was in the bank that day as money in, and the account **Opening Balance Equity**. Two bank accounts? Keep a file for each. In the second one, type that account’s own name, such as Savings, on the Start here tab and on the first line of the Accounts tab. When you move money between them, use the account **Transfers between our accounts** in both files.',
           'Save a photo of each receipt in your shared files. [Scanning guide](/guides/cloud-storage-scanning).',
         ],
       },
@@ -959,8 +959,8 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
           'Get [QuickBooks through TechSoup](/guides/quickbooks-online) for $80 a year, but don’t set up accounts or connect your bank there yet.',
           'First fix every line that needs it, so that Start here says 0. Download the **Accounts** tab on its own, and import it in QuickBooks under **Settings**, **Import data**, **Chart of accounts**.',
           'The **QuickBooks** tab has already turned your lines into journal entries, the two-sided lines that QuickBooks reads. Download that tab on its own as a CSV, which is a plain file of rows, and delete the empty rows.',
-          'In QuickBooks’ settings, turn off account numbers and the warning about duplicate journal numbers. Then import the file under **Settings**, **Import data**, **Journal entries**.',
-          'Connect your bank to QuickBooks only from the day after your last line. Otherwise everything is counted twice. ',
+          'In QuickBooks’ settings, turn off account numbers and the warning about duplicate journal numbers. Then import the file under **Settings**, **Import data**, **Journal entries**. Did you fill all 450 lines and start another file? Import the older one first, and leave the two “Opening balance” rows out of the newer one.',
+          'Connect your bank to QuickBooks only from the day after your last line. Otherwise everything is counted twice.',
         ],
         tip: 'QuickBooks connects to Claude, which can check the import with you. Or ask your bookkeeper to look before you throw anything away.',
       },
