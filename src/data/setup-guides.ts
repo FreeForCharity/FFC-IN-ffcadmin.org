@@ -1191,7 +1191,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
-        a: 'Not yet. Everyone — volunteers and founders alike — should use and fully max out their own personal AI account first. It’s free or cheap, already tied to your email, and very capable, and the charity saves money by waiting. Organizational AI only makes sense once individual accounts can’t keep up and the charity is much larger (see the organizational AI assistants guide). The exception is Claude’s nonprofit Team plan, if two or more people will change the website.',
+        a: 'For the one or two people who do the most, yes. We recommend Claude’s Team plan, which costs a 501(c)(3) $8 a person each month with at least two people. Everyone else can stay on the free one. See [Choose an AI assistant for your charity](/guides/ai-assistant-organization).',
       },
       {
         q: 'Why does the assistant have to match my email?',
