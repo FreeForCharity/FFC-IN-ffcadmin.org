@@ -1142,7 +1142,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Pick your website-editing assistant (Claude or free Google Antigravity)',
         body: [
           'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, usually on Claude Pro) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
-          'Trying to stay **100% free ($0)** and only edit from a computer? Use **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/site-owner/google-antigravity/). Major limitation: Antigravity is **desktop-only** and does not support managing your charity website from a mobile phone like Claude and ChatGPT do.',
+          'Trying to stay **100% free ($0)** and only edit from a computer? Use **Google Antigravity** on its free plan with your personal Google account (https://ffcadmin.org/guides/google-antigravity/). Major limitation: Antigravity is **desktop-only** and does not support managing your charity website from a mobile phone like Claude and ChatGPT do.',
           'See the **Dev Environment Setup** guide (https://ffcadmin.org/developer-environment-setup/) for all four options (Claude, Codex, Gemini/Antigravity, and Copilot).',
         ],
         tip: 'Stuck on any FFC step? Your assistant is the fastest first answer — paste the step and ask it to explain.',

@@ -89,7 +89,7 @@ export default function GoogleAntigravitySetupGuide() {
             don&apos;t need Node.js, pnpm, Playwright, or the full IDE steps below. Use our shorter,
             plain-English{' '}
             <Link
-              href="/site-owner/google-antigravity"
+              href="/guides/google-antigravity"
               className="text-emerald-950 underline font-semibold hover:text-emerald-700"
             >
               Google Antigravity for Charity Site Owners

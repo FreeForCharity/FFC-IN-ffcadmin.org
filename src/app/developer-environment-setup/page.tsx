@@ -50,7 +50,7 @@ const agents: Agent[] = [
     name: 'Google Gemini',
     vendor: 'Google',
     easiest: 'Google Antigravity App ($0 free plan, desktop only)',
-    easiestHref: '/site-owner/google-antigravity',
+    easiestHref: '/guides/google-antigravity',
     advanced: [ANTIGRAVITY],
     advancedNote: 'full Antigravity IDE + local builds',
     ifYouPay: 'Trying to stay 100% free (computer only) or have a Google AI plan? Use Antigravity.',
@@ -306,7 +306,7 @@ export default function DeveloperEnvironmentSetupPage() {
                 on your phone. It is the gentlest on-ramp to the FFC workflow. Trying to stay{' '}
                 <strong>100% free ($0)</strong> and only edit from a computer? See our{' '}
                 <Link
-                  href="/site-owner/google-antigravity"
+                  href="/guides/google-antigravity"
                   className="underline font-semibold text-emerald-950 hover:text-emerald-700"
                 >
                   free Google Antigravity guide

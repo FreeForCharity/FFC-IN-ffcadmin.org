@@ -685,7 +685,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
             id: 'm-ai-t1-4',
             text: 'Trying to stay 100% free ($0) on a computer? Google Antigravity’s free plan works for routine edits (start a fresh chat per edit so your weekly quota lasts) — just know it is desktop-only and cannot manage your site from your phone like Claude or ChatGPT.',
             link: {
-              url: '/site-owner/google-antigravity',
+              url: '/guides/google-antigravity',
               label: 'Google Antigravity free-plan guide',
             },
           },

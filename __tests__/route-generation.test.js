@@ -377,7 +377,7 @@ describe('Route Generation Tests', () => {
       if (fs.existsSync(pagePath)) {
         const content = fs.readFileSync(pagePath, 'utf-8')
         expect(content).toContain(
-          '<link rel="canonical" href="https://ffcadmin.org/site-owner/google-antigravity/"/>'
+          '<link rel="canonical" href="https://ffcadmin.org/guides/google-antigravity/"/>'
         )
       }
     })

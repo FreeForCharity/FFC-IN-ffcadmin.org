@@ -132,7 +132,7 @@ export default function CommonEditsCookbookPage() {
           ). When in doubt, add: &ldquo;follow the conventions in the repository&apos;s{' '}
           <code>AGENTS.md</code>, and use FreeForCharity/FFC-IN-ffcadmin.org as an example.&rdquo;
           Using{' '}
-          <Link href="/site-owner/google-antigravity" className="underline font-medium">
+          <Link href="/guides/google-antigravity" className="underline font-medium">
             Google Antigravity on the $0 free plan
           </Link>
           ? Start a fresh conversation for each edit and ask it to let GitHub Actions run the build
@@ -300,7 +300,7 @@ export default function CommonEditsCookbookPage() {
             </li>
             <li>
               <Link
-                href="/site-owner/google-antigravity"
+                href="/guides/google-antigravity"
                 className="text-teal-700 underline hover:text-teal-900"
               >
                 Google Antigravity setup (100% free plan)

@@ -135,7 +135,7 @@ export default function SiteOwnerPage() {
             friendly chat window — using Claude (desktop + phone) or, if you want to stay 100% free
             on a computer, the{' '}
             <Link
-              href="/site-owner/google-antigravity"
+              href="/guides/google-antigravity"
               className="text-emerald-900 underline font-medium"
             >
               Google Antigravity free plan
@@ -559,7 +559,7 @@ export default function SiteOwnerPage() {
                     Claude and ChatGPT do.
                   </p>
                   <Link
-                    href="/site-owner/google-antigravity"
+                    href="/guides/google-antigravity"
                     className="mt-2 inline-flex items-center font-semibold text-teal-800 underline hover:text-teal-950"
                   >
                     Open the free Google Antigravity setup guide →
@@ -945,7 +945,7 @@ export default function SiteOwnerPage() {
             </li>
             <li>
               <Link
-                href="/site-owner/google-antigravity"
+                href="/guides/google-antigravity"
                 className="text-teal-700 underline hover:text-teal-900"
               >
                 Google Antigravity setup (100% free plan)
