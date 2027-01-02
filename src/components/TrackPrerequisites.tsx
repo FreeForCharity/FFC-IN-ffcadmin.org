@@ -68,8 +68,14 @@ export default function TrackPrerequisites({
         ))}
       </div>
       <p className="mt-4 text-xs text-gray-500">
-        Use your <strong>personal</strong> AI assistant throughout — and max it out before the
-        charity ever pays for organizational AI.
+        Use your AI assistant throughout. For a whole charity, we recommend{' '}
+        <Link
+          href="/guides/ai-assistant-organization"
+          className="text-blue-700 underline hover:text-blue-900"
+        >
+          a paid one at the nonprofit price
+        </Link>
+        .
       </p>
     </section>
   )
