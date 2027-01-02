@@ -207,7 +207,7 @@ export const LEGACY_WP_ADMIN_PAGES: LegacyWpAdminPage[] = [
     summary:
       'The full toolset (productivity, design, communication, finance) FFC issues to supported charities and volunteers — also a core part of charity onboarding.',
     category: 'reference',
-    publicSourceUrl: 'https://freeforcharity.org/techstack/',
+    publicSourceUrl: 'https://freeforcharity.org/free-for-charitys-tools-for-success/',
   },
   {
     slug: 'wordpress-volunteer-core-competencies',
