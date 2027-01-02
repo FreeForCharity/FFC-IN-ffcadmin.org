@@ -242,6 +242,13 @@ export default function AdoptFfcFooterGuide() {
             The order is deliberate: build → validate on GitHub Pages → domain → email. No domain is
             registered or transferred for a site that hasn&apos;t passed validation.
           </div>
+          <p className="text-gray-700 mt-4">
+            <strong>Does the charity already have email at its domain?</strong> Find out where it
+            comes from before the domain moves. Copy the mail settings of Google or Microsoft
+            exactly. Email that came with the old website plan stops when that plan ends, so move it
+            first. The charity keeps paying for its old website, domain and email until you have
+            checked that the new site and the email both work.
+          </p>
         </section>
 
         {/* Footer nav */}

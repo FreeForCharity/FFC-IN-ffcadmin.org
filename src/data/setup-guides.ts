@@ -2725,6 +2725,15 @@ export const SETUP_GUIDES: SetupGuide[] = [
           'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
+        title: 'Turn on tax receipts',
+        body: [
+          'Zeffy emails each donor a tax receipt as soon as the gift comes in, but only once you set it up. Open **Settings**, then **Organization information**. Choose your type of nonprofit and enter your **EIN**.',
+          'Then edit **each form**, find its **Tax Receipts** section and tick **Auto generate & send tax receipts**. Do this again for every new form.',
+          'A donor needs a written receipt to deduct a single gift of $250 or more. Zelle, Cash App and Venmo don’t send one. Add those gifts yourself, and checks and cash too. Open **Payments**, press **Add payment**, choose **Add manually**, and tick the tax receipt and email boxes.',
+        ],
+        tip: 'Wait for your IRS approval before you turn receipts on. Until then, thank your donors, but don’t call the gift tax-deductible.',
+      },
+      {
         title: 'Save your donor list every month',
         body: [
           'Open **Contacts**, select all and press **Export**. Then do the same in **Payments**. Keep both files in the charity’s OneDrive or Google Drive, never on one person’s computer.',
