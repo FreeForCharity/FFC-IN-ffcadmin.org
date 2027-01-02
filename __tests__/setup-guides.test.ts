@@ -1,4 +1,8 @@
+import fs from 'fs'
+import path from 'path'
+import { GUIDE_STACK, STACK_SECTIONS } from '../src/data/guide-tech-stack'
 import { SETUP_GUIDES, getSetupGuide } from '../src/data/setup-guides'
+import { TECH_STACK_GUIDES } from '../src/data/tech-stack-guides'
 
 describe('Account & tool setup guides', () => {
   it('has unique slugs', () => {
@@ -77,5 +81,48 @@ describe('Account & tool setup guides', () => {
   it('the MFA guide documents new-phone precautions', () => {
     const mfa = getSetupGuide('multi-factor-authentication')
     expect(mfa?.newPhone?.length ?? 0).toBeGreaterThan(0)
+  })
+})
+
+describe('The guides form one connected set with the tech stack', () => {
+  const OWN_PAGES = ['meta-muse']
+
+  it('every guide in the map exists, and every section id is real', () => {
+    for (const [slug, sections] of Object.entries(GUIDE_STACK)) {
+      expect(OWN_PAGES.includes(slug) || Boolean(getSetupGuide(slug))).toBe(true)
+      for (const id of Object.keys(sections)) expect(STACK_SECTIONS).toHaveProperty(id)
+    }
+  })
+
+  it('every guide for a pick is in the map, links out, and is linked from another guide', () => {
+    for (const g of TECH_STACK_GUIDES) {
+      expect(GUIDE_STACK[g.slug]).toBeDefined()
+      expect(g.related.length).toBeGreaterThan(1)
+      const from = SETUP_GUIDES.filter((o) => o.slug !== g.slug && o.related.includes(g.slug))
+      expect({ slug: g.slug, linkedFrom: from.length > 0 }).toEqual({
+        slug: g.slug,
+        linkedFrom: true,
+      })
+    }
+  })
+
+  it('every guide for a pick says what it costs, what to have ready and when it was read', () => {
+    for (const g of TECH_STACK_GUIDES) {
+      expect(g.intro.join(' ')).toContain('**What it costs:**')
+      expect(g.haveReady?.length ?? 0).toBeGreaterThan(0)
+      expect(g.checked?.on).toBeTruthy()
+    }
+  })
+
+  it('links inside a guide lead to guides that exist', () => {
+    for (const g of SETUP_GUIDES) {
+      const text = JSON.stringify(g)
+      for (const [, slug] of text.matchAll(/\]\(\/guides\/([a-z0-9-]+)\)/g)) {
+        expect(OWN_PAGES.includes(slug) || Boolean(getSetupGuide(slug))).toBe(true)
+      }
+      if (g.download) {
+        expect(fs.existsSync(path.join(process.cwd(), 'public', g.download.href))).toBe(true)
+      }
+    }
   })
 })

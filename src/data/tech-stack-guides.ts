@@ -1,0 +1,1132 @@
+import type { SetupGuide } from './setup-guides'
+import { FIRST_TIME, PUBLISH } from './website-tool-guides'
+
+/**
+ * Guides for the picks on freeforcharity.org/techstack that had none. They are
+ * spread into SETUP_GUIDES, so each one gets its /guides/<slug>/ page, its card
+ * and its search entry.
+ *
+ * Each price, limit and step was read on the company’s own website on January 2,
+ * 2027, and `checked` says so on the page. When you check one again, change the
+ * text and the date together. Lead with our pick: another tool needs a talk with
+ * us first, so don’t add steps for one here.
+ */
+const READ_ON = 'January 2, 2027'
+
+export const TECH_STACK_GUIDES: SetupGuide[] = [
+  {
+    slug: 'microsoft-for-nonprofits',
+    track: 'organizational',
+    title: 'Join Microsoft for Nonprofits',
+    shortTitle: 'Microsoft for Nonprofits',
+    category: 'Tools',
+    icon: '🪟',
+    gradient: 'from-sky-600 to-blue-800',
+    description:
+      'One free application opens Microsoft’s offers for charities: email and files, forms, bookings, meetings and $2,000 a year in cloud credits.',
+    keywords:
+      'Microsoft for Nonprofits application, free Microsoft 365 nonprofit, Azure nonprofit credits, Goodstack verification, Free For Charity Microsoft',
+    audience: 'Charities the IRS has recognized as a 501(c)(3)',
+    estMinutes: 30,
+    intro: [
+      'Microsoft and Google are equal picks for email, files, forms and meetings. Choose one for the whole charity. This is the Microsoft side, and [Google for Nonprofits](/guides/google-for-nonprofits) is the other.',
+      '**What it costs:** joining is free, and so is **Microsoft 365 Business Basic** for up to 300 people. It brings email at your own domain, Teams, Word and Excel on the web, 1 TB of files for each person, Forms, Bookings and Planner. You can also claim **$2,000 a year in Azure credits**.',
+      '**What costs extra:** Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor.',
+    ],
+    principle: {
+      title: 'Someone at your charity has to apply',
+      body: 'Microsoft lets only an employee or a key volunteer of the charity register, so we can’t send it in for you. We can sit with you while you do it.',
+    },
+    haveReady: [
+      'Your legal name, address and **EIN**, exactly as the IRS has them.',
+      'Your live website, at your own domain.',
+      'An ordinary phone number. Microsoft doesn’t accept internet or call-forwarding numbers, such as Google Voice.',
+      'The name and email of the person who applies.',
+    ],
+    steps: [
+      {
+        title: 'Apply on the Nonprofit Hub',
+        body: [
+          'Go to **nonprofit.microsoft.com** and choose **Apply**. Enter your details, then the 6-digit code it emails you.',
+          'If you already use Microsoft 365, choose **Sign in to your Nonprofit Hub** instead. Never make a second account for the same charity.',
+        ],
+        tip: 'The form also creates your charity’s Microsoft administrator sign-in. Save it in your password manager right away.',
+      },
+      {
+        title: 'Watch your email while they check',
+        body: [
+          'Microsoft’s partner **Goodstack** checks your status. Allow 3 to 7 business days, and longer if it asks for papers.',
+        ],
+      },
+      {
+        title: 'Claim each offer',
+        body: [
+          'Approval turns nothing on. In the Nonprofit Hub, claim **Microsoft 365 Business Basic**. The button says **Buy Now**, even though it is free. Ignore any “staff pricing trial” you see.',
+          'Then follow [Set up your charity’s Microsoft 365](/guides/microsoft-365-organization). Send us the domain records it shows you, and we’ll add them.',
+          'Leave the Azure credits alone until you need them. [Nonprofit cloud credits](/guides/cloud-credits) explains why.',
+        ],
+      },
+      {
+        title: 'Put the yearly check on your calendar',
+        body: [
+          'A Microsoft forum moderator says the free licenses don’t renew by themselves. Once a year, open the Nonprofit Hub, choose **Account**, then **Eligibility**, and confirm your charity again.',
+          'Remove licenses nobody uses. Microsoft wants at least 85% of the free ones in use.',
+        ],
+      },
+    ],
+    phaseNote:
+      'Needs IRS 501(c)(3) recognition. Schools, fraternal groups, political groups and trade associations can’t join.',
+    faqs: [
+      {
+        q: 'Who can have a free mailbox?',
+        a: 'Paid staff and unpaid leaders, such as your board. Other volunteers can join as guests without a mailbox, or need a paid plan. If many volunteers need mailboxes, choose Google, where they are free.',
+      },
+      {
+        q: 'Do we go through TechSoup for this?',
+        a: 'No. Microsoft stopped using TechSoup for this check. You still need TechSoup for QuickBooks.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Microsoft’s own website',
+      note: 'We use Microsoft’s nonprofit offers ourselves.',
+    },
+    related: ['microsoft-365-organization', 'goodstack', 'google-for-nonprofits', 'cloud-credits'],
+  },
+  {
+    slug: 'google-meet',
+    track: 'organizational',
+    title: 'Meet online with Google Meet',
+    shortTitle: 'Google Meet',
+    category: 'Email & Workspace',
+    icon: '🎥',
+    gradient: 'from-green-600 to-teal-700',
+    description:
+      'Hold board meetings and calls with the meeting tool that comes with Google’s free nonprofit plan. Guests need no account.',
+    keywords:
+      'Google Meet nonprofit, free video meetings charity, board meeting online, Google Workspace for Nonprofits Meet, Free For Charity meetings',
+    audience: 'Charities whose email is with Google',
+    estMinutes: 10,
+    intro: [
+      'Use the meeting tool that comes with your email: Google Meet with Google, or [Microsoft Teams](/guides/microsoft-teams-organization) with Microsoft. They are equal picks.',
+      '**What it costs:** nothing extra. It is part of **Google Workspace for Nonprofits**, for up to 150 people in a meeting. If the IRS hasn’t approved you yet, a free Google account works too, but a meeting of three or more stops at 60 minutes.',
+    ],
+    principle: {
+      title: 'Take notes, because it won’t record',
+      body: 'The free nonprofit plan has no recording and no transcript. Ask one person to write the minutes, and save them in your charity’s Google Drive.',
+    },
+    haveReady: [
+      'Your charity’s Google account.',
+      'The email addresses of the people you want to invite.',
+    ],
+    steps: [
+      {
+        title: 'Put the meeting on the calendar',
+        body: [
+          'Open Google Calendar with your charity account, choose **Create**, then **Event**. Add the date and your guests.',
+          'Choose **Add Google Meet video conferencing**, then **Save** and **Send**. Everyone gets the link by email.',
+        ],
+      },
+      {
+        title: 'Or start one now',
+        body: [
+          'Go to **meet.google.com**, choose **New Meeting**, then **Start an instant meeting**. Copy the link and send it.',
+        ],
+      },
+      {
+        title: 'Let your guests in',
+        body: [
+          'People with no Google account open the link, type their name and press **Ask to join**. You let each one in, so watch for them in the first few minutes.',
+        ],
+        tip: 'Before your first board meeting, try it with one person on a phone.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can someone join by ordinary phone?',
+        a: 'Google says meetings made with a Workspace account can have a US phone number and PIN. Your administrator may have to turn it on. A free Google account can’t offer it.',
+      },
+      {
+        q: 'We need to record. What then?',
+        a: 'Recording comes with Google’s Business Standard plan, $3.50 a month paid yearly for a nonprofit. You can move one person to it and leave everyone else on the free plan.',
+      },
+    ],
+    checked: { on: READ_ON, where: 'Google’s own help pages', tried: false },
+    related: [
+      'google-workspace-organization',
+      'microsoft-teams-organization',
+      'google-calendar',
+      'appointments',
+    ],
+  },
+  {
+    slug: 'tawk-to',
+    track: 'organizational',
+    title: 'Add live chat to your website with Tawk.to',
+    shortTitle: 'Website chat',
+    category: 'Website Tools',
+    icon: '💬',
+    gradient: 'from-emerald-600 to-green-800',
+    description:
+      'Let visitors chat with a person at your charity, from your website to your phone. Free, and only worth it if someone will answer.',
+    keywords:
+      'Tawk.to nonprofit, free live chat charity website, website chat widget, chat hours, Free For Charity chat',
+    audience: 'Charities with someone who can answer',
+    estMinutes: 30,
+    intro: [
+      'Visitors type a question on your website, and you answer from your computer or phone. Add it **only if someone will answer**. If not, an [email form](/guides/email-form) and a phone number serve people better.',
+      '**What it costs:** nothing, for any number of people and chats, and no card. It shows a small “Powered by tawk.to” line. The free plan also includes about 33 AI replies a month.',
+    ],
+    principle: {
+      title: 'Never look open when nobody is there',
+      body: 'A new chat box shows you as online all day and all night, even with nobody signed in. Two settings in step 2 fix that, so don’t skip them.',
+    },
+    haveReady: [
+      'One or two people who will answer, and the hours they can do it.',
+      'An email address at your charity for messages left after hours.',
+    ],
+    steps: [
+      {
+        title: 'Open the account',
+        body: [
+          'Go to **tawk.to**, choose **Get started**, and sign up with your charity’s email address. Confirm it from the email they send. Add your charity’s name and website address when it asks for a property.',
+        ],
+      },
+      {
+        title: 'Set your hours and turn off “always online”',
+        body: [
+          'Open **Administration**, then **Chat Widget**. Under **Scheduler**, choose **Edit Schedule**, turn on **Enabled**, pick your time zone and hours, and save.',
+          'Under **Widget Behavior**, turn on **Widget offline when all Agent(s) offline**.',
+          'People can then leave a message when you’re closed. Under **Administration**, **Settings**, **Mail Notifications**, turn on **Offline Form** and **Missed Chat**, and choose who gets them.',
+        ],
+      },
+      {
+        title: 'Invite the people who will answer',
+        body: [
+          'Under **Administration**, choose **Property Members**, then **Invite Member**. Change the role to **Agent**, because it starts as Admin.',
+          'Ask each person to install the free phone app. They show as online until they sign out or go invisible.',
+        ],
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: [
+          'Copy your code from **Administration**, **Chat Widget**, **Widget Code**, and paste it into this.',
+          FIRST_TIME,
+          PUBLISH,
+        ],
+        prompt:
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Tawk.to chat to every page. If the website already has a place for a Tawk.to ID, use that. Load it only after a visitor accepts cookies, and name Tawk.to in our privacy and cookie policies. Here is the code: WIDGET CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+      },
+      {
+        title: 'Test it both ways',
+        body: [
+          'Open your website in a private window and chat with yourself. Then sign everyone out and look again. It should take a message, not offer a chat.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can we use it for health or other private details?',
+        a: 'No. We found nothing from Tawk.to about the US health privacy law (HIPAA). If someone starts to share private details, move to a phone call.',
+      },
+      {
+        q: 'What if someone is in danger?',
+        a: 'Put the number to call, such as 911, 988 or your own line, on the page itself. Don’t rely on a chat for that.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Tawk.to’s own help pages',
+      note: 'We use Tawk.to on our own website.',
+    },
+    related: ['email-form', 'google-forms', 'microsoft-forms', 'claude'],
+  },
+  {
+    slug: 'sign-documents',
+    track: 'organizational',
+    title: 'Get documents signed online',
+    shortTitle: 'Signing documents',
+    category: 'Tools',
+    icon: '✍️',
+    gradient: 'from-indigo-600 to-violet-800',
+    description:
+      'Send agreements, waivers and board papers for signature with BoldSign’s free nonprofit plan, or with Google’s own signing if you pay for it.',
+    keywords:
+      'BoldSign nonprofit, free e-signature charity, Google Workspace eSignature nonprofit, sign documents online, Free For Charity signing',
+    audience: 'Charities that need other people’s signatures',
+    estMinutes: 25,
+    intro: [
+      'People sign on a phone or computer, with no account, and everyone gets a copy.',
+      '**What it costs:** **BoldSign** is free at a verified nonprofit for one person sending up to 50 documents a month. You need a card to turn that plan on, and it is charged only if you add a second sender, at $60 a year.',
+      '**Already with Google?** Its free nonprofit plan doesn’t include signing. Business Standard does, at $3.50 a month paid yearly, and you can move just one person to it. Then signing stays inside Google Drive.',
+    ],
+    principle: {
+      title: 'Some papers still need ink',
+      body: 'Courts, banks and some state offices want a pen signature or a notary. Ask whoever will receive the paper before you send it out.',
+    },
+    haveReady: [
+      'Your IRS letter, or other proof that you are a registered nonprofit.',
+      'An email address at your own domain. With a Gmail address, BoldSign starts you at 5 documents a month.',
+      'The document as a PDF, and each signer’s email address.',
+    ],
+    steps: [
+      {
+        title: 'With BoldSign: open the free account',
+        body: [
+          'Sign up at **boldsign.com**. The ordinary free plan allows 25 documents a month and needs no card, so you can start today.',
+          'Then find its page for nonprofits, choose **Apply now** and attach your proof. When it approves you, follow the email to move to the free nonprofit plan.',
+        ],
+      },
+      {
+        title: 'With BoldSign: send a document',
+        body: [
+          'Choose **Create New**, then **Create New Document**, and add the file. Enter each signer’s name and email, and press **Next**.',
+          'Drag a signature box and a date box to each place, choose whose it is, and press **Send**.',
+        ],
+        tip: 'Using the same paper again, such as a volunteer agreement? Save it once as a template.',
+      },
+      {
+        title: 'Or with Google Business Standard',
+        body: [
+          'Open the document in Google Docs and choose **Tools**, then **eSignature**. Add the signers and their boxes, and press **Request signature**. You can add up to 10 signers.',
+          'Your administrator can move one person to Business Standard under **Billing** in the Admin console. Choose **Some users**, never everyone, because moving everyone ends your free plan.',
+        ],
+      },
+      {
+        title: 'Save every signed copy yourself',
+        body: [
+          'In BoldSign, open **My Documents** and download the signed document and its audit trail, which shows who signed and when. Save both in your charity’s [shared files](/guides/cloud-storage-organization). The free plan doesn’t do this for you.',
+        ],
+      },
+    ],
+    phaseNote:
+      'Still waiting for the IRS? Use BoldSign’s ordinary free plan. Apply for the nonprofit one when your letter comes.',
+    faqs: [
+      {
+        q: 'Our email is with Microsoft. Does it have signing?',
+        a: 'Microsoft charges $2 for each request and needs a paid Azure account behind it, so use BoldSign.',
+      },
+      {
+        q: 'Can we collect health forms this way?',
+        a: 'Not on the free plan. BoldSign covers the US health privacy law (HIPAA) only on larger paid plans.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'BoldSign’s, Google’s and Microsoft’s own websites',
+      tried: false,
+    },
+    related: [
+      'cloud-storage-organization',
+      'google-workspace-organization',
+      'monday-com',
+      'sterling-volunteers',
+    ],
+  },
+  {
+    slug: 'monday-com',
+    track: 'organizational',
+    title: 'Take applications with documents in monday.com',
+    shortTitle: 'Applications (monday.com)',
+    category: 'Website Tools',
+    icon: '📥',
+    gradient: 'from-rose-600 to-purple-700',
+    description:
+      'Collect applications for help with files attached, and follow each one to an answer. The first 10 people are free at an approved charity.',
+    keywords:
+      'monday.com for nonprofits, application form with documents, charity intake form, WorkForms, grant application tracking, Free For Charity intake',
+    audience: 'Charities that review applications and documents',
+    estMinutes: 45,
+    intro: [
+      'People fill in a form on your website and attach their papers, with no account. Each application becomes one line on a list that your team can assign, discuss and close.',
+      '**What it costs:** the first **10 people are free** on the Pro plan at an approved 501(c)(3). More people cost 70% less than the usual price. You agree to a year at a time and confirm your nonprofit status every year. If you forget, it can charge the full price.',
+    ],
+    principle: {
+      title: 'Keep applications private',
+      body: 'Everyone on your team can read an ordinary board. Make the board for applications **Private**, and add only the people who decide. Ask for no more than you need.',
+    },
+    haveReady: [
+      'Your legal name, **EIN** and IRS letter.',
+      'Your website address and an email address at your own domain.',
+      'The questions you ask, the papers you need, and who decides.',
+    ],
+    steps: [
+      {
+        title: 'Open the account and ask for the nonprofit plan',
+        body: [
+          'Create an account at **monday.com/nonprofits**. Then complete the nonprofit check at **Goodstack**, which the page sends you to. It asks for your website and your monday.com address.',
+          'After Goodstack says yes, monday.com says it moves your account within 2 to 3 days. Look under **Administration**, **Billing** to see that it happened.',
+        ],
+      },
+      {
+        title: 'Make a private board',
+        body: [
+          'Choose **Add**, then **New board**, and make it **Private**. Add a column for status, such as New, Checking, Approved and Declined, and one for the person in charge.',
+        ],
+        tip: 'monday.com connects to Claude. You can ask Claude to set up the board and the form with you.',
+      },
+      {
+        title: 'Make the form',
+        body: [
+          'On the board press **+**, then **Form**. Add your questions, and an **Upload file** question for the papers. Say at the top who can apply and when you’ll answer.',
+          'Never ask for Social Security numbers, bank numbers or health details.',
+        ],
+      },
+      {
+        title: 'Ask your AI assistant to add it',
+        body: ['Press **Share form**, copy the link, and paste it into this.', FIRST_TIME, PUBLISH],
+        prompt:
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add an “Apply for help” page. List who qualifies and what to have ready: OUR LIST. Under it, add a button that opens our application form: FORM LINK. Show our phone number for people who can’t use the form. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+      },
+      {
+        title: 'Send one in yourself',
+        body: [
+          'Use a private window and your phone, attach a photo, and check that it reaches the board. Then put the yearly status check on your calendar.',
+        ],
+      },
+    ],
+    phaseNote:
+      'Needs IRS 501(c)(3) recognition. Schools, hospitals, political groups, fraternal groups and trade associations are turned away.',
+    faqs: [
+      {
+        q: 'We are a church. Can we use it?',
+        a: 'Ask monday.com first. One of its pages leaves out all religious organizations, and another doesn’t mention them.',
+      },
+      {
+        q: 'Can we keep medical records in it?',
+        a: 'No. Its health privacy (HIPAA) agreement comes only with its largest paid plan.',
+      },
+      {
+        q: 'We need only a short form with no papers.',
+        a: 'Then use the form that comes with your email, [Google Forms](/guides/google-forms) or [Microsoft Forms](/guides/microsoft-forms). You have nothing to apply for.',
+      },
+    ],
+    checked: { on: READ_ON, where: 'monday.com’s own help pages', tried: false },
+    related: ['google-forms', 'microsoft-forms', 'appointments', 'goodstack'],
+  },
+  {
+    slug: 'sterling-volunteers',
+    track: 'organizational',
+    title: 'Run background checks with Sterling Volunteers',
+    shortTitle: 'Background checks',
+    category: 'Tools',
+    icon: '🛡️',
+    gradient: 'from-slate-700 to-indigo-900',
+    description:
+      'Check the people who work with children, older adults, money or homes. What it costs, how to ask permission, and what to do with the answer.',
+    keywords:
+      'volunteer background checks, Sterling Volunteers cost, FCRA volunteers, screening volunteers children, Free For Charity background check',
+    audience: 'Charities whose volunteers work with people at risk',
+    estMinutes: 30,
+    intro: [
+      'Sterling Volunteers is made for charities. Volunteers can pay for some or all of their own check, and share it with other charities for 12 months.',
+      '**What it costs:** $19 a check, or $39 for the fuller one, plus whatever courts and states charge. There is also a one-time setup fee. It isn’t on their website, so get it in writing first.',
+    ],
+    principle: {
+      title: 'Ask first, in writing',
+      body: 'US law on background reports has steps to follow before you order a check and before you turn someone down. The Federal Trade Commission’s staff say it may cover volunteers too, so follow them for everyone.',
+    },
+    haveReady: [
+      'A list of the roles that need a check, and why.',
+      'Your state’s own rules. Some volunteers need a fingerprint check from the state, and a company’s search doesn’t replace it.',
+      'Your decision on who pays: the charity, the volunteer, or both.',
+      'One or two people who may see the results.',
+    ],
+    steps: [
+      {
+        title: 'Ask for a quote',
+        body: [
+          'On **sterlingvolunteers.com**, open the pricing page and press **Get Started**. A person sets up your account, so allow a few days.',
+          'Ask for the setup fee, the court fees in your state, and which county courts each package searches.',
+        ],
+      },
+      {
+        title: 'Tell each person and get their permission',
+        body: [
+          'Give them a written notice that says only that you’ll run a check. Then get their written permission. Sterling’s online steps can carry both, so ask to see them.',
+          'Check everyone in the same role the same way.',
+        ],
+      },
+      {
+        title: 'Invite them',
+        body: [
+          'Send the invitation from Sterling by email. Each person fills in their own details there, so nobody at your charity handles their Social Security number. Sterling says most results come in 24 to 72 hours.',
+        ],
+      },
+      {
+        title: 'Decide fairly',
+        body: [
+          'If something in a report may make you say no, first give the person a copy and the summary of their rights, and time to answer. If you still say no, tell them in writing, with the name of the company that made the report.',
+        ],
+      },
+      {
+        title: 'Keep the reports locked away',
+        body: [
+          'Let only one or two people open them, and never email them around. Ask Sterling how long to keep them, then destroy them securely.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is a check enough to keep children safe?',
+        a: 'No. Many people who cause harm have no record. Have two adults present, call references, and make it easy to report a worry.',
+      },
+      {
+        q: 'Is this legal advice?',
+        a: 'No. For a hard case, ask a lawyer. [TrustLaw](/guides/trustlaw) matches charities with free ones.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Sterling Volunteers’ and the Federal Trade Commission’s own websites',
+      tried: false,
+    },
+    related: ['volunteer-shifts', 'idealist-organization', 'trustlaw', 'sign-documents'],
+  },
+  {
+    slug: 'candid-premium',
+    track: 'organizational',
+    title: 'Find grants with Candid',
+    shortTitle: 'Find grants',
+    category: 'Tools',
+    icon: '🔍',
+    gradient: 'from-teal-700 to-blue-900',
+    description:
+      'Find the foundations that already give to charities like yours. How to get a year free, use it free in person, and search well.',
+    keywords:
+      'Candid Premium free year, Go for Gold, find foundation grants, grant search nonprofit, Foundation Directory, Free For Charity grants',
+    audience: 'Small 501(c)(3) charities looking for foundation money',
+    estMinutes: 40,
+    intro: [
+      'Candid Premium shows who funds charities like yours, what they gave and to whom. It is the new home of GuideStar and the Foundation Directory.',
+      '**What it costs:** $1,199 a year, or $219 a month. Before you pay, look for the free year. Candid gives one to charities under $1 million that earn the current year’s **Gold seal**, which we ask of every 501(c)(3) anyway.',
+    ],
+    principle: {
+      title: 'Start from charities like yours',
+      body: 'A foundation that has funded three charities like yours is a far better bet than a famous one that never has. Look for your peers first, then for who paid them.',
+    },
+    haveReady: [
+      'Your Candid profile with a [Gold seal](/guides/candid-organization).',
+      'The names of three to five charities that do what you do.',
+      'A one-page description of the program you want paid for, and what it costs.',
+    ],
+    steps: [
+      {
+        title: 'Look for your free year',
+        body: [
+          'Sign in at **candid.org** and check whether you already have Premium. A charity that earned Gold in 2026 may have it already.',
+          'If not, read Candid’s **Go for Gold** page for this year’s dates. They weren’t posted when we looked.',
+        ],
+        tip: 'If you do pay, know that it renews by itself and can’t be refunded.',
+      },
+      {
+        title: 'Or use it free in person',
+        body: [
+          'Candid lists more than 2,000 libraries and centers where anyone can search for free. You have to be there, on their network. Look for “Candid near you” on its website.',
+        ],
+      },
+      {
+        title: 'Find who funds your peers',
+        body: [
+          'On your dashboard, open **Funders of your peers** and add the charities you listed. Sort by how many of them each funder supports. Save the good ones with the bookmark.',
+          'Open each funder and check three things: where it gives, how much it usually gives, and whether it takes requests.',
+        ],
+      },
+      {
+        title: 'Have your AI assistant write the first draft',
+        body: [
+          'Check every fact and number yourself before you send it. Candid also connects to Claude, free of charge, so you can search by asking.',
+        ],
+        prompt:
+          'Help me write a first draft of a grant request. Here are the funder’s questions: QUESTIONS. Here is our program, who it serves and what it costs: OUR PROGRAM. Use only these facts. Ask me for anything that is missing, and mark every sentence I need to check.',
+      },
+      {
+        title: 'Keep a list of dates',
+        body: [
+          'Put each deadline and report date on your charity’s [task list](/guides/task-list) or calendar, with one person’s name beside it.',
+        ],
+      },
+    ],
+    phaseNote:
+      'Most foundations give only to charities the IRS has recognized as a 501(c)(3). We can’t support a charity that is primarily funded by federal grants.',
+    faqs: [
+      {
+        q: 'Should we pay a grant writer a share of the grant?',
+        a: 'No. The Grant Professionals Association’s code of ethics doesn’t allow it. Pay a set fee or a salary.',
+      },
+      {
+        q: 'We have almost no income. Can we still reach Gold?',
+        a: 'Yes. Candid accepts the short IRS form, 990-N, for the money part, and a new charity with nothing in or out yet can report 0.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Candid’s own help pages',
+      note: 'Its Go for Gold page wouldn’t open for us, so check the dates there.',
+      tried: false,
+    },
+    related: ['candid-organization', 'claude', 'task-list', 'bookkeeping-spreadsheet'],
+  },
+  {
+    slug: 'northwest-registered-agent',
+    track: 'organizational',
+    title: 'Set up your legal address with Northwest',
+    shortTitle: 'Northwest Registered Agent',
+    category: 'Legal & Money',
+    icon: '🏛️',
+    gradient: 'from-blue-800 to-slate-900',
+    description:
+      'Form your nonprofit, keep a board member’s home off the public record, and get state mail on time. What the address is for, and what it isn’t.',
+    keywords:
+      'Northwest Registered Agent nonprofit, charity legal address, form a nonprofit, registered agent cost, annual report, Free For Charity legal',
+    audience: 'New charities, and charities using someone’s home address',
+    estMinutes: 30,
+    intro: [
+      'Every state wants a registered agent: a name and street address where legal papers can be handed over on a workday. Northwest does that for you. It is what we use ourselves.',
+      '**What it costs:** $125 a year for each state. If Northwest forms your nonprofit, that costs $39 plus your state’s fee, and the first year as your agent is included. Filing your yearly state report is another $100 plus the state’s fee.',
+    ],
+    principle: {
+      title: 'Your legal address, for legal papers only',
+      body: 'Use the Northwest address as your charity’s legal address on state filings, and for nothing else. Don’t ask donors to mail checks there, because having paper sent on to you costs extra. Don’t have packages sent there either, because Northwest generally refuses them.',
+    },
+    haveReady: [
+      'The name you want, and a second choice.',
+      'One or two sentences on your charity’s purpose.',
+      'The names of your first board members.',
+      'A card for the yearly fees, and an email address more than one person reads.',
+    ],
+    steps: [
+      {
+        title: 'Choose how to start',
+        body: [
+          'We can set you up under our own Northwest account, and you pay the yearly fee. Ask us in a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org.',
+          'To do it yourself, go to **northwestregisteredagent.com** and open its nonprofit page for your state.',
+        ],
+      },
+      {
+        title: 'New charity: form the nonprofit',
+        body: [
+          'Northwest files your articles of incorporation with the state. Ask that they include the wording the IRS wants for a 501(c)(3), or you’ll have to change them later.',
+          'Skip the $50 tax number add-on. The IRS gives you an EIN free, in minutes, on irs.gov.',
+        ],
+      },
+      {
+        title: 'Already formed: change your agent',
+        body: [
+          'Sign up for the registered agent service. Northwest says it files the change with your state at no extra charge. Then tell your old agent, so they stop billing you.',
+        ],
+      },
+      {
+        title: 'Decide who files the yearly report',
+        body: [
+          'Signing up also signs you up for the yearly report. Northwest charges your card about 90 days before it is due. To file it yourself, cancel that part in your account and put the date on your calendar.',
+          'Some states charge nonprofits nothing for the report, so you’d pay only for Northwest’s work.',
+        ],
+      },
+      {
+        title: 'Watch for its emails',
+        body: [
+          'Northwest scans state and legal mail the day it arrives. Open those emails at once, because legal papers have deadlines. It scans only a few ordinary letters a year, and then charges for more.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Where should donors send checks?',
+        a: 'To an address your own people can open, such as a box at the post office. Better still, ask them to give online, where Zeffy takes no fee and can email the receipt.',
+      },
+      {
+        q: 'What address goes on our website?',
+        a: 'Your city and state are enough. Never show a volunteer’s home.',
+      },
+      {
+        q: 'Will it file our IRS application?',
+        a: 'Its website doesn’t offer that. You file Form 1023 or 1023-EZ yourself, and we can explain the steps. Registering with your state to ask for donations is a separate step too.',
+      },
+    ],
+    longerGuide: {
+      label: 'Your state’s filings, and the IRS yearly postcard',
+      href: 'https://freeforcharity.org/irs-990n-filing-guide/',
+    },
+    checked: {
+      on: READ_ON,
+      where: 'Northwest’s own website',
+      note: 'We use Northwest for our own filings.',
+    },
+    related: ['bank-account', 'trustlaw', 'cloud-storage-organization', 'zeffy-organization'],
+  },
+  {
+    slug: 'bank-account',
+    track: 'organizational',
+    title: 'Open your charity’s bank account',
+    shortTitle: 'Bank account',
+    category: 'Legal & Money',
+    icon: '🏦',
+    gradient: 'from-red-700 to-amber-700',
+    description:
+      'Open an account in the charity’s name at Wells Fargo in one visit. What to bring, who has to come, and how to avoid the monthly fee.',
+    keywords:
+      'nonprofit bank account, Wells Fargo nonprofit checking, open charity bank account documents, Initiate Business Checking, Free For Charity bank',
+    audience: 'New charities with an EIN',
+    estMinutes: 30,
+    intro: [
+      'Open it before your first gift arrives. Zeffy pays your donations into it, and it keeps the charity’s money apart from yours.',
+      '**What it costs:** Wells Fargo’s **Initiate Business Checking** opens with $25. It is $15 a month, or nothing in a month when it never drops below $2,000.',
+    ],
+    principle: {
+      title: 'The charity’s name, never a person’s',
+      body: 'The account, the debit card and every payment app belong to the charity. Have at least two leaders who can see the account, so one person never handles the money alone.',
+    },
+    haveReady: [
+      'Your articles of incorporation, stamped by the state.',
+      'Your **EIN** letter from the IRS.',
+      'Proof that you are a nonprofit, such as your IRS or state letter.',
+      'For each person on the account: a driver’s license or passport, a second ID such as a bank card, and their Social Security number, which they tell only the banker.',
+      'Board minutes that name who may use the account. The bank may not ask for them, but keep them.',
+    ],
+    steps: [
+      {
+        title: 'Book a visit',
+        body: [
+          'Use **Make an appointment** on wellsfargo.com, and write “nonprofit account” in the comments. Wells Fargo prefers that everyone on the account comes together. Anyone who can’t come has to send back notarized forms before the account opens.',
+        ],
+      },
+      {
+        title: 'Ask about the fee before you sign',
+        body: [
+          'Ask whether you can keep $2,000 in it, and what happens after 100 payments in a month. If the fee would hurt, ask a local bank or credit union whether it has a free account for nonprofits.',
+        ],
+      },
+      {
+        title: 'Turn on safe access',
+        body: [
+          'Give each person their own sign-in, with [sign-in codes](/guides/multi-factor-authentication) turned on. Turn on alerts for every payment.',
+        ],
+        tip: 'Never share one online banking password, and never send it by text.',
+      },
+      {
+        title: 'Connect what needs it',
+        body: [
+          'Add the account to [Zeffy](/guides/zeffy-organization) so donations can be paid out. Then start your books in a [spreadsheet](/guides/bookkeeping-spreadsheet) or [QuickBooks](/guides/quickbooks-online), from the first deposit.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do we need our 501(c)(3) letter first?',
+        a: 'Wells Fargo asks for proof that you are a nonprofit, and doesn’t say that it must be the IRS letter. Ask when you book.',
+      },
+      {
+        q: 'Can we use a personal account until then?',
+        a: 'No. Mixed money is hard to untangle, and it can put your charity’s status and your own money at risk.',
+      },
+    ],
+    checked: { on: READ_ON, where: 'Wells Fargo’s own website', tried: false },
+    related: [
+      'zeffy-organization',
+      'bookkeeping-spreadsheet',
+      'quickbooks-online',
+      'northwest-registered-agent',
+      'investment-account',
+    ],
+  },
+  {
+    slug: 'investment-account',
+    track: 'organizational',
+    title: 'Open an investment account with Edward Jones',
+    shortTitle: 'Investment account',
+    category: 'Legal & Money',
+    icon: '🌳',
+    gradient: 'from-yellow-700 to-green-800',
+    description:
+      'Hold savings you won’t need soon, and accept gifts of stock. What your board decides first, what it costs, and what to ask.',
+    keywords:
+      'nonprofit investment account, Edward Jones nonprofit, accept stock donations, charity reserves, investment policy, Free For Charity investing',
+    audience: 'Charities with savings beyond a year’s costs, or a donor who wants to give stock',
+    estMinutes: 45,
+    intro: [
+      'Most small charities don’t need this yet. It helps in two cases: you have money you won’t need for years, or a donor wants to give you stock.',
+      '**What it costs:** there is no minimum for Edward Jones’ **Select** account. Buying or selling stock can cost up to 2.5% of the amount, and many funds charge up to 5.75% when you buy. So selling $4,000 of donated stock could cost about $100.',
+    ],
+    principle: {
+      title: 'The board decides, in writing, before any money moves',
+      body: 'Investments can lose money. Keep what you need for the next year or so in the bank. We can’t give investment advice.',
+    },
+    haveReady: [
+      'A short investment policy that your board has approved.',
+      'Minutes that name who may open and use the account.',
+      'Your articles of incorporation, EIN letter and IRS letter.',
+    ],
+    steps: [
+      {
+        title: 'Write a one-page policy',
+        body: [
+          'Say what the money is for, how soon you might need it, how much risk you accept, and who checks it each quarter. Your AI assistant can draft it for the board to change.',
+        ],
+        prompt:
+          'Draft a one-page investment policy for a small charity. Ask me first what the money is for, when we may need it, how much we could stand to lose and who will review it. Use plain words, and leave every decision for our board to fill in.',
+      },
+      {
+        title: 'Have the board vote, and write it down',
+        body: ['Record the vote, the policy and the two people who may act in your minutes.'],
+      },
+      {
+        title: 'Meet an advisor',
+        body: [
+          'Edward Jones works through local offices, so choose an advisor on **edwardjones.com** and call. Its website doesn’t list what a nonprofit has to bring, so ask before you go.',
+          'Ask for every fee in writing, including yearly fees and what it costs to sell a small gift of stock.',
+        ],
+      },
+      {
+        title: 'Get ready to accept stock',
+        body: [
+          'Ask the advisor for the instructions a donor’s broker needs. Share them with a donor only when one asks. Thank the donor in writing with the name and number of shares and the date, and let them work out the value.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should we keep the stock or sell it?',
+        a: 'Your policy should say. Many charities sell gifts of stock soon after they arrive, so the value doesn’t change.',
+      },
+      {
+        q: 'Is the Edward Jones Charitable Gift Fund the same thing?',
+        a: 'No. That is for donors. It can send grants to your charity, but you don’t open an account there.',
+      },
+    ],
+    checked: { on: READ_ON, where: 'Edward Jones’ own website', tried: false },
+    related: ['bank-account', 'bookkeeping-spreadsheet', 'trustlaw', 'cloud-storage-organization'],
+  },
+  {
+    slug: 'trustlaw',
+    track: 'organizational',
+    title: 'Ask for free legal help from TrustLaw',
+    shortTitle: 'Free legal help',
+    category: 'Legal & Money',
+    icon: '⚖️',
+    gradient: 'from-stone-600 to-stone-800',
+    description:
+      'TrustLaw matches charities with law firms that work for free. Get your question and papers ready, so a lawyer can say yes.',
+    keywords:
+      'TrustLaw nonprofit, free legal help charity, pro bono lawyer nonprofit, Thomson Reuters Foundation, Free For Charity legal help',
+    audience: 'Charities with a legal question and no lawyer',
+    estMinutes: 30,
+    intro: [
+      'TrustLaw is run by the Thomson Reuters Foundation. It takes your question to law firms, and one that wants to help works with you for free.',
+      '**What it costs:** nothing. It may want your charity to have been running for about a year, so ask before you count on it.',
+    ],
+    principle: {
+      title: 'A clear question finds a lawyer sooner',
+      body: 'A firm has to choose your request from a list. “Please review this two-page lease by March 1” gets picked. “We need legal help” doesn’t.',
+    },
+    haveReady: [
+      'One question, in two or three sentences.',
+      'The date you need an answer by.',
+      'The paper it is about, such as a contract, a lease or your bylaws.',
+      'Your articles of incorporation and IRS letter.',
+    ],
+    steps: [
+      {
+        title: 'Write the question with your AI assistant',
+        body: [
+          'Leave out the names of the people you serve. An assistant can help you ask the question, but it can’t give you legal advice.',
+        ],
+        prompt:
+          'Help me write a request for free legal help. Ask me one question at a time about what happened, what we need a lawyer to do, which paper it is about and when we need it. Then write it in under 150 words. Don’t give legal advice, and don’t include names of people we serve.',
+      },
+      {
+        title: 'Ask to join',
+        body: [
+          'Find TrustLaw on the Thomson Reuters Foundation’s website, **trust.org**, and ask to join as a nonprofit. Ask whether your charity fits, and how long a match usually takes.',
+        ],
+      },
+      {
+        title: 'Agree on the work before it starts',
+        body: [
+          'When a firm says yes, ask for a letter that says what it will do, by when, and that it is free. Have one person at your charity answer the lawyer’s questions.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What if it is urgent?',
+        a: 'If you have been sued or have a deadline within days, don’t wait for a match. Call your local bar association and ask for a lawyer who helps charities.',
+      },
+      {
+        q: 'Can Free For Charity answer a legal question?',
+        a: 'No. We can explain the usual steps for a filing, but we can’t give legal advice.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Candid’s list of free legal help and TrustLaw’s own brochure',
+      note: 'TrustLaw’s website wouldn’t open for us, so its own steps may differ.',
+      tried: false,
+    },
+    related: [
+      'northwest-registered-agent',
+      'sterling-volunteers',
+      'cloud-storage-organization',
+      'claude',
+    ],
+  },
+  {
+    slug: 'bookkeeping-spreadsheet',
+    track: 'organizational',
+    title: 'Keep your books in a spreadsheet until QuickBooks',
+    shortTitle: 'Bookkeeping spreadsheet',
+    category: 'Legal & Money',
+    icon: '🧮',
+    gradient: 'from-lime-700 to-emerald-800',
+    description:
+      'A free bookkeeping template for Google Sheets or Excel, laid out so you can move it into QuickBooks Online later.',
+    keywords:
+      'nonprofit bookkeeping template, free charity accounting spreadsheet, Google Sheets bookkeeping, Excel nonprofit, import QuickBooks Online journal entries, Free For Charity accounting',
+    audience: 'Charities that don’t have QuickBooks yet',
+    estMinutes: 30,
+    intro: [
+      'Start here on the day your bank account opens. QuickBooks is our pick once the IRS approves you, because that is when you can get its nonprofit price. Until then, this template keeps the same records for free.',
+      '**What it costs:** nothing. It works in Google Sheets with a free Google account, and in Excel on the web, which comes with Microsoft 365.',
+    ],
+    principle: {
+      title: 'One line for every payment, in or out',
+      body: 'The IRS doesn’t ask for a special kind of record. It asks that yours show where money came from and what it was spent on, with papers to prove it.',
+    },
+    haveReady: [
+      'Your bank statements since the account opened.',
+      'Your receipts, and a folder for them in your charity’s shared files.',
+      'One person to enter it and another to check it each month.',
+    ],
+    download: {
+      label: 'Download the bookkeeping template',
+      href: '/templates/charity-bookkeeping-template.xlsx',
+      note: 'An Excel file that Google Sheets can open too',
+    },
+    steps: [
+      {
+        title: 'Save your own copy',
+        body: [
+          'Download the template above. **With Google:** put it in your charity’s Google Drive, open it, and choose **File**, then **Save as Google Sheets**. **With Microsoft:** put it in your charity’s OneDrive and open it there.',
+          'The gray lines are examples. Clear them from the Money tab when you understand them.',
+        ],
+      },
+      {
+        title: 'Check the list of accounts',
+        body: [
+          'The **Accounts** tab has a short list that suits most small charities. Rename or add what you need, but keep it short. Every line you enter uses a name from this list.',
+        ],
+      },
+      {
+        title: 'Enter every payment',
+        body: [
+          'In the **Money** tab, use one line for each payment: the date, what it was, the account, and the amount in or out. Add the donor or shop, and the program if the money is for just one.',
+          'Save a photo of each receipt in your shared files. [Scanning guide](/guides/cloud-storage-scanning).',
+        ],
+      },
+      {
+        title: 'Check it against the bank every month',
+        body: [
+          'The balance at the bottom of the Money tab should match your bank statement. If it doesn’t, a line is missing or typed wrong. Then look at the **Summary** tab with your board.',
+          'It also adds up everything you took in this year. The short IRS form, 990-N, is for charities that normally take in $50,000 or less.',
+        ],
+      },
+      {
+        title: 'Move to QuickBooks when you’re approved',
+        body: [
+          'Get [QuickBooks through TechSoup](/guides/quickbooks-online). In QuickBooks, import the **Accounts** tab first, under **Settings**, **Import data**, **Chart of accounts**. Then turn off account numbers.',
+          'The **QuickBooks** tab has already turned your lines into journal entries. Download that tab as a CSV, delete the empty rows at the end, and import it under **Settings**, **Import data**, **Journal entries**. Keep each file under 1,000 rows.',
+          'Connect your bank to QuickBooks only from the day after your last line. Otherwise everything is counted twice.',
+        ],
+        tip: 'QuickBooks connects to Claude, which can check the import with you. Or ask your bookkeeper to look before you throw anything away.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long do we keep receipts?',
+        a: 'The IRS says generally three years after your return is due or filed, whichever is later. Keep your IRS letter, your application, your articles and your board minutes for good.',
+      },
+      {
+        q: 'Our donations come through Zeffy. Do we enter each one?',
+        a: 'Enter each payout from Zeffy to your bank as one line. Save Zeffy’s own list of donors every month for the detail.',
+      },
+      {
+        q: 'Do we need an accountant?',
+        a: 'Not to start. Ask one before you pay staff, get a grant with reporting rules, or take in more than $50,000 a year.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Intuit’s, Google’s and the IRS’s own websites',
+      note: 'We made the template to match QuickBooks’ import layout, but we haven’t imported it into a live account yet.',
+    },
+    related: [
+      'quickbooks-online',
+      'bank-account',
+      'techsoup',
+      'cloud-storage-organization',
+      'zeffy-organization',
+    ],
+  },
+  {
+    slug: 'meta-pixel',
+    track: 'organizational',
+    title: 'Add the Meta Pixel to your website',
+    shortTitle: 'Meta Pixel',
+    category: 'Tools',
+    icon: '🎯',
+    gradient: 'from-blue-600 to-indigo-800',
+    description:
+      'See what people from Facebook and Instagram do on your website. It adds to Google Analytics, and it has privacy rules to follow.',
+    keywords:
+      'Meta Pixel nonprofit, Facebook Pixel charity website, Google Tag Manager Meta Pixel, Facebook ads donations, Free For Charity pixel',
+    audience: 'Charities that post or advertise on Facebook or Instagram',
+    estMinutes: 30,
+    intro: [
+      'Google Analytics counts everyone who visits. The Meta Pixel adds what Google can’t see: which Facebook and Instagram visitors went on to give, sign up or write to you. Meta uses that to show your posts and ads to more people like them.',
+      'Set up [Tag Manager](/guides/google-tag-manager), [Analytics](/guides/google-analytics), [Search Console](/guides/google-search-console) and [Clarity](/guides/microsoft-clarity) first. This one goes on top of them.',
+      '**What it costs:** we know of no charge for the pixel itself. Ads are separate, and you choose what to spend.',
+    ],
+    principle: {
+      title: 'It tells Meta who visited, so choose the pages with care',
+      body: 'Meta’s rules say not to send it sensitive facts about people. Even the address of a page can say something about a visitor’s health, money or safety. If your website is for children, or about health, abuse, addiction or debt, talk to us before you add it.',
+    },
+    haveReady: [
+      'Your charity’s [Facebook Page](/guides/facebook-organization), run from your own Facebook account.',
+      'Your website’s Google Tag Manager, with permission to publish in it.',
+      'A cookie banner that asks first. The websites we build have one.',
+    ],
+    steps: [
+      {
+        title: 'Create the pixel',
+        body: [
+          'Open **Events Manager** in Meta Business Suite and connect a new data source for your website. Meta also calls the pixel a **dataset**. Give it your charity’s name, and copy its ID, which is a long number.',
+          'Meta moves these buttons often. If yours look different, ask your AI assistant to walk you through the screen you see.',
+        ],
+      },
+      {
+        title: 'Add it in Tag Manager',
+        body: [
+          'Put the pixel in your Google Tag Manager, never straight into the website, so it is loaded only once. The tag has to wait for the visitor’s yes to marketing cookies.',
+        ],
+        promptLabel: 'Copy this to an AI assistant that can use your browser',
+        prompt:
+          'Walk me through adding our Meta Pixel in Google Tag Manager, one screen at a time. Our pixel ID is PIXEL ID. Load it on all pages, and only after the visitor agrees to marketing cookies, which is the ad_storage setting in consent mode. Then add a Lead event for people who press our volunteer sign-up button, and a Contact event for people who press our email button. Don’t send names, email addresses or anything typed into a form. Stop before you press Publish, and show me what will change.',
+      },
+      {
+        title: 'Say so in your policies',
+        body: [
+          'Your privacy and cookie policies have to name Meta. The ones we write already do, so check yours.',
+          FIRST_TIME,
+        ],
+        prompt:
+          'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, check that our privacy and cookie policies name the Meta Pixel, say what it is for, and say that it loads only after the visitor agrees. If not, add it. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+      },
+      {
+        title: 'Test it',
+        body: [
+          'Open your website in a private window. In Events Manager, **Test Events** should stay empty until you accept cookies, and then show one page view. If it shows two, the pixel is loaded twice.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does it show who gave through Zeffy?',
+        a: 'Not by itself. It sees the press on your donate button. The gift happens on Zeffy’s page.',
+      },
+      {
+        q: 'We don’t buy ads. Is it worth it?',
+        a: 'Yes, if Facebook or Instagram sends you visitors. It starts learning now, so it is ready if you advertise later.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Meta’s own pages for developers',
+      note: 'We use the pixel on our own website. Meta’s help pages for it wouldn’t open for us, so button names may differ.',
+    },
+    related: [
+      'google-tag-manager',
+      'google-analytics',
+      'facebook-organization',
+      'microsoft-clarity',
+    ],
+  },
+  {
+    slug: 'cloud-credits',
+    track: 'organizational',
+    title: 'Use nonprofit cloud credits, only if you must',
+    shortTitle: 'Cloud credits',
+    category: 'Tools',
+    icon: '☁️',
+    gradient: 'from-gray-600 to-sky-800',
+    description:
+      'Microsoft Azure and Amazon Web Services give approved charities credits to run software. When to say no, and how to avoid a surprise bill.',
+    keywords:
+      'Azure nonprofit credit, AWS nonprofit credit, cloud hosting charity, $2,000 Azure grant, budget alert, Free For Charity cloud',
+    audience: 'Charities that truly need to run their own software',
+    estMinutes: 45,
+    intro: [
+      '**You probably don’t need this.** Your website’s hosting is already free. An app of your own is high risk, because your charity has to protect whatever people type into it. A ready-made tool on our [tech stack page](https://freeforcharity.org/techstack/) almost always does the job. Talk to us before you start.',
+      '**What it costs:** **Azure** gives an approved charity $2,000 in credits each year, free. **Amazon** gives a charity with a budget under $10 million $1,000 in credits, good for 12 months, for a $95 fee through TechSoup.',
+    ],
+    principle: {
+      title: 'Credits run out, and then your card pays',
+      body: 'Both companies ask for a card. When the credits or the year end, they don’t stop. They charge the card. A budget alert only sends an email, so someone has to read it and act.',
+    },
+    haveReady: [
+      'A yes from us that no ready-made tool will do.',
+      'The name of the person who will fix it, update it and watch the cost.',
+      'For Azure: [Microsoft for Nonprofits](/guides/microsoft-for-nonprofits) approval. For Amazon: a [TechSoup](/guides/techsoup) account.',
+      'A card in the charity’s name.',
+    ],
+    steps: [
+      {
+        title: 'Ask for a ready-made tool first',
+        body: ['If your AI assistant offered to build an app, ask it this. Then ask us.'],
+        prompt:
+          'We don’t want to build or run an app. This is what we need to get done: OUR NEED. Which ready-made tools do it, starting with the ones on freeforcharity.org/techstack? For each one, say what a 501(c)(3) pays and what it can’t do.',
+      },
+      {
+        title: 'Claim the credits',
+        body: [
+          '**Azure:** sign in to **nonprofit.microsoft.com**, find the **Azure $2,000** offer and press **Activate**. Do it within 90 days of the offer. Only the main contact on your application can.',
+          '**Amazon:** open an account at **aws.amazon.com** in the charity’s name, ask for the credits at **TechSoup**, and type in the code it emails you under **Billing**, **Credits**.',
+        ],
+      },
+      {
+        title: 'Set an alert on the first day',
+        body: [
+          '**Azure:** open **Subscriptions**, yours, then **Budgets**, and **Add** one for each month. About $160 a month lasts the year.',
+          '**Amazon:** open **Billing and Cost Management**, **Budgets**, then **Create budget**, and pick the **Monthly cost budget** template. Leave credits out of the count, or the budget reads $0 until they are gone.',
+        ],
+        tip: 'Send the alerts to two people.',
+      },
+      {
+        title: 'Put the end date on your calendar',
+        body: [
+          'Azure’s credits can be renewed from 30 days before they end, and you have to do it yourself every year. Amazon’s need a new request and a new fee. If you don’t renew, close what you built before that day.',
+        ],
+      },
+    ],
+    phaseNote: 'Both need IRS 501(c)(3) recognition.',
+    faqs: [
+      {
+        q: 'Which one should we choose?',
+        a: 'Azure, if you’re already approved by Microsoft for email. It gives twice the credits and has no fee.',
+      },
+      {
+        q: 'Do the credits pay for an AI model?',
+        a: 'Often not. Models sold by another company through Azure are charged to your card, not your credits. Check before you switch one on.',
+      },
+      {
+        q: 'Can we lose data and just start again?',
+        a: 'Not if it was about people. Every state has a law on telling people when their details leak, and there are more rules for children, health and payment cards. That is the main reason we advise against apps.',
+      },
+    ],
+    checked: {
+      on: READ_ON,
+      where: 'Microsoft’s, Amazon’s and TechSoup’s own websites',
+      tried: false,
+    },
+    related: ['microsoft-for-nonprofits', 'techsoup', 'claude', 'task-list'],
+  },
+]

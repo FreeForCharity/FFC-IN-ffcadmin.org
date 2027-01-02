@@ -4,6 +4,8 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
+import GuideTechStack from '@/components/GuideTechStack'
+import { assetPath } from '@/lib/assetPath'
 
 const OWN_PAGE = /((?:https:\/\/)?ffcadmin\.org\/[a-z0-9/-]*)/
 
@@ -26,25 +28,27 @@ function linkOwnPages(text: string) {
 
 /** Render inline **bold** segments and [links](/path) without dangerouslySetInnerHTML. */
 function emphasize(text: string, keyPrefix: string) {
-  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
-    const key = `${keyPrefix}-${i}`
-    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part)
-    if (link) {
-      return (
-        <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
-          {link[1]}
-        </Link>
-      )
-    }
-    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
-      return (
-        <strong key={key} className="font-semibold text-gray-900">
-          {part.slice(2, -2)}
-        </strong>
-      )
-    }
-    return <span key={key}>{linkOwnPages(part)}</span>
-  })
+  return text
+    .split(/(\*\*.+?\*\*|\[[^\]]+\]\((?:https:\/\/freeforcharity\.org)?\/[^)\s]*\))/)
+    .map((part, i) => {
+      const key = `${keyPrefix}-${i}`
+      const link = /^\[([^\]]+)\]\(((?:https:\/\/freeforcharity\.org)?\/[^)\s]*)\)$/.exec(part)
+      if (link) {
+        return (
+          <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
+            {link[1]}
+          </Link>
+        )
+      }
+      if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+        return (
+          <strong key={key} className="font-semibold text-gray-900">
+            {part.slice(2, -2)}
+          </strong>
+        )
+      }
+      return <span key={key}>{linkOwnPages(part)}</span>
+    })
 }
 
 export default function SetupGuide({ guide }: { guide: SetupGuide }) {
@@ -158,6 +162,32 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
           </div>
         )}
 
+        {/* Have this ready */}
+        {guide.haveReady && (
+          <section className="mb-8">
+            <h2 className="text-lg font-bold text-gray-900 mb-2">Have this ready</h2>
+            <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700">
+              {guide.haveReady.map((item, i) => (
+                <li key={i}>{emphasize(item, `ready-${i}`)}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* The file the guide is about */}
+        {guide.download && (
+          <p className="mb-8">
+            <a
+              href={assetPath(guide.download.href)}
+              download
+              className="inline-block rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800"
+            >
+              {guide.download.label}
+            </a>
+            <span className="mt-2 block text-xs text-gray-600">{guide.download.note}</span>
+          </p>
+        )}
+
         {/* Steps */}
         <ol className="space-y-6">
           {guide.steps.map((step, i) => (
@@ -242,6 +272,8 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
           </p>
         )}
 
+        <GuideTechStack slug={guide.slug} />
+
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-10">
@@ -306,6 +338,16 @@ export default function SetupGuide({ guide }: { guide: SetupGuide }) {
               ))}
             </div>
           </section>
+        )}
+
+        {/* When and where it was read */}
+        {guide.checked && (
+          <p className="mt-10 text-sm text-gray-600">
+            We read the prices and steps on {guide.checked.where} on {guide.checked.on}. They
+            change, so check before you sign up.
+            {guide.checked.note && ` ${guide.checked.note}`}
+            {guide.checked.tried === false && ' We haven’t been through these steps ourselves yet.'}
+          </p>
         )}
 
         {/* Support */}

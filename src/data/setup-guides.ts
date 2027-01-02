@@ -22,6 +22,7 @@ import {
   GITHUB_INVITE_GUIDANCE,
   GITHUB_USERNAME_GUIDANCE,
 } from './charity-messaging'
+import { TECH_STACK_GUIDES } from './tech-stack-guides'
 import { APP_FAQ, WEBSITE_TOOL_GUIDES } from './website-tool-guides'
 
 export interface SetupStep {
@@ -56,6 +57,7 @@ export interface SetupGuide {
     | 'Email & Workspace'
     | 'Website Tools'
     | 'AI Assistants'
+    | 'Legal & Money'
     | 'Tools'
   icon: string
   gradient: string
@@ -81,6 +83,10 @@ export interface SetupGuide {
   intro: string[]
   /** The person-vs-entity (or other key) principle callout. Required on every guide. */
   principle: { title: string; body: string }
+  /** What to have at hand before step 1. */
+  haveReady?: string[]
+  /** A file the guide is about, served from /public. */
+  download?: { label: string; href: string; note: string }
   steps: SetupStep[]
   /** Optional "what to do when you get a new phone" block. */
   newPhone?: string[]
@@ -88,6 +94,11 @@ export interface SetupGuide {
   faqs: SetupFaq[]
   /** A longer guide to the same tool, here or on freeforcharity.org. */
   longerGuide?: { label: string; href: string }
+  /**
+   * When and where the prices and steps were read. `tried: false` tells the
+   * reader that nobody at FFC has been through the steps yet.
+   */
+  checked?: { on: string; where: string; note?: string; tried?: false }
   /** Slugs of related setup guides. */
   related: string[]
 }
@@ -1694,7 +1705,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Yes, once the IRS has approved the charity as a 501(c)(3) and it has joined PayPal Giving Fund. Until then, share the link to your Zeffy form in your posts.',
       },
     ],
-    related: ['facebook', 'instagram-organization', 'linkedin-organization', 'canva-organization'],
+    related: [
+      'facebook',
+      'instagram-organization',
+      'linkedin-organization',
+      'canva-organization',
+      'meta-pixel',
+    ],
   },
   {
     slug: 'canva-organization',
@@ -1831,7 +1848,12 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Coordinate tenant-level changes with FFC. The tenant underpins every account, so mistakes are costly; FFC helps you make them safely.',
       },
     ],
-    related: ['microsoft-365-email', 'goodstack', 'cloud-storage-organization'],
+    related: [
+      'microsoft-365-email',
+      'goodstack',
+      'cloud-storage-organization',
+      'microsoft-for-nonprofits',
+    ],
   },
   {
     slug: 'google-workspace-organization',
@@ -1888,7 +1910,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Google Workspace for Nonprofits is free for eligible verified organizations once you’re approved through Google for Nonprofits.',
       },
     ],
-    related: ['google-workspace', 'goodstack', 'cloud-storage-organization'],
+    related: [
+      'google-workspace',
+      'goodstack',
+      'cloud-storage-organization',
+      'google-meet',
+      'sign-documents',
+    ],
   },
   {
     slug: 'microsoft-teams-organization',
@@ -1944,7 +1972,12 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Start simple: one team for the charity with a handful of topic channels (Website, Fundraising, Board, General). Add more only when a real need appears.',
       },
     ],
-    related: ['microsoft-teams', 'microsoft-365-organization', 'cloud-storage-organization'],
+    related: [
+      'microsoft-teams',
+      'microsoft-365-organization',
+      'cloud-storage-organization',
+      'google-meet',
+    ],
   },
   {
     slug: 'cloud-storage-organization',
@@ -2004,6 +2037,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'cloud-storage-scanning',
       'microsoft-365-organization',
       'google-workspace-organization',
+      'sign-documents',
+      'bookkeeping-spreadsheet',
     ],
   },
   {
@@ -2066,7 +2101,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'It has. Candid says a charity with less than $1 million in revenue or expenses that earned Gold between January 5 and December 31, 2026 gets a free year of Candid Premium, its grant search, automatically. In January 2027 it hadn’t posted dates for a new offer, so look at its “Go for Gold” page.',
       },
     ],
-    related: ['candid', 'idealist-organization', 'taproot-organization'],
+    related: ['candid', 'idealist-organization', 'taproot-organization', 'candid-premium'],
   },
   {
     slug: 'idealist-organization',
@@ -2123,7 +2158,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Specificity: a clear role, the skills and time required, and the concrete impact. Then respond quickly to anyone who reaches out.',
       },
     ],
-    related: ['idealist', 'taproot-organization', 'candid-organization'],
+    related: ['idealist', 'taproot-organization', 'candid-organization', 'sterling-volunteers'],
   },
   {
     slug: 'taproot-organization',
@@ -2358,7 +2393,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'By design. A TechSoup registration is tied to the organization’s validation record, so there’s nothing to set up personally ahead of time — unlike GitHub or Cloudflare, where you create a personal account first and get invited in.',
       },
     ],
-    related: ['goodstack', 'quickbooks-online', 'microsoft-365-organization'],
+    related: ['goodstack', 'quickbooks-online', 'microsoft-365-organization', 'cloud-credits'],
   },
   {
     slug: 'goodstack',
@@ -2369,15 +2404,15 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🪪',
     gradient: 'from-emerald-600 to-teal-700',
     description:
-      'Register with Goodstack (formerly Percent) — the nonprofit-status validator that Canva, Google for Nonprofits, and many other tools use to confirm your charity qualifies for free or discounted access.',
+      'Goodstack (formerly Percent) checks your charity once for the nonprofit price on AI assistants such as Claude, and for Google, Microsoft, Canva and many others.',
     keywords:
       'Goodstack verification, Percent nonprofit, Canva for Nonprofits validation, Google for Nonprofits Goodstack, nonprofit software discounts, Free For Charity Goodstack',
     audience: 'Charity owners and admins (after IRS recognition)',
     estMinutes: 20,
     intro: [
-      'Goodstack (formerly **Percent**) is the **other major nonprofit-status validator** alongside TechSoup. It checks your organization’s legal and charitable status, and partner vendors trust that check to grant you nonprofit access.',
-      'It’s the validator FFC recommends behind **Canva** and **Google for Nonprofits** — and many others, including Microsoft, Adobe, Asana, Atlassian, monday.com, OpenAI (ChatGPT), and Zoom.',
-      '**Google for Nonprofits relies on Goodstack as its validator** — Google does not check your nonprofit status itself. We recommend registering with Goodstack early. It isn’t required to apply to Free For Charity, and each company still makes its own check.',
+      'Start here, because this is how you get an **AI assistant** at the nonprofit price. Goodstack (formerly **Percent**) checks that your charity is real, and other companies trust its answer.',
+      '**What it costs:** nothing. What it opens: **Claude** on the Team plan for $8 a person each month, for two people or more, in place of $20 for one person on Pro. ChatGPT Business has a nonprofit price through it too.',
+      'The same check opens **Google** and **Microsoft**, our two equal picks for email and files, and **Canva**, **monday.com**, Adobe, Zoom and others. We recommend it early. It isn’t required to apply to Free For Charity, and each company still makes its own check.',
     ],
     principle: {
       title: 'A second validator for a different set of vendors',
@@ -2387,7 +2422,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Start verification with Goodstack',
         body: [
-          'FFC recommends registering **directly at goodstack.org** as soon as you have IRS recognition, rather than waiting to be routed there. Partner programs — e.g. **Google for Nonprofits** or **Canva for Nonprofits** — send you to **Goodstack** to verify anyway, so registering early shows you what it asks for.',
+          '**For Claude**, start at **claude.com/solutions/nonprofits** and choose **Verify via Goodstack**. When you are approved, make your Claude account with the same email address within 30 days, then ask for the price at claude.ai/upgrade/nonprofit. The [Claude guide](/guides/claude) has the rest.',
+          '**For everything else**, sign up at **goodstack.org** as soon as the IRS recognizes you. Google, Microsoft and Canva send you to it anyway, so you find out early what it asks for.',
           'You sign in as a real person representing the charity, the same person-not-entity pattern as everywhere else.',
         ],
       },
@@ -2400,7 +2436,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Use it to unlock partner tools',
         body: [
-          'Once verified, claim the offers: **Canva** Pro free for nonprofits (see the Canva organization guide) and **Google for Nonprofits** / Google Workspace (see that guide), plus any other Goodstack partners your charity uses.',
+          'Being verified turns nothing on. Claim each offer on its own: [Claude](/guides/claude), then [Microsoft](/guides/microsoft-for-nonprofits) or [Google](/guides/google-for-nonprofits), then [Canva](/guides/canva-organization).',
         ],
         tip: 'Between TechSoup and Goodstack you’ll cover almost every nonprofit software offer FFC recommends.',
       },
@@ -2425,7 +2461,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'By design. Goodstack verification is tied to the organization’s legal status, so there’s nothing to set up personally ahead of time — unlike GitHub or Cloudflare, where you create a personal account first and get invited in.',
       },
     ],
-    related: ['techsoup', 'canva-organization', 'google-workspace-organization'],
+    related: [
+      'claude',
+      'microsoft-for-nonprofits',
+      'google-for-nonprofits',
+      'techsoup',
+      'canva-organization',
+      'monday-com',
+    ],
   },
   {
     slug: 'quickbooks-online',
@@ -2483,7 +2526,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Online means your books are accessible to your treasurer and FFC from anywhere, backed up automatically, and easy to grant least-privilege access to — no single computer holds the only copy.',
       },
     ],
-    related: ['techsoup', 'microsoft-365-organization', 'cloud-storage-organization'],
+    related: [
+      'techsoup',
+      'microsoft-365-organization',
+      'cloud-storage-organization',
+      'bookkeeping-spreadsheet',
+      'bank-account',
+    ],
   },
   {
     slug: 'microsoft-clarity',
@@ -2538,7 +2587,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'They’re complementary. Clarity shows behavior (heatmaps, recordings — the “how”); Google Analytics shows traffic and sources (the “how many” and “where from”). Run both for the full picture.',
       },
     ],
-    related: ['google-analytics', 'microsoft-365-organization'],
+    related: ['google-analytics', 'microsoft-365-organization', 'google-tag-manager', 'meta-pixel'],
   },
   {
     slug: 'google-analytics',
@@ -2594,7 +2643,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Both. GA4 measures traffic and conversions; Clarity shows on-page behavior via heatmaps and recordings. They answer different questions, so FFC sites typically run both.',
       },
     ],
-    related: ['microsoft-clarity', 'google-tag-manager', 'google-search-console'],
+    related: ['microsoft-clarity', 'google-tag-manager', 'google-search-console', 'meta-pixel'],
   },
   {
     slug: 'ai-assistant-organization',
@@ -2785,7 +2834,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Register it with an address the charity controls (treasurer@yourcharity.org, or a free address made for the charity until you have your own domain) so it survives any one person leaving, then add real people — owner, treasurer, volunteers — as individual users with their own logins.',
       },
     ],
-    related: ['zeffy', 'quickbooks-online', 'canva-organization'],
+    related: ['zeffy', 'quickbooks-online', 'canva-organization', 'bank-account'],
   },
   {
     slug: 'volunteermatch-organization',
@@ -2966,9 +3015,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Tags wait until the visitor accepts the cookie banner before running. GTM supports Google’s consent mode so analytics respect the visitor’s choice — required under GDPR-style laws and standard on every FFC-built site.',
       },
     ],
-    related: ['google-analytics', 'microsoft-clarity', 'google-search-console'],
+    related: ['google-analytics', 'microsoft-clarity', 'google-search-console', 'meta-pixel'],
   },
   ...WEBSITE_TOOL_GUIDES,
+  ...TECH_STACK_GUIDES,
 ]
 
 export function getSetupGuide(slug: string): SetupGuide | undefined {

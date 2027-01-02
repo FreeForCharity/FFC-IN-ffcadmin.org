@@ -1,10 +1,10 @@
 import type { SetupGuide } from './setup-guides'
 
 /** The website step assumes a connected assistant, so it says how to get one. */
-const FIRST_TIME =
+export const FIRST_TIME =
   'First time? Connect an assistant to your website once. [Meta Muse](/guides/meta-muse) is free, and you can set it up on your phone. [Claude](/guides/claude) is our pick if you can pay, and its first setup is easiest on a computer.'
 
-const PUBLISH =
+export const PUBLISH =
   'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
 
 /** In every AI assistant guide (Clarke, 2027-01-02). */
@@ -92,7 +92,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'Yes, in their own email app before they press send.',
       },
     ],
-    related: ['microsoft-forms', 'google-forms', 'claude'],
+    related: ['microsoft-forms', 'google-forms', 'claude', 'tawk-to'],
   },
   {
     slug: 'microsoft-forms',
@@ -170,7 +170,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'The answers already given to it go too. Save a copy in Excel first.',
       },
     ],
-    related: ['email-form', 'google-forms', 'microsoft-365-organization'],
+    related: ['email-form', 'google-forms', 'microsoft-365-organization', 'monday-com'],
   },
   {
     slug: 'google-forms',
@@ -240,7 +240,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'Only after they sign in to Google. If that would stop some people, ask them to email the files instead.',
       },
     ],
-    related: ['email-form', 'microsoft-forms', 'google-workspace-organization'],
+    related: ['email-form', 'microsoft-forms', 'google-workspace-organization', 'monday-com'],
   },
   {
     slug: 'google-calendar',
@@ -369,7 +369,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Can we charge for appointments?',
-        a: 'Microsoft Bookings can’t take payments. Google’s can, if you connect a Stripe account. Square is another choice if you charge for most visits.',
+        a: 'Microsoft Bookings can’t take payments. Google’s can, if you connect a Stripe account. If you charge for most visits, ask us first.',
       },
       {
         q: 'Can volunteers without a mailbox take bookings?',
@@ -394,12 +394,21 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
+      '**If your email is with Microsoft:** you can make the video with Microsoft’s **Clipchamp** and keep it in OneDrive, and then put it on YouTube too. Microsoft’s own player asks visitors to sign in, so it can’t show a video on a public website.',
+      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in the free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
     ],
     principle: {
       title: 'Think about who is in it, and where it points',
       body: 'Get permission from the people in the video before it goes up, and from a parent for any child. Never map a home address or a shelter whose location has to stay private.',
     },
     steps: [
+      {
+        title: 'Made it with Clipchamp? Save it as a file',
+        body: [
+          'In Clipchamp, choose **Export** and save the video. Then upload the file in YouTube Studio, because the work version can’t send it there itself.',
+          'For a video only your own team should see, leave it in OneDrive or SharePoint and press **Share**.',
+        ],
+      },
       {
         title: 'For a video: get the link and check the captions',
         body: [
@@ -436,6 +445,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'Google’s steps for a simple map don’t ask for an account or a payment card.',
       },
     ],
+    checked: {
+      on: 'January 2, 2027',
+      where: 'Google’s and Microsoft’s own websites',
+    },
     related: ['google-calendar', 'claude', 'canva-organization'],
   },
   {
@@ -504,7 +517,13 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       label: 'Full Google for Nonprofits guide',
       href: 'https://freeforcharity.org/google-for-nonprofits-guide/',
     },
-    related: ['goodstack', 'google-workspace-organization', 'google-calendar'],
+    related: [
+      'goodstack',
+      'google-workspace-organization',
+      'google-calendar',
+      'microsoft-for-nonprofits',
+      'google-meet',
+    ],
   },
   {
     slug: 'volunteer-shifts',
@@ -565,7 +584,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'No. These only fill shifts. Ask us about a volunteer management tool.',
       },
     ],
-    related: ['zeffy-organization', 'idealist-organization', 'email-form'],
+    related: ['zeffy-organization', 'idealist-organization', 'email-form', 'sterling-volunteers'],
   },
   {
     slug: 'task-list',
@@ -658,7 +677,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         a: 'ffcadmin.org/agentic-os/board shows the open work across our public repositories, updated every hour.',
       },
     ],
-    related: ['github-account', 'claude', 'volunteer-shifts'],
+    related: ['github-account', 'claude', 'volunteer-shifts', 'candid-premium'],
   },
   {
     slug: 'claude',
@@ -737,7 +756,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       label: 'Full Claude setup guide',
       href: '/developer-environment-setup/claude-desktop',
     },
-    related: ['github-account', 'codex', 'email-form'],
+    related: ['github-account', 'codex', 'email-form', 'goodstack'],
   },
   {
     slug: 'codex',
