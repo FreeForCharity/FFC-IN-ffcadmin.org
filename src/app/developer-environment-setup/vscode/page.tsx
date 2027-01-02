@@ -199,7 +199,8 @@ export default function VSCodeSetupGuide() {
           <p className="text-gray-700 mb-4">
             FFC sites are Next.js projects, so you need Git, Node.js 20+ and pnpm 9 (our repos pin
             pnpm 9). <strong>Do not look up install commands — let Copilot do it for you.</strong>{' '}
-            Open Copilot Chat in <em>Agent</em> mode and ask:
+            Do step 4 first, so that Copilot is installed and signed in. Then open Copilot Chat in{' '}
+            <em>Agent</em> mode and ask:
           </p>
           <PromptBox accent="blue">
             &ldquo;Set up my machine for Free For Charity Next.js development. Check whether Git,

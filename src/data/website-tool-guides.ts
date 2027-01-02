@@ -52,9 +52,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to add it',
         body: [
           'Copy this, change the parts in capitals, and read the change before you approve it.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
         ],
         prompt:
-          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one.',
+          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it on a phone and a computer',
@@ -126,9 +127,12 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: ['In the form choose **Collect responses**, copy the link, and paste it into this.'],
+        body: [
+          'In the form choose **Collect responses**, copy the link, and paste it into this.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+        ],
         prompt:
-          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK.',
+          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it as a stranger',
@@ -200,9 +204,12 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: ['Copy the link that responders use, and paste it into this.'],
+        body: [
+          'Copy the link that responders use, and paste it into this.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+        ],
         prompt:
-          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK.',
+          'Add a button to our PAGE NAME page that opens this form, with one line above it saying what it is for and how soon we answer. Here is the link: FORM LINK. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Test it as a stranger',
@@ -269,9 +276,10 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Ask your AI assistant to show it',
         body: [
           'In the same settings, open **Integrate calendar**, copy the embed code, and paste it into this.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
         ],
         prompt:
-          'Show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE.',
+          'Show our public events calendar on our events page, sized so it fits a phone. Add a link under it that opens the calendar. Here is the embed code: EMBED CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
     ],
     faqs: [
@@ -330,9 +338,12 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add a button',
-        body: ['A button works better on a phone than a booking page squeezed into your own page.'],
+        body: [
+          'A button works better on a phone than a booking page squeezed into your own page.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+        ],
         prompt:
-          'Add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call.',
+          'Add a button called “Book a visit” to our contact page that opens this booking page: BOOKING LINK. Under it, show our phone number for people who would rather call. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Book one yourself',
@@ -390,9 +401,12 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add it',
-        body: ['Use the part you need.'],
+        body: [
+          'Use the part you need.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+        ],
         prompt:
-          'Show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE.',
+          'Show this video on our PAGE NAME page in YouTube’s privacy-enhanced mode, with captions on and a clear title: VIDEO LINK. Show this map on our contact page, with our address as text and a link for directions: MAP CODE. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Look at it on a phone',
@@ -519,9 +533,12 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         title: 'Ask your AI assistant to add a button',
-        body: ['Paste the link from either tool.'],
+        body: [
+          'Paste the link from either tool.',
+          'When the pull request’s checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. Your website changes a few minutes later.',
+        ],
         prompt:
-          'Add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do.',
+          'Add a button called “Choose a shift” to our volunteer page that opens this sign-up: LINK. Above it, list the dates and what volunteers will do. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
       },
       {
         title: 'Try it, then remind people yourself',

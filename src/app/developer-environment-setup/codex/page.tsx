@@ -435,8 +435,8 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Sign-in not recognized</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm your ChatGPT plan includes Codex (Plus/Pro/Business/Edu/Enterprise) and
-                    sign in again.
+                    Check that you signed in with the right ChatGPT account, then sign in again. The
+                    free plan works only in the desktop app. The cloud needs Plus or higher.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

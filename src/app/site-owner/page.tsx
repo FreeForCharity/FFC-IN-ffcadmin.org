@@ -457,19 +457,10 @@ export default function SiteOwnerPage() {
                 </p>
                 <p className="text-sm text-gray-700">
                   FFC has to grant you access before you can edit anything. Text{' '}
-                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> (or message{' '}
-                  <a
-                    href="https://github.com/clarkemoyer"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-teal-700 underline hover:text-teal-900"
-                  >
-                    github.com/clarkemoyer
-                  </a>
-                  ) and ask to be added to your charity&apos;s repository as a{' '}
-                  <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
-                  your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
-                  site owner who&apos;ll be editing the site.
+                  <strong>Clarke Moyer at (520)&nbsp;222-8104</strong> and ask to be added to your
+                  charity&apos;s repository as a <strong>maintainer</strong> (maintain access).
+                  Include your charity&apos;s name, your <strong>GitHub username</strong> from
+                  step&nbsp;1, and that you&apos;re the site owner who&apos;ll be editing the site.
                 </p>
                 <div className="mt-2 bg-teal-50 border-l-4 border-teal-400 p-3 rounded text-xs text-teal-900">
                   <strong>Copy &amp; send:</strong> “Hi Clarke — this is &lt;your name&gt; from
@@ -853,15 +844,6 @@ export default function SiteOwnerPage() {
                 Text Clarke Moyer at{' '}
                 <a href="tel:520-222-8104" className="text-teal-700 underline hover:text-teal-900">
                   (520)&nbsp;222-8104
-                </a>{' '}
-                or message{' '}
-                <a
-                  href="https://github.com/clarkemoyer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-teal-700 underline hover:text-teal-900"
-                >
-                  github.com/clarkemoyer
                 </a>
                 .
               </dd>

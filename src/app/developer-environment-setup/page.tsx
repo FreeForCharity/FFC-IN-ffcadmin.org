@@ -622,7 +622,8 @@ export default function DeveloperEnvironmentSetupPage() {
                 <tr>
                   <td className="p-3 border border-gray-200 font-medium">GitHub</td>
                   <td className="p-3 border border-gray-200">
-                    Read and create issues, open pull requests, review CI status, and merge
+                    Read and create issues, open pull requests, and review CI status. A person
+                    merges, never the agent
                   </td>
                   <td className="p-3 border border-gray-200 text-red-700 font-semibold">
                     If your guide asks for it
