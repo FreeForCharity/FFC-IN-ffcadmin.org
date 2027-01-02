@@ -110,12 +110,20 @@ export default function WebDeveloperTrainingPage() {
               .
             </li>
             <li>
-              <strong>Confirm your contribution path and claim one issue.</strong> Ask a mentor to
-              verify your GitHub identity. Scoped same-repository Write is an exception for this
-              training repository only, after a maintainer verifies the repository safeguards and
-              approves and confirms your individual access. The access gates are not yet verified.
-              Otherwise, use a permitted fork for an eligible public task or work locally with your
-              mentor. Browse the{' '}
+              <strong>Join our GitHub organization, then claim one issue.</strong> We give
+              volunteers access by group, and only members can be in one. Text your GitHub username
+              to Clarke at (520)&nbsp;222-8104 or ask at office hours, then{' '}
+              <Link
+                href="/site-owner/accept-invitation#organization"
+                className="text-blue-700 underline"
+              >
+                accept the invitation
+              </Link>
+              . Ask a mentor to verify your GitHub identity. Scoped same-repository Write is an
+              exception for this training repository only, after a maintainer verifies the
+              repository safeguards and approves and confirms your individual access. The access
+              gates are not yet verified. Otherwise, use a permitted fork for an eligible public
+              task or work locally with your mentor. Browse the{' '}
               <a
                 href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
                 className="text-blue-700 underline"

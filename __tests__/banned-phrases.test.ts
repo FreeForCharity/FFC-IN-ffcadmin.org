@@ -53,6 +53,12 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
     reason: 'Old escalation window — use SUPPORT_ESCALATION from src/data/charity-messaging.ts.',
   },
   {
+    pattern:
+      /everyone (who works on our sites )?joins (our|the) (GitHub )?organization|accept (both|two) (GitHub )?invitations/i,
+    reason:
+      'Only volunteers join the GitHub organization. Someone who manages only their own site accepts one invitation, to its repository — use the GitHubAccess component.',
+  },
+  {
     pattern: /triage within 5 business days/i,
     reason: 'Old review promise — review happens "usually within a few days".',
   },

@@ -51,7 +51,7 @@ export const GITHUB_USERNAME_GUIDANCE =
   'Enter only the username, for example jane-doe: letters, numbers and single hyphens, up to 39 characters. Not a link and not an email address.'
 
 export const GITHUB_INVITE_GUIDANCE =
-  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 
 export const ACCEPT_INVITATION_PATH = '/site-owner/accept-invitation/'
 

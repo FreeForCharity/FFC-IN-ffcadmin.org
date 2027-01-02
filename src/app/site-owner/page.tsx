@@ -488,7 +488,8 @@ export default function SiteOwnerPage() {
                 </h3>
                 <p className="text-sm text-gray-700">
                   Once FFC adds you, you become a <strong>collaborator</strong> on your
-                  charity&apos;s repository — just your one repo, nothing else. The invitation
+                  charity&apos;s repository — just your one repo. You don&apos;t need to join our
+                  GitHub organization for that; only people who also volunteer do. The invitation
                   arrives as an email from GitHub <em>and</em> in your GitHub notifications. This is
                   the step people get stuck on, so we wrote a separate, every-click walkthrough —
                   what the email looks like, who it&apos;s from, where to find it if it&apos;s not

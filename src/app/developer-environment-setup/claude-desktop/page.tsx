@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -210,21 +212,9 @@ export default function ClaudeDesktopSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               🐙
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">5. Confirm GitHub Access</h2>
+            <h2 className="text-2xl font-bold text-gray-900">5. Get Your GitHub Access</h2>
           </div>
-          <p className="text-gray-700">
-            Make sure a maintainer has added you to the{' '}
-            <a
-              href="https://github.com/FreeForCharity"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-700 underline hover:text-amber-900"
-            >
-              FreeForCharity
-            </a>{' '}
-            GitHub organization, and accept the email invitation. Without org membership the GitHub
-            connector cannot open pull requests on our repositories.
-          </p>
+          <GitHubAccess accent="amber" />
         </section>
 
         {/* 6. MCP */}
@@ -317,18 +307,16 @@ export default function ClaudeDesktopSetupGuide() {
 
           <div className="space-y-4">
             <div className="border-l-4 border-amber-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <PromptBox accent="amber">
-                &ldquo;Using the GitHub tools, list the open issues on
-                FreeForCharity/FFC_Single_Page_Template. If there is no issue for the small change I
-                want, open one titled &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="amber" />
             </div>
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="amber">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (never commit to{' '}
-                <code>main</code>) and make the change it describes. Our template is{' '}
+                &ldquo;Create a new branch for issue #&lt;number&gt; in{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> (never commit to{' '}
+                <code>main</code>) and make the change it describes. If I can&apos;t push to that
+                repository, use my own fork. Our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>; for an example of how a
                 finished Free For Charity site is structured, look at{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> and match its conventions. Show
@@ -340,15 +328,13 @@ export default function ClaudeDesktopSetupGuide() {
               <PromptBox accent="amber">
                 &ldquo;Open a pull request from that branch with a Conventional Commit title, link
                 the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks
-                (format, lint, build, tests, Playwright) and tell me if any fail.&rdquo;
+                (format, lint, build, tests, Playwright) and tell me if any fail. Don&apos;t merge
+                it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <p className="text-sm text-gray-700">
-                Review the diff on GitHub. A maintainer approves, and once every check is green the
-                pull request merges. That is the whole loop — no local tools required.
-              </p>
+              <ReadAndMerge />
             </div>
           </div>
         </section>
@@ -473,10 +459,21 @@ export default function ClaudeDesktopSetupGuide() {
                   </td>
                 </tr>
                 <tr>
+                  <td className="p-3 border border-gray-200">
+                    &ldquo;GitHub refused Claude&apos;s check of your access&rdquo;
+                  </td>
+                  <td className="p-3 border border-gray-200">
+                    This has happened to site managers who work with Claude in the cloud and
+                    aren&apos;t in our organization. Text Clarke at (520)&nbsp;222-8104.
+                  </td>
+                </tr>
+                <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm you accepted the FreeForCharity org invitation and that the GitHub
-                    connector is signed in.
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, work from your own fork. Then check that the GitHub connector is
+                    signed in.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

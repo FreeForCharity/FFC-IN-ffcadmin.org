@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/google-antigravity/' },
   title: 'Google Antigravity Setup',
   description:
-    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues, make PRs, and merge changes.",
+    "Set up Google Antigravity, Google's agent-first IDE, for Free For Charity website development. Install it, sign in with a Google account, connect GitHub, and enable the Playwright and GitHub MCP servers so the AI agent can open issues and pull requests.",
   keywords:
     'Google Antigravity, agent IDE, Gemini, MCP servers, Playwright MCP, GitHub MCP, AI coding agent, Free For Charity, developer environment',
 }
@@ -307,19 +309,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-5">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">6.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-700 underline hover:text-emerald-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                GitHub organization. Accept the email invitation before continuing.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">6.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">
@@ -335,8 +326,8 @@ export default function GoogleAntigravitySetupGuide() {
           </div>
           <PromptBox accent="emerald">
             &ldquo;Help me connect this editor to GitHub. Set my Git name and email, confirm I am
-            signed in, and verify I have access to the FreeForCharity organization. Walk me through
-            any browser authorization that is needed.&rdquo;
+            signed in, and tell me which FreeForCharity repositories I can push to. Use my own fork
+            for any other. Walk me through any browser authorization that is needed.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
@@ -434,16 +425,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <p className="text-sm text-gray-700">
-                Ask the agent to list open issues on the repo, or to open a new one describing your
-                change.
-              </p>
-              <PromptBox accent="emerald">
-                &ldquo;Using the GitHub MCP server, list the open issues on this repository. If
-                there is no issue for the small change I want to make, open a new issue titled
-                &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Branch and edit</h3>
@@ -453,12 +436,13 @@ export default function GoogleAntigravitySetupGuide() {
                 the diff in the Editor.
               </p>
               <PromptBox accent="emerald">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
-                <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
-                site is built. When you are done, show me the full diff so I can review it before we
-                go further.&rdquo;
+                &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
+                #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
+                to <code>main</code>) and make the change it describes. If I can&apos;t push to that
+                repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
+                conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
+                example of how a finished site is built. When you are done, show me the full diff so
+                I can review it before we go further.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
@@ -490,14 +474,17 @@ export default function GoogleAntigravitySetupGuide() {
                   Conventional Commit
                 </a>{' '}
                 message, pushes the branch, and opens a PR linked to the issue with{' '}
-                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>. Once CI passes and a
-                maintainer approves, the PR merges into the repository.
+                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>.
               </p>
               <PromptBox accent="emerald">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
                 open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.&rdquo;
+                Then watch the CI checks and fix anything that fails until they are green.
+                Don&apos;t merge it.&rdquo;
               </PromptBox>
+              <div className="mt-3">
+                <ReadAndMerge />
+              </div>
             </div>
           </div>
           <div className="mt-4 bg-green-50 border-l-4 border-green-600 p-4 rounded">
@@ -603,7 +590,9 @@ export default function GoogleAntigravitySetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, push to your own fork. Then check that you are on a branch, not{' '}
                     <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>

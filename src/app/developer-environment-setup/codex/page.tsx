@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -198,19 +200,8 @@ export default function CodexSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">4.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 underline hover:text-slate-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">4.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">4.2 — Connect your repository</h3>
@@ -224,11 +215,9 @@ export default function CodexSetupGuide() {
                 >
                   chatgpt.com/codex
                 </a>{' '}
-                and follow the steps to connect a GitHub repository (for example{' '}
-                <code className="bg-gray-200 px-1 rounded">
-                  FreeForCharity/FFC_Single_Page_Template
-                </code>
-                ). The desktop app and CLI can also work on a local clone you open directly.
+                and follow the steps to connect a GitHub repository: your charity&apos;s own, or
+                your own fork if you volunteer. The desktop app and CLI can also work on a local
+                clone you open directly.
               </p>
             </div>
           </div>
@@ -304,18 +293,16 @@ export default function CodexSetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <PromptBox accent="slate">
-                &ldquo;List the open issues on FreeForCharity/FFC_Single_Page_Template. If none
-                cover the small change I want, open one titled &lsquo;&lt;short
-                title&gt;&rsquo;.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="slate">
-                &ldquo;Create a branch for issue #&lt;number&gt; (never <code>main</code>) and make
-                the change. Follow the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
+                &ldquo;Create a branch for issue #&lt;number&gt; in{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> (never <code>main</code>) and
+                make the change. If I can&apos;t push to that repository, use my own fork. Follow
+                the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
@@ -326,15 +313,12 @@ export default function CodexSetupGuide() {
               <PromptBox accent="slate">
                 &ldquo;Open a pull request with a Conventional Commit title, link the issue with
                 &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks (format, lint, build,
-                tests, Playwright) and fix anything that fails.&rdquo;
+                tests, Playwright) and fix anything that fails. Don&apos;t merge it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <p className="text-sm text-gray-700">
-                Review the diff on GitHub. Once a maintainer approves and all checks are green, the
-                pull request merges.
-              </p>
+              <ReadAndMerge />
             </div>
           </div>
         </section>
@@ -465,8 +449,10 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that the repo is connected at
-                    chatgpt.com/codex.
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, work from your own fork. Then check that the repository is
+                    connected at chatgpt.com/codex.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

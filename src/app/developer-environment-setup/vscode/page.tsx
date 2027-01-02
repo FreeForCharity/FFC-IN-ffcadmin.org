@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ffcadmin.org/developer-environment-setup/vscode/' },
   title: 'VS Code Setup',
   description:
-    'Set up Microsoft VS Code for Free For Charity website development. Install it, sign in with GitHub Copilot agent mode, connect GitHub, and enable the GitHub and Playwright MCP servers so the AI agent can open issues, make PRs, and merge changes.',
+    'Set up Microsoft VS Code for Free For Charity website development. Install it, sign in with GitHub Copilot agent mode, connect GitHub, and enable the GitHub and Playwright MCP servers so the AI agent can open issues and pull requests.',
   keywords:
     'VS Code, GitHub Copilot, agent mode, MCP servers, Playwright MCP, GitHub MCP, AI coding agent, Free For Charity, developer environment',
 }
@@ -250,19 +252,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">5.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization, and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">5.1 — Get your GitHub access</h3>
+              <GitHubAccess accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">5.2 — Sign in to GitHub in VS Code</h3>
@@ -276,8 +267,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <PromptBox accent="blue">
             &ldquo;Help me connect VS Code to GitHub. Set my Git name and email, confirm I am signed
-            in, install the GitHub Pull Requests extension, and verify I have access to the
-            FreeForCharity organization.&rdquo;
+            in, install the GitHub Pull Requests extension, and tell me which FreeForCharity
+            repositories I can push to. Use my own fork for any other.&rdquo;
           </PromptBox>
         </section>
 
@@ -423,15 +414,8 @@ export default function VSCodeSetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <p className="text-sm text-gray-700">
-                Ask the agent to list open issues, or open a new one describing your change.
-              </p>
-              <PromptBox accent="blue">
-                &ldquo;Using the GitHub MCP server, list the open issues on this repository. If
-                there is no issue for the small change I want to make, open a new issue titled
-                &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Branch and edit</h3>
@@ -441,12 +425,13 @@ export default function VSCodeSetupGuide() {
                 the diff in Source Control.
               </p>
               <PromptBox accent="blue">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
-                <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
-                site is built. When you are done, show me the full diff so I can review it before we
-                go further.&rdquo;
+                &ldquo;Open or clone my task&apos;s repository first. Create a new branch for issue
+                #&lt;number&gt; in <strong>FreeForCharity/&lt;repository&gt;</strong> (do not commit
+                to <code>main</code>) and make the change it describes. If I can&apos;t push to that
+                repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
+                conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
+                example of how a finished site is built. When you are done, show me the full diff so
+                I can review it before we go further.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
@@ -478,14 +463,17 @@ export default function VSCodeSetupGuide() {
                   Conventional Commit
                 </a>{' '}
                 message, pushes, and opens a PR linked with{' '}
-                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>. After CI passes and a
-                maintainer approves, it merges.
+                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>.
               </p>
               <PromptBox accent="blue">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
                 open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
-                Then watch the CI checks and fix anything that fails until they are green.&rdquo;
+                Then watch the CI checks and fix anything that fails until they are green.
+                Don&apos;t merge it.&rdquo;
               </PromptBox>
+              <div className="mt-3">
+                <ReadAndMerge />
+              </div>
             </div>
           </div>
           <div className="mt-4 bg-green-50 border-l-4 border-green-600 p-4 rounded">
@@ -587,7 +575,9 @@ export default function VSCodeSetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
+                    Check that you accepted your invitation: to your charity&apos;s repository if
+                    you manage its site, or to our organization if you volunteer. On a site you have
+                    no access to, push to your own fork. Then check that you are on a branch, not{' '}
                     <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>
