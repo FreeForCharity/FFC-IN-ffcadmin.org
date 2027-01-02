@@ -496,7 +496,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     audience: 'Charities that need people at set times',
     estMinutes: 20,
     intro: [
-      'Two free tools do this. **SignUpGenius** is the one we suggest today. **Zeffy** has shifts too, for a specific event, and may suit you if you already use it. We haven’t tested its shifts with a charity yet.',
+      'Two free tools do this. **SignUpGenius** is the one we suggest today. **Zeffy** has shifts too, for a specific event, and may suit you if you already use it.',
     ],
     principle: {
       title: 'Ask for shifts people can say yes to',
@@ -541,6 +541,96 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
     ],
     related: ['zeffy-organization', 'idealist-organization', 'email-form'],
+  },
+  {
+    slug: 'task-list',
+    title: 'Share a task list with people and AI',
+    shortTitle: 'Task list',
+    category: 'Website Tools',
+    icon: '✅',
+    gradient: 'from-slate-700 to-blue-800',
+    description:
+      'Keep your charity’s tasks on GitHub, where your helpers and your AI assistant work from the same list. Free, and every website we build already has one.',
+    keywords:
+      'shared task list for nonprofits, GitHub Issues, AI task list, volunteer tasks, to-do list, Free For Charity tasks',
+    audience: 'Charities and volunteers who share work',
+    estMinutes: 15,
+    intro: [
+      'We keep our own tasks on GitHub, and every website we build comes with a list. GitHub calls each task an **issue**. People and AI assistants work from the same list, so nothing has to be copied between them.',
+      'You don’t have to learn GitHub’s screens. Ask your assistant to add, sort and close tasks for you.',
+    ],
+    principle: {
+      title: 'Anyone can read it',
+      body: 'Most of our charities’ lists are public. Never put a name, phone number, address, or a health or money detail about the people you help in a task, or in a picture you add to one. Write “a family needs a ride on Friday” and keep the rest in your own private records.',
+    },
+    steps: [
+      {
+        title: 'Get your access and choose an assistant',
+        body: [
+          '**If you manage only your own charity’s site**, accept our invitation to its repository. You can then add, sort, assign and close every task there. **If you volunteer**, join our GitHub organization. The [invitation walkthrough](/site-owner/accept-invitation) shows both.',
+          'Claude, Codex and Meta Muse have all added tasks to our lists. [Claude](/guides/claude) needs a paid plan for this. Google’s Gemini app can’t do it.',
+        ],
+      },
+      {
+        title: 'Ask what is on the list',
+        body: ['Put your website’s address in place of the capitals.'],
+        prompt:
+          'Look at the open issues in FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub. Don’t change anything. Tell me in plain words what is waiting, what looks finished, and what to do first.',
+      },
+      {
+        title: 'Ask it to add a task',
+        body: [
+          'Say what you want and how you will know it is done. One task for each job works best.',
+        ],
+        prompt:
+          'Add an issue to that repository. The task: WHAT WE NEED. It is done when: HOW WE WILL KNOW. Check first that it isn’t there already. Leave out anything private about a person, and show me the words before you post it.',
+      },
+      {
+        title: 'Ask it to sort and close tasks',
+        body: [
+          'Do this once a week. If your assistant can’t close a task, it can write the note, and you press **Close issue** on the task’s page.',
+        ],
+        prompt:
+          'Go through our open issues. List the ones that look finished, with your reason. After I say yes, close those with a short note. Then put the rest in order of what helps our visitors most.',
+      },
+      {
+        title: 'Ask it to do one',
+        body: [
+          'For a website change, give your assistant the task itself. You still read the change before it goes live.',
+        ],
+        prompt:
+          'Read issue NUMBER in that repository and do what it asks. Open a pull request that says it closes that issue. Don’t merge it.',
+      },
+      {
+        title: 'Look at the list yourself',
+        body: [
+          'Open your repository on GitHub and choose **Issues**. To get an email when something changes, choose **Watch**, then **Custom**, then **Issues**.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'I put something private in a task. How do I remove it?',
+        a: 'Edit it out first. The old words stay in the history, so choose “edited” at the top of the task, open the old version, then Options, then “Delete revision from history”. Then text Clarke at (520) 222-8104, because people who watch the list may have had it by email.',
+      },
+      {
+        q: 'What can a volunteer do on another charity’s list?',
+        a: 'Read it, add a task, and comment. To take a task, say so in a comment. Labels, and closing other people’s tasks, need more access.',
+      },
+      {
+        q: 'We don’t have a website with you. Can we still use this?',
+        a: 'Yes. Ask your assistant to help you make a free private repository on GitHub, and invite your helpers to it. Everyone you invite can also change the files kept there.',
+      },
+      {
+        q: 'Our tasks are full of private details.',
+        a: 'Keep those in Microsoft Planner or a shared Google Sheet, where you choose who can see them.',
+      },
+      {
+        q: 'Where can I see tasks across Free For Charity?',
+        a: 'ffcadmin.org/agentic-os/board shows the open work across our public repositories, updated every hour.',
+      },
+    ],
+    related: ['github-account', 'claude', 'volunteer-shifts'],
   },
   {
     slug: 'claude',
@@ -598,7 +688,11 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Is there a free way?',
-        a: 'Yes, with limits. Ask us which free assistant fits you, or compare them at ffcadmin.org/developer-environment-setup.',
+        a: 'Yes. Meta Muse connects to GitHub on its free plan, and ffcadmin.org/guides/meta-muse shows how. You can compare every assistant at ffcadmin.org/developer-environment-setup.',
+      },
+      {
+        q: 'Claude says “GitHub refused Claude’s check of your access”. What now?',
+        a: 'This has happened to site managers who use Claude on the web or a phone and aren’t in our GitHub organization. Text Clarke at (520) 222-8104.',
       },
       {
         q: 'What can I ask for?',
