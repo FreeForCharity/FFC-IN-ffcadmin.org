@@ -1156,7 +1156,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ],
       },
       {
-        title: 'Pick your website-editing assistant (Claude or free Google Antigravity)',
+        title: 'Pick your website-editing assistant',
         body: [
           'For building and maintaining the charity’s website with an AI agent, our overall recommendation is **Claude** (Claude Desktop + Claude Mobile, on Claude Pro) — or **ChatGPT / Codex** if you already pay for ChatGPT — because both let you manage your website from your **phone** as well as your computer.',
           'Want to start free? **Meta Muse** connects to GitHub on its free plan, with a usage limit, and works on your phone or computer. See the **Meta Muse** guide (https://ffcadmin.org/guides/meta-muse/).',

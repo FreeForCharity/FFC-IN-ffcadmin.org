@@ -557,25 +557,16 @@ export default function SiteOwnerPage() {
                   </Link>
                   . Its free plan connects to GitHub and works from your phone, with a usage limit.
                 </p>
-                <div className="mt-3 bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-xs text-emerald-950">
-                  <p className="font-semibold text-emerald-900 mb-1">
-                    Trying to stay 100% free ($0)? Use Google Antigravity (desktop only)
-                  </p>
-                  <p className="text-emerald-900/90">
-                    If you don&apos;t want to pay for Claude Pro or ChatGPT Plus,{' '}
-                    <strong>Google Antigravity&apos;s $0 Free Plan</strong> works well for editing
-                    your charity&apos;s site with a personal Google account.{' '}
-                    <strong>Major limitation:</strong> Antigravity only runs on a computer — it{' '}
-                    <strong>does not support managing your site from your mobile phone</strong> like
-                    Claude and ChatGPT do.
-                  </p>
+                <p className="mt-2 text-sm text-gray-700">
+                  Working only from a computer?{' '}
                   <Link
                     href="/guides/google-antigravity"
-                    className="mt-2 inline-flex items-center font-semibold text-teal-800 underline hover:text-teal-950"
+                    className="text-teal-700 underline hover:text-teal-900"
                   >
-                    Open the free Google Antigravity setup guide →
-                  </Link>
-                </div>
+                    Google Antigravity
+                  </Link>{' '}
+                  has a free plan too.
+                </p>
               </div>
             </li>
             <li className="flex items-start">
