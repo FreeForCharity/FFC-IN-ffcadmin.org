@@ -1667,7 +1667,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Turn on nonprofit fundraising tools',
         body: [
-          'Once the charity is recognized, enroll in **Meta’s charitable/fundraising tools** so supporters can donate directly through the Page and your campaigns.',
+          'Once the IRS has approved the charity as a 501(c)(3), join **PayPal Giving Fund** first, because Meta requires it. It is free. You need a PayPal business account, the IRS letter and a bank account in the charity’s name.',
+          'Then sign up for **Meta’s fundraising tools**, so people can give on your Page and raise money for you there.',
+          'Each gift costs 1.99% + $0.49, which the donor can choose to cover. PayPal Giving Fund pays the charity at the end of the month, within 45 days, and emails the donor the tax receipt.',
+          'Keep Zeffy as your main donate button. On Facebook you learn who gave only if they choose to share it.',
         ],
       },
       {
@@ -1685,7 +1688,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Can supporters donate through the Page?',
-        a: 'Yes, once the charity is a verified 501(c)(3) you can enable Meta’s fundraising tools so people donate directly via the Page and campaigns.',
+        a: 'Yes, once the IRS has approved the charity as a 501(c)(3) and it has joined PayPal Giving Fund. Until then, share the link to your Zeffy form in your posts.',
       },
     ],
     related: ['facebook', 'instagram-organization', 'linkedin-organization', 'canva-organization'],
@@ -2720,6 +2723,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
         ],
         prompt:
           'In FreeForCharity/FFC-EX-OUR WEBSITE ADDRESS on GitHub, add our Zeffy newsletter sign-up to the bottom of our home page, and our Zeffy volunteer form to our volunteer page. Here are the two links: LINKS. Show me what you changed. When I say yes, open a pull request and give me the link. Don’t merge it.',
+      },
+      {
+        title: 'Save your donor list every month',
+        body: [
+          'Open **Contacts**, select all and press **Export**. Then do the same in **Payments**. Keep both files in the charity’s OneDrive or Google Drive, never on one person’s computer.',
+          'If the charity ever has to move to another donation service, it still knows who gave.',
+        ],
       },
       {
         title: 'Invite your team',
