@@ -242,7 +242,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Save your recovery codes',
         body: [
           'The site gives you a list of one-time **recovery codes**. These are your lifeline if you ever lose your phone.',
-          'Copy them into your **password manager** (see the Password Manager guide), or print them and keep them somewhere safe. Do not store them only on the same phone that has the authenticator.',
+          'Save them in your **password manager** (see the Password Manager guide). Print the codes for your email and for the password manager itself, and keep them somewhere safe, because you can’t open the manager to read its own codes. Do not store any of them only on the same phone that has the authenticator.',
         ],
         tip: 'No recovery codes + lost phone = locked out, sometimes permanently. Save them now, every time.',
       },
@@ -251,7 +251,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'Getting a new phone is the #1 way people get locked out — plan for it BEFORE you switch.',
       'If you use **Microsoft Authenticator** or **Google Authenticator**, turn on the app’s built-in **cloud backup** first (in the app’s settings), then restore it on the new phone. Microsoft’s backup leaves out work accounts, so keep the old phone until you have added your charity’s Microsoft 365 to the new one.',
       'If there’s no backup, you must re-add each account on the new phone: sign in to each site (using a recovery code if needed), turn MFA off and back on, and scan a fresh QR code.',
-      'Keep your **recovery codes** in your password manager so a new phone — or a lost one — is never a lockout.',
+      'Keep your **recovery codes** in your password manager, and the codes for your email and the password manager itself on paper, so a new phone or a lost one doesn’t lock you out.',
       'Do this for every account: GitHub, charity email, LinkedIn, Facebook, your bank.',
     ],
     faqs: [
@@ -405,7 +405,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '✉️',
     gradient: 'from-cyan-600 to-sky-700',
     description:
-      'First sign-in to your FFC-provided Microsoft 365 charity mailbox, turning on multi-factor authentication, and getting Outlook on your computer and phone.',
+      'First sign-in to your charity’s Microsoft 365 mailbox, turning on multi-factor authentication, and getting Outlook on your computer and phone.',
     keywords:
       'Microsoft 365 nonprofit email, first sign in Office 365, M365 MFA setup, charity email setup, Outlook setup, Free For Charity email',
     audience: 'Charity owners and admins issued an @yourcharity Microsoft 365 mailbox',
@@ -918,7 +918,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'Learn it as a volunteer before you post as an organization',
-      body: 'Set up a personal account and browse as someone looking to help. Understanding what makes a volunteer opportunity appealing is exactly what you’ll need when your charity posts its own listings later — with FFC’s help.',
+      body: 'Set up a personal account and browse as someone looking to help. Understanding what makes a volunteer opportunity appealing is exactly what you’ll need when your charity posts its own listings.',
     },
     steps: [
       {
@@ -934,7 +934,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Note what good listings look like',
         body: [
-          'Save a couple of strong examples. When your charity is up and running, you’ll post opportunities the same way — FFC can help you create the organization’s listing later.',
+          'Save a couple of strong examples to copy when you post your charity’s own opportunities.',
         ],
       },
     ],
@@ -1717,7 +1717,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Apply for Canva for Nonprofits',
         body: [
           'Once recognized, apply at **canva.com/canva-for-nonprofits** to get **Canva Pro free** for the organization, including team features and the Brand Kit.',
-          'Canva verifies your nonprofit status through **Goodstack** — if you’re already verified there it’s quick (see the Goodstack guide).',
+          'Canva verifies your nonprofit status through **Goodstack** — see the Goodstack guide for what it asks for.',
         ],
       },
       {
@@ -1841,7 +1841,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Register for Google for Nonprofits',
         body: [
           'Once recognized, apply at **google.com/nonprofits** to unlock **Google Workspace for Nonprofits** at no cost.',
-          'Google verifies your nonprofit status through **Goodstack** — getting verified there first makes this fast (see the Goodstack guide).',
+          'Google verifies your nonprofit status through **Goodstack** — see the Goodstack guide for what it asks for.',
         ],
       },
       {
@@ -2355,7 +2355,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'A second validator for a different set of vendors',
-      body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks and its own catalog. Goodstack covers Microsoft, Google, Canva, Adobe and many other software companies. Registering with both means whichever validator a vendor uses, your charity is already verified.',
+      body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks and its own catalog. Goodstack covers Microsoft, Google, Canva, Adobe and many other software companies. Each company still makes its own check.',
     },
     steps: [
       {
@@ -2692,7 +2692,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Connect the charity’s bank account',
         body: [
-          'In Zeffy’s payout/banking settings, connect the **charity’s bank account** (never a personal one) and complete the identity check so donations can be paid out. One leader shows a photo ID, takes a selfie and gives the last four digits of their Social Security number. It usually takes 1 to 3 days.',
+          'In Zeffy’s payout/banking settings, connect the **charity’s bank account** (never a personal one) and complete the identity check so donations can be paid out. One leader shows a photo ID, takes a selfie and gives the last four digits of their Social Security number. Zeffy also asks for a website. No website yet? Give your charity’s public Facebook Page. It usually takes 1 to 3 days.',
         ],
         tip: 'Have your EIN, formation details, and bank information ready — verification is the step that takes the longest.',
       },

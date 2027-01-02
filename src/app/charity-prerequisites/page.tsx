@@ -415,12 +415,9 @@ export default function CharityPrerequisitesPage() {
                   .
                 </li>
                 <li>
-                  <strong>Your website application is approved</strong> — a separate step that
-                  requires the approved application first.
-                </li>
-                <li>
-                  <strong>Your website is built and validated</strong> on its free GitHub Pages URL
-                  — no custom domain yet.
+                  <strong>We build your website from what you wrote on the application</strong> and
+                  check it on its free GitHub Pages URL — no custom domain yet. There is no second
+                  application.
                 </li>
                 <li>
                   <strong>We email you a preview link</strong> — review your site and send any
