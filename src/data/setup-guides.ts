@@ -530,7 +530,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is Google Workspace free for nonprofits?',
-        a: 'Google offers Workspace for Nonprofits at no cost once your organization is verified through Google for Nonprofits. Your FFC contact can help you confirm eligibility.',
+        a: 'Google offers Workspace for Nonprofits at no cost once your organization is verified through Google for Nonprofits. We recommend paying for one seat, $4.20 a month, for your main contact. Your FFC contact can help you confirm eligibility.',
       },
     ],
     related: ['multi-factor-authentication', 'microsoft-365-email', 'cloud-storage-scanning'],
@@ -1814,7 +1814,6 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Apply with the [Microsoft for Nonprofits guide](/guides/microsoft-for-nonprofits), then come back here. You don’t apply through TechSoup: it stopped checking charities for Microsoft in August 2025.',
           'The free plan is **Microsoft 365 Business Basic**, for up to 300 people. It covers paid staff and unpaid leaders, such as your board. Other volunteers can join as free guests without a mailbox, or need a paid plan.',
-          'Business Premium is no longer free for nonprofits. It costs $5.50 a person each month, paid yearly, so buy it only if you need its security features.',
         ],
         tip: 'Use a real phone number on the application. Microsoft’s form doesn’t accept internet or call-forwarding numbers, such as Google Voice.',
       },
@@ -1829,6 +1828,15 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Create a mailbox for each board member and paid staff member (you@yourcharity.org), assign a license, and require MFA. Each person then follows the **personal** Microsoft 365 guide to sign in.',
         ],
+      },
+      {
+        title: 'Buy one paid seat for your main contact',
+        body: [
+          'We recommend at least one **Microsoft 365 Business Standard** seat, for the person we work with most. Everyone else can stay on the free plan. It costs a nonprofit **$3.50 a month**, paid yearly, so about $42 a year.',
+          'It adds Word, Excel and PowerPoint on the computer, and the Clipchamp video editor. A key volunteer can have one too, even if the free plan doesn’t cover them.',
+          'Your administrator finds the nonprofit price in the [Nonprofit Hub](https://nonprofit.microsoft.com/) and buys one. Then, in the admin center, open **Users**, then **Active users**, and tick the person. Choose **Manage product licenses**, then **Replace**, pick Business Standard, and press **Save changes**.',
+        ],
+        tip: 'Before you pay, check that the name is “Microsoft 365 Business Standard (Nonprofit Staff Pricing)” and the price is $3.50. Anything called a trial is not it.',
       },
       {
         title: 'Set baseline security with FFC',
@@ -1846,15 +1854,25 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'The personal guide is one user signing into a mailbox. This guide creates and runs the tenant that all those mailboxes live in — the grant, the domain, the users, and security.',
       },
       {
+        q: 'Does the paid seat include signing documents?',
+        a: 'No. No Microsoft nonprofit plan does. Use BoldSign, which is free for one sender. See [signing documents](/guides/sign-documents).',
+      },
+      {
+        q: 'Do we need Business Premium?',
+        a: 'Most small charities don’t. It costs $5.50 a person each month, paid yearly, and adds security tools. Talk to us first.',
+      },
+      {
         q: 'Should I make tenant changes on my own?',
         a: 'Coordinate tenant-level changes with FFC. The tenant underpins every account, so mistakes are costly; FFC helps you make them safely.',
       },
     ],
+    checked: { on: 'January 2, 2027', where: 'Microsoft’s own website' },
     related: [
       'microsoft-365-email',
       'goodstack',
       'cloud-storage-organization',
       'microsoft-for-nonprofits',
+      'sign-documents',
     ],
   },
   {
@@ -1883,7 +1901,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Register for Google for Nonprofits',
         body: [
-          'Once recognized, apply at **google.com/nonprofits** to unlock **Google Workspace for Nonprofits** at no cost.',
+          'Once recognized, apply at **google.com/nonprofits** to unlock **Google Workspace for Nonprofits** at no cost. When you’re approved, go back there and turn on **Google Workspace**.',
           'Google verifies your nonprofit status through **Goodstack** — see the Goodstack guide for what it asks for.',
         ],
       },
@@ -1899,6 +1917,16 @@ export const SETUP_GUIDES: SetupGuide[] = [
           'Create an account for each person (you@yourcharity.org) and enforce **2-Step Verification** org-wide. Each person then follows the personal Google Workspace guide to sign in.',
         ],
       },
+      {
+        title: 'Buy one paid seat for your main contact',
+        body: [
+          'We recommend at least one **Google Workspace Business Standard** seat, for the person we work with most. Everyone else can stay on the free plan. It costs a nonprofit **$4.20 a month** for one person, so about $50 a year.',
+          'It adds [signing documents](/guides/sign-documents), recording in [Google Meet](/guides/google-meet), and more use of Gemini, Google’s AI.',
+          'Wait until Google has approved you and **Billing** in the Admin console shows **Google Workspace for Nonprofits**, not a free trial.',
+          'Then open **Billing**, choose **Buy or upgrade**, and press **Upgrade** next to **Business Standard**. Choose **Some users**, never everyone, and pick your main contact. Press **Continue**, enter your charity’s card, check that the price is $4.20, and press **Upgrade now**. If it shows more, stop and ask us.',
+        ],
+        tip: 'Give a second person an account before you do this. If everyone you have moves to the paid plan, Google cancels your free one.',
+      },
     ],
     phaseNote:
       'Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
@@ -1909,9 +1937,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is Google Workspace free for us?',
-        a: 'Google Workspace for Nonprofits is free for eligible verified organizations once you’re approved through Google for Nonprofits.',
+        a: 'Google Workspace for Nonprofits is free for eligible verified organizations once you’re approved through Google for Nonprofits. We recommend paying for one seat, $4.20 a month, for your main contact.',
       },
     ],
+    checked: { on: 'January 2, 2027', where: 'Google’s own help pages' },
     related: [
       'google-workspace',
       'goodstack',

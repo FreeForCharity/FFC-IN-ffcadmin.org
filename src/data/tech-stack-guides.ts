@@ -32,7 +32,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     intro: [
       'Microsoft and Google are equal picks for email, files, forms and meetings. Choose one for the whole charity. This is the Microsoft side, and [Google for Nonprofits](/guides/google-for-nonprofits) is the other.',
       '**What it costs:** joining is free, and so is **Microsoft 365 Business Basic**, for paid staff and unpaid leaders such as your board, up to 300 people. It brings email at your own domain, Teams, Word and Excel on the web, 1 TB of files for each person, Forms, Bookings and Planner. You can also claim **$2,000 a year in Azure credits**.',
-      '**What costs extra:** Microsoft 365 Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor.',
+      '**What costs extra:** Microsoft 365 Business Standard is $3.50 a person each month, paid yearly. It adds the desktop apps and the Clipchamp video editor. We recommend [one paid seat, for your main contact](/guides/microsoft-365-organization).',
     ],
     principle: {
       title: 'Someone at your charity has to apply',
@@ -62,7 +62,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Claim each offer',
         body: [
-          'Approval turns nothing on. In the Nonprofit Hub, claim **Microsoft 365 Business Basic**. The button says **Buy Now**, even though it is free. Ignore any “staff pricing trial” you see.',
+          'Approval turns nothing on. In the Nonprofit Hub, claim **Microsoft 365 Business Basic**. The button says **Buy Now**, even though it is free. Ignore the “Nonprofit Portal” trial you may see. It has no email or apps in it.',
           'Then [add your domain and your people](/guides/microsoft-365-organization). Send us the domain records it shows you, and we’ll add them.',
           'Don’t turn on the Azure credits unless we’ve agreed that you need them. They ask for a card and can charge it later. An offer you don’t use may lapse after 90 days, and most charities lose nothing by that. See [cloud credits](/guides/cloud-credits).',
         ],
@@ -113,8 +113,8 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       '**What it costs:** nothing extra. It is part of **Google Workspace for Nonprofits**, for up to 150 people in a meeting. If the IRS hasn’t approved you yet, a free Google account works too, but a meeting of three or more stops at 60 minutes.',
     ],
     principle: {
-      title: 'Take notes, because it won’t record',
-      body: 'The free nonprofit plan has no recording and no transcript. Ask one person to write the minutes, and save them in your charity’s Google Drive.',
+      title: 'Take notes, even if you record',
+      body: 'The free plan can’t record. The [paid seat we recommend for your main contact](/guides/google-workspace-organization) can, when that person starts the meeting. Either way, ask one person to write the minutes, and save them in your charity’s Google Drive.',
     },
     haveReady: [
       'Your charity’s Google account.',
@@ -149,7 +149,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       },
       {
         q: 'We need to record. What then?',
-        a: 'Recording comes with Google’s Business Standard plan. Moving one person to it costs a nonprofit $4.20 a month, and everyone else stays on the free plan. If your charity has only one Google account, ask us first.',
+        a: 'Recording comes with Google’s Business Standard plan. We recommend [that plan for your main contact](/guides/google-workspace-organization), at $4.20 a month, so that person can start the meeting and record it. Everyone else stays on the free plan.',
       },
     ],
     checked: { on: READ_ON, where: 'Google’s own help pages', tried: false },
@@ -256,15 +256,15 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     icon: '✍️',
     gradient: 'from-indigo-600 to-violet-800',
     description:
-      'Send agreements, waivers and board papers for signature with BoldSign’s free nonprofit plan, or with Google’s own signing if you pay for it.',
+      'Send agreements, waivers and board papers for signature, with Google’s own signing if your email is with Google, or BoldSign’s free nonprofit plan if it is with Microsoft.',
     keywords:
       'BoldSign nonprofit, free e-signature charity, Google Workspace eSignature nonprofit, sign documents online, Free For Charity signing',
     audience: 'Charities that need other people’s signatures',
     estMinutes: 25,
     intro: [
-      'People sign on a phone or computer, with no account, and everyone gets a copy.',
-      '**What it costs:** **BoldSign** is free at a verified nonprofit for one person sending up to 50 documents a month. You need a card to turn that plan on, and it is charged only if you add a second sender, at $60 a year.',
-      '**Already with Google?** Its free nonprofit plan doesn’t include signing. Google’s Business Standard plan does. Moving one person to it costs $4.20 a month, and signing then stays inside Google Drive.',
+      'You send the paper by email, people sign it on a phone or computer, and everyone gets a copy. Which tool you use depends on who runs your email.',
+      '**Email with Google?** Use Google’s own signing. **What it costs:** it comes with [the one paid seat we recommend for your main contact](/guides/google-workspace-organization), $4.20 a month, and there is nothing more to pay.',
+      '**Email with Microsoft?** Use **BoldSign**. **What it costs:** it is free at a verified nonprofit for one person sending up to 50 documents a month. You need a card to turn that plan on, and it is charged only if you add a second sender, at $60 a year. No Microsoft nonprofit plan includes signing, free or paid.',
     ],
     principle: {
       title: 'Some papers still need ink',
@@ -272,16 +272,24 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     },
     haveReady: [
       'A computer, to place the signature boxes.',
-      'Your IRS letter, or other proof that you are a registered nonprofit.',
-      'An email address at your own domain.',
-      'The document as a PDF, and each signer’s email address.',
+      'The document, and each signer’s email address. A PDF works everywhere. Google also takes a Google Doc, and BoldSign takes a Word file.',
+      'For Google: the main contact’s paid Business Standard seat.',
+      'For BoldSign: an email address at your own domain. For its free nonprofit plan, also a card and your IRS letter or other proof that you are a registered nonprofit.',
     ],
     steps: [
+      {
+        title: 'With Google: ask for signatures',
+        body: [
+          'Sign in as the person with the paid seat. For a Google Doc, open it and choose **Tools**, then **eSignature**. For a PDF, open it in Google Drive, then choose **eSignature** from the three-dot menu at the top right.',
+          'Choose **Manage signers** and add each person. Pick one person, then drag their signature box and date box into place. Do the same for each of the others. Press **Request signature**, enter their email addresses, and press it again. A document can have up to 10 signers.',
+        ],
+        tip: 'Google doesn’t say how it works for a signer with no Google account. Before you send a real one, send a test to an address that isn’t Gmail.',
+      },
       {
         title: 'With BoldSign: open the free account',
         body: [
           'Sign up at [boldsign.com](https://boldsign.com/). The ordinary free plan needs no card, so you can start today. It allows 25 documents a month, or 5 if you sign up with a Gmail address.',
-          'Then find its page for nonprofits, choose **Apply now** and attach your proof. When it approves you, follow the email to move to the free nonprofit plan.',
+          'Then open [BoldSign’s page for nonprofits](https://boldsign.com/solutions/electronic-signature-for-non-profit-organizations/), choose **Apply for nonprofit pricing**, and attach your proof. When it approves you, follow the email to move to the free nonprofit plan.',
         ],
       },
       {
@@ -293,29 +301,27 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
         tip: 'Using the same paper again, such as a volunteer agreement? Save it once as a template.',
       },
       {
-        title: 'Or with Google Business Standard',
+        title: 'Keep every signed copy',
         body: [
-          'Your administrator first moves one person to Business Standard, under **Billing** in the Admin console. Choose **Some users**, never everyone, because moving everyone ends your free plan. If your charity has only one Google account, ask us before you change anything.',
-          'That person then opens the document in Google Docs and chooses **Tools**, then **eSignature**. They add the signers and their boxes, and press **Request signature**. A document can have up to 10 signers.',
-        ],
-      },
-      {
-        title: 'Save every signed copy yourself',
-        body: [
+          'Google puts the signed PDF in the same Drive folder as the original, or in **My Drive**. Its last page shows who signed and when. Move it to your charity’s shared files if it isn’t there already.',
           'In BoldSign, open **My Documents** and download the signed document and its audit trail, which shows who signed and when. Save both in your charity’s [shared files](/guides/cloud-storage-organization). The free plan doesn’t do this for you.',
         ],
       },
     ],
     phaseNote:
-      'Still waiting for the IRS? Use BoldSign’s ordinary free plan. Apply for the nonprofit one when your letter comes.',
+      'Still waiting for the IRS? Use BoldSign’s ordinary free plan, whoever runs your email. The nonprofit plans and prices here start when your letter comes.',
     faqs: [
       {
-        q: 'Our email is with Microsoft. Does it have signing?',
-        a: 'Microsoft charges $2 for each request and needs a paid Azure account behind it, so use BoldSign.',
+        q: 'Doesn’t our Microsoft plan include signing?',
+        a: 'No. Business Basic, Business Standard and Business Premium all leave it out. Microsoft sells signing separately, at $2 for each request, through a pay-as-you-go Azure account. Talk to us before you turn that on.',
+      },
+      {
+        q: 'We use Google but have no paid seat yet. What then?',
+        a: 'Google’s free nonprofit plan doesn’t include signing. Use BoldSign until your main contact has the seat.',
       },
       {
         q: 'Can we collect health forms this way?',
-        a: 'Not on the free plan. BoldSign covers the US health privacy law (HIPAA) only on larger paid plans.',
+        a: 'Talk to us first. BoldSign covers the US health privacy law (HIPAA) only on larger paid plans, not the free one.',
       },
     ],
     checked: {
@@ -324,9 +330,9 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       tried: false,
     },
     related: [
-      'cloud-storage-organization',
       'google-workspace-organization',
-      'monday-com',
+      'microsoft-365-organization',
+      'cloud-storage-organization',
       'sterling-volunteers',
     ],
   },

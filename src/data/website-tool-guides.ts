@@ -390,8 +390,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 10,
     intro: [
       'The video stays on YouTube and the map stays on Google. Your page only shows them, so your website stays fast.',
-      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which costs extra. Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
-      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a person each month, paid yearly.',
+      '**To make the video,** charities on Google can use **Google Vids**, which is in the free nonprofit plan. On Microsoft, the tool is **Clipchamp**, which comes with [the one paid seat we recommend for your main contact](/guides/microsoft-365-organization). Either way, put the finished video on YouTube to show it on your website. Microsoft’s own player asks visitors to sign in.',
+      '**What it costs:** YouTube and a simple map are free. Clipchamp for work isn’t in Microsoft’s free nonprofit plan. It comes with Microsoft 365 Business Standard, $3.50 a month for that one person, paid yearly.',
     ],
     principle: {
       title: 'Think about who is in it, and where it points',
@@ -456,6 +456,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 30,
     intro: [
       'One free application opens Google’s offers for charities: email and files with **Google Workspace**, up to **$10,000 a month in search ads**, and extras for YouTube and Maps.',
+      '**What it costs:** joining is free, and so is Google Workspace for Nonprofits. We recommend [one paid seat, for your main contact](/guides/google-workspace-organization), at $4.20 a month.',
     ],
     principle: {
       title: 'Approval turns nothing on',
