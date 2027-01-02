@@ -399,7 +399,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
 
           <PromptBox accent="emerald" label="Paste this into Antigravity — fill in your repo">
             &ldquo;I manage my charity&apos;s website on GitHub at{' '}
-            <strong>github.com/FreeForCharity/FFC-EX-&lt;your-domain.org&gt;</strong>. I am member
+            <strong>github.com/FreeForCharity/FFC-EX-&lt;your-domain.org&gt;</strong>. I am a member
             with access to this repository and I&apos;m using Antigravity on the free plan. Please
             help me connect to GitHub and walk me through any browser sign-in. Keep setup
             lightweight — do not install Node.js, pnpm, or Playwright, because GitHub Actions runs
