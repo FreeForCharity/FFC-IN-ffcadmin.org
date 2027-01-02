@@ -535,16 +535,22 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-blue-600 mr-2 font-bold">1.</span>
                   <span>
-                    A <strong>GitHub account</strong>, added to the{' '}
-                    <a
-                      href="https://github.com/FreeForCharity"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    A <strong>GitHub account</strong>. You don&apos;t need to join our GitHub
+                    organization. For your own charity&apos;s site,{' '}
+                    <Link
+                      href="/site-owner/accept-invitation"
                       className="text-blue-600 underline hover:text-blue-800"
                     >
-                      FreeForCharity
-                    </a>{' '}
-                    organization by a maintainer.
+                      accept our invitation to its repository
+                    </Link>
+                    . To help on other sites, your agent works from your own copy, as{' '}
+                    <Link
+                      href="/bring-your-own-agent"
+                      className="text-blue-600 underline hover:text-blue-800"
+                    >
+                      Bring Your Own Agent
+                    </Link>{' '}
+                    explains.
                   </span>
                 </li>
                 <li className="flex items-start">

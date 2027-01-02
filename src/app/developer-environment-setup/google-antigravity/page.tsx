@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -307,19 +308,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-5">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">6.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-700 underline hover:text-emerald-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                GitHub organization. Accept the email invitation before continuing.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">6.1 — Check your access</h3>
+              <GitHubAccess accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">
@@ -335,8 +325,8 @@ export default function GoogleAntigravitySetupGuide() {
           </div>
           <PromptBox accent="emerald">
             &ldquo;Help me connect this editor to GitHub. Set my Git name and email, confirm I am
-            signed in, and verify I have access to the FreeForCharity organization. Walk me through
-            any browser authorization that is needed.&rdquo;
+            signed in, and tell me which FreeForCharity repositories I can push to. Use my own fork
+            for any other. Walk me through any browser authorization that is needed.&rdquo;
           </PromptBox>
           <div className="mt-4 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
@@ -454,11 +444,11 @@ export default function GoogleAntigravitySetupGuide() {
               </p>
               <PromptBox accent="emerald">
                 &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
-                <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
-                site is built. When you are done, show me the full diff so I can review it before we
-                go further.&rdquo;
+                <code>main</code>) and make the change it describes. If I can&apos;t push to this
+                repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
+                conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
+                example of how a finished site is built. When you are done, show me the full diff so
+                I can review it before we go further.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
@@ -603,8 +593,9 @@ export default function GoogleAntigravitySetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
-                    <code className="bg-gray-200 px-1 rounded">main</code>.
+                    On your own charity&apos;s site, check that you accepted the invitation to its
+                    repository. On any other site, push to your own fork. Then check that you are on
+                    a branch, not <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>
               </tbody>

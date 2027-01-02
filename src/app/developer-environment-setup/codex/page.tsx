@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -198,19 +199,8 @@ export default function CodexSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">4.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 underline hover:text-slate-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">4.1 — Check your access</h3>
+              <GitHubAccess accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">4.2 — Connect your repository</h3>
@@ -315,7 +305,8 @@ export default function CodexSetupGuide() {
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="slate">
                 &ldquo;Create a branch for issue #&lt;number&gt; (never <code>main</code>) and make
-                the change. Follow the repo&apos;s <code>AGENTS.md</code>; our template is{' '}
+                the change. If I can&apos;t push to that repository, use my own fork. Follow the
+                repo&apos;s <code>AGENTS.md</code>; our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>, and{' '}
                 <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> is a live example of a finished
                 site to match. Show me the diff to review before opening anything.&rdquo;
@@ -465,8 +456,9 @@ export default function CodexSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that the repo is connected at
-                    chatgpt.com/codex.
+                    On your own charity&apos;s site, check that you accepted the invitation to its
+                    repository. On any other site, work from your own fork. Then check that the
+                    repository is connected at chatgpt.com/codex.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

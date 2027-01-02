@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
 export const metadata: Metadata = {
@@ -250,19 +251,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <div className="space-y-5">
             <div className="border-l-4 border-blue-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">5.1 — Confirm org membership</h3>
-              <p className="text-sm text-gray-700">
-                Make sure a maintainer has added you to the{' '}
-                <a
-                  href="https://github.com/FreeForCharity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  FreeForCharity
-                </a>{' '}
-                organization, and accept the invitation.
-              </p>
+              <h3 className="font-bold text-gray-900 mb-2">5.1 — Check your access</h3>
+              <GitHubAccess accent="blue" />
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-2">5.2 — Sign in to GitHub in VS Code</h3>
@@ -276,8 +266,8 @@ export default function VSCodeSetupGuide() {
           </div>
           <PromptBox accent="blue">
             &ldquo;Help me connect VS Code to GitHub. Set my Git name and email, confirm I am signed
-            in, install the GitHub Pull Requests extension, and verify I have access to the
-            FreeForCharity organization.&rdquo;
+            in, install the GitHub Pull Requests extension, and tell me which FreeForCharity
+            repositories I can push to. Use my own fork for any other.&rdquo;
           </PromptBox>
         </section>
 
@@ -442,11 +432,11 @@ export default function VSCodeSetupGuide() {
               </p>
               <PromptBox accent="blue">
                 &ldquo;Create a new branch for issue #&lt;number&gt; (do not commit to{' '}
-                <code>main</code>) and make the change it describes. Follow the repo&apos;s{' '}
-                <code>AGENTS.md</code> conventions, and use{' '}
-                <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an example of how a finished
-                site is built. When you are done, show me the full diff so I can review it before we
-                go further.&rdquo;
+                <code>main</code>) and make the change it describes. If I can&apos;t push to this
+                repository, use my own fork. Follow the repo&apos;s <code>AGENTS.md</code>{' '}
+                conventions, and use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as an
+                example of how a finished site is built. When you are done, show me the full diff so
+                I can review it before we go further.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-blue-600 pl-4">
@@ -587,8 +577,9 @@ export default function VSCodeSetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    Confirm FreeForCharity org membership and that you are on a branch, not{' '}
-                    <code className="bg-gray-200 px-1 rounded">main</code>.
+                    On your own charity&apos;s site, check that you accepted the invitation to its
+                    repository. On any other site, push to your own fork. Then check that you are on
+                    a branch, not <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>
               </tbody>
