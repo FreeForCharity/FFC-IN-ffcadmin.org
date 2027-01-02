@@ -231,7 +231,9 @@ export default function ClaudeDesktopSetupGuide() {
             </li>
             <li>
               In the <strong>Runs on</strong> menu choose <strong>Cloud</strong>, then{' '}
-              <strong>Repositories</strong>, and connect GitHub when it asks.
+              <strong>Repositories</strong>, and connect GitHub when it asks. On the Team plan, the
+              person who set it up first turns on GitHub under{' '}
+              <strong>Organization settings</strong>, then <strong>Connectors</strong>.
             </li>
             <li>
               Pick the repository: your own charity&apos;s, or your own fork. Claude&apos;s GitHub
@@ -297,6 +299,11 @@ export default function ClaudeDesktopSetupGuide() {
           <p className="text-gray-700 mb-4">
             With GitHub connected, you can run the entire Free For Charity contribution loop from
             the Code tab. Try a small, safe change like fixing a typo.
+          </p>
+
+          <p className="mb-4 text-sm text-gray-700">
+            <strong>Site owners:</strong> use your own repository&apos;s name in these requests, not
+            the template&apos;s.
           </p>
 
           <div className="space-y-4">

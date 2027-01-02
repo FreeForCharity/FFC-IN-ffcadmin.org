@@ -50,7 +50,9 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
         </li>
         <li>
           <strong>Your own charity&apos;s site:</strong> accept the second invitation too. It is for
-          your website&apos;s repository, and your agent can work there once you have.
+          your website&apos;s repository, and your agent can work there once you have. If none
+          comes, open your repository&apos;s address. If you see its files and can edit them, you
+          already have access.
         </li>
         <li>
           <strong>Any other site, as a volunteer:</strong> joining doesn&apos;t let you change every

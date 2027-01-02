@@ -486,10 +486,10 @@ export default function SiteOwnerPage() {
                 <h3 className="font-bold text-gray-900">Accept both invitations</h3>
                 <p className="text-sm text-gray-700">
                   Once you accept, you are a member of our organization and can change your
-                  charity&apos;s repository — just your one repo, nothing else.{' '}
-                  {GITHUB_INVITE_GUIDANCE} This is the step people get stuck on, so we wrote a
-                  separate, every-click walkthrough — what the email looks like, who it&apos;s from,
-                  where to find it if it&apos;s not in your inbox, and the direct links to accept.
+                  charity&apos;s repository — just your one repo. {GITHUB_INVITE_GUIDANCE} This is
+                  the step people get stuck on, so we wrote a separate, every-click walkthrough —
+                  what the email looks like, who it&apos;s from, where to find it if it&apos;s not
+                  in your inbox, and the direct links to accept.
                 </p>
                 <Link
                   href="/site-owner/accept-invitation"
@@ -551,7 +551,9 @@ export default function SiteOwnerPage() {
                   >
                     Claude Desktop guide
                   </Link>{' '}
-                  walks you through it — or just paste this and let the assistant set itself up:
+                  walks you through it. In Claude, open the <strong>Code</strong> tab first, because
+                  the Chat tab can&apos;t change your website. Once GitHub is connected, paste this
+                  to check it:
                 </p>
                 <PromptBox accent="emerald" label="Paste this into your AI assistant">
                   &ldquo;I want to edit my charity&apos;s website, which lives in a GitHub
@@ -586,10 +588,11 @@ export default function SiteOwnerPage() {
             </div>
           </div>
           <p className="text-gray-700 mb-4">
-            The best first edit is something small and safe — like fixing a typo or updating your
-            phone number. Paste the prompt below into your assistant, filling in the blanks. It will
-            make the change on a safe scratch copy and show you the result; behind the scenes it
-            handles all the technical steps so you don&apos;t have to.
+            In Claude, stay in the <strong>Code</strong> tab. The best first edit is something small
+            and safe — like fixing a typo or updating your phone number. Paste the prompt below into
+            your assistant, filling in the blanks. It will make the change on a safe scratch copy
+            and show you the result; behind the scenes it handles all the technical steps so you
+            don&apos;t have to.
           </p>
 
           <PromptBox accent="emerald" label="Paste this — fill in the blanks">

@@ -4,17 +4,27 @@ import PromptBox from '@/components/PromptBox'
 import { getSetupGuide, type SetupGuide } from '@/data/setup-guides'
 import { getPathsForPrerequisite } from '@/data/training-modules'
 
-/** Render inline **bold** segments without dangerouslySetInnerHTML. */
+/** Render inline **bold** segments and [links](/path) without dangerouslySetInnerHTML. */
 function emphasize(text: string, keyPrefix: string) {
-  return text.split('**').map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={`${keyPrefix}-${i}`} className="font-semibold text-gray-900">
-        {part}
-      </strong>
-    ) : (
-      <span key={`${keyPrefix}-${i}`}>{part}</span>
-    )
-  )
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+    const key = `${keyPrefix}-${i}`
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part)
+    if (link) {
+      return (
+        <Link key={key} href={link[2]} className="text-blue-600 underline hover:text-blue-800">
+          {link[1]}
+        </Link>
+      )
+    }
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={key} className="font-semibold text-gray-900">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return <span key={key}>{part}</span>
+  })
 }
 
 export default function SetupGuide({ guide }: { guide: SetupGuide }) {

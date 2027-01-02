@@ -54,7 +54,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Copy this, change the parts in capitals, and read the change before you approve it.',
         ],
         prompt:
-          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form. If this website already has Free For Charity’s email form, use that one.',
+          'Add a contact form to our contact page that opens the visitor’s own email app. Send it to OUR ADDRESS. Let the visitor choose one of these reasons, and use it as the subject: OUR REASONS. Show our address as text beside the form, and add a second button that copies the message, for people with no email app. If this website already has Free For Charity’s email form, use that one.',
       },
       {
         title: 'Test it on a phone and a computer',
@@ -196,7 +196,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
           'Choose **Publish**. Under **General access**, pick anyone with the link.',
           'In **Responses**, turn on email notifications, and link a Google Sheet if you want the answers in one.',
         ],
-        tip: 'Anyone you share the form with may also be able to see the Sheet. Check both.',
+        tip: 'Anyone you add as an editor of the form may also be able to see the Sheet. Check both.',
       },
       {
         title: 'Ask your AI assistant to add it',
@@ -309,14 +309,14 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'Use a charity account',
-      body: 'The booking page shows the name on the account that made it, and a Google one shows its photo too. Make it with the charity’s account, and ask for no more than a name, a way to reach the person and what the visit is about.',
+      body: 'A Google booking page shows the name and photo on the account that made it. Make yours with the charity’s account, and ask for no more than a name, a way to reach the person and what the visit is about.',
     },
     steps: [
       {
         title: 'With Microsoft 365: make the booking page',
         body: [
           'Open **Bookings** from your Microsoft 365 apps. Choose **Create booking page**, and enter your charity’s name and hours.',
-          'Under **Services**, set how long a visit is and how much time you need between them. Turn on the online meeting if you meet by Teams.',
+          'Under **Services**, set how long a visit is and how much time you need between them. Turn on the online meeting if you meet by Teams. Finish with **Create**, or your work is lost.',
           'On the **Booking page**, leave “Require a Microsoft 365 account from my organization to book” unticked. Then **Save and publish**, and copy the link.',
         ],
       },
@@ -567,14 +567,15 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. Our invitation walkthrough shows both.',
-          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as Bring Your Own Agent explains.',
+          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },
       {
         title: 'Connect Claude to GitHub, once',
         body: [
           'On a computer go to **claude.ai/code**, sign in with your paid plan, and connect GitHub when it asks.',
+          'On the **Team** plan, the person who set it up first turns on GitHub under **Organization settings**, then **Connectors**.',
           'Choose your charity’s repository. If Claude can read it but can’t send a change, text us: we may have to switch Claude on for that repository.',
         ],
       },
@@ -587,7 +588,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Read it, then approve it',
         body: [
-          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, approve the pull request on GitHub.',
+          'Claude shows each line it changed. If something is wrong, say so in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your website.',
           'On your phone, open the Claude app and choose **Code**. You can ask for changes there too.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
@@ -596,15 +597,15 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Is there a free way?',
-        a: 'Yes, with limits. Ask us which free assistant fits you, or see the setup page for every assistant.',
+        a: 'Yes, with limits. Ask us which free assistant fits you, or compare them at ffcadmin.org/developer-environment-setup.',
       },
       {
         q: 'What can I ask for?',
-        a: 'Words, pictures, new pages, a donation button, a form or a calendar. The common edits page has requests you can copy.',
+        a: 'Words, pictures, new pages, a donation button, a form or a calendar. ffcadmin.org/site-owner/common-edits has requests you can copy.',
       },
       {
         q: 'How do we get the nonprofit price?',
-        a: 'Goodstack checks your 501(c)(3) status first. Use the same email address for Goodstack and Claude.',
+        a: 'Start at claude.com/solutions/nonprofits. Goodstack checks your 501(c)(3) status. Within 30 days, make your Claude account with the same email address, then ask for the price at claude.ai/upgrade/nonprofit.',
       },
     ],
     longerGuide: {
@@ -638,14 +639,15 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Check your access',
         body: [
-          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. Our invitation walkthrough shows both.',
-          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as Bring Your Own Agent explains.',
+          'You need a GitHub account that has joined our GitHub organization, because we give access by group. You also accept a second invitation, to your charity’s repository. The [invitation walkthrough](/site-owner/accept-invitation) shows both. Not invited yet? Text us your GitHub username.',
+          'Helping with someone else’s website? Until you are in a group for it, work from your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains.',
         ],
       },
       {
         title: 'Connect Codex to GitHub, once',
         body: [
           'On a computer, start a new task in ChatGPT and choose **Work in**, then **Cloud**. Create an environment, connect GitHub when it asks, and pick your charity’s repository.',
+          'Press **Get started** and let Codex set itself up. Read its report, then press **Publish**. Until you do, you can’t give it a task.',
           'If your repository isn’t in the list, text us: we may have to switch Codex on for it.',
         ],
       },
@@ -658,8 +660,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Read it, then approve it',
         body: [
-          'Look through the changed lines, and ask for fixes in the same chat. When it is right, approve the pull request on GitHub.',
-          'On your phone, open the ChatGPT app, choose **Codex** and then **New task**.',
+          'Look through the changed lines, and ask for fixes in the same chat. When it is right, open the pull request on GitHub, wait for the green checks, press **Merge when ready** (or **Merge pull request**) and confirm. That is your yes, and it puts the change on your website.',
+          'On your phone, open the ChatGPT app and choose **Codex**, **New task**, then **Cloud** and the environment you made.',
         ],
         tip: 'Never paste passwords, donor details or anything private about the people you serve. Your website’s files are public.',
       },
@@ -706,7 +708,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Check your access',
         body: [
           'Join our GitHub organization, because we give access by group, and accept the second invitation, to your charity’s repository. Copilot works only where you are allowed to make changes.',
-          'Helping with someone else’s website? Until you are in a group for it, use Copilot in your own copy, as Bring Your Own Agent explains.',
+          'Helping with someone else’s website? Until you are in a group for it, use Copilot in your own copy, as [Bring Your Own Agent](/bring-your-own-agent) explains. If your copy has no Issues tab, use the **Agents** tab instead.',
         ],
       },
       {
@@ -716,6 +718,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         ],
         prompt:
           'On the volunteer page, change the Saturday start time to 9 AM. Change nothing else.',
+        tip: 'Anyone can read what you write here. Never include passwords, donor details or anything private about the people you serve.',
       },
       {
         title: 'Give it to Copilot',
@@ -727,7 +730,8 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Read it, then approve it',
         body: [
-          'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue. Then approve it.',
+          'Read the changed lines. To ask for a fix, comment on the **pull request**, because Copilot doesn’t read later comments on the issue.',
+          'When it is right, press **Ready for review** if you see it, and **Approve and run workflows** if GitHub asks. When the checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub wants another person’s approval first, text us.',
         ],
       },
     ],

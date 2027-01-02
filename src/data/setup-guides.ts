@@ -1164,11 +1164,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan for that, and ChatGPT needs its Plus plan. Each is $20 a month.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan for that, and ChatGPT needs its Plus plan to do it from the web or your phone. Each is $20 a month.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
-        a: 'Not yet. Everyone — volunteers and founders alike — should use and fully max out their own personal AI account first. It’s free or cheap, already tied to your email, and very capable, and the charity saves money by waiting. Organizational AI only makes sense once individual accounts can’t keep up and the charity is much larger (see the organizational AI assistants guide).',
+        a: 'Not yet. Everyone — volunteers and founders alike — should use and fully max out their own personal AI account first. It’s free or cheap, already tied to your email, and very capable, and the charity saves money by waiting. Organizational AI only makes sense once individual accounts can’t keep up and the charity is much larger (see the organizational AI assistants guide). The exception is Claude’s nonprofit Team plan, if two or more people will change the website.',
       },
       {
         q: 'Why does the assistant have to match my email?',
@@ -2338,7 +2338,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Goodstack (formerly **Percent**) is the **other major nonprofit-status validator** alongside TechSoup. It checks your organization’s legal and charitable status, and partner vendors trust that check to grant you nonprofit access.',
-      'It’s the validator FFC recommends behind **Canva** and **Google for Nonprofits** — and many others, including Asana, Atlassian, Eventbrite, monday.com, OpenAI (ChatGPT), and Zoom.',
+      'It’s the validator FFC recommends behind **Canva** and **Google for Nonprofits** — and many others, including Microsoft, Adobe, Asana, Atlassian, monday.com, OpenAI (ChatGPT), and Zoom.',
       '**Google for Nonprofits relies on Goodstack as its validator** — Google does not check your nonprofit status itself. That makes Goodstack a standard FFC prerequisite, alongside **Candid** and **TechSoup**: register once, up front, and every Goodstack partner (Google Workspace, the $10,000/month Ad Grant, Canva Pro) goes quickly.',
     ],
     principle: {
@@ -2607,7 +2607,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'ChatGPT Business/Enterprise — nonprofit pricing via Goodstack',
         body: [
-          'For a shared OpenAI workspace, set up **ChatGPT Business** (formerly Team) or **Enterprise**. Through **OpenAI for Nonprofits** you can get steep nonprofit discounts (up to ~75% off), **validated via Goodstack** (see the Goodstack guide).',
+          'For a shared OpenAI workspace, set up **ChatGPT Business** (formerly Team) or **Enterprise**. Through **OpenAI for Nonprofits** you can get a nonprofit discount, **validated via Goodstack** (see the Goodstack guide). Its pages disagree on the amount, so check before you count on it.',
         ],
       },
       {
@@ -2619,11 +2619,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Only after personal AI is maxed out and the charity is large enough to justify it. Gemini/Copilot ride on your (granted) workspace; OpenAI’s nonprofit discount is validated via Goodstack, which needs 501(c)(3) status.',
+      'Only after personal AI is maxed out and the charity is large enough to justify it. The exception is Claude’s nonprofit Team plan, if two or more people will change the website. Gemini/Copilot ride on your (granted) workspace; OpenAI’s nonprofit discount is validated via Goodstack, which needs 501(c)(3) status.',
     faqs: [
       {
         q: 'When should we move from personal to organizational AI?',
-        a: 'Only when individual accounts genuinely can’t keep up with the work AND the charity is large enough that per-seat cost is worth it. Personal AI is free or cheap and very capable, so volunteers and founders should max out their own accounts first — the charity saves money every month it waits. For most small charities, that day never comes.',
+        a: 'Only when individual accounts genuinely can’t keep up with the work AND the charity is large enough that per-seat cost is worth it. Personal AI is free or cheap and very capable, so volunteers and founders should max out their own accounts first — the charity saves money every month it waits. For most small charities, that day never comes. The exception is Claude’s nonprofit Team plan, if two or more people will change the website.',
       },
       {
         q: 'Do we need all four organizational AIs?',

@@ -187,6 +187,35 @@ export default function AcceptInvitationPage() {
           assistant.
         </p>
 
+        {/* Step 0: right account */}
+        <section className="bg-amber-50 border border-amber-200 rounded-xl p-6">
+          <h2 className="text-lg font-bold text-amber-900 mb-2">
+            <span aria-hidden="true">⚠️ </span>Before anything else: are you signed in as the right
+            person?
+          </h2>
+          <p className="text-sm text-amber-900/90 mb-3">
+            The #1 reason an invitation seems &ldquo;missing&rdquo; — even in your notifications —
+            is being logged into a <strong>different GitHub account</strong> than the username you
+            gave FFC (for example, an old personal account, or a second account on a shared
+            computer). The invite was sent to one specific username, so you must be signed in as
+            that exact person to see it.
+          </p>
+          <p className="text-sm text-amber-900/90">
+            Check it: open{' '}
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              github.com
+            </a>
+            , look at the <strong>circular profile picture in the very top-right corner</strong>,
+            and click it. The username shown at the top of that menu must match the one you sent
+            FFC. If it doesn&apos;t, sign out and sign back in as the correct account.
+          </p>
+        </section>
+
         {/* First invitation: the organization */}
         <section
           id="organization"
@@ -263,7 +292,7 @@ export default function AcceptInvitationPage() {
           <p className="text-sm text-blue-900/90 mt-2">
             There&apos;s also a direct accept link for your repository (Route&nbsp;C) that always
             works. If a place looks empty, it&apos;s almost always because you&apos;re signed in as
-            the wrong account — check that first, below.
+            the wrong account — check that first, above.
           </p>
         </section>
 
@@ -309,35 +338,6 @@ export default function AcceptInvitationPage() {
             See how each repository name is just <span className="font-mono">FFC-EX-</span> followed
             by that charity&apos;s domain? Yours follows the same rule. (These are real examples —
             you&apos;ll only ever be invited to your own.)
-          </p>
-        </section>
-
-        {/* Step 0: right account */}
-        <section className="bg-amber-50 border border-amber-200 rounded-xl p-6">
-          <h2 className="text-lg font-bold text-amber-900 mb-2">
-            <span aria-hidden="true">⚠️ </span>Before anything else: are you signed in as the right
-            person?
-          </h2>
-          <p className="text-sm text-amber-900/90 mb-3">
-            The #1 reason an invitation seems &ldquo;missing&rdquo; — even in your notifications —
-            is being logged into a <strong>different GitHub account</strong> than the username you
-            gave FFC (for example, an old personal account, or a second account on a shared
-            computer). The invite was sent to one specific username, so you must be signed in as
-            that exact person to see it.
-          </p>
-          <p className="text-sm text-amber-900/90">
-            Check it: open{' '}
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              github.com
-            </a>
-            , look at the <strong>circular profile picture in the very top-right corner</strong>,
-            and click it. The username shown at the top of that menu must match the one you sent
-            FFC. If it doesn&apos;t, sign out and sign back in as the correct account.
           </p>
         </section>
 
@@ -468,6 +468,15 @@ export default function AcceptInvitationPage() {
               <dd className="text-gray-700">
                 Invitations expire after 7 days. Text Clarke at (520)&nbsp;222-8104 and ask him to
                 re-send the invitation to your GitHub username — it arrives again within minutes.
+              </dd>
+            </div>
+            <div className="border-l-4 border-gray-200 pl-4">
+              <dt className="font-bold text-gray-900">I joined, but no second invitation came</dt>
+              <dd className="text-gray-700">
+                If you joined our organization before we added you to your repository, GitHub may
+                give you access straight away and send nothing. Open your repository&apos;s address.
+                If you see your website&apos;s files and can edit them, there is nothing to accept.
+                If not, text Clarke.
               </dd>
             </div>
             <div className="border-l-4 border-gray-200 pl-4">
