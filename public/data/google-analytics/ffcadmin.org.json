@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2027-01-01T07:24:01Z",
+  "updatedAt": "2027-01-02T07:23:12Z",
   "site": "ffcadmin.org",
   "propertyId": "386764754",
   "dryRun": false,
@@ -10,22 +10,22 @@
     "endDate": "today"
   },
   "metrics": {
-    "activeUsers": "597",
-    "newUsers": "562",
-    "sessions": "705",
-    "screenPageViews": "809",
-    "engagementRate": "0.19432624113475178",
-    "eventCount": "2366",
+    "activeUsers": "598",
+    "newUsers": "563",
+    "sessions": "711",
+    "screenPageViews": "821",
+    "engagementRate": "0.19971870604781997",
+    "eventCount": "2397",
     "keyEvents": "1"
   },
   "topPages": [
     {
       "path": "/",
-      "views": "171"
+      "views": "175"
     },
     {
       "path": "/site-owner/accept-invitation/",
-      "views": "68"
+      "views": "70"
     },
     {
       "path": "/site-owner/",
@@ -33,45 +33,45 @@
     },
     {
       "path": "/site-owner/common-edits/",
-      "views": "33"
+      "views": "34"
     },
     {
       "path": "/site-owner/training/",
-      "views": "32"
+      "views": "34"
     },
     {
       "path": "/agentic-os/board/",
-      "views": "24"
+      "views": "26"
     },
     {
       "path": "/guides/github-account/",
-      "views": "22"
+      "views": "23"
     },
     {
       "path": "/volunteer/",
       "views": "19"
     },
     {
-      "path": "/sites-list/",
-      "views": "14"
+      "path": "/guides/goodstack/",
+      "views": "16"
     },
     {
-      "path": "/volunteer/microsoft-365-admin/",
+      "path": "/sites-list/",
       "views": "14"
     }
   ],
   "channels": [
     {
       "channel": "Direct",
-      "sessions": "545"
+      "sessions": "549"
     },
     {
       "channel": "Organic Search",
-      "sessions": "114"
+      "sessions": "115"
     },
     {
       "channel": "Referral",
-      "sessions": "27"
+      "sessions": "28"
     },
     {
       "channel": "AI Assistant",
@@ -84,12 +84,12 @@
   ],
   "productionHostname": "ffcadmin.org",
   "metricsProduction": {
-    "activeUsers": "597",
-    "newUsers": "562",
-    "sessions": "705",
-    "screenPageViews": "809",
-    "engagementRate": "0.19432624113475178",
-    "eventCount": "2366",
+    "activeUsers": "598",
+    "newUsers": "563",
+    "sessions": "711",
+    "screenPageViews": "821",
+    "engagementRate": "0.19971870604781997",
+    "eventCount": "2397",
     "keyEvents": "1"
   }
 }
