@@ -2308,11 +2308,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       'TechSoup is a **nonprofit-status validator**: it confirms your charity’s 501(c)(3) status once, on your behalf, and many software vendors trust that confirmation to grant you donated or discounted products.',
-      'FFC recommends it for **Intuit QuickBooks Online** (your books) and the rest of its catalog. A second validator, **Goodstack**, covers Microsoft, Google, Canva and Adobe’s own offers. See the Goodstack guide.',
+      'FFC **requires** it from every 501(c)(3), because it is how your charity gets **Intuit QuickBooks Online** (your books) at the nonprofit price. It also has a catalog of other software. A second validator, **Goodstack**, covers Microsoft, Google, Canva and Adobe’s own offers. See the Goodstack guide.',
     ],
     principle: {
       title: 'Validate once, vendors trust it',
-      body: 'Instead of proving your nonprofit status to every software company separately, you validate once on TechSoup. You can then order the products in TechSoup’s catalog, such as QuickBooks Online, at the nonprofit price. Get it done early, because your bookkeeping depends on it.',
+      body: 'Instead of proving your nonprofit status to every software company separately, you validate once on TechSoup. You can then order the products in TechSoup’s catalog, such as QuickBooks Online, at the nonprofit price. Do it before you apply to FFC, because your bookkeeping depends on it.',
     },
     steps: [
       {
@@ -2338,7 +2338,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'TechSoup needs IRS 501(c)(3) recognition and your EIN. It may also ask for an IRS letter dated within the last 12 months.',
+      'TechSoup needs IRS 501(c)(3) recognition and your EIN. You can join while you wait for the IRS, but TechSoup can’t validate you or give you offers until you are approved. It may also ask for an IRS letter dated within the last 12 months.',
     faqs: [
       {
         q: 'What software does TechSoup unlock?',
@@ -2346,7 +2346,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is TechSoup the only validator I need?',
-        a: 'No. TechSoup covers QuickBooks and its own catalog. A second validator, Goodstack, covers Microsoft, Google for Nonprofits, Canva and others. FFC charities typically register with both. See the Goodstack guide.',
+        a: 'No. TechSoup covers QuickBooks and its own catalog. A second validator, Goodstack, covers Microsoft, Google for Nonprofits, Canva and others. FFC requires TechSoup and recommends Goodstack. See the Goodstack guide.',
       },
       {
         q: 'How long does validation take?',
@@ -2442,7 +2442,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     audience: 'Charity owners and treasurers/admins (after IRS recognition)',
     estMinutes: 30,
     intro: [
-      'QuickBooks Online is the charity’s **bookkeeping** home — and a primary benefit you get **through TechSoup** at the nonprofit rate.',
+      'QuickBooks Online is the charity’s **bookkeeping** home — and you get it **through TechSoup** at the nonprofit rate. That is why FFC requires TechSoup.',
       'Clean books from day one make your Form 990, board reporting, and Candid profile far easier later.',
     ],
     principle: {
