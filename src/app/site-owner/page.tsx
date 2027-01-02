@@ -541,7 +541,7 @@ export default function SiteOwnerPage() {
                 <p className="mt-2 text-sm text-gray-700">
                   Want to start free?{' '}
                   <Link
-                    href="/site-owner/meta-muse"
+                    href="/guides/meta-muse"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
                     Use Meta Muse instead
@@ -925,7 +925,7 @@ export default function SiteOwnerPage() {
             </li>
             <li>
               <Link
-                href="/site-owner/meta-muse"
+                href="/guides/meta-muse"
                 className="text-teal-700 underline hover:text-teal-900"
               >
                 Meta Muse setup guide

@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Meta Muse guide for charity site owners', () => {
+test.describe('Meta Muse guide', () => {
   for (const width of [320, 390]) {
     test(`fits a ${width}px phone without sideways scrolling`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 })
-      await page.goto('/site-owner/meta-muse/')
+      await page.goto('/guides/meta-muse/')
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Meta Muse')
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -21,14 +21,15 @@ test.describe('Meta Muse guide for charity site owners', () => {
     })
   }
 
-  test('is linked from the pages a site owner starts on', async ({ page }) => {
+  test('is linked from the pages site owners and volunteers start on', async ({ page }) => {
     for (const start of [
       '/site-owner/',
+      '/guides/',
       '/developer-environment-setup/',
       '/guides/ai-assistant/',
     ]) {
       await page.goto(start)
-      await expect(page.locator('main a[href="/site-owner/meta-muse/"]').first()).toBeVisible()
+      await expect(page.locator('main a[href="/guides/meta-muse/"]').first()).toBeVisible()
     }
   })
 })

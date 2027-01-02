@@ -135,7 +135,7 @@ const faqs = [
   {
     question: 'Which AI agents can I use?',
     answer:
-      'Any agent whose own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change. Meta Muse isn’t in this pilot yet, because we are still checking its terms. Charities can already use it on their own sites.',
+      'Any agent whose own terms allow it. We keep a plain summary of what each AI company allows with the rules. Read your provider’s own page before you start, because terms change. Meta Muse isn’t in this pilot yet, because we haven’t read its own terms yet. Charities can already use it on their own sites.',
   },
   {
     question: 'I’m doing an internship course. Do I have to bring my own agent?',

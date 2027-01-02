@@ -124,7 +124,7 @@ const SITE_OWNER_SHORT_LIST = [
   { label: 'Turn on multi-factor authentication', href: '/guides/multi-factor-authentication' },
   { label: 'Accept your repository invitation', href: '/site-owner/accept-invitation' },
   { label: 'Set up your AI assistant', href: '/guides/ai-assistant' },
-  { label: 'Or start free with Meta Muse', href: '/site-owner/meta-muse' },
+  { label: 'Or start free with Meta Muse', href: '/guides/meta-muse' },
   { label: 'Common edits cookbook', href: '/site-owner/common-edits' },
 ]
 

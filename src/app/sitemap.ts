@@ -131,12 +131,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/site-owner/meta-muse/`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${SITE_URL}/site-owner/common-edits/`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -239,6 +233,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     })),
     { url: `${SITE_URL}/guides/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    {
+      url: `${SITE_URL}/guides/meta-muse/`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     // NOTE: /search is deliberately absent — it's noindexed (a results page
     // for arbitrary queries), and noindexed URLs don't belong in a sitemap.
     // Public roadmap & intake program

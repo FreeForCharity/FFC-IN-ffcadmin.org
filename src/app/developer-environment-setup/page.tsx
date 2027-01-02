@@ -66,7 +66,7 @@ const agents: Agent[] = [
     name: 'Meta Muse',
     vendor: 'Meta',
     easiest: 'Muse app (phone or computer)',
-    easiestHref: '/site-owner/meta-muse',
+    easiestHref: '/guides/meta-muse',
     advanced: [],
     advancedNote: 'best for small edits, not an IDE',
     ifYouPay: 'Not paying for an AI? Start free with Muse.',
@@ -316,7 +316,7 @@ export default function DeveloperEnvironmentSetupPage() {
               <p className="text-sm text-emerald-900 mt-2">
                 Want to start free?{' '}
                 <Link
-                  href="/site-owner/meta-muse"
+                  href="/guides/meta-muse"
                   className="font-semibold underline hover:text-emerald-950"
                 >
                   Meta Muse

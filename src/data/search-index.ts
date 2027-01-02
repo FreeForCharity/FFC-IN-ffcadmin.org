@@ -91,14 +91,6 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'invitation invite access onboarding github',
   },
   {
-    title: 'Edit your site with Meta Muse',
-    description:
-      'Set up Meta’s free AI agent, connect it to GitHub, and make a first safe edit to your charity website.',
-    href: '/site-owner/meta-muse',
-    category: 'Site owners',
-    keywords: 'meta muse facebook ai agent free plan github browser',
-  },
-  {
     title: 'Common site edits',
     description:
       'Ready-to-paste prompts for the most common charity website edits — contact info, hours, donate button, photos, and more.',
@@ -112,6 +104,14 @@ const STANDALONE_PAGES: SearchDoc[] = [
     href: '/developer-environment-setup/claude-desktop',
     category: 'Resources',
     keywords: 'claude desktop ai assistant setup environment',
+  },
+  {
+    title: 'Meta Muse guide',
+    description:
+      'Set up Meta’s free AI agent, connect it to GitHub, and ask for a first change to a charity website.',
+    href: '/guides/meta-muse',
+    category: 'Resources',
+    keywords: 'meta muse facebook ai agent free plan github browser',
   },
   {
     title: 'Codex setup',

@@ -7,10 +7,10 @@ import PromptBox from '@/components/PromptBox'
 export const metadata: Metadata = {
   title: 'Use Meta Muse for Charity Website Work (Free Plan)',
   description:
-    'Meta Muse is a free AI agent that connects to GitHub and can use a web browser. See real work it did for Free For Charity, where Claude suits better, and how to make your first safe website edit.',
+    'Meta Muse is a free AI agent that connects to GitHub and can use a web browser. See real work it did for Free For Charity, where Claude suits better, and how to make your first safe website change.',
   keywords:
     'Meta Muse, free AI agent, Muse GitHub connector, Muse browser, edit charity website, nonprofit AI, Free For Charity, site owner, volunteer',
-  alternates: { canonical: 'https://ffcadmin.org/site-owner/meta-muse/' },
+  alternates: { canonical: 'https://ffcadmin.org/guides/meta-muse/' },
 }
 
 const ANTHROPIC = {
@@ -72,16 +72,13 @@ const META = {
   githubApp: 'https://github.com/apps/meta-muse-ai',
 }
 
-const ANB_CHANGES =
-  'https://github.com/FreeForCharity/FFC-EX-anbministries.org/pulls?q=is%3Apr+is%3Amerged+created%3A2026-12-30..2027-01-01'
-
 const sections = [
   { id: 'right-for-you', title: 'Is Muse right for you?' },
   { id: 'how-we-use-it', title: 'What Muse has done for us' },
+  { id: 'before', title: 'Before you sign up' },
   { id: 'set-up', title: 'Set up Muse' },
-  { id: 'first-edit', title: 'Make your first safe edit' },
+  { id: 'first-change', title: 'Ask for your first change' },
   { id: 'browser', title: 'Let Muse use a browser, carefully' },
-  { id: 'privacy', title: 'Check two privacy settings' },
   { id: 'questions', title: 'Quick answers' },
 ]
 
@@ -119,15 +116,15 @@ const dontHandOver = [
 const faqs = [
   {
     q: 'How much can I do on the free plan?',
-    a: 'Meta says the free plan has a usage limit that refreshes, but it doesn’t publish the number. When you reach it, you can wait or pay for a bigger plan. Small edits, one at a time, make it last.',
+    a: 'Meta says the free plan has a usage limit that refreshes, but it doesn’t publish the number. When you reach it, you can wait or pay for a bigger plan. Small changes, one at a time, make it last.',
   },
   {
     q: 'Muse can’t see my website’s repository. What now?',
-    a: 'First check that you accepted your GitHub invitation and connected the same GitHub account. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
+    a: 'First check that you accepted both GitHub invitations, to our organization and to your website’s repository, and connected the same GitHub account. If it still can’t see it, text Clarke at (520) 222-8104, because Free For Charity may need to allow Muse on your repository.',
   },
   {
     q: 'Can I use Muse and Claude together?',
-    a: 'Yes. Both propose changes in the same place, so you can switch whenever you like. Finish one change before you start the next, so two agents don’t edit the same page.',
+    a: 'Yes. Both propose changes in the same place, so you can switch whenever you like. Finish one change before you start the next, so two agents don’t change the same page.',
   },
   {
     q: 'What if Muse gets something wrong?',
@@ -135,7 +132,7 @@ const faqs = [
   },
   {
     q: 'Can I use Muse for volunteer tasks on other charities’ sites?',
-    a: 'Not yet. Our Bring Your Own Agent pilot leaves Muse out until we have finished checking its terms. You can use it on your own charity’s site.',
+    a: 'Not yet. You can join our GitHub organization now, but our Bring Your Own Agent pilot leaves Muse out until we have read its terms. You can use it on your own charity’s site.',
   },
 ]
 
@@ -190,7 +187,7 @@ export default function MetaMuseGuidePage() {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Edit My Charity Website', href: '/site-owner' },
+          { label: 'Guides', href: '/guides' },
           { label: 'Meta Muse' },
         ]}
       />
@@ -233,7 +230,8 @@ export default function MetaMuseGuidePage() {
           <ul className="space-y-2 text-gray-700 mb-4 list-disc ml-5">
             <li>
               <strong>If you run a charity&apos;s site,</strong> you can follow this whole guide
-              with your own website.
+              with your own website. You ask for a change, Muse makes it, and you read it and
+              approve it. Nobody edits files by hand.
             </li>
             <li>
               <strong>If you volunteer with us,</strong> you can use Muse to draft social posts or
@@ -287,8 +285,8 @@ export default function MetaMuseGuidePage() {
 
         <Section id="how-we-use-it" title="What Muse has done for us">
           <p className="text-gray-700 mb-4">
-            These are real jobs from December 24 to January 1. Each one has a public record on
-            GitHub that you can open.
+            These are real jobs from December 24 to January 1. Four of them link to their public
+            record on GitHub.
           </p>
           <div className="space-y-4">
             <article className="border border-gray-200 rounded-lg p-4 text-sm text-gray-700">
@@ -296,8 +294,7 @@ export default function MetaMuseGuidePage() {
                 It helped a charity update its own site
               </h3>
               <p>
-                A.N.B. Ministries used Muse for{' '}
-                <ExternalLink href={ANB_CHANGES}>more than 40 published changes</ExternalLink>{' '}
+                One of our charities used Muse for more than 40 published changes to its own website
                 between December 30 and January 1. They include clearer phone links, a filter for
                 local help listings and a tidier phone layout.
               </p>
@@ -342,51 +339,120 @@ export default function MetaMuseGuidePage() {
           </p>
         </Section>
 
+        <Section id="before" title="Before you sign up">
+          <ul className="space-y-3 text-sm text-gray-700 list-disc ml-5">
+            <li>
+              <strong>Your chats can train Meta&apos;s AI</strong> unless you turn that off. Step 3
+              below shows how.
+            </li>
+            <li>
+              <strong>Your interests can be shared with Facebook and Instagram.</strong> Muse can
+              write a summary of your interests and share it with your other Meta accounts. Meta
+              turns this on by itself for anyone who signed up on or after December 22, 2026. Step 3
+              turns it off too.
+            </li>
+            <li>
+              <strong>Keep donor details out of it.</strong> Never give Muse donor details,
+              passwords or anything private about the people you serve.
+            </li>
+            <li>
+              <strong>We haven&apos;t read Muse&apos;s own terms.</strong> Everything here comes
+              from Meta&apos;s help pages and our own use. Read the terms yourself before you agree
+              to them.
+            </li>
+          </ul>
+        </Section>
+
         <Section id="set-up" title="Set up Muse">
           <p className="text-gray-700 mb-5">You do this once. It works from your phone.</p>
           <ol className="space-y-6">
-            <Step n={1} title="Get your GitHub access ready">
+            <Step n={1} title="Join our GitHub organization">
               <p>
-                You need{' '}
-                <Link
-                  href="/guides/github-account"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  a free GitHub account
-                </Link>{' '}
-                with{' '}
-                <Link
-                  href="/guides/multi-factor-authentication"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  a second sign-in step turned on
-                </Link>
-                , and you need to have{' '}
-                <Link
-                  href="/site-owner/accept-invitation"
-                  className="text-blue-700 underline hover:text-blue-900"
-                >
-                  accepted the invitation
-                </Link>{' '}
-                to your charity&apos;s website.
+                Everyone who works on our sites joins our GitHub organization first, site owners and
+                volunteers alike. We give access by group, and GitHub only lets members into a
+                group. It costs nothing.
               </p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>
+                  Create{' '}
+                  <Link
+                    href="/guides/github-account"
+                    className="text-blue-700 underline hover:text-blue-900"
+                  >
+                    a free GitHub account
+                  </Link>{' '}
+                  and turn on{' '}
+                  <Link
+                    href="/guides/multi-factor-authentication"
+                    className="text-blue-700 underline hover:text-blue-900"
+                  >
+                    a second sign-in step
+                  </Link>
+                  .
+                </li>
+                <li>
+                  Text your GitHub username to Clarke at{' '}
+                  <a
+                    href="sms:520-222-8104"
+                    className="text-blue-700 underline hover:text-blue-900"
+                  >
+                    (520)&nbsp;222-8104
+                  </a>
+                  . Site owners, add your charity&apos;s name. If your username was on your
+                  application, you can skip this.
+                </li>
+                <li>
+                  Accept the invitation that GitHub emails you. It lasts 7 days. Sign in to GitHub
+                  as that username before you open it. If you see a 404 page, you are signed out or
+                  in another account. The{' '}
+                  <Link
+                    href="/site-owner/accept-invitation#organization"
+                    className="text-blue-700 underline hover:text-blue-900"
+                  >
+                    invitation walkthrough
+                  </Link>{' '}
+                  shows every click.
+                </li>
+                <li>
+                  Site owners, accept the second invitation too. It is for your website&apos;s
+                  repository, the place on GitHub where your site is kept.
+                </li>
+              </ul>
             </Step>
             <Step n={2} title="Sign up for Muse">
               <p>
                 Start from <ExternalLink href={META.home}>Meta&apos;s own Muse page</ExternalLink>,
                 which links to the phone apps and the website. You sign in with a Meta account,
                 which you can make from your Facebook or Instagram account, an email address or a
-                phone number. Read Meta&apos;s terms before you agree to them.
+                phone number. Read the terms before you agree to them.
               </p>
             </Step>
-            <Step n={3} title="Ask before every action">
+            <Step n={3} title="Turn off the two sharing settings">
+              <p>
+                <strong>Training on your chats:</strong> go to <strong>Settings</strong>, then{' '}
+                <strong>Data controls</strong>. Switch off{' '}
+                <strong>Help improve our AI models</strong> and confirm with{' '}
+                <strong>Turn off</strong>.
+              </p>
+              <p>
+                <strong>Your interests:</strong> go to <strong>Settings</strong>, then{' '}
+                <strong>Connectors</strong>. Choose the <strong>Interests Connector</strong>, press{' '}
+                <strong>Disconnect</strong>, and check that it says it is disconnected.
+              </p>
+              <p>
+                Meta&apos;s page on{' '}
+                <ExternalLink href={META.data}>managing your Muse data</ExternalLink> covers both,
+                and how to delete what Muse has saved.
+              </p>
+            </Step>
+            <Step n={4} title="Ask before every action">
               <p>
                 In Muse, open <strong>Settings</strong>, then <strong>Permissions</strong>, and
                 choose <strong>Always ask</strong> for connectors. Muse then checks with you before
                 it does anything on GitHub. You can loosen this once you know how it behaves.
               </p>
             </Step>
-            <Step n={4} title="Connect GitHub">
+            <Step n={5} title="Connect GitHub">
               <p>
                 Go to <strong>Settings</strong>, then <strong>Connectors</strong>. Tap{' '}
                 <strong>Connect</strong> next to GitHub and sign in to GitHub when it asks. The app
@@ -396,10 +462,12 @@ export default function MetaMuseGuidePage() {
               </p>
               <p>
                 Whatever Muse does on GitHub is done as you, under your name, so read each request
-                before you allow it.
+                before you allow it. Meta&apos;s{' '}
+                <ExternalLink href={META.connectors}>connectors page</ExternalLink> explains how to
+                disconnect it again.
               </p>
             </Step>
-            <Step n={5} title="Check that it can see your site">
+            <Step n={6} title="Check that it can see your site">
               <PromptBox accent="blue" label="Paste this into Muse">
                 &ldquo;Look at my charity&apos;s website on GitHub:{' '}
                 <strong>FreeForCharity/FFC-EX-&lt;your website address&gt;</strong>. Don&apos;t
@@ -410,7 +478,7 @@ export default function MetaMuseGuidePage() {
           </ol>
         </Section>
 
-        <Section id="first-edit" title="Make your first safe edit">
+        <Section id="first-change" title="Ask for your first change">
           <p className="text-gray-700 mb-5">
             Pick something small, like one sentence or your phone number. Muse drafts the change as
             a <strong>pull request</strong>, which is a page that shows what would change before it
@@ -488,32 +556,6 @@ export default function MetaMuseGuidePage() {
           </p>
         </Section>
 
-        <Section id="privacy" title="Check two privacy settings">
-          <p className="text-gray-700 mb-4">
-            Both of these may be on when you start, and you can turn them off.
-          </p>
-          <ul className="space-y-3 text-sm text-gray-700 list-disc ml-5">
-            <li>
-              <strong>Training Meta&apos;s AI on your chats.</strong> Go to{' '}
-              <strong>Settings</strong>, then <strong>Data controls</strong>, and switch off{' '}
-              <strong>Help improve our AI models</strong>.
-            </li>
-            <li>
-              <strong>Sharing your interests with Facebook and Instagram.</strong> Go to{' '}
-              <strong>Settings</strong>, then <strong>Connectors</strong>, choose the{' '}
-              <strong>Interests Connector</strong> and disconnect it. Meta connects it by itself for
-              anyone who signed up on or after December 22, 2026.
-            </li>
-          </ul>
-          <p className="mt-4 text-sm text-gray-700">
-            Meta&apos;s page on{' '}
-            <ExternalLink href={META.data}>managing your Muse data</ExternalLink> covers both, and
-            how to delete what Muse has saved. Its{' '}
-            <ExternalLink href={META.connectors}>connectors page</ExternalLink> shows how to
-            disconnect GitHub.
-          </p>
-        </Section>
-
         <Section id="questions" title="Quick answers">
           <dl className="space-y-4">
             {faqs.map((f) => (
@@ -530,7 +572,7 @@ export default function MetaMuseGuidePage() {
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/site-owner" className="text-blue-700 underline hover:text-blue-900">
-                Edit my charity website: the full walkthrough
+                Manage my site: the full walkthrough for site owners
               </Link>
             </li>
             <li>

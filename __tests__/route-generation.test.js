@@ -369,14 +369,14 @@ describe('Route Generation Tests', () => {
     })
   })
 
-  describe('Site Owner Meta Muse Page', () => {
-    const pagePath = path.join(outDir, 'site-owner', 'meta-muse', 'index.html')
+  describe('Meta Muse Guide Page', () => {
+    const pagePath = path.join(outDir, 'guides', 'meta-muse', 'index.html')
 
     it('generates index.html with a self-canonical URL', () => {
       expect(fs.existsSync(pagePath)).toBe(true)
       const content = fs.readFileSync(pagePath, 'utf-8')
       expect(content).toContain(
-        '<link rel="canonical" href="https://ffcadmin.org/site-owner/meta-muse/"/>'
+        '<link rel="canonical" href="https://ffcadmin.org/guides/meta-muse/"/>'
       )
     })
 
@@ -384,6 +384,9 @@ describe('Route Generation Tests', () => {
       const content = fs.readFileSync(pagePath, 'utf-8')
       expect(content).toContain('product, not ours')
       expect(content).not.toMatch(/muse\.ai\/join/)
+      // Minified markup can split text, so check the two rules readers must see.
+      expect(content).toContain('joins our GitHub organization first')
+      expect(content).toContain('Before you sign up')
     })
   })
 
