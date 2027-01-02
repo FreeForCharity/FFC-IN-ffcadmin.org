@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
 import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
@@ -424,16 +425,8 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <p className="text-sm text-gray-700">
-                Ask the agent to list open issues on the repo, or to open a new one describing your
-                change.
-              </p>
-              <PromptBox accent="emerald">
-                &ldquo;Using the GitHub MCP server, list the open issues on this repository. If
-                there is no issue for the small change I want to make, open a new issue titled
-                &lsquo;&lt;short title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Branch and edit</h3>
@@ -480,14 +473,16 @@ export default function GoogleAntigravitySetupGuide() {
                   Conventional Commit
                 </a>{' '}
                 message, pushes the branch, and opens a PR linked to the issue with{' '}
-                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>. Once CI passes and a
-                maintainer approves, the PR merges into the repository.
+                <code className="bg-gray-200 px-1 rounded">Fixes #NNN</code>.
               </p>
               <PromptBox accent="emerald">
                 &ldquo;Commit the changes with a Conventional Commit message, push the branch, and
                 open a pull request that links the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;.
                 Then watch the CI checks and fix anything that fails until they are green.&rdquo;
               </PromptBox>
+              <div className="mt-3">
+                <ReadAndMerge />
+              </div>
             </div>
           </div>
           <div className="mt-4 bg-green-50 border-l-4 border-green-600 p-4 rounded">

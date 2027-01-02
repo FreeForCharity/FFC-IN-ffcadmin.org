@@ -118,8 +118,8 @@ export default function BuildFromTemplateGuide() {
           <PromptBox accent="blue" label="Paste this into your AI agent">
             &ldquo;Create a new repository in the FreeForCharity organization from the template{' '}
             <strong>FreeForCharity/FFC_Single_Page_Template</strong>, named{' '}
-            <strong>&lt;charity-slug&gt;</strong>. Then confirm you can see it and summarize what
-            the template contains.&rdquo;
+            <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong>. Then confirm you can see it and
+            summarize what the template contains.&rdquo;
           </PromptBox>
         </section>
 
@@ -130,10 +130,10 @@ export default function BuildFromTemplateGuide() {
             Have the agent read the repo&apos;s conventions before changing anything.
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
-            &ldquo;Read the <code>AGENTS.md</code> in <strong>&lt;charity-slug&gt;</strong> and
-            follow its conventions. Use <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a
-            reference for how a finished FFC site is structured. Don&apos;t change anything yet —
-            tell me your plan first.&rdquo;
+            &ldquo;Read the <code>AGENTS.md</code> in{' '}
+            <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong> and follow its conventions. Use{' '}
+            <strong>FreeForCharity/FFC-IN-ffcadmin.org</strong> as a reference for how a finished
+            FFC site is structured. Don&apos;t change anything yet — tell me your plan first.&rdquo;
           </PromptBox>
         </section>
 
@@ -147,8 +147,8 @@ export default function BuildFromTemplateGuide() {
             Work in small, reviewable changes on a branch — name, mission, sections, branding.
           </p>
           <PromptBox accent="blue" label="Paste this into your AI agent">
-            &ldquo;On a new branch, customize <strong>&lt;charity-slug&gt;</strong> for{' '}
-            <strong>&lt;Charity Name&gt;</strong>: set the site title and mission to
+            &ldquo;On a new branch, customize <strong>FFC-EX-&lt;charity&apos;s domain&gt;</strong>{' '}
+            for <strong>&lt;Charity Name&gt;</strong>: set the site title and mission to
             &lsquo;&lt;mission&gt;&rsquo;, update contact details to &lt;details&gt;, and swap in
             the logo I&apos;ll provide. Use <code>assetPath()</code> for images, keep it accessible
             (alt text, contrast), and show me what changed before opening anything.&rdquo;
@@ -198,8 +198,8 @@ export default function BuildFromTemplateGuide() {
             <Link href="/site-owner" className="text-blue-700 underline hover:text-blue-900">
               Edit Your Charity&apos;s Website
             </Link>{' '}
-            and add them as a maintainer on the repository so they can make everyday changes with
-            AI.
+            and text their GitHub username to Clarke at (520)&nbsp;222-8104, so we can invite them
+            to the repository. Then they can make everyday changes with AI.
           </p>
         </section>
 

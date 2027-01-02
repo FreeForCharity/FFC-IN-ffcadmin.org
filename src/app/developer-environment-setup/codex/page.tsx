@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
 import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
@@ -214,11 +215,9 @@ export default function CodexSetupGuide() {
                 >
                   chatgpt.com/codex
                 </a>{' '}
-                and follow the steps to connect a GitHub repository (for example{' '}
-                <code className="bg-gray-200 px-1 rounded">
-                  FreeForCharity/FFC_Single_Page_Template
-                </code>
-                ). The desktop app and CLI can also work on a local clone you open directly.
+                and follow the steps to connect a GitHub repository: your charity&apos;s own, or
+                your own fork if you volunteer. The desktop app and CLI can also work on a local
+                clone you open directly.
               </p>
             </div>
           </div>
@@ -294,12 +293,8 @@ export default function CodexSetupGuide() {
           </p>
           <div className="space-y-4">
             <div className="border-l-4 border-slate-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <PromptBox accent="slate">
-                &ldquo;List the open issues on FreeForCharity/FFC_Single_Page_Template. If none
-                cover the small change I want, open one titled &lsquo;&lt;short
-                title&gt;&rsquo;.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="slate" />
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
@@ -322,10 +317,7 @@ export default function CodexSetupGuide() {
             </div>
             <div className="border-l-4 border-slate-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <p className="text-sm text-gray-700">
-                Review the diff on GitHub. Once a maintainer approves and all checks are green, the
-                pull request merges.
-              </p>
+              <ReadAndMerge />
             </div>
           </div>
         </section>

@@ -205,7 +205,9 @@ export default function AcceptInvitationPage() {
               <a href="#organization" className="text-teal-700 underline hover:text-teal-900">
                 join our organization
               </a>
-              . If you also manage a site, accept its repository invitation as well.
+              . If you also manage a site and get an invitation to its repository, accept that too.
+              If you are already a member, none may come, so text Clarke and ask whether you have
+              access.
             </li>
           </ul>
         </section>
@@ -316,9 +318,9 @@ export default function AcceptInvitationPage() {
             </li>
           </ul>
           <p className="text-sm text-blue-900/90 mt-2">
-            There&apos;s also a direct accept link for your repository (Route&nbsp;C) that always
-            works. If a place looks empty, it&apos;s almost always because you&apos;re signed in as
-            the wrong account — check that first, above.
+            There&apos;s also a direct accept link for your repository (Route&nbsp;C) that works
+            until the invitation ends, after 7 days. If a place looks empty, it&apos;s almost always
+            because you&apos;re signed in as the wrong account — check that first, above.
           </p>
         </section>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import { PickTask, ReadAndMerge } from '@/components/FirstTask'
 import GitHubAccess from '@/components/GitHubAccess'
 import PromptBox from '@/components/PromptBox'
 
@@ -308,12 +309,8 @@ export default function ClaudeDesktopSetupGuide() {
 
           <div className="space-y-4">
             <div className="border-l-4 border-amber-500 pl-4">
-              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick or open an issue</h3>
-              <PromptBox accent="amber">
-                &ldquo;List the open issues on FreeForCharity/FFC_Single_Page_Template. If there is
-                no issue for the small change I want, open one titled &lsquo;&lt;short
-                title&gt;&rsquo; describing it.&rdquo;
-              </PromptBox>
+              <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>
+              <PickTask accent="amber" />
             </div>
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
@@ -337,10 +334,7 @@ export default function ClaudeDesktopSetupGuide() {
             </div>
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 4 — Review and merge</h3>
-              <p className="text-sm text-gray-700">
-                Review the diff on GitHub. A maintainer approves, and once every check is green the
-                pull request merges. That is the whole loop — no local tools required.
-              </p>
+              <ReadAndMerge />
             </div>
           </div>
         </section>
