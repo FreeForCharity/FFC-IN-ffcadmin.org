@@ -1867,7 +1867,7 @@ export default function WordPressToNextJSGuide() {
               </li>
               <li>
                 <Link href="/tech-stack" className="text-blue-600 underline hover:text-blue-800">
-                  Tech Stack Overview
+                  How FFC runs its own systems
                 </Link>
                 <span className="text-gray-500"> &mdash; Complete technology stack details</span>
               </li>

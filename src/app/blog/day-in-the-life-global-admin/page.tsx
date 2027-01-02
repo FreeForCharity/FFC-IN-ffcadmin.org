@@ -283,7 +283,7 @@ export default function DayInTheLifeGlobalAdmin() {
             <p className="text-gray-700 leading-relaxed">
               You can learn more about the full technology stack on the{' '}
               <Link href="/tech-stack" className="text-blue-600 hover:underline">
-                Tech Stack
+                How FFC runs its own systems
               </Link>{' '}
               page.
             </p>

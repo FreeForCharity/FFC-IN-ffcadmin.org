@@ -111,7 +111,7 @@ export default function Footer() {
                   href="/tech-stack"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  Technology Stack
+                  How FFC Runs Its Systems
                 </Link>
               </li>
               <li>

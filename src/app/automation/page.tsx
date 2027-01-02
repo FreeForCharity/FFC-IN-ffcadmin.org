@@ -324,7 +324,7 @@ export default function Automation() {
           <p className="text-gray-700 text-sm">
             Related:{' '}
             <Link href="/tech-stack" className="text-blue-600 hover:underline">
-              Technology Stack
+              How FFC Runs Its Systems
             </Link>{' '}
             ·{' '}
             <Link href="/sites-list" className="text-blue-600 hover:underline">
