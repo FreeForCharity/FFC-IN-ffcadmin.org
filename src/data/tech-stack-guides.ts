@@ -1,4 +1,9 @@
-import { MICROSOFT_BUSINESS_BASIC, MICROSOFT_BUSINESS_STANDARD } from './license-prices'
+import {
+  MONDAY_PRO,
+  BOLDSIGN_GROWTH,
+  MICROSOFT_BUSINESS_BASIC,
+  MICROSOFT_BUSINESS_STANDARD,
+} from './license-prices'
 import type { SetupGuide } from './setup-guides'
 import { FIRST_TIME, PUBLISH } from './website-tool-guides'
 
@@ -270,6 +275,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       '**Email with Google?** Use Google’s own signing. **What it costs:** it comes with [the two paid seats we recommend](/guides/google-workspace-organization), $4.20 a person each month, and there is nothing more to pay.',
       '**Email with Microsoft?** Use **BoldSign**. **What it costs:** it is free at a verified nonprofit for one person sending up to 50 documents a month. You need a card to turn that plan on, and it is charged only if you add a second sender, at $60 a year. No Microsoft nonprofit plan includes signing, free or paid.',
     ],
+    prices: [BOLDSIGN_GROWTH],
     principle: {
       title: 'Some papers still need ink',
       body: 'Courts, banks and some state offices want a pen signature or a notary. Ask whoever will receive the paper before you send it out.',
@@ -359,6 +365,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       'People fill in a form on your website and attach their papers, with no account. Each application becomes one line on a list that your team can assign, discuss and close.',
       '**What it costs:** the first **10 people are free** on the Pro plan at an approved 501(c)(3). More people cost 70% less than the usual price, five at a time and by the year. You agree to a year at a time and confirm your nonprofit status every year. If you forget, it can charge the full price.',
     ],
+    prices: [MONDAY_PRO],
     principle: {
       title: 'Keep applications private',
       body: 'Everyone on your team can read an ordinary board. Make the board for applications **Private**, and add only the people who decide. Ask for no more than you need.',
@@ -610,7 +617,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
     plusWaiting: true,
     intro: [
       'Your state wants your nonprofit to have a registered agent: a name and street address where legal papers can be handed over on a workday. Northwest does that for you. It is what we use ourselves.',
-      '**What it costs:** $125 a year for each state at Northwest, or about $70 a year through us, which is our estimate for charities. Plan on **$99 a year** more for its office lease with 20 mail scans, so that someone can open your ordinary mail. If Northwest forms your nonprofit, that costs $39 plus your state’s fee, and the first year as your agent is included. Signing up also turns on yearly report filing, $100 plus the state’s fee, charged to your card by itself. You can cancel that part and file it yourself.',
+      '**What it costs:** $125 a year for each state at Northwest, or $70 a year through us, before and after the IRS approves you. Plan on **$99 a year** more for its office lease with 20 mail scans, so that someone can open your ordinary mail. If Northwest forms your nonprofit, that costs $39 plus your state’s fee, and the first year as your agent is included. Signing up also turns on yearly report filing, $100 plus the state’s fee, charged to your card by itself. You can cancel that part and file it yourself.',
     ],
     principle: {
       title: 'Your legal address, for legal papers only',
@@ -627,7 +634,7 @@ export const TECH_STACK_GUIDES: SetupGuide[] = [
       {
         title: 'Choose how to start',
         body: [
-          'We can set you up under our own Northwest account, for about $70 a year. Ask us in a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org. Ask who will get the emails about legal papers, too.',
+          'We can set you up under our own Northwest account, for $70 a year. Ask us in a ticket in your client area at freeforcharity.org/hub, or email support@freeforcharity.org. Ask who will get the emails about legal papers, too.',
           'To do it yourself, go to [northwestregisteredagent.com](https://www.northwestregisteredagent.com/nonprofit) and open its nonprofit page for your state.',
         ],
       },

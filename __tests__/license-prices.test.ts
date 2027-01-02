@@ -18,13 +18,20 @@ describe('prices before and after IRS approval', () => {
       LASTPASS_BUSINESS,
     ].map((p) => [priceLines(p, 'before')[1], priceLines(p, 'after')[1]])
     expect(totals).toEqual([
-      ['$480 a year for two', '$192 a year for two'],
-      ['$403 a year for two', '$101 a year for two'],
-      ['$336 a year for two', '$84 a year for two'],
-      ['$168 a year for two', 'about $134 a year for two'],
+      ['$600 a year for two people', '$192 a year for two people'],
+      ['$403 a year for two people', '$101 a year for two people'],
+      ['$336 a year for two people', '$84 a year for two people'],
+      ['$168 a year for two people', 'about $134 a year for two people'],
     ])
     expect(priceLines(GOOGLE_NONPROFITS, 'before')).toEqual(['Not available yet'])
-    expect(priceLines(QUICKBOOKS_PLUS, 'before')).toEqual(['$1,680 a year'])
+    expect(priceLines(QUICKBOOKS_PLUS, 'before')).toEqual([
+      '$140 a month for the charity',
+      '$1,680 a year for the charity',
+    ])
+    expect(priceLines(QUICKBOOKS_PLUS, 'after')).toEqual([
+      '$6.67 a month for the charity',
+      '$80 a year for the charity',
+    ])
   })
 
   it('never sets a cheaper plan beside the one a guide recommends', () => {

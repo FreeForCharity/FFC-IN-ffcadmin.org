@@ -18,6 +18,7 @@
  */
 
 import {
+  CANVA_PRO,
   CLAUDE_TEAM,
   GOOGLE_BUSINESS_STANDARD,
   GOOGLE_NONPROFITS,
@@ -1205,7 +1206,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $20 a person each month on a yearly plan, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs a paid plan for that: a Team standard seat is $25 a person each month, or $8 for a 501(c)(3). ChatGPT needs Plus, $20 a person, to do it from the web or your phone.',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -1753,6 +1754,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       'The personal Canva guide gets you an account and into a team. This guide sets up the **charity’s** team: the free nonprofit plan, the Brand Kit, and inviting your designers.',
     ],
     estMinutes: 20,
+    prices: [CANVA_PRO],
     principle: {
       title: 'The brand lives in the team, not in one person’s account',
       body: 'A charity Canva team holds the Brand Kit (logos, colors, fonts) and shared templates so every volunteer designs from the same source of truth. People come and go; the brand stays in the team.',
@@ -2493,7 +2495,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'Start here, because this is how you get an **AI assistant** at the nonprofit price. Goodstack (formerly **Percent**) checks that your charity is real, and other companies trust its answer.',
-      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $20, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
+      '**What it costs:** nothing. What it opens: a **Claude Team standard seat** for $8 a person each month instead of $25, so $192 a year for the two people we recommend, plus any sales tax. ChatGPT Business has a nonprofit price through it too.',
       'Goodstack also checks charities for **Google** and **Microsoft**, our two equal picks for email and files, and for **Canva**, **monday.com**, Adobe, Zoom and others. It isn’t required to apply to Free For Charity.',
     ],
     prices: [CLAUDE_TEAM],
@@ -2747,7 +2749,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estMinutes: 25,
     intro: [
       '**We recommend a paid AI assistant for every charity.** No other tool helps with so much: your website, letters, grant drafts, posts, policies and plans. It can build something, keep it up to date, improve it and show you what changed.',
-      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $20 on a yearly plan, so $480 a year for two. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
+      '**What it costs:** we recommend the **Claude Team** plan, with a **standard seat** for each of two people. A verified 501(c)(3) pays **$8 a person each month**, so $192 a year for two. Before the IRS approves you, the same seat is $25, so $600 a year for two. Paying for a year at once brings that to $20. You can wait for your website before you pay, because that is when Claude needs the paid plan.',
       '**Start with two people**, your main contact and a backup, on the same plan. If one is locked out, the other can still look after your website. Everyone else can use the free assistant that matches their email.',
     ],
     prices: [CLAUDE_TEAM],
@@ -2785,7 +2787,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $20 a person each month on a yearly plan, or your two people can use the free Meta Muse.',
+      'The nonprofit prices need 501(c)(3) status. Until then, the same Claude Team seat is $25 a person each month, or your two people can use the free Meta Muse.',
     faqs: [
       {
         q: 'Is it worth $16 a month?',

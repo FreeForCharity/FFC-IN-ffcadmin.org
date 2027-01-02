@@ -771,7 +771,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 20,
     intro: [
       'You describe the change, Claude makes it, and you read it before it goes live. Our website guides are written for Claude, so start here if you don’t pay for another assistant.',
-      '**What it costs:** a **Claude Team standard seat** is $8 a person each month for a verified 501(c)(3), so $192 a year for the two people we recommend. Before the IRS approves you, the same seat is $20 on a yearly plan, so $480 a year for two. The free plan can read your website’s files and help you write, but it can’t change them.',
+      '**What it costs:** a **Claude Team standard seat** is $8 a person each month for a verified 501(c)(3), so $192 a year for the two people we recommend. Before the IRS approves you, the same seat is $25, so $600 a year for two. Paying for a year at once brings that to $20. The free plan can read your website’s files and help you write, but it can’t change them.',
     ],
     prices: [CLAUDE_TEAM],
     principle: {

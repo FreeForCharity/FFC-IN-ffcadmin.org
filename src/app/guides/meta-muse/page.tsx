@@ -104,8 +104,7 @@ const comparison = [
   {
     topic: 'Cost',
     muse: 'Free with a usage limit. Meta’s paid plans, from $20 a month, raise the limit.',
-    claude:
-      'Paid. A Claude Team standard seat is $20 a person each month on a yearly plan, or $8 for a 501(c)(3).',
+    claude: 'Paid. A Claude Team standard seat is $25 a person each month, or $8 for a 501(c)(3).',
   },
   {
     topic: 'Editing your site',
