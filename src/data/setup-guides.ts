@@ -1149,7 +1149,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Do I have to pay for an AI assistant?',
-        a: 'No — the matching assistant (Gemini or Copilot) has a capable free tier that’s plenty for onboarding. You can upgrade later if you want, but it isn’t required to apply or get started.',
+        a: 'Not to apply or get started. The matching assistant (Gemini or Copilot) has a free plan that covers questions and writing. Changing your website with one is different: Claude needs its Pro plan ($20 a month) for that, and so does ChatGPT’s Codex on its Plus plan ($20 a month).',
       },
       {
         q: 'Should the charity buy AI accounts for the team instead?',
@@ -1170,24 +1170,24 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '📞',
     gradient: 'from-green-600 to-emerald-700',
     description:
-      'Get a free Google Voice number to use as the charity’s public phone line — it rings to your own phone while keeping your personal number private.',
+      'Get a Google Voice number to use as the charity’s public phone line. It rings your own phone and keeps your personal number private.',
     keywords:
       'Google Voice setup, free public phone number, charity phone number, nonprofit phone, keep personal number private, Free For Charity Google Voice',
     audience: 'Charity applicants who need a public phone number',
     estMinutes: 15,
     intro: [
-      'The charity needs a **public phone number**, and a free **Google Voice** number works well — it’s what the FFC founder uses.',
-      'It rings through to the phone you already carry, but keeps your **personal number private** and becomes the charity’s public-facing line.',
+      'The charity needs a **public phone number**, and **Google Voice** gives you one that rings the phone you already carry. It’s what the FFC founder uses.',
+      'Google offers a free number, but it says that plan is **for personal use**. Its plan for work is **Voice Starter**, at $10 a month for one person. Decide which fits before you print the number anywhere.',
     ],
     principle: {
       title: 'A public number that protects your personal one',
-      body: 'A Google Voice number is a free US phone number tied to your Google account. You give it out publicly (website, social profiles) instead of your personal cell, and it forwards calls and texts to your real phone — so you’re reachable without exposing your private number.',
+      body: 'A Google Voice number is a US phone number tied to your Google account. You give it out publicly (website, social profiles) instead of your personal cell, and it forwards calls and texts to your real phone — so you’re reachable without exposing your private number.',
     },
     steps: [
       {
         title: 'Get your Google Voice number',
         body: [
-          'On a computer, go to **voice.google.com**, sign in with your Google account, and choose a **free US number** (search by area code). It’s tied to your account, so secure that account with MFA (see the MFA guide).',
+          'On a computer, go to **voice.google.com**, sign in with your Google account, and choose a **US number** (search by area code). It’s tied to your account, so secure that account with MFA (see the MFA guide).',
         ],
       },
       {
@@ -1201,7 +1201,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         title: 'Use it as the charity’s public line',
         body: [
           'Put the Google Voice number — not your personal cell — on the website, Google/social profiles, and anywhere the charity is listed publicly.',
-          'When others join the team later, you can share access or move to a Google Workspace Voice line; for now this one free number covers the public-phone requirement.',
+          'When others need to answer too, move to a paid Voice plan, so each person signs in as themselves. Don’t share the login.',
         ],
         tip: 'Using a separate public number now means you never have to change “the charity’s number” later just because your personal situation changes.',
       },
@@ -1209,11 +1209,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'Is Google Voice really free?',
-        a: 'Yes — a personal Google Voice number is free in the US for calls and texts to US numbers. It’s available to US-based Google accounts.',
+        a: 'There is a free number for US Google accounts, but Google describes that plan as being for personal, consumer use. For a charity’s own line, Google’s plan is Voice Starter, $10 a month for one person. Prices were read in January 2027.',
       },
       {
         q: 'Can the team share this number later?',
-        a: 'For a small team you can simply forward or check it together. As the charity grows you can move to Google Workspace Voice (paid) or add the number to shared tools — but the free number meets the public-phone requirement to start.',
+        a: 'Not by sharing the login. As the charity grows, move to a paid Google Voice plan with a seat for each person who answers.',
       },
     ],
     related: ['microsoft-teams', 'password-manager', 'multi-factor-authentication'],
@@ -1731,7 +1731,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🏢',
     gradient: 'from-cyan-700 to-sky-800',
     description:
-      'Claim Microsoft 365 Business Premium through Microsoft for Nonprofits, add your domain and users, and run the tenant safely with FFC.',
+      'Claim the free Microsoft 365 Business Basic plan through Microsoft for Nonprofits, add your domain and users, and run the tenant safely with FFC.',
     keywords:
       'Microsoft 365 nonprofit tenant, Microsoft for Nonprofits grant, M365 admin center, add users domain, charity email tenant, Free For Charity Microsoft 365 org',
     audience: 'Charity owners and admins standing up the organization’s Microsoft 365',
@@ -1748,9 +1748,12 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Get the Microsoft for Nonprofits grant',
         body: [
-          'Once recognized, register at **Microsoft for Nonprofits** to receive donated/discounted **Microsoft 365** licenses (with FFC’s help).',
-          'Microsoft’s nonprofit offers are validated through **TechSoup** — being validated there first makes this smoother (see the TechSoup guide).',
+          'Once the IRS recognizes you, apply at Microsoft’s own **nonprofit hub** (https://www.microsoft.com/nonprofits), with FFC’s help. You don’t apply through TechSoup: it stopped checking charities for Microsoft in August 2025.',
+          'Microsoft’s partner **Goodstack** checks your status. Microsoft says to allow up to three business days, or longer if it asks for more proof.',
+          'The free plan is **Microsoft 365 Business Basic**, for up to 300 people. It covers paid staff and unpaid leaders, such as your board. Other volunteers can join as free guests without a mailbox, or need a paid plan.',
+          'Business Premium is no longer free for nonprofits. It costs $5.50 a person each month, paid yearly, so buy it only if you need its security features.',
         ],
+        tip: 'Use a real phone number on the application. Microsoft’s form doesn’t accept internet or call-forwarding numbers, such as Google Voice.',
       },
       {
         title: 'Add and verify your domain',
@@ -1784,7 +1787,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         a: 'Coordinate tenant-level changes with FFC. The tenant underpins every account, so mistakes are costly; FFC helps you make them safely.',
       },
     ],
-    related: ['microsoft-365-email', 'techsoup', 'cloud-storage-organization'],
+    related: ['microsoft-365-email', 'goodstack', 'cloud-storage-organization'],
   },
   {
     slug: 'google-workspace-organization',
@@ -2246,18 +2249,18 @@ export const SETUP_GUIDES: SetupGuide[] = [
     icon: '🎟️',
     gradient: 'from-orange-600 to-red-700',
     description:
-      'Register and get your charity “Validated” on TechSoup — the nonprofit-status validator that unlocks donated and deeply discounted software, most notably Intuit QuickBooks Online, Microsoft 365, and Adobe.',
+      'Register and get your charity “Validated” on TechSoup, which opens its catalog of donated and discounted software. The main one for FFC charities is QuickBooks Online.',
     keywords:
-      'TechSoup validation, nonprofit software discounts, QuickBooks Online nonprofit, Microsoft 365 nonprofit, Adobe nonprofit, donated software charity, Free For Charity TechSoup',
+      'TechSoup validation, nonprofit software discounts, QuickBooks Online nonprofit, donated software charity, Free For Charity TechSoup',
     audience: 'Charity owners and admins (after IRS recognition)',
     estMinutes: 25,
     intro: [
       'TechSoup is a **nonprofit-status validator**: it confirms your charity’s 501(c)(3) status once, on your behalf, and many software vendors trust that confirmation to grant you donated or discounted products.',
-      'It’s the validator FFC recommends behind **Intuit QuickBooks Online** (your books), **Microsoft 365**, **Adobe**, and others. (A second validator, **Goodstack**, covers Canva and Google — see the Goodstack guide.)',
+      'FFC recommends it for **Intuit QuickBooks Online** (your books) and the rest of its catalog. A second validator, **Goodstack**, covers Microsoft, Google, Canva and Adobe’s own offers. See the Goodstack guide.',
     ],
     principle: {
       title: 'Validate once, vendors trust it',
-      body: 'Instead of proving your nonprofit status to every software company separately, you validate once on TechSoup. Vendors that partner with TechSoup (Intuit/QuickBooks, Microsoft, Adobe, Norton, and more) then accept that “Validated” status to confirm you qualify for nonprofit pricing. Get it done early — several of the charity’s tools depend on it.',
+      body: 'Instead of proving your nonprofit status to every software company separately, you validate once on TechSoup. You can then order the products in TechSoup’s catalog, such as QuickBooks Online, at the nonprofit price. Get it done early, because your bookkeeping depends on it.',
     },
     steps: [
       {
@@ -2276,8 +2279,8 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Claim your software',
         body: [
-          'Once “Validated”, claim products through TechSoup. The headline offers for FFC charities are **QuickBooks Online** (a core benefit — see the QuickBooks guide) and **Microsoft 365**, plus **Adobe Creative Cloud/Acrobat** and **Norton** security.',
-          'For **Canva** and **Google for Nonprofits**, use the other validator, **Goodstack** (see that guide) — different vendors trust different validators.',
+          'Once “Validated”, order products through TechSoup. The main one for FFC charities is **QuickBooks Online** (see the QuickBooks guide).',
+          'For **Microsoft**, **Google for Nonprofits**, **Canva** and **Adobe’s own offers**, the check is done by the other validator, **Goodstack** (see that guide). Apply to each company itself.',
         ],
         tip: 'Keep your TechSoup validation handy — many vendor nonprofit programs ask for it to confirm eligibility.',
       },
@@ -2287,11 +2290,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'What software does TechSoup unlock?',
-        a: 'The most popular offers are Intuit QuickBooks Online (steep nonprofit pricing), Microsoft 365, Adobe Creative Cloud/Acrobat, and Norton security — plus discounted hardware. TechSoup confirms your 501(c)(3) status to these vendors so you get nonprofit rates.',
+        a: 'QuickBooks Online is the one most FFC charities use. Its catalog also has other software and some hardware, and it changes, so look there before you pay full price. Free Microsoft 365 isn’t one of them: apply to Microsoft for that.',
       },
       {
         q: 'Is TechSoup the only validator I need?',
-        a: 'No. TechSoup covers QuickBooks, Microsoft, and Adobe; a second validator, Goodstack, covers Canva, Google for Nonprofits, and others. FFC charities typically register with both — see the Goodstack guide.',
+        a: 'No. TechSoup covers QuickBooks and its own catalog. A second validator, Goodstack, covers Microsoft, Google for Nonprofits, Canva and others. FFC charities typically register with both. See the Goodstack guide.',
       },
       {
         q: 'How long does validation take?',
@@ -2325,7 +2328,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     ],
     principle: {
       title: 'A second validator for a different set of vendors',
-      body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks, Microsoft, and Adobe; Goodstack covers Canva, Google, and a long list of SaaS tools. Registering with both means whichever validator a vendor uses, your charity is already verified.',
+      body: 'Vendors don’t all use the same verifier. TechSoup covers QuickBooks and its own catalog. Goodstack covers Microsoft, Google, Canva, Adobe and many other software companies. Registering with both means whichever validator a vendor uses, your charity is already verified.',
     },
     steps: [
       {
@@ -2354,7 +2357,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'How is Goodstack different from TechSoup?',
-        a: 'They’re both nonprofit-status validators, but different vendors trust different ones. Goodstack verifies for Canva, Google for Nonprofits, Asana, Atlassian, Eventbrite, monday.com, OpenAI, Zoom and more; TechSoup verifies for QuickBooks, Microsoft, and Adobe. FFC charities register with both.',
+        a: 'They’re both nonprofit-status validators, but different vendors trust different ones. Goodstack verifies for Microsoft, Google for Nonprofits, Canva, Adobe, Asana, Atlassian, monday.com, OpenAI, Zoom and more; TechSoup verifies for QuickBooks and the other products in its own catalog. FFC charities register with both.',
       },
       {
         q: 'Is this the same as Percent?',
@@ -2595,7 +2598,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Claude Team or Enterprise',
         body: [
-          'Create a **Claude Team** workspace for shared projects and collaboration (it scales to a set number of seats); upgrade to **Claude Enterprise** when you need SSO, audit logs, and admin controls. This is the organizational counterpart to using Claude for development work.',
+          'Create a **Claude Team** workspace for shared projects. A verified 501(c)(3) pays **$8 a person each month**, for two people or more, and it includes Claude Code, which makes website changes. Two people on it cost less than one personal Pro plan, so this is the exception to waiting.',
         ],
         tip: 'You rarely need all four — pick the one tied to your workspace (Gemini or Copilot) and add ChatGPT or Claude for specific team work.',
       },
@@ -2613,7 +2616,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
       {
         q: 'Is organizational AI free?',
-        a: 'Gemini is included in Google Workspace plans and Copilot is a paid Microsoft 365 add-on. ChatGPT and Claude have paid Team/Enterprise plans — OpenAI offers nonprofit discounts through Goodstack, which can make ChatGPT Business very affordable.',
+        a: 'Gemini is included in Google Workspace plans and Copilot is a paid Microsoft 365 add-on. ChatGPT and Claude have paid plans with nonprofit prices, both checked by Goodstack. Claude’s is $8 a person each month.',
       },
       {
         q: 'How is this different from the personal AI guide?',

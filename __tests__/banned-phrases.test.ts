@@ -58,6 +58,14 @@ const BANNED: { pattern: RegExp; reason: string }[] = [
       'Nobody has to join the GitHub organization — use the GitHubAccess component: site owners are invited to one repository, volunteers work from a fork.',
   },
   {
+    pattern: /validated through \*\*TechSoup|TechSoup\*{0,2} \(QuickBooks, Microsoft/i,
+    reason: 'TechSoup stopped checking charities for Microsoft in August 2025 — Goodstack does it.',
+  },
+  {
+    pattern: /Claim Microsoft 365 Business Premium/i,
+    reason: 'The free Premium grant ended in 2025 — the free nonprofit plan is Business Basic.',
+  },
+  {
     pattern: /triage within 5 business days/i,
     reason: 'Old review promise — review happens "usually within a few days".',
   },

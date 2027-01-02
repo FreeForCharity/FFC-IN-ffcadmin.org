@@ -364,9 +364,8 @@ export default function CharityPrerequisitesPage() {
             (donations) and <strong>Idealist</strong> (volunteers) accounts — both are required for
             501(c)(3)s, and pre-501(c)(3) applicants identify their donation and volunteer sources
             now. Then get your charity validated so donated software unlocks —{' '}
-            <strong>TechSoup</strong> (QuickBooks, Microsoft, Adobe) and <strong>Goodstack</strong>{' '}
-            (Google for Nonprofits, Canva, and more — Google now relies on Goodstack as its
-            nonprofit validator) — and stand up the organization-level accounts.
+            <strong>TechSoup</strong> (QuickBooks) and <strong>Goodstack</strong> (Microsoft, Google
+            for Nonprofits, Canva and more) — and stand up the organization-level accounts.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>

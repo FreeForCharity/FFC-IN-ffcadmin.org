@@ -85,9 +85,9 @@ const guideCards: GuideCard[] = [
     gradient: 'from-amber-500 to-orange-600',
     emoji: '🟠',
     bullets: [
-      'Our recommendation for new developers — Claude Pro level',
+      'Our recommendation for new developers. Needs Claude Pro',
       'Native desktop app plus Claude Mobile for work on the go',
-      'Connect GitHub via MCP; CI runs the tests for you',
+      'Connect GitHub in its Code tab; CI runs the tests for you',
       'No local build tools required to get started',
     ],
   },
@@ -557,8 +557,10 @@ export default function DeveloperEnvironmentSetupPage() {
                   <span className="text-blue-600 mr-2 font-bold">2.</span>
                   <span>
                     An <strong>AI account</strong> — Claude, ChatGPT/Codex, Google/Gemini, or GitHub
-                    Copilot. Every one has a free tier that is enough to start; upgrade to a paid
-                    tier only if and when you hit usage limits.
+                    Copilot. Check what the plan can do before you start. Claude needs Pro ($20 a
+                    month) to change a website, and ChatGPT needs Plus ($20 a month) for Codex in
+                    the cloud. GitHub Copilot and Google Antigravity have free plans that can work
+                    in an editor on your own computer, with limits.
                   </span>
                 </li>
               </ul>
