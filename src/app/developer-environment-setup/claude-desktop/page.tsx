@@ -308,7 +308,8 @@ export default function ClaudeDesktopSetupGuide() {
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 2 — Make the change on a branch</h3>
               <PromptBox accent="amber">
-                &ldquo;Create a new branch for issue #&lt;number&gt; (never commit to{' '}
+                &ldquo;Create a new branch for issue #&lt;number&gt; in{' '}
+                <strong>FreeForCharity/&lt;repository&gt;</strong> (never commit to{' '}
                 <code>main</code>) and make the change it describes. If I can&apos;t push to that
                 repository, use my own fork. Our template is{' '}
                 <strong>FreeForCharity/FFC_Single_Page_Template</strong>; for an example of how a
@@ -322,7 +323,8 @@ export default function ClaudeDesktopSetupGuide() {
               <PromptBox accent="amber">
                 &ldquo;Open a pull request from that branch with a Conventional Commit title, link
                 the issue with &lsquo;Fixes #&lt;number&gt;&rsquo;, then watch the CI checks
-                (format, lint, build, tests, Playwright) and tell me if any fail.&rdquo;
+                (format, lint, build, tests, Playwright) and tell me if any fail. Don&apos;t merge
+                it.&rdquo;
               </PromptBox>
             </div>
             <div className="border-l-4 border-amber-500 pl-4">

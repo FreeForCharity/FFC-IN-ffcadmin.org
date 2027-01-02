@@ -216,7 +216,9 @@ describe('Contributor Ladder Page', () => {
       render(<ContributorLadderPage />)
 
       // Check that each level has a substantial description
-      expect(screen.getAllByText(/Anyone can join our GitHub organization and contribute/i)).toHaveLength(2)
+      expect(
+        screen.getAllByText(/Anyone can join our GitHub organization and contribute/i)
+      ).toHaveLength(2)
       expect(
         screen.getAllByText(/Deepen your involvement with a structured learning path/i)
       ).toHaveLength(2)

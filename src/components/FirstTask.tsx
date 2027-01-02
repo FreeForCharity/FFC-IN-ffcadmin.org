@@ -12,7 +12,7 @@ export function PickTask({ accent = 'blue' }: FirstTaskProps) {
     <div className="space-y-3">
       <p className="text-sm text-gray-700">
         <strong>On your own charity&apos;s site:</strong> put your repository&apos;s name in place
-        of the blank, here and in the steps below.
+        of the blank, here and in step 2.
       </p>
       <PromptBox accent={accent}>
         &ldquo;List the open issues on <strong>FreeForCharity/FFC-EX-&lt;your domain&gt;</strong>.
