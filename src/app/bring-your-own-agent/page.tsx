@@ -407,7 +407,11 @@ export default function BringYourOwnAgentPage() {
             <li>
               <strong>Practice.</strong> Take a small{' '}
               <ExternalLink href={PRACTICE_ISSUES}>starter task</ExternalLink> on our practice site.
-              Read the{' '}
+              Only have a phone? Follow{' '}
+              <Link href="/guides/meta-muse#first-task" className={link}>
+                the first task in our Meta Muse guide
+              </Link>
+              , which works from one. Read the{' '}
               <Link href="/training/web-developer" className={link}>
                 developer training guide
               </Link>
@@ -418,7 +422,7 @@ export default function BringYourOwnAgentPage() {
               <ExternalLink href={`${RULES_REPO}/issues/new?template=join.yml`}>
                 join request
               </ExternalLink>{' '}
-              once your first change is merged.
+              once your first change is merged or your report is accepted.
             </li>
           </ol>
         </div>

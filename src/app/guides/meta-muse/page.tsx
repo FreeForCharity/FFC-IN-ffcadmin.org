@@ -481,6 +481,13 @@ export default function MetaMuseGuidePage() {
                 copy of a site if you volunteer.
               </p>
               <p>
+                <strong>It has to exist first.</strong> We create your charity&apos;s repository,
+                and the invitation in Step 1 gives you access to it. If you volunteer, make your
+                copy before you connect: open{' '}
+                <ExternalLink href={VOLUNTEER.site}>our practice site on GitHub</ExternalLink>,
+                press <strong>Fork</strong>, then <strong>Create fork</strong>.
+              </p>
+              <p>
                 Connect only accounts that are yours to use. Whatever Muse does on GitHub is done as
                 you, under your name, so read each request before you allow it. Meta&apos;s{' '}
                 <ExternalLink href={META.connectors}>connectors page</ExternalLink> explains how to
@@ -493,7 +500,11 @@ export default function MetaMuseGuidePage() {
                 <strong>FreeForCharity/FFC-EX-&lt;your website address&gt;</strong>. Don&apos;t
                 change anything. Tell me which charity it is for and list the pages it has.&rdquo;
               </PromptBox>
-              <p>If it names your charity, you&apos;re set up.</p>
+              <p>
+                If it names your charity, Muse found the right site. That doesn&apos;t prove it can
+                work there yet, because anyone can read a public repository. Your first small
+                change, in the next section, is the real test.
+              </p>
               <PromptBox accent="blue" label="If you volunteer, paste this instead">
                 &ldquo;Look at our practice website on GitHub:{' '}
                 <strong>FreeForCharity/FFC-EX-makeacalendarinvite.org</strong>. Don&apos;t change
@@ -578,8 +589,8 @@ export default function MetaMuseGuidePage() {
               <p>
                 Open <ExternalLink href={VOLUNTEER.site}>the practice site on GitHub</ExternalLink>,
                 press <strong>Fork</strong>, then <strong>Create fork</strong>. In Muse, check that
-                the GitHub connection can use that copy. You can skip this step for a read-only
-                task.
+                the GitHub connection can use that copy. You can skip this step if you made the copy
+                when you set up Muse, or for a read-only task.
               </p>
               <p>
                 If we later add you to a group for a site, you won&apos;t need a copy of that one.
@@ -618,7 +629,7 @@ export default function MetaMuseGuidePage() {
             </Step>
             <Step n={6} title="Ask for real tasks">
               <p>
-                Once your first change is merged, send us a{' '}
+                Once your first change is merged or your report is accepted, send us a{' '}
                 <ExternalLink href={VOLUNTEER.join}>join request</ExternalLink> and name Meta Muse
                 as your agent. After we add you, pick from the{' '}
                 <ExternalLink href={VOLUNTEER.tasks}>open tasks</ExternalLink>.
