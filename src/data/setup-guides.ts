@@ -2041,6 +2041,10 @@ export const SETUP_GUIDES: SetupGuide[] = [
         q: 'Which seal should we aim for?',
         a: 'At least Gold. Free For Charity requires it of every 501(c)(3), and many funders look for it. Platinum adds quantified results/metrics — pursue it once you have outcomes to report.',
       },
+      {
+        q: 'Does the Gold seal come with help finding grants?',
+        a: 'It has. Candid says a charity with less than $1 million in revenue or expenses that earned Gold between January 5 and December 31, 2026 gets a free year of Candid Premium, its grant search, automatically. In January 2027 it hadn’t posted dates for a new offer, so look at its “Go for Gold” page.',
+      },
     ],
     related: ['candid', 'idealist-organization', 'taproot-organization'],
   },
