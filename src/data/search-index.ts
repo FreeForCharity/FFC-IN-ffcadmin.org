@@ -92,6 +92,14 @@ const STANDALONE_PAGES: SearchDoc[] = [
     keywords: 'invitation invite access onboarding github organization join member 404',
   },
   {
+    title: 'Google Antigravity for charity site owners (Free Plan)',
+    description:
+      'Set up Google Antigravity on the $0 Free Plan to manage your charity website from a computer (desktop-only, no mobile editing).',
+    href: '/guides/google-antigravity',
+    category: 'Site owners',
+    keywords: 'google antigravity free plan charity site owner desktop gemini neon zero cost',
+  },
+  {
     title: 'Common site edits',
     description:
       'Ready-to-paste prompts for the most common charity website edits — contact info, hours, donate button, photos, and more.',

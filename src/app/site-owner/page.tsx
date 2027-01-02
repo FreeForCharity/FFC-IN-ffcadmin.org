@@ -132,7 +132,18 @@ export default function SiteOwnerPage() {
             <strong>You can ignore the technical stuff.</strong> If you only want to edit your one
             charity site, you never need VS&nbsp;Code, a code editor, Playwright, or local developer
             build tools. Those are for full-time developers. Everything on this page happens in a
-            friendly chat window. The longer{' '}
+            friendly chat window, using Claude, or for free{' '}
+            <Link href="/guides/meta-muse" className="text-emerald-900 underline font-medium">
+              Meta Muse
+            </Link>{' '}
+            (phone or computer) or{' '}
+            <Link
+              href="/guides/google-antigravity"
+              className="text-emerald-900 underline font-medium"
+            >
+              Google Antigravity
+            </Link>{' '}
+            (computer only). The longer{' '}
             <Link
               href="/developer-environment-setup"
               className="text-emerald-900 underline font-medium"
@@ -190,7 +201,7 @@ export default function SiteOwnerPage() {
               {
                 n: '5',
                 title: 'Install your AI assistant & connect it once',
-                body: 'Download Claude, sign in, and connect it to GitHub a single time.',
+                body: 'Download Claude (desktop + mobile) — or Google Antigravity if you want a 100% free desktop-only option — sign in, and connect it to GitHub once.',
                 href: '#before-you-start',
                 cta: 'Jump to setup',
               },
@@ -511,7 +522,7 @@ export default function SiteOwnerPage() {
                 <p className="text-sm text-gray-700">
                   We recommend <strong>Claude Desktop</strong> on your computer and{' '}
                   <strong>Claude Mobile</strong> on your phone — it&apos;s the gentlest starting
-                  point. Download it from{' '}
+                  point and lets you edit from your phone on the go. Download it from{' '}
                   <a
                     href="https://claude.ai/download"
                     target="_blank"
@@ -546,6 +557,25 @@ export default function SiteOwnerPage() {
                   </Link>
                   . Its free plan connects to GitHub and works from your phone, with a usage limit.
                 </p>
+                <div className="mt-3 bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-xs text-emerald-950">
+                  <p className="font-semibold text-emerald-900 mb-1">
+                    Trying to stay 100% free ($0)? Use Google Antigravity (desktop only)
+                  </p>
+                  <p className="text-emerald-900/90">
+                    If you don&apos;t want to pay for Claude Pro or ChatGPT Plus,{' '}
+                    <strong>Google Antigravity&apos;s $0 Free Plan</strong> works well for editing
+                    your charity&apos;s site with a personal Google account.{' '}
+                    <strong>Major limitation:</strong> Antigravity only runs on a computer — it{' '}
+                    <strong>does not support managing your site from your mobile phone</strong> like
+                    Claude and ChatGPT do.
+                  </p>
+                  <Link
+                    href="/guides/google-antigravity"
+                    className="mt-2 inline-flex items-center font-semibold text-teal-800 underline hover:text-teal-950"
+                  >
+                    Open the free Google Antigravity setup guide →
+                  </Link>
+                </div>
               </div>
             </li>
             <li className="flex items-start">
@@ -914,7 +944,23 @@ export default function SiteOwnerPage() {
               >
                 Claude Desktop setup guide
               </Link>
-              <span className="text-gray-500"> &mdash; the connection details, step by step</span>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; our recommended desktop + mobile setup, step by step
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/google-antigravity"
+                className="text-teal-700 underline hover:text-teal-900"
+              >
+                Google Antigravity setup (100% free plan)
+              </Link>
+              <span className="text-gray-500">
+                {' '}
+                &mdash; $0 option if you don&apos;t pay for AI (computer only, no mobile phone
+                editing)
+              </span>
             </li>
             <li>
               <Link
