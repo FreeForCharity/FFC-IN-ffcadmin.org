@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
 /**
- * GitHubAccess says what access a reader needs before their AI agent can send a
+ * GitHubAccess says how a reader gets access before their AI agent can send a
  * change. It is shared by every setup guide so the answer stays the same:
- * nobody has to join the FreeForCharity GitHub organization. Site owners are
- * invited to their own charity's repository, and volunteers work from a fork.
+ * everyone joins the FreeForCharity GitHub organization first, because access is
+ * given by group and GitHub only lets members into a group.
  */
 const ACCENTS = {
   emerald: 'text-emerald-700 hover:text-emerald-900',
@@ -26,22 +26,36 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
   return (
     <div className="text-sm text-gray-700 space-y-3">
       <p>
-        You don&apos;t need to join our GitHub organization. What you need depends on whose site you
-        are changing:
+        Everyone who works on our sites joins our GitHub organization first, site owners and
+        volunteers alike. We give access by group, and GitHub only lets members into a group. It
+        costs nothing.
       </p>
-      <ul className="list-disc pl-5 space-y-2">
+      <ol className="list-decimal pl-5 space-y-2">
         <li>
-          <strong>Your own charity&apos;s site:</strong> we invite you to your charity&apos;s
-          repository, and only that one.{' '}
-          <Link href="/site-owner/accept-invitation" className={link}>
-            Accept the invitation
-          </Link>{' '}
-          and your agent can work there.
+          <strong>Ask us to invite you.</strong> Text your GitHub username to Clarke at{' '}
+          <a href="sms:520-222-8104" className={link}>
+            (520)&nbsp;222-8104
+          </a>
+          . Site owners, add your charity&apos;s name. If your username was on your application, you
+          can skip this.
         </li>
         <li>
-          <strong>Any other site, as a volunteer:</strong> you need no invitation. Your agent works
-          in your own copy of the repository, called a fork, and sends the change back as a pull
-          request. Read{' '}
+          <strong>Accept the invitation.</strong> GitHub emails it to you, and it lasts 7 days. Sign
+          in to GitHub as that username before you open it. If you see a 404 page, you are signed
+          out or in another account. The{' '}
+          <Link href="/site-owner/accept-invitation#organization" className={link}>
+            invitation walkthrough
+          </Link>{' '}
+          shows every click.
+        </li>
+        <li>
+          <strong>Your own charity&apos;s site:</strong> accept the second invitation too. It is for
+          your website&apos;s repository, and your agent can work there once you have.
+        </li>
+        <li>
+          <strong>Any other site, as a volunteer:</strong> joining doesn&apos;t let you change every
+          site. Until we add you to a group for a site, your agent works in your own copy of it,
+          called a fork, and sends the change back as a pull request. Read{' '}
           <Link href="/bring-your-own-agent" className={link}>
             Bring Your Own Agent
           </Link>{' '}
@@ -51,16 +65,12 @@ export default function GitHubAccess({ accent = 'blue' }: GitHubAccessProps) {
           </a>
           .
         </li>
-      </ul>
+      </ol>
       <p>
         An agent that runs in the cloud, not on your computer, also needs its company&apos;s GitHub
         app on the repository. On your own fork, you can install it. On your charity&apos;s
         repository only we can, so if your agent can read the site but can&apos;t send a change,
-        text Clarke at{' '}
-        <a href="tel:+15202228104" className={link}>
-          (520)&nbsp;222-8104
-        </a>
-        .
+        text Clarke.
       </p>
     </div>
   )

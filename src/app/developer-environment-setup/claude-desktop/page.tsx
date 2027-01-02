@@ -211,7 +211,7 @@ export default function ClaudeDesktopSetupGuide() {
             <span className="text-4xl mr-4" aria-hidden="true">
               🐙
             </span>
-            <h2 className="text-2xl font-bold text-gray-900">5. Confirm GitHub Access</h2>
+            <h2 className="text-2xl font-bold text-gray-900">5. Join Our GitHub Organization</h2>
           </div>
           <GitHubAccess accent="amber" />
         </section>
@@ -465,9 +465,9 @@ export default function ClaudeDesktopSetupGuide() {
                 <tr>
                   <td className="p-3 border border-gray-200">Can&apos;t open a PR on our repo</td>
                   <td className="p-3 border border-gray-200">
-                    On your own charity&apos;s site, check that you accepted the invitation to its
-                    repository. On any other site, work from your own fork. Then check that the
-                    GitHub connector is signed in.
+                    Check that you accepted both invitations: to our organization, and to your
+                    charity&apos;s repository. On any other site, work from your own fork. Then
+                    check that the GitHub connector is signed in.
                   </td>
                 </tr>
                 <tr className="bg-gray-50">

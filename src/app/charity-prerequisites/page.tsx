@@ -404,8 +404,7 @@ export default function CharityPrerequisitesPage() {
                   happens {REVIEW_TIME}.
                 </li>
                 <li>
-                  <strong>You accept a GitHub invitation</strong> to your website&apos;s repository.{' '}
-                  {GITHUB_INVITE_GUIDANCE}{' '}
+                  <strong>You accept two GitHub invitations.</strong> {GITHUB_INVITE_GUIDANCE}{' '}
                   <Link
                     href={ACCEPT_INVITATION_PATH}
                     className="text-blue-700 underline hover:text-blue-900"

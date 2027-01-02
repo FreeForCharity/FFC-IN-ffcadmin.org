@@ -308,7 +308,7 @@ export default function GoogleAntigravitySetupGuide() {
           </p>
           <div className="space-y-5">
             <div className="border-l-4 border-emerald-600 pl-4">
-              <h3 className="font-bold text-gray-900 mb-2">6.1 — Check your access</h3>
+              <h3 className="font-bold text-gray-900 mb-2">6.1 — Join our GitHub organization</h3>
               <GitHubAccess accent="emerald" />
             </div>
             <div className="border-l-4 border-emerald-600 pl-4">
@@ -593,9 +593,10 @@ export default function GoogleAntigravitySetupGuide() {
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200">Push rejected</td>
                   <td className="p-3 border border-gray-200">
-                    On your own charity&apos;s site, check that you accepted the invitation to its
-                    repository. On any other site, push to your own fork. Then check that you are on
-                    a branch, not <code className="bg-gray-200 px-1 rounded">main</code>.
+                    Check that you accepted both invitations: to our organization, and to your
+                    charity&apos;s repository. On any other site, push to your own fork. Then check
+                    that you are on a branch, not{' '}
+                    <code className="bg-gray-200 px-1 rounded">main</code>.
                   </td>
                 </tr>
               </tbody>

@@ -97,7 +97,10 @@ export default function BuildFromTemplateGuide() {
               </Link>
               ).
             </li>
-            <li>Write access to the FreeForCharity organization (a maintainer can grant it).</li>
+            <li>
+              Membership of the FreeForCharity organization on GitHub, in a group that can create
+              and change repositories (we give access by group, so text Clarke to be added).
+            </li>
             <li>The charity&apos;s basic content on hand: name, mission, contact info, logo.</li>
           </ul>
         </section>
