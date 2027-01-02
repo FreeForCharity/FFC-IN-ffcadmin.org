@@ -148,13 +148,13 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Tell FFC your username',
         body: [
-          'Send your **GitHub username** to FFC (text Clarke Moyer at (520) 222-8104) so you can be added to your charity’s repository as a maintainer. You’ll then get an invitation to accept.',
+          'Send your **GitHub username** to FFC (text Clarke Moyer at (520) 222-8104) so we can invite you to our GitHub organization. Site owners are also added to their charity’s repository as a maintainer.',
           `Wherever we ask for it, including on the application: ${GITHUB_USERNAME_GUIDANCE}`,
           APPLICANT_INVITE_SKIP,
           GITHUB_INVITE_GUIDANCE,
-          'Accepting that invitation is the step most people get stuck on, so we wrote an every-click walkthrough: **https://ffcadmin.org/site-owner/accept-invitation** — what the email looks like, who it’s from, and three ways to accept it.',
+          'Accepting them is the step most people get stuck on, so we wrote an every-click walkthrough: **https://ffcadmin.org/site-owner/accept-invitation** — what the email looks like, who it’s from, and three ways to accept it.',
         ],
-        tip: 'You can accept from the email, from your GitHub notifications (https://github.com/notifications), or from the direct repository invitations link — whichever you find first. The walkthrough shows all three.',
+        tip: 'If an invitation opens a 404 page, you are signed out or signed in to a different GitHub account. Sign in with the username you sent us and open it again.',
       },
     ],
     faqs: [

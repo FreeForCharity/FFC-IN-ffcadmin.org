@@ -48,8 +48,10 @@ export const RECOGNITION_TIERS: RecognitionTier[] = [
     name: 'Spark',
     githubRole: 'Public contributor (no special access)',
     role: 'none',
-    blurb: 'Your first contributions, made from public forks — no special access needed.',
+    blurb:
+      'You joined our GitHub organization and made your first contributions from public forks.',
     grants: [
+      'Be added to groups, which is how we give access',
       'Fork public repositories and open pull requests',
       'Comment on issues and pull requests',
       'No write access to FFC repositories',
@@ -65,12 +67,12 @@ export const RECOGNITION_TIERS: RecognitionTier[] = [
   {
     id: 2,
     name: 'Crew',
-    githubRole: 'Read (organization member)',
+    githubRole: 'Read',
     role: 'read',
-    blurb: 'Welcomed into the org as a member with read access across FFC repositories.',
+    blurb: 'Added to the group with read access across FFC repositories.',
     grants: [
       'Read and clone organization repositories',
-      'Be @-mentioned and added to teams',
+      'Be @-mentioned with your group',
       'Open issues and pull requests from branches',
     ],
     criteria: [

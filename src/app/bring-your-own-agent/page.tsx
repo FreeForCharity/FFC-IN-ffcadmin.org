@@ -130,7 +130,7 @@ const faqs = [
   {
     question: 'Do I need to know how to code?',
     answer:
-      'Not for every task. Some only ask you to look and report, such as comparing an old site with its new version. You do need a free GitHub account, and you have to be able to read and judge what your agent made.',
+      'Not for every task. Some only ask you to look and report, such as comparing an old site with its new version. You do need a free GitHub account that has joined our organization, and you have to be able to read and judge what your agent made.',
   },
   {
     question: 'Which AI agents can I use?',
@@ -378,6 +378,18 @@ export default function BringYourOwnAgentPage() {
               covers both.
             </li>
             <li>
+              <strong>Join our GitHub organization.</strong> We give access by group, and only
+              members can be in one. Text your GitHub username to Clarke at{' '}
+              <a href="sms:520-222-8104" className={link}>
+                (520)&nbsp;222-8104
+              </a>
+              , or ask on Wednesday. Then{' '}
+              <Link href="/site-owner/accept-invitation#organization" className={link}>
+                accept the invitation
+              </Link>{' '}
+              that GitHub emails you, signed in as that username.
+            </li>
+            <li>
               <strong>Read the rules.</strong> There is{' '}
               <ExternalLink href={`${RULES_REPO}/blob/main/CONTRIBUTING.md`}>
                 one page for you
@@ -398,11 +410,11 @@ export default function BringYourOwnAgentPage() {
               . {CALENDAR_TRAINING_ACCESS}
             </li>
             <li>
-              <strong>Ask to join.</strong> Open a{' '}
+              <strong>Ask for real tasks.</strong> Open a{' '}
               <ExternalLink href={`${RULES_REPO}/issues/new?template=join.yml`}>
                 join request
               </ExternalLink>
-              , then take real tasks.
+              once your first change is merged.
             </li>
           </ol>
         </div>

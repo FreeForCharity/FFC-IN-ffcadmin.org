@@ -122,7 +122,7 @@ const SITE_OWNER_SHORT_LIST = [
   { label: 'Edit My Charity Website: the overview', href: '/site-owner' },
   { label: 'Create your GitHub account', href: '/guides/github-account' },
   { label: 'Turn on multi-factor authentication', href: '/guides/multi-factor-authentication' },
-  { label: 'Accept your repository invitation', href: '/site-owner/accept-invitation' },
+  { label: 'Accept your GitHub invitations', href: '/site-owner/accept-invitation' },
   { label: 'Set up your AI assistant', href: '/guides/ai-assistant' },
   { label: 'Common edits cookbook', href: '/site-owner/common-edits' },
 ]

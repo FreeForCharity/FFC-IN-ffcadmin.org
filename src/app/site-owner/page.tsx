@@ -40,7 +40,7 @@ const tldr = [
   {
     step: '1',
     title: 'Get access',
-    body: 'Text FFC to be added to your repo as a maintainer, then accept the GitHub invite. Gave your GitHub username on the application? Just accept the invite.',
+    body: 'Text FFC to be added to our GitHub organization and your repo, then accept both invites. Gave your GitHub username on the application? Just accept them.',
   },
   {
     step: '2',
@@ -181,8 +181,8 @@ export default function SiteOwnerPage() {
               },
               {
                 n: '4',
-                title: 'Accept your repository invitation',
-                body: 'The step most people get stuck on — what the email looks like, who it’s from, and three ways to accept.',
+                title: 'Accept your two GitHub invitations',
+                body: 'One to join our organization, one to your repository. Most people get stuck here, so we show what the email looks like and how to accept.',
                 href: '/site-owner/accept-invitation',
                 cta: 'Open the accept-invitation walkthrough',
                 highlight: true,
@@ -256,9 +256,8 @@ export default function SiteOwnerPage() {
               <span className="text-teal-600 mr-2 mt-0.5">&#10003;</span>
               <span>
                 <strong>After you request access</strong> (you&apos;ll text FFC in step&nbsp;2
-                below), expect your repository invitation within a day or so. Gave your GitHub
-                username on the application? Your invitation arrives after we approve your
-                application.
+                below), expect two GitHub invitations within a day or so. Gave your GitHub username
+                on the application? They arrive after we approve your application.
               </span>
             </li>
             <li className="flex items-start">
@@ -438,8 +437,8 @@ export default function SiteOwnerPage() {
                   >
                     github.com/signup
                   </a>
-                  . Use an email you check — your repository invitation comes here. Make a note of
-                  your <strong>GitHub username</strong>; you&apos;ll share it in the next step.
+                  . Use an email you check — your invitations come here. Make a note of your{' '}
+                  <strong>GitHub username</strong>; you&apos;ll share it in the next step.
                 </p>
                 <p className="mt-2 text-sm text-gray-700">
                   When you give us your username: {GITHUB_USERNAME_GUIDANCE}
@@ -466,15 +465,16 @@ export default function SiteOwnerPage() {
                   >
                     github.com/clarkemoyer
                   </a>
-                  ) and ask to be added to your charity&apos;s repository as a{' '}
-                  <strong>maintainer</strong> (maintain access). Include your charity&apos;s name,
-                  your <strong>GitHub username</strong> from step&nbsp;1, and that you&apos;re the
-                  site owner who&apos;ll be editing the site.
+                  ) and ask to join our GitHub organization and be added to your charity&apos;s
+                  repository as a <strong>maintainer</strong> (maintain access). Include your
+                  charity&apos;s name, your <strong>GitHub username</strong> from step&nbsp;1, and
+                  that you&apos;re the site owner who&apos;ll be editing the site.
                 </p>
                 <div className="mt-2 bg-teal-50 border-l-4 border-teal-400 p-3 rounded text-xs text-teal-900">
                   <strong>Copy &amp; send:</strong> “Hi Clarke — this is &lt;your name&gt; from
-                  &lt;charity name&gt;. Please add my GitHub username &lt;username&gt; as a
-                  maintainer on our website repository so I can edit our site. Thank you!”
+                  &lt;charity name&gt;. Please invite my GitHub username &lt;username&gt; to your
+                  organization and add me as a maintainer on our website repository so I can edit
+                  our site. Thank you!”
                 </div>
               </div>
             </li>
@@ -483,16 +483,13 @@ export default function SiteOwnerPage() {
                 3
               </span>
               <div>
-                <h3 className="font-bold text-gray-900">
-                  Accept the invitation to your repository
-                </h3>
+                <h3 className="font-bold text-gray-900">Accept both invitations</h3>
                 <p className="text-sm text-gray-700">
-                  Once FFC adds you, you become a <strong>collaborator</strong> on your
-                  charity&apos;s repository — just your one repo, nothing else. The invitation
-                  arrives as an email from GitHub <em>and</em> in your GitHub notifications. This is
-                  the step people get stuck on, so we wrote a separate, every-click walkthrough —
-                  what the email looks like, who it&apos;s from, where to find it if it&apos;s not
-                  in your inbox, and the direct link to accept. {GITHUB_INVITE_GUIDANCE}
+                  Once you accept, you are a member of our organization and can change your
+                  charity&apos;s repository — just your one repo, nothing else.{' '}
+                  {GITHUB_INVITE_GUIDANCE} This is the step people get stuck on, so we wrote a
+                  separate, every-click walkthrough — what the email looks like, who it&apos;s from,
+                  where to find it if it&apos;s not in your inbox, and the direct links to accept.
                 </p>
                 <Link
                   href="/site-owner/accept-invitation"
@@ -505,8 +502,7 @@ export default function SiteOwnerPage() {
                 </Link>
                 <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-xs text-amber-900">
                   Didn&apos;t get an invite within a day, or the link expired? Text Clarke again at
-                  (520)&nbsp;222-8104 and ask to re-send the maintainer invitation to your GitHub
-                  username.
+                  (520)&nbsp;222-8104 and ask to re-send both invitations to your GitHub username.
                 </div>
               </div>
             </li>
@@ -867,7 +863,7 @@ export default function SiteOwnerPage() {
                 href="/site-owner/accept-invitation"
                 className="text-teal-700 underline hover:text-teal-900"
               >
-                Accept your repository invitation
+                Accept your GitHub invitations
               </Link>
               <span className="text-gray-500">
                 {' '}
