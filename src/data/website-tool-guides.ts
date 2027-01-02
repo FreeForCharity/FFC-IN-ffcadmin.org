@@ -7,6 +7,12 @@ const FIRST_TIME =
 const PUBLISH =
   'A **pull request** is the page on GitHub that shows the change and waits for your yes. When its checks are green, press **Merge when ready** (or **Merge pull request**) and confirm. If GitHub says a conversation must be resolved first, ask your assistant to answer it. Your website changes a few minutes later.'
 
+/** In every AI assistant guide (Clarke, 2027-01-02). */
+export const APP_FAQ = {
+  q: 'My assistant offers to build an app. Should I let it?',
+  a: 'Almost never. An app is high risk, and it is usually a shortcut that turns out badly. In 99 cases out of 100, a ready-made tool meets the need better, so ask which one does the same job, and look at freeforcharity.org/techstack. If you truly need an app, that page also says how to run one on nonprofit credits.',
+}
+
 /**
  * Simple guides for the tools a charity adds to its website, and for the AI
  * assistants that make the change. They are spread into SETUP_GUIDES, so each
@@ -725,6 +731,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'How do we get the nonprofit price?',
         a: 'Start at claude.com/solutions/nonprofits. Goodstack checks your 501(c)(3) status. Within 30 days, make your Claude account with the same email address, then ask for the price at claude.ai/upgrade/nonprofit.',
       },
+      APP_FAQ,
     ],
     longerGuide: {
       label: 'Full Claude setup guide',
@@ -795,6 +802,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'Can I use the free plan?',
         a: 'Yes, with limits, in the ChatGPT app on your computer. Your phone can steer it while that computer is on. Working in the cloud needs Plus.',
       },
+      APP_FAQ,
     ],
     longerGuide: {
       label: 'Full Codex setup guide',
@@ -866,6 +874,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         q: 'Can I do this from my phone?',
         a: 'Yes, in the GitHub app. Plan on a paid Copilot plan.',
       },
+      APP_FAQ,
     ],
     longerGuide: {
       label: 'Use Copilot’s free plan in VS Code',

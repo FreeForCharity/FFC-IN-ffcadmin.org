@@ -22,7 +22,7 @@ import {
   GITHUB_INVITE_GUIDANCE,
   GITHUB_USERNAME_GUIDANCE,
 } from './charity-messaging'
-import { WEBSITE_TOOL_GUIDES } from './website-tool-guides'
+import { APP_FAQ, WEBSITE_TOOL_GUIDES } from './website-tool-guides'
 
 export interface SetupStep {
   title: string
@@ -1183,6 +1183,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         q: 'Why does the assistant have to match my email?',
         a: 'Because it’s already tied to an account you have (Gemini to Google, Copilot to Microsoft), so there’s nothing new to create, and it can work with your email and files in that ecosystem. Claude is added on top for development work.',
       },
+      APP_FAQ,
     ],
     related: ['ai-assistant-organization', 'microsoft-365-email', 'google-workspace', 'chrome'],
   },

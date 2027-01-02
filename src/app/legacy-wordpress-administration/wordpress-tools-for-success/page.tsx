@@ -53,16 +53,15 @@ const categories: ToolCategory[] = [
         cost: 'Free, ad-supported',
         description: 'Personal financial tracking — earning and spending patterns over time.',
         ffcStance: 'optional',
-        modernNotes:
-          'Intuit retired Mint in early 2024. Replacements: Credit Karma (same vendor), Monarch, YNAB.',
+        modernNotes: 'Intuit retired Mint in early 2024.',
       },
       {
         id: 'credit-karma',
         name: 'Credit Karma',
         cost: 'Free, ad-supported',
         description: 'Credit score and report monitoring.',
-        ffcStance: 'optional',
-        modernNotes: 'Still active; the Mint replacement for budgeting features.',
+        ffcStance: 'deprecated',
+        modernNotes: 'Not on FFC’s tech stack. It is for personal credit, not a charity.',
       },
       {
         id: 'rescuetime',
@@ -207,9 +206,8 @@ const categories: ToolCategory[] = [
         name: 'Fiverr',
         cost: '$5+/task',
         description: 'Outsourced micro-tasks.',
-        ffcStance: 'optional',
-        modernNotes:
-          'Use sparingly — charity-relevant tasks usually need a long-term relationship.',
+        ffcStance: 'deprecated',
+        modernNotes: 'Not on FFC’s tech stack.',
       },
       {
         id: 'upwork',

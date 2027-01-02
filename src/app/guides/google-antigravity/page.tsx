@@ -710,6 +710,22 @@ export default function SiteOwnerGoogleAntigravityPage() {
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200 font-medium">
+                    It offers to build me an app
+                  </td>
+                  <td className="p-3 border border-gray-200">
+                    Say no almost every time. An app is high risk, and it is usually a shortcut that
+                    turns out badly. Ask which ready-made tool does the same job, and look at our{' '}
+                    <a
+                      href="https://freeforcharity.org/techstack/"
+                      className="text-teal-700 underline"
+                    >
+                      tech stack
+                    </a>{' '}
+                    first.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 border border-gray-200 font-medium">
                     GitHub says &ldquo;404&rdquo; or &ldquo;permission denied&rdquo;
                   </td>
                   <td className="p-3 border border-gray-200">
@@ -720,7 +736,7 @@ export default function SiteOwnerGoogleAntigravityPage() {
                     ) and that you connected the exact same GitHub username you gave FFC.
                   </td>
                 </tr>
-                <tr>
+                <tr className="bg-gray-50">
                   <td className="p-3 border border-gray-200 font-medium">
                     A GitHub check turned red on my pull request
                   </td>

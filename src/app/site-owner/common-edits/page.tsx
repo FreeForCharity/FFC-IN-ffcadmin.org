@@ -317,6 +317,17 @@ export default function CommonEditsCookbookPage() {
               </li>
             ))}
           </ul>
+          <p className="text-sm text-gray-700 mt-4">
+            <strong>Did your assistant offer to build an app instead?</strong> Say no almost every
+            time. It is usually a shortcut that turns out badly, and a tool on our{' '}
+            <a
+              href="https://freeforcharity.org/techstack/"
+              className="text-teal-700 underline hover:text-teal-900"
+            >
+              tech stack
+            </a>{' '}
+            almost always meets the need better.
+          </p>
         </section>
 
         {/* Footer nav */}
