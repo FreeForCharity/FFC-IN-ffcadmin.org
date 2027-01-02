@@ -2020,6 +2020,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         body: [
           'Fill in mission, programs, leadership, finances, and goals. Each section you complete raises your **transparency seal**: Bronze → Silver → Gold → Platinum.',
           'Reach at least **Gold** before you apply to Free For Charity. We require it of every 501(c)(3).',
+          'Brand new? If no money has come in or gone out yet, report 0 for your finances. New charities have reached Gold that way. Once money has moved, report the real figures.',
         ],
       },
       {
