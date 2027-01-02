@@ -2,7 +2,14 @@ import fs from 'fs'
 import path from 'path'
 import { render, screen, within } from '@testing-library/react'
 import TechStack from '@/app/tech-stack/page'
-import { JOBS, TOOLS, toolsWithSeveralJobs, type OwnToolId } from '@/data/own-tech-stack'
+import {
+  JOBS,
+  LEAVING,
+  PLANNED,
+  TOOLS,
+  toolsWithSeveralJobs,
+  type OwnToolId,
+} from '@/data/own-tech-stack'
 import { SETUP_GUIDES } from '@/data/setup-guides'
 
 const guidePaths = new Set(SETUP_GUIDES.map((g) => `/guides/${g.slug}`))
@@ -35,6 +42,14 @@ describe('the tools FFC itself runs', () => {
       ...JOBS.flatMap((job) => (job.links ?? []).map((link) => link.href)),
     ].filter((href) => href.startsWith('/'))
     expect(internal.filter((href) => !pageExists(href))).toEqual([])
+  })
+
+  it('never lists a planned or leaving tool as simply in use', () => {
+    for (const { title } of LEAVING) {
+      const uses = JOBS.flatMap((job) => job.uses).filter((use) => TOOLS[use.tool].name === title)
+      for (const use of uses) expect(use.note).toBeTruthy()
+    }
+    for (const item of PLANNED) expect(item.href).toMatch(/\/issues\/\d+$/)
   })
 
   it('lists a tool with every job it does', () => {

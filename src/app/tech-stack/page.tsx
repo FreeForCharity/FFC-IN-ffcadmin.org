@@ -15,7 +15,6 @@ import {
   type Job,
   type OwnToolId,
 } from '@/data/own-tech-stack'
-import catalog from '@/data/workflow-catalog.json'
 
 export const metadata: Metadata = {
   title: 'How FFC Runs Its Own Systems',
@@ -39,6 +38,17 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
       {children}
     </a>
   )
+}
+
+/** The tools of a job in one line, with the note on any that isn't simply in use. */
+function toolLine(job: Job) {
+  return job.uses
+    .map(
+      (use) =>
+        TOOLS[use.tool].name +
+        (use.note ? ` (${use.note.charAt(0).toLowerCase()}${use.note.slice(1)})` : '')
+    )
+    .join(' · ')
 }
 
 /** A tool's guide is linked once, in the first job that uses it. */
@@ -123,11 +133,7 @@ function JobSection({ job }: { job: Job }) {
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {job.links.map((link) => (
             <li key={link.href}>
-              <TextLink href={link.href}>
-                {link.href === '/automation'
-                  ? `See all ${catalog.workflows.length} workflows`
-                  : link.label}
-              </TextLink>
+              <TextLink href={link.href}>{link.label}</TextLink>
             </li>
           ))}
         </ul>
@@ -151,7 +157,7 @@ export default function TechStack() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <p className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-gray-900">
           <strong>Looking for tools for your charity?</strong> See the{' '}
           <TextLink href="https://freeforcharity.org/techstack/">
@@ -175,15 +181,13 @@ export default function TechStack() {
               className="group mt-4 block rounded-lg bg-indigo-700 p-4 text-white hover:bg-indigo-800"
             >
               <span className="block text-lg font-semibold underline">{agents.title}</span>
-              <span className="mt-1 block text-indigo-50">
-                {agents.uses.map((use) => TOOLS[use.tool].name).join(' · ')}
-              </span>
+              <span className="mt-1 block text-indigo-50">{toolLine(agents)}</span>
               <span className="mt-1 block text-sm text-indigo-100">
                 They help with every job below.
               </span>
             </a>
 
-            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-2 min-[360px]:grid-cols-2 sm:gap-3 lg:grid-cols-3">
               {otherJobs.map((job) => (
                 <li key={job.id}>
                   <a
@@ -191,9 +195,7 @@ export default function TechStack() {
                     className="block h-full rounded-lg border border-indigo-200 bg-white p-3 hover:border-indigo-500"
                   >
                     <span className="block font-semibold text-blue-700 underline">{job.title}</span>
-                    <span className="mt-1 block text-sm text-gray-700">
-                      {job.uses.map((use) => TOOLS[use.tool].name).join(' · ')}
-                    </span>
+                    <span className="mt-1 block text-sm text-gray-700">{toolLine(job)}</span>
                   </a>
                 </li>
               ))}
@@ -308,7 +310,7 @@ export default function TechStack() {
             </ul>
           </section>
         </div>
-      </main>
+      </div>
 
       <NonprofitCallout />
     </div>

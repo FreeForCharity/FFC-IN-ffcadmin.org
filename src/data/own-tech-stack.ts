@@ -13,6 +13,8 @@
  *   private about a charity or a person.
  */
 
+import catalog from '@/data/workflow-catalog.json'
+
 export const LAST_CHECKED = 'January 2, 2027'
 
 export interface OwnTool {
@@ -51,6 +53,7 @@ const toolList = {
   clarity: { name: 'Microsoft Clarity', guide: '/guides/microsoft-clarity' },
   metaPixel: { name: 'Meta Pixel' },
   sentry: { name: 'Sentry' },
+  socialPages: { name: 'Facebook, LinkedIn and X' },
   quickbooks: { name: 'QuickBooks Online', guide: '/guides/quickbooks-online' },
   lastpass: { name: 'LastPass', guide: '/guides/lastpass-organization' },
 } satisfies Record<string, OwnTool>
@@ -103,11 +106,11 @@ export const JOBS: Job[] = [
       },
       {
         tool: 'muse',
-        does: 'Helps with volunteer sign-up pages and outreach. It has a free plan that can use a browser and GitHub.',
+        does: 'Runs our social media and helps with volunteer pages. Its free plan can use a browser and GitHub.',
       },
       {
         tool: 'copilot',
-        does: 'Gives a second review on some changes, mostly routine software updates.',
+        does: 'Gives a second review on some changes, mostly automatic software updates.',
       },
       {
         tool: 'gemini',
@@ -177,7 +180,7 @@ export const JOBS: Job[] = [
       { tool: 'whmcs', does: 'Keeps the record of which charity has which name.' },
     ],
     agents:
-      'Read the live records, prepare each change and check it afterwards. A person approves it before it happens.',
+      'Read the live records, prepare each change and check it afterwards. A person approves it first, except new names with no website yet, which can follow rules approved in advance.',
   },
   {
     id: 'automation',
@@ -197,14 +200,13 @@ export const JOBS: Job[] = [
     ],
     agents:
       'Write the workflows, start them and read the results. A few routine steps follow rules a person approved in advance, and the rest wait for a person.',
-    links: [{ label: 'See every workflow', href: '/automation' }],
+    links: [{ label: `See all ${catalog.workflows.length} workflows`, href: '/automation' }],
   },
   {
     id: 'support',
     title: 'Applications and support',
     short: 'Applications and support',
-    summary:
-      'Every charity applies and gets help in one place, so nothing depends on one person’s inbox.',
+    summary: 'Every charity applies and gets help in one place.',
     uses: [
       {
         tool: 'whmcs',
@@ -212,7 +214,7 @@ export const JOBS: Job[] = [
       },
       {
         tool: 'tawk',
-        does: 'The chat on freeforcharity.org. An AI assistant answers from our own help articles and gives our phone numbers when someone wants a person.',
+        does: 'The chat on freeforcharity.org. On weekdays from 9 AM to 6 PM Eastern an AI assistant answers from our help articles. At other times it takes a message.',
       },
       {
         tool: 'googleVoice',
@@ -246,7 +248,7 @@ export const JOBS: Job[] = [
     title: 'Volunteers',
     short: 'Volunteers',
     summary:
-      'Volunteers sign up on one form, join our GitHub organization, and get access only to the sites they work on.',
+      'Volunteers sign up on one form and are invited to our GitHub organization. They get access to a site when a task needs it.',
     uses: [
       { tool: 'zeffy', does: 'Hosts the volunteer sign-up form.' },
       { tool: 'idealist', does: 'Carries our volunteer openings.' },
@@ -261,6 +263,28 @@ export const JOBS: Job[] = [
     links: [
       { label: 'Volunteer with us', href: '/volunteer' },
       { label: 'Volunteer roster', href: '/volunteer-roster' },
+    ],
+  },
+  {
+    id: 'social-media',
+    title: 'Social media',
+    short: 'Social media',
+    summary:
+      'Our posts share what charities and volunteers have done, and point people back to freeforcharity.org.',
+    uses: [
+      {
+        tool: 'muse',
+        does: 'Writes, designs and schedules the posts, and keeps the count of followers.',
+      },
+      {
+        tool: 'socialPages',
+        does: 'Carry our posts and the weekly office hours for volunteers.',
+      },
+    ],
+    agents: 'Do the work from first draft to schedule. A person approves each post.',
+    links: [
+      { label: 'Set up a Facebook Page', href: '/guides/facebook-organization' },
+      { label: 'Set up a LinkedIn Page', href: '/guides/linkedin-organization' },
     ],
   },
   {
@@ -317,7 +341,7 @@ export const JOBS: Job[] = [
       },
       {
         tool: 'metaPixel',
-        does: 'Adds to Google Analytics by showing what people from Facebook and Instagram do next. It runs on freeforcharity.org, only after a visitor agrees.',
+        does: 'Adds to Google Analytics by showing what people from Facebook and Instagram do next. It runs only after a visitor agrees.',
       },
     ],
     agents: 'Set up the accounts for a new site and turn the numbers into a short report.',
@@ -354,11 +378,11 @@ export const JOBS: Job[] = [
     title: 'Backups',
     short: 'Backups',
     summary:
-      'If we lost our GitHub or Cloudflare account, we could rebuild from a copy kept somewhere else.',
+      'We keep a copy of our websites and domain records outside GitHub and Cloudflare, in case we lose either account.',
     uses: [
       {
         tool: 'github',
-        does: 'Runs the copies: the client portal every day, and every repository and domain record every week. The first weekly copy, on January 2, 2027, held 231 repositories and 194 domains.',
+        does: 'Copies the client portal every day. From January 3, 2027 it also copies every repository and domain record each week. The first copy, made January 2, held 231 repositories and 194 domains.',
       },
       {
         tool: 'microsoft365',
@@ -366,13 +390,7 @@ export const JOBS: Job[] = [
       },
     ],
     agents:
-      'Built the weekly copy and its alarm. A restore test passed on January 2, 2027 and repeats four times a year.',
-    links: [
-      {
-        label: 'How the weekly copy works',
-        href: 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/blob/main/docs/WEEKLY-COPY.md',
-      },
-    ],
+      'Built the weekly copy and the alert for a failed one. On January 2, 2027 they restored one website and one domain from it as a test, which repeats four times a year.',
   },
   {
     id: 'bookkeeping',
@@ -407,15 +425,15 @@ export const AGENT_HELP = [
 
 export const AGENT_RULES = [
   'Buying a domain name or moving a live website always waits for a person.',
-  'Every website change goes through a pull request and its tests.',
+  'Every change to a live website goes through a pull request and its tests.',
   'No passwords or keys go into a request, and private details stay out of public tasks.',
-  'Emails and public posts go out only after a person approves them.',
+  'A person approves emails and posts, except set messages sent under rules approved in advance.',
 ]
 
 export const PLANNED: { title: string; text: string; href: string }[] = [
   {
-    title: 'Social posts with Meta Muse and Canva',
-    text: 'Muse drafts a post, a person approves it, and Canva schedules it. This replaces SocialPilot.',
+    title: 'Scheduling social posts in Canva',
+    text: 'We will test scheduling the posts Muse writes from one place.',
     href: 'https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2205',
   },
   {
@@ -438,7 +456,7 @@ export const PLANNED: { title: string; text: string; href: string }[] = [
 export const LEAVING: { title: string; text: string }[] = [
   {
     title: 'WordPress hosting',
-    text: 'New sites are plain files on GitHub Pages. We are moving the last older sites off their old hosts.',
+    text: 'New sites are plain files on GitHub Pages. We are moving older sites off their old hosts, and off the WPMU DEV tools that look after them.',
   },
   {
     title: 'Enom',
@@ -446,7 +464,7 @@ export const LEAVING: { title: string; text: string }[] = [
   },
   {
     title: 'SocialPilot',
-    text: 'Cancelled. The account closes in August 2027.',
+    text: 'Meta Muse now does our social posts. The SocialPilot account closes in August 2027.',
   },
 ]
 
