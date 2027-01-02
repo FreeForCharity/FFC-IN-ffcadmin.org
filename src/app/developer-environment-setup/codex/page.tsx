@@ -185,8 +185,8 @@ export default function CodexSetupGuide() {
           <p className="text-gray-700 mb-4">
             Open the app and choose <strong>Sign in with ChatGPT</strong>. Codex is included with{' '}
             <strong>ChatGPT Plus, Pro, Business, Edu, and Enterprise</strong> plans — Plus or Pro is
-            plenty for FFC work. (An OpenAI API key also works but needs extra setup; signing in
-            with ChatGPT is simpler.)
+            plenty for FFC work. The free plan has Codex in the desktop app only, with limits. (An
+            OpenAI API key also works but needs extra setup; signing in with ChatGPT is simpler.)
           </p>
         </section>
 

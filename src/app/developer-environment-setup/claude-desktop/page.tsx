@@ -302,11 +302,6 @@ export default function ClaudeDesktopSetupGuide() {
             the Code tab. Try a small, safe change like fixing a typo.
           </p>
 
-          <p className="mb-4 text-sm text-gray-700">
-            <strong>Site owners:</strong> use your own repository&apos;s name in these requests, not
-            the template&apos;s.
-          </p>
-
           <div className="space-y-4">
             <div className="border-l-4 border-amber-500 pl-4">
               <h3 className="font-bold text-gray-900 mb-1">Step 1 — Pick a task</h3>

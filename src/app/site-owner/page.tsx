@@ -529,15 +529,21 @@ export default function SiteOwnerPage() {
                   >
                     claude.ai/download
                   </a>{' '}
-                  and sign in. Already pay for ChatGPT or another AI? You can use that instead — see
-                  the{' '}
+                  and sign in. Already pay for ChatGPT? Use{' '}
                   <Link
-                    href="/developer-environment-setup"
+                    href="/guides/codex"
                     className="text-teal-700 underline hover:text-teal-900"
                   >
-                    full list of options
+                    Codex
+                  </Link>{' '}
+                  instead. Already use{' '}
+                  <Link
+                    href="/guides/github-copilot"
+                    className="text-teal-700 underline hover:text-teal-900"
+                  >
+                    GitHub Copilot
                   </Link>
-                  .
+                  ? You can use that.
                 </p>
               </div>
             </li>

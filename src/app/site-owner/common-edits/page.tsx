@@ -154,9 +154,9 @@ export default function CommonEditsCookbookPage() {
                 <p className="text-sm text-gray-600 mt-0.5">{edit.blurb}</p>
                 <PromptBox accent="emerald" label="Paste this — fill in the blanks">
                   &ldquo;In my charity&apos;s website repository{' '}
-                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Show me what
-                  changed before publishing, and once I approve and the checks pass, publish
-                  it.&rdquo;
+                  <strong>&lt;your repository&gt;</strong>, please {edit.prompt} Show me what you
+                  changed. When I say yes, open a pull request and give me the link. Don&apos;t
+                  merge it.&rdquo;
                 </PromptBox>
                 {edit.link && (
                   <p className="mt-3 text-sm">

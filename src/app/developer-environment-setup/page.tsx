@@ -461,7 +461,8 @@ export default function DeveloperEnvironmentSetupPage() {
                 <li className="flex items-start">
                   <span className="text-emerald-600 mr-2 mt-0.5">&#10003;</span>
                   <span>
-                    Read issues, edit content, and open pull requests through the GitHub MCP server
+                    Read issues, edit content, and open pull requests through your AI&apos;s GitHub
+                    connection
                   </span>
                 </li>
                 <li className="flex items-start">
@@ -506,10 +507,10 @@ export default function DeveloperEnvironmentSetupPage() {
           <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
             <p className="text-amber-900 text-sm">
               <strong>Important caveat:</strong> most charities will never require an advanced
-              developer. The beginner path — your AI’s desktop app plus the GitHub MCP server, with
-              CI validating every change — handles the vast majority of website work. Only move to
-              an IDE when a specific task genuinely needs local builds, browser debugging, or a
-              large refactor. Becoming “advanced” is a nice-to-have for ambitious volunteers, not a
+              developer. The beginner path — your AI’s desktop app connected to GitHub, with CI
+              validating every change — handles the vast majority of website work. Only move to an
+              IDE when a specific task genuinely needs local builds, browser debugging, or a large
+              refactor. Becoming “advanced” is a nice-to-have for ambitious volunteers, not a
               requirement for helping a charity.
             </p>
           </div>
@@ -597,7 +598,7 @@ export default function DeveloperEnvironmentSetupPage() {
           </div>
           <p className="text-gray-700 mb-4">
             MCP (Model Context Protocol) servers are small connectors that all four AI agents
-            understand. At a minimum, enable <strong>GitHub</strong>. Add{' '}
+            understand. At a minimum, connect GitHub, in the way your guide shows. Add{' '}
             <strong>Playwright</strong> once you are working in an IDE and running browser tests. In
             most apps these come as ready-made plugins or connectors — you rarely install anything
             by hand; just ask your agent to enable what it needs.
@@ -624,7 +625,7 @@ export default function DeveloperEnvironmentSetupPage() {
                     Read and create issues, open pull requests, review CI status, and merge
                   </td>
                   <td className="p-3 border border-gray-200 text-red-700 font-semibold">
-                    Required (all paths)
+                    If your guide asks for it
                   </td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -710,7 +711,7 @@ export default function DeveloperEnvironmentSetupPage() {
               </h3>
               <p className="text-sm text-gray-700">
                 The agent creates a branch and makes the change — on a beginner path, directly
-                through the GitHub MCP server.
+                through its GitHub connection.
               </p>
             </div>
             <div className="border-l-4 border-blue-600 pl-4">

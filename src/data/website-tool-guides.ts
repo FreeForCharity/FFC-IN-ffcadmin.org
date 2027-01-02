@@ -557,7 +557,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
     estMinutes: 15,
     intro: [
       'We keep our own tasks on GitHub, and every website we build comes with a list. GitHub calls each task an **issue**. People and AI assistants work from the same list, so nothing has to be copied between them.',
-      'You don’t have to learn GitHub’s screens. Ask your assistant to add, sort and close tasks for you.',
+      'You don’t have to learn GitHub’s screens. Ask your assistant to add and sort tasks for you, and to close them or tell you which to close.',
     ],
     principle: {
       title: 'Anyone can read it',
@@ -568,7 +568,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
         title: 'Get your access and choose an assistant',
         body: [
           '**If you manage only your own charity’s site**, accept our invitation to its repository. You can then add, sort, assign and close every task there. **If you volunteer**, join our GitHub organization. The [invitation walkthrough](/site-owner/accept-invitation) shows both.',
-          'Claude, Codex and Meta Muse have all added tasks to our lists. [Claude](/guides/claude) needs a paid plan for this. Google’s Gemini app can’t do it.',
+          'Claude, Codex and Meta Muse have all added tasks to our lists. GitHub Copilot can too, at github.com/copilot, and so can Google Antigravity, with more setup. [Claude](/guides/claude) needs a paid plan for this. Google’s Gemini app can’t do it.',
         ],
       },
       {
@@ -588,7 +588,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       {
         title: 'Ask it to sort and close tasks',
         body: [
-          'Do this once a week. If your assistant can’t close a task, it can write the note, and you press **Close issue** on the task’s page.',
+          'This step is for whoever manages the charity’s site. Do it once a week. If your assistant can’t close a task, it can write the note, and you press **Close issue** on the task’s page.',
         ],
         prompt:
           'Go through our open issues. List the ones that look finished, with your reason. After I say yes, close those with a short note. Then put the rest in order of what helps our visitors most.',
@@ -615,7 +615,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'What can a volunteer do on another charity’s list?',
-        a: 'Read it, add a task, and comment. To take a task, say so in a comment. Labels, and closing other people’s tasks, need more access.',
+        a: 'Read it, add a task, and comment. To take one labeled agent-welcome, post a claim comment first, as ffcadmin.org/bring-your-own-agent explains. Labels, and closing other people’s tasks, need more access.',
       },
       {
         q: 'We don’t have a website with you. Can we still use this?',
