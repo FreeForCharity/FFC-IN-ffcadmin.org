@@ -82,12 +82,12 @@ const ELIGIBILITY = [
     body: 'Your footer always shows your city and state. A public street address is optional. Never use a volunteer’s home.',
   },
   {
-    title: 'Fiscally sponsored? Your sponsor applies too',
-    body: 'Fiscally sponsored projects and chapters can apply, but the fiscal sponsor must also submit its own application.',
+    title: 'Fiscally sponsored? Your sponsor applies',
+    body: 'Your sponsor applies for you on the 501(c)(3) form. Your project applies as well only if it is also seeking its own 501(c)(3). A chapter of a larger group? Talk with us before you apply.',
   },
   {
     title: 'Candid Gold (501(c)(3) track)',
-    body: 'A Candid (GuideStar) Gold seal is required before you apply. Its Form 990 goes to Candid as part of Candid’s own process, not to FFC.',
+    body: 'A Candid (GuideStar) Gold seal is required before you apply. Your finances go to Candid, not to FFC. A new charity with no money in or out yet can report 0.',
   },
 ]
 
@@ -326,8 +326,8 @@ export default function CharityPrerequisitesPage() {
           </h2>
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
             Everything at FFC is run by <strong>real people, not anonymous logins</strong>. The
-            applicant (and each board member where it applies) sets up these accounts first — each
-            has a standalone, every-step guide. See them all on the{' '}
+            applicant (and each board member where it applies) sets up these accounts — each has a
+            standalone, every-step guide. See them all on the{' '}
             <Link href="/guides" className="text-blue-700 underline hover:text-blue-900">
               Account &amp; Tool Setup
             </Link>{' '}
@@ -339,7 +339,9 @@ export default function CharityPrerequisitesPage() {
             Also create the organization&apos;s <strong>starting email address</strong> for its
             email track — a Gmail address for Google Workspace, or an Outlook.com address for
             Microsoft 365, not both — and make it recoverable. It&apos;s used to sign up for each
-            service and to recover accounts later.
+            service and to recover accounts later. The application itself asks for your GitHub
+            username and each officer&apos;s LinkedIn profile, and you need a Facebook login to make
+            your charity&apos;s Page. The other accounts can wait.
           </p>
 
           <h3 id="application-checklist" className="text-lg font-bold text-gray-900 mt-8 mb-1">
@@ -361,12 +363,11 @@ export default function CharityPrerequisitesPage() {
           <p className="text-gray-600 text-sm mb-6 max-w-3xl">
             After 501(c)(3) recognition, set up the organization&apos;s <strong>Zeffy</strong>{' '}
             (donations) and <strong>Idealist</strong> (volunteers) accounts and earn a{' '}
-            <strong>Candid Gold</strong> seal. All three are required for 501(c)(3)s, and
-            pre-501(c)(3) applicants identify their donation and volunteer sources now. The rest
-            isn&apos;t required to apply, so you can do it later: <strong>TechSoup</strong>{' '}
-            (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google for Nonprofits, Canva and
-            more) and <strong>Canva</strong>. Charity email comes later, once your website and
-            domain are live.
+            <strong>Candid Gold</strong> seal. All three are required for 501(c)(3)s and optional
+            for pre-501(c)(3) groups. The rest isn&apos;t required to apply, so you can do it later:{' '}
+            <strong>TechSoup</strong> (QuickBooks), <strong>Goodstack</strong> (Microsoft, Google
+            for Nonprofits, Canva and more) and <strong>Canva</strong>. Charity email comes later,
+            once your website and domain are live.
           </p>
           <GuideChips slugs={ORG_PREREQS} />
         </section>

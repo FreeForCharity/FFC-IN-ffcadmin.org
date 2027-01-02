@@ -637,7 +637,7 @@ export const WEBSITE_TOOL_GUIDES: SetupGuide[] = [
       },
       {
         q: 'What can a volunteer do on another charity’s list?',
-        a: 'Read it, add a task, and comment. To take one labeled agent-welcome, first finish one change on our practice site and ask us to clear you. Then post a claim comment before you start. ffcadmin.org/bring-your-own-agent explains both. Labels, and closing other people’s tasks, need more access.',
+        a: 'Read it, add a task, and comment. To take one labeled agent-welcome, first finish one task on our practice site and ask us to clear you. Then post a claim comment before you start. ffcadmin.org/bring-your-own-agent explains both. Labels, and closing other people’s tasks, need more access.',
       },
       {
         q: 'We don’t have a website with you. Can we still use this?',

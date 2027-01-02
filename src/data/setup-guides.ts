@@ -1801,7 +1801,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Microsoft for Nonprofits grants require validated 501(c)(3) (or equivalent) status. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Microsoft for Nonprofits grants require validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'What’s the difference between this and the personal email guide?',
@@ -1858,7 +1858,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Google for Nonprofits requires validated nonprofit (501(c)(3) or equivalent) status. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
+      'Google for Nonprofits requires validated 501(c)(3) status in the US. Other 501(c) types don’t qualify. You also need your own domain and a live website first. If Free For Charity builds your website, we register the domain, so don’t buy one.',
     faqs: [
       {
         q: 'Should our charity use Google or Microsoft?',
@@ -2031,7 +2031,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       },
     ],
     phaseNote:
-      'Claiming the profile and earning higher seals depends on 501(c)(3) recognition and filings (e.g. Form 990).',
+      'Claiming the profile and earning seals depends on 501(c)(3) recognition. A new charity with no money in or out yet can report 0 for its finances.',
     faqs: [
       {
         q: 'Is this the same account as my personal Candid login?',
@@ -2385,7 +2385,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     faqs: [
       {
         q: 'How is Goodstack different from TechSoup?',
-        a: 'They’re both nonprofit-status validators, but different vendors trust different ones. Goodstack verifies for Microsoft, Google for Nonprofits, Canva, Adobe, Asana, Atlassian, monday.com, OpenAI, Zoom and more; TechSoup verifies for QuickBooks and the other products in its own catalog. FFC charities register with both.',
+        a: 'They’re both nonprofit-status validators, but different vendors trust different ones. Goodstack verifies for Microsoft, Google for Nonprofits, Canva, Adobe, Asana, Atlassian, monday.com, OpenAI, Zoom and more; TechSoup verifies for QuickBooks and the other products in its own catalog. We recommend both. Neither is required to apply to us.',
       },
       {
         q: 'Is this the same as Percent?',
